@@ -26,10 +26,14 @@ def layer(b):
     for line in b["text"]:
         d.text((W / 2, y), line, font=f, fill=T["white"], anchor="ma"); y += round(size * 1.18)
     if "sub" in b: d.text((W / 2, y + 18), b["sub"], font=font(46, "Medium"), fill=T["orange"], anchor="ma")
-    if "eq" in b: e = equation(b["eq"], 930); im.alpha_composite(e, ((W - e.width) // 2, y + 26))
+    if "eq" in b: e = equation(b["eq"], b.get("eq_width", 930)); im.alpha_composite(e, ((W - e.width) // 2, y + 26))
     a = im.getchannel("A"); sh = Image.merge("RGBA", [Image.new("L", (W, H), 0)] * 3 + [a.filter(ImageFilter.GaussianBlur(9)).point(lambda v: min(255, int(v * 1.1)))])
     g = np.zeros((H, W, 4), np.uint8); t = np.clip(1 - np.arange(H) / (0.36 * H), 0, 1); g[..., 3] = (255 * 0.58 * np.sqrt(t) * np.minimum(1, t * 2.2))[:, None]
-    out = Image.fromarray(g, "RGBA"); out.alpha_composite(sh); out.alpha_composite(im); return out
+    out = Image.fromarray(g, "RGBA")
+    if "eq" in b:                                                  # extra soft dark band behind the equation
+        band = Image.new("L", (W, H), 0); ImageDraw.Draw(band).rectangle([0, y + 10, W, y + 40 + e.height], fill=135)
+        out.alpha_composite(Image.merge("RGBA", [Image.new("L", (W, H), 0)] * 3 + [band.filter(ImageFilter.GaussianBlur(34))]))
+    out.alpha_composite(sh); out.alpha_composite(im); return out
 def frame_path(name, i): return f"{HERE}/flow_frames/{i:05d}.png" if name == "flow" else f"{HERE}/frames/{name}/{i:05d}.png"
 def source(b, i):
     """Frame i of beat b; i may run past the end of the last clip for the cross-fade."""
@@ -43,8 +47,8 @@ def main():
     beats = T["beats"]; layers = [np.asarray(layer(b), np.float32) for b in beats]
     os.makedirs(f"{HERE}/layers", exist_ok=True)
     for k, l in enumerate(layers): Image.fromarray(l.astype(np.uint8), "RGBA").save(f"{HERE}/layers/text_{k + 1}.png")
-    def comp(k, i):
-        l = layers[k]; al = l[..., 3:] / 255; return source(beats[k], i) * (1 - al) + l[..., :3] * al
+    def comp(k, i, w=1.0, img=None):                                # w: text strength
+        l = layers[k]; al = l[..., 3:] / 255 * w; return (source(beats[k], i) if img is None else img) * (1 - al) + l[..., :3] * al
     if a.stills:
         os.makedirs(a.stills, exist_ok=True)
         for k, b in enumerate(beats):
@@ -58,11 +62,13 @@ def main():
         "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", a.out], stdin=subprocess.PIPE)
     total = 0
     for k, b in enumerate(beats):
-        n = round((b["end"] - b["start"]) * FPS); prev = None
+        n = round((b["end"] - b["start"]) * FPS)
         if k: pn = round((beats[k - 1]["end"] - beats[k - 1]["start"]) * FPS)
         for i in range(n):
-            f = comp(k, i)
-            if k and i < XF: s = (i + 1) / (XF + 1); s = s * s * (3 - 2 * s); f = comp(k - 1, pn + i) * (1 - s) + f * s
+            if k and i < XF:                                       # pictures cross-fade; old text leaves before new text arrives
+                u = (i + 1) / (XF + 1); s = u * u * (3 - 2 * u); img = source(beats[k - 1], pn + i) * (1 - s) + source(beats[k], i) * s
+                f = comp(k - 1, 0, 1 - 2 * u, img) if u < 0.5 else comp(k, 0, 2 * u - 1, img)
+            else: f = comp(k, i)
             p.stdin.write(f.clip(0, 255).astype(np.uint8).tobytes()); total += 1
     p.stdin.close(); assert p.wait() == 0; print(total, "frames", total / FPS, "s ->", a.out)
 if __name__ == "__main__": main()

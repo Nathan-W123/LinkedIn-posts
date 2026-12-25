@@ -1,0 +1,7 @@
+numpy
+scipy
+matplotlib
+pillow
+numba
+pytest
+bpy==5.3.1

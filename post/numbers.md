@@ -15,3 +15,5 @@ Runs: `python3 experiments/validate.py` -> `results/validation.json` (V below). 
 | 4x faster | 4 simulated seconds per video second | video/shots.json, video/flow_render.py |
 
 Range, not in the caption: published inputs move the critical speed from 21 to 38 mph (V critical_speed.range_mph). All stay below 42.
+
+On screen, the last equation is the twist-only damping, -2.1 % at 42 mph. The motion in the video comes from the coupled model, -2.9 % (V growth_at_42mph): the small vertical motion that follows the twist adds the rest.

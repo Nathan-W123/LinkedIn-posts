@@ -50,7 +50,7 @@
     "The twist changes the wind,",
     "and the wind feeds the twist."
    ],
-   "eq": "$M_{\\mathrm{wind}} = \\rho B^4 \\left( \\omega A_2^{*}\\,\\dot{\\alpha} + \\omega^2 A_3^{*}\\,\\alpha + \\ldots \\right)$",
+   "eq": "$M_{\\mathrm{wind}} = \\rho B^4 (\\omega A_2^{*}\\,\\dot{\\alpha} + \\omega^2 A_3^{*}\\,\\alpha + \\ldots)$",
    "clips": [
     [
      "C",
@@ -62,7 +62,8 @@
      65,
      2.5
     ]
-   ]
+   ],
+   "eq_width": 1020
   },
   {
    "start": 14.5,

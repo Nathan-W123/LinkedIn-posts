@@ -1,5 +1,8 @@
 build/
+video/frames/
+video/flow_frames/
+video/layers/*.mp4
+video/stills/
 __pycache__/
-*.pyc
-video/work/
-*.mkv
+video/cache/
+video/tacoma_flutter.mp4
