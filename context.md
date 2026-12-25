@@ -3,7 +3,7 @@
 Traces light around a spinning (Kerr) black hole and renders a 24 s vertical video.
 Units: G = c = M = 1. Spin axis is +z, camera sits at azimuth 0 looking at the hole.
 
-Rebuild everything: `pip install -r requirements.txt && make all`  (about 1.5 hours on 2 cores, nearly all video)
+Rebuild everything: `pip install -r requirements.txt && make all`  (about 1.5 to 2 hours on 2 cores, nearly all video)
 
 | Folder | What is in it |
 |---|---|

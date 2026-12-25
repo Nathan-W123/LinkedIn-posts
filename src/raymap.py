@@ -11,7 +11,7 @@ FIELDS = ("status nhit r1 phi1 r2 phi2 sx sy sz lam eta dE dlam deta steps gcam"
 _d, _i = C.c_double, C.c_int
 _lib = C.CDLL(os.path.abspath(LIB))
 _lib.trace_map.restype = C.c_int64
-_lib.trace_map.argtypes = [_d, _d, _d, _i, _i, _d, _d, _d, _d, _d, _d, _d, _i, _d, C.c_void_p, C.c_int64]
+_lib.trace_map.argtypes = [_d, _d, _d, _i, _i, _d, _d, _d, _d, _d, _d, _d, _i, _d, _i, C.c_void_p, C.c_int64]
 _lib.trace_rays.argtypes = [_i, _d, _d, _d, C.c_void_p, C.c_void_p, _d, C.c_void_p]
 assert _lib.sample_size() == SAMPLE.itemsize
 
@@ -26,13 +26,14 @@ def trace_rays(a, rcam, theta, sx, sy, tol=1e-9):
 
 
 def trace_map(a, rcam, theta, W, H, cx, cy, m_per_px, roll=0.0, r_lo=0.0, r_keep=1e9,
-              tol=1e-6, ss=3, sky_px=4.0):
-    """Full-frame ray map as a flat sample list (see Sample in raymap.cpp)."""
+              tol=1e-6, ss=3, sky_px=4.0, layers=1):
+    """Full-frame ray map as a flat sample list (see Sample in raymap.cpp).
+    layers=2 when the disk plane is see-through and both crossings show."""
     cap = int(W * H * 1.6)
     while True:
         buf = np.empty(cap, SAMPLE)
         n = _lib.trace_map(a, rcam, theta, W, H, cx, cy, m_per_px, roll, r_lo, r_keep, tol, ss,
-                           sky_px, buf.ctypes.data, cap)
+                           sky_px, layers, buf.ctypes.data, cap)
         if n >= 0:
             return buf[:n]
         cap = -n

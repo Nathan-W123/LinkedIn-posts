@@ -1,5 +1,7 @@
 build/
+video/work/
 __pycache__/
 *.pyc
-video/work/
-*.mkv
+.pytest_cache/
+*.mp4
+!video/spinning-black-hole.mp4

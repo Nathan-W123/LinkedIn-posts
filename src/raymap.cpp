@@ -28,9 +28,11 @@ static Sample pack(const Ray& R, int pix, float wt, double r_lo, double r_keep) 
 }
 
 // true when two neighbouring pixels should not be blended from one ray each
-static bool differs(const Sample& p, const Sample& q, double sky_cos) {
+static bool differs(const Sample& p, const Sample& q, double sky_cos, int layers) {
   if (p.status != q.status || p.nhit != q.nhit) return true;
   if (p.nhit && std::fabs(p.r[0] - q.r[0]) > 0.12f * std::min(p.r[0], q.r[0])) return true;
+  // see-through sheet: its second lensed image needs the same care
+  if (layers > 1 && p.nhit > 1 && std::fabs(p.r[1] - q.r[1]) > 0.02f * std::min(p.r[1], q.r[1])) return true;
   if (!p.nhit && p.status == ESCAPED && p.sx * q.sx + p.sy * q.sy + p.sz * q.sz < sky_cos) return true;
   return false;
 }
@@ -57,7 +59,7 @@ void trace_rays(int n, double a, double rcam, double theta, const double* sx, co
 // (negative = capacity needed).
 int64_t trace_map(double a, double rcam, double theta, int W, int H, double cx, double cy,
                   double m_per_px, double roll, double r_lo, double r_keep, double tol, int ss,
-                  double sky_px, Sample* out, int64_t cap) {
+                  double sky_px, int layers, Sample* out, int64_t cap) {
   Camera c{a, rcam, theta};
   const double cr = std::cos(roll), sr = std::sin(roll), s = m_per_px / rcam;
   auto ray = [&](double px, double py) {
@@ -75,8 +77,8 @@ int64_t trace_map(double a, double rcam, double theta, int W, int H, double cx, 
     for (int j = 0; j < H; j++)
       for (int i = 0; i < W; i++) {
         size_t p = (size_t)j * W + i;
-        if (i + 1 < W && differs(base[p], base[p + 1], sky_cos)) edge[p] = edge[p + 1] = 1;
-        if (j + 1 < H && differs(base[p], base[p + W], sky_cos)) edge[p] = edge[p + W] = 1;
+        if (i + 1 < W && differs(base[p], base[p + 1], sky_cos, layers)) edge[p] = edge[p + 1] = 1;
+        if (j + 1 < H && differs(base[p], base[p + W], sky_cos, layers)) edge[p] = edge[p + W] = 1;
       }
   std::vector<int64_t> list;
   int64_t n = 0;

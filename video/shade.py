@@ -172,7 +172,7 @@ def _shade(m, npx, tex, bb, a, mode, az, rin, rtab, ftab, wind0, wind1, seed0, m
                 for ch in range(3):
                     out[ch] += (1 - alpha) * op * L * bb[c, ch]
                 alpha += (1 - alpha) * op
-            else:                               # sheet of dust with no spin of its own
+            else:                               # see-through sheet of markers, fixed r, zero angular momentum
                 if r < rin or r > rf1:
                     continue
                 w = 2 * a / (r ** 3 + a * a * r + 2 * a * a)

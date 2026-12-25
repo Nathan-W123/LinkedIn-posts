@@ -24,7 +24,7 @@ A = D.A_MAX
 
 # length s | view: inclination deg, half-width M, hole height on screen, roll deg | display gains
 SCENES = {
-    "opener": dict(sec=4.6, inc=82, hw=14.5, cy=0.64, roll=-12, gain=3.2, sky=0.35),
+    "opener": dict(sec=4.2, inc=82, hw=14.5, cy=0.64, roll=-12, gain=3.2, sky=0.35),
     "drag":   dict(sec=5.6, inc=55, hw=10.0, cy=0.67, roll=0, gain=1.5, sky=0.35),
     "shadow": dict(sec=6.0, inc=85, hw=8.0, cy=0.65, roll=0, gain=1.0, sky=0.85),
     "inner":  dict(sec=5.6, inc=60, hw=11.5, cy=0.65, roll=0, gain=3.2, sky=0.35),
@@ -80,7 +80,8 @@ class Renderer:
             self.cache = (None, None)
             self.cache = (key, raymap.trace_map(
                 a, R_CAM, np.radians(sc["inc"]), self.w, self.h, self.w / 2, sc["cy"] * self.h,
-                sc["hw"] / (self.w / 2), roll=np.radians(sc["roll"]), r_lo=lo, r_keep=hi, ss=3, sky_px=5.0))
+                sc["hw"] / (self.w / 2), roll=np.radians(sc["roll"]), r_lo=lo, r_keep=hi, ss=5 if name == "drag" else 3,
+                sky_px=5.0, layers=2 if name == "drag" else 1))
         return self.cache[1]
 
     def picture(self, name, i, clock):
@@ -141,10 +142,11 @@ def assemble(R, out):
          "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     n = 0
     for name, i, prev, j, u in timeline():
-        f = add_text.overlay(R.load(name, i).astype(np.float32), lay[name])
-        if prev:
-            g = add_text.overlay(R.load(prev, j).astype(np.float32), lay[prev])
-            f = (g * (1 - u) + f.astype(np.float32) * u + 0.5).astype(np.uint8)
+        f = R.load(name, i).astype(np.float32)
+        if prev:    # pictures cross-fade; the old text leaves before the new text arrives
+            f = R.load(prev, j).astype(np.float32) * (1 - u) + f * u
+            f = add_text.overlay(f, lay[prev], max(0.0, 1 - 2.2 * u)).astype(np.float32)
+        f = add_text.overlay(f, lay[name], max(0.0, 2.2 * u - 1.2))
         ff.stdin.write(f.tobytes())
         n += 1
     ff.stdin.close()
@@ -170,7 +172,7 @@ def stills(R, path):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--scale", type=float, default=1.0)
-    ap.add_argument("--stills", action="store_true", help="contact sheet only")
+    ap.add_argument("--stills", action="store_true", help="write results/contact_sheet.jpg and stop (ignores --out)")
     ap.add_argument("--only", help="render one scene's pictures and stop")
     ap.add_argument("--out", default=os.path.join(HERE, "spinning-black-hole.mp4"))
     o = ap.parse_args()

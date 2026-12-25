@@ -3,7 +3,7 @@
     {"scene": "opener", "headline": "I made my\nblack hole spin."},
     {"scene": "drag", "lines": ["Spin drags space around with it.", "The closer to the hole, the faster it turns."],
      "equation": "\\omega = \\frac{2Ma}{r^{3} + a^{2}r + 2Ma^{2}}"},
-    {"scene": "shadow", "lines": ["The dashed ring is the hole without spin.", "Light gets pulled sideways,", "so the shadow goes lopsided."],
+    {"scene": "shadow", "lines": ["The dashed ring is the shadow without spin.", "Light gets pulled sideways,", "so the shadow goes lopsided."],
      "equation": "\\left(\\frac{dr}{d\\tau}\\right)^{2} = \\left(r^{2} + a^{2} - a\\ell\\right)^{2} - \\Delta\\left[(\\ell - a)^{2} + q\\right]"},
     {"scene": "inner", "lines": ["Faster spin lets gas orbit closer in,", "and closer gas circles faster."],
      "equation": "\\Omega = \\frac{\\sqrt{M}}{r^{3/2} + a\\sqrt{M}}"},
