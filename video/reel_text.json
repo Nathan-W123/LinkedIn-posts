@@ -1,0 +1,4 @@
+{"_about": "Equations for the Reel, times from reel_beats.json (beats 4 and 7). Headline and captions come from reel_beats.json.",
+ "equations": [
+  {"start": 15.75, "end": 19.5, "em": 84, "tex": "\\ddot{\\mathbf r}=-\\sum_i GM_i\\,\\frac{\\mathbf r-\\mathbf r_i}{\\lvert\\mathbf r-\\mathbf r_i\\rvert^{3}}"},
+  {"start": 31.5, "end": 37.1, "em": 96, "tex": "\\delta\\mathbf r(t)=\\Phi_{rv}(t,t_0)\\,\\delta\\mathbf v_0"}]}

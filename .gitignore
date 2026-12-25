@@ -1,5 +1,5 @@
 build/
 __pycache__/
-*.pyc
-video/work/
-*.mkv
+video/chunks/
+video/stills/
+video/reel_silent.mp4

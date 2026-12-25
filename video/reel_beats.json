@@ -1,0 +1,489 @@
+{
+ "video": "apollo13",
+ "headline": "One burn to get home",
+ "duration": 60.4,
+ "voice": "Kokoro am_adam, pitched up 14%, speed 1.0",
+ "music": "sketchbook-2024-10-13",
+ "music_license": "CC0",
+ "beats": [
+  {
+   "n": 1,
+   "start": 0.12,
+   "end": 5.556,
+   "line": "April, nineteen seventy. Three men are two hundred thousand miles from home, and their ship just blew a tank.",
+   "visual": "Earth wrapped in the glowing fan. Headline on screen."
+  },
+  {
+   "n": 2,
+   "start": 6.809,
+   "end": 10.504,
+   "line": "The Moon landing is off. They move into the lander, and use it as a lifeboat.",
+   "visual": "Ship coasting, Earth small behind it."
+  },
+  {
+   "n": 3,
+   "start": 11.756,
+   "end": 14.644,
+   "line": "And they can't just turn around. The way home is around the Moon.",
+   "visual": "Path with and without the free-return burn."
+  },
+  {
+   "n": 4,
+   "start": 15.847,
+   "end": 19.255,
+   "line": "From here, it's a tug of war. Earth, Moon, and Sun, all pulling at once.",
+   "visual": "The three pulls as arrows. Equation: gravity sum."
+  },
+  {
+   "n": 5,
+   "start": 20.507,
+   "end": 23.53,
+   "line": "They slip behind the Moon, about a hundred and sixty miles up.",
+   "visual": "Close pass behind the Moon."
+  },
+  {
+   "n": 6,
+   "start": 24.833,
+   "end": 30.388,
+   "line": "Two hours later, they fire the lander's engine. It was built to land on the Moon. Now it has to bring them home.",
+   "visual": "Close on the ship, the burn, path bends."
+  },
+  {
+   "n": 7,
+   "start": 31.591,
+   "end": 36.836,
+   "line": "How exact did it have to be? I flew that burn again, two hundred and fifty-six times, each one slightly wrong.",
+   "visual": "Paths begin to split. Equation: error growth."
+  },
+  {
+   "n": 8,
+   "start": 38.039,
+   "end": 41.438,
+   "line": "Red comes in too steep. Blue skips off, or misses Earth completely.",
+   "visual": "The fan spreads out and colors in."
+  },
+  {
+   "n": 9,
+   "start": 42.741,
+   "end": 44.687,
+   "line": "Only the gold ones make it. Nineteen.",
+   "visual": "Red and blue fade, gold lines reach Earth."
+  },
+  {
+   "n": 10,
+   "start": 46.389,
+   "end": 50.692,
+   "line": "And the real one wasn't gold yet. They had to correct twice more, in a cold, dark ship.",
+   "visual": "One path nudged into the corridor."
+  },
+  {
+   "n": 11,
+   "start": 51.995,
+   "end": 55.361,
+   "line": "Four days after the explosion, all three of them splashed down alive.",
+   "visual": "One gold line, then Earth."
+  },
+  {
+   "n": 12,
+   "start": 56.764,
+   "end": 57.897,
+   "line": "What would you have done first?",
+   "visual": "Back to the opening fan, so it loops."
+  }
+ ],
+ "sfx": [
+  {
+   "sound": "whoosh-cinematic",
+   "at": 0.12
+  },
+  {
+   "sound": "swoosh",
+   "at": 20.31
+  },
+  {
+   "sound": "riser",
+   "at": 40.54
+  },
+  {
+   "sound": "ding",
+   "at": 42.84
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.12,
+   "end": 0.6,
+   "text": "April,"
+  },
+  {
+   "start": 0.6,
+   "end": 1.21,
+   "text": "nineteen"
+  },
+  {
+   "start": 1.21,
+   "end": 1.82,
+   "text": "seventy."
+  },
+  {
+   "start": 1.82,
+   "end": 2.32,
+   "text": "Three men are"
+  },
+  {
+   "start": 2.32,
+   "end": 2.81,
+   "text": "two hundred"
+  },
+  {
+   "start": 2.81,
+   "end": 3.4,
+   "text": "thousand miles"
+  },
+  {
+   "start": 3.4,
+   "end": 3.94,
+   "text": "from home,"
+  },
+  {
+   "start": 3.94,
+   "end": 4.64,
+   "text": "and their ship"
+  },
+  {
+   "start": 4.64,
+   "end": 5.18,
+   "text": "just blew a"
+  },
+  {
+   "start": 5.18,
+   "end": 5.66,
+   "text": "tank."
+  },
+  {
+   "start": 6.81,
+   "end": 7.4,
+   "text": "The Moon landing"
+  },
+  {
+   "start": 7.4,
+   "end": 8.28,
+   "text": "is off."
+  },
+  {
+   "start": 8.28,
+   "end": 8.72,
+   "text": "They move into"
+  },
+  {
+   "start": 8.72,
+   "end": 9.2,
+   "text": "the lander,"
+  },
+  {
+   "start": 9.2,
+   "end": 9.7,
+   "text": "and use it"
+  },
+  {
+   "start": 9.7,
+   "end": 10.6,
+   "text": "as a lifeboat."
+  },
+  {
+   "start": 11.76,
+   "end": 12.16,
+   "text": "And they can't"
+  },
+  {
+   "start": 12.16,
+   "end": 12.48,
+   "text": "just turn"
+  },
+  {
+   "start": 12.48,
+   "end": 13.22,
+   "text": "around."
+  },
+  {
+   "start": 13.22,
+   "end": 13.7,
+   "text": "The way home"
+  },
+  {
+   "start": 13.7,
+   "end": 14.24,
+   "text": "is around the"
+  },
+  {
+   "start": 14.24,
+   "end": 14.74,
+   "text": "Moon."
+  },
+  {
+   "start": 15.85,
+   "end": 16.16,
+   "text": "From here,"
+  },
+  {
+   "start": 16.16,
+   "end": 16.5,
+   "text": "it's a tug"
+  },
+  {
+   "start": 16.5,
+   "end": 17.41,
+   "text": "of war."
+  },
+  {
+   "start": 17.41,
+   "end": 17.68,
+   "text": "Earth,"
+  },
+  {
+   "start": 17.68,
+   "end": 18.18,
+   "text": "Moon, and Sun,"
+  },
+  {
+   "start": 18.18,
+   "end": 18.82,
+   "text": "all pulling at"
+  },
+  {
+   "start": 18.82,
+   "end": 19.36,
+   "text": "once."
+  },
+  {
+   "start": 20.51,
+   "end": 21.16,
+   "text": "They slip behind"
+  },
+  {
+   "start": 21.16,
+   "end": 21.86,
+   "text": "the Moon,"
+  },
+  {
+   "start": 21.86,
+   "end": 22.35,
+   "text": "about a hundred"
+  },
+  {
+   "start": 22.35,
+   "end": 23.16,
+   "text": "and sixty miles"
+  },
+  {
+   "start": 23.16,
+   "end": 23.63,
+   "text": "up."
+  },
+  {
+   "start": 24.83,
+   "end": 25.52,
+   "text": "Two hours later,"
+  },
+  {
+   "start": 25.52,
+   "end": 26.16,
+   "text": "they fire the"
+  },
+  {
+   "start": 26.16,
+   "end": 27.26,
+   "text": "lander's engine."
+  },
+  {
+   "start": 27.26,
+   "end": 27.66,
+   "text": "It was built"
+  },
+  {
+   "start": 27.66,
+   "end": 28.24,
+   "text": "to land on"
+  },
+  {
+   "start": 28.24,
+   "end": 28.62,
+   "text": "the Moon."
+  },
+  {
+   "start": 28.62,
+   "end": 29.5,
+   "text": "Now it has"
+  },
+  {
+   "start": 29.5,
+   "end": 29.98,
+   "text": "to bring them"
+  },
+  {
+   "start": 29.98,
+   "end": 30.49,
+   "text": "home."
+  },
+  {
+   "start": 31.59,
+   "end": 32.24,
+   "text": "How exact did"
+  },
+  {
+   "start": 32.24,
+   "end": 32.58,
+   "text": "it have to"
+  },
+  {
+   "start": 32.58,
+   "end": 33.14,
+   "text": "be?"
+  },
+  {
+   "start": 33.14,
+   "end": 33.7,
+   "text": "I flew that"
+  },
+  {
+   "start": 33.7,
+   "end": 34.1,
+   "text": "burn again,"
+  },
+  {
+   "start": 34.1,
+   "end": 34.57,
+   "text": "two hundred and"
+  },
+  {
+   "start": 34.57,
+   "end": 35.76,
+   "text": "fifty-six times,"
+  },
+  {
+   "start": 35.76,
+   "end": 36.08,
+   "text": "each one"
+  },
+  {
+   "start": 36.08,
+   "end": 36.94,
+   "text": "slightly wrong."
+  },
+  {
+   "start": 38.04,
+   "end": 38.6,
+   "text": "Red comes in"
+  },
+  {
+   "start": 38.6,
+   "end": 39.52,
+   "text": "too steep."
+  },
+  {
+   "start": 39.52,
+   "end": 40.1,
+   "text": "Blue skips off,"
+  },
+  {
+   "start": 40.1,
+   "end": 40.72,
+   "text": "or misses Earth"
+  },
+  {
+   "start": 40.72,
+   "end": 41.54,
+   "text": "completely."
+  },
+  {
+   "start": 42.74,
+   "end": 43.24,
+   "text": "Only the gold"
+  },
+  {
+   "start": 43.24,
+   "end": 43.95,
+   "text": "ones make it."
+  },
+  {
+   "start": 43.95,
+   "end": 44.79,
+   "text": "Nineteen."
+  },
+  {
+   "start": 46.39,
+   "end": 46.76,
+   "text": "And the real"
+  },
+  {
+   "start": 46.76,
+   "end": 47.46,
+   "text": "one wasn't gold"
+  },
+  {
+   "start": 47.46,
+   "end": 48.16,
+   "text": "yet."
+  },
+  {
+   "start": 48.16,
+   "end": 48.5,
+   "text": "They had to"
+  },
+  {
+   "start": 48.5,
+   "end": 49.02,
+   "text": "correct twice"
+  },
+  {
+   "start": 49.02,
+   "end": 49.34,
+   "text": "more,"
+  },
+  {
+   "start": 49.34,
+   "end": 49.98,
+   "text": "in a cold,"
+  },
+  {
+   "start": 49.98,
+   "end": 50.79,
+   "text": "dark ship."
+  },
+  {
+   "start": 51.99,
+   "end": 52.58,
+   "text": "Four days after"
+  },
+  {
+   "start": 52.58,
+   "end": 53.5,
+   "text": "the explosion,"
+  },
+  {
+   "start": 53.5,
+   "end": 54.04,
+   "text": "all three of"
+  },
+  {
+   "start": 54.04,
+   "end": 54.56,
+   "text": "them splashed"
+  },
+  {
+   "start": 54.56,
+   "end": 55.46,
+   "text": "down alive."
+  },
+  {
+   "start": 56.76,
+   "end": 57.1,
+   "text": "What would you"
+  },
+  {
+   "start": 57.1,
+   "end": 58.0,
+   "text": "have done first?"
+  }
+ ]
+}

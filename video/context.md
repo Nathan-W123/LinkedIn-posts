@@ -12,7 +12,11 @@ Turns trajectories into the 1080x1350, 30 fps LinkedIn video. CPU only (numba, c
 | scene.py | Loads results into the frame that turns with the Moon |
 | paint.py | One picture: bodies, path, fan, pull arrows, ship |
 | render.py | THE VIDEO: camera and clock per beat. `python3 render.py`, or `--still 0 6 11` |
-| apollo13_return.mp4 | Finished video |
+| apollo13_return.mp4 | Short LinkedIn cut, 23.9 s |
+| reel.py | THE REEL: 1080x1920, 60.4 s. One function per shot; cut times in CUTS. `python3 reel.py`, or `--still 1 8 --sheet x.png` |
+| reel_text.py, reel_text.json | Headline, word captions, equations (one centred block) |
+| reel_beats.json, audio/mix.mp3 | Soundtrack and its timeline, copied from the private artifact "Reels soundtracks" (version 1798233454-6210). Voice: Kokoro am_adam. Music: CC0. Do not stretch it |
+| make_reel.sh | Extra paths, render, sound, 4:5 crop |
 | layers/, chunks/, stills/ | Cached text layers, finished video chunks, test pictures. Safe to delete |
 
 Inputs: ../data/textures/ (see SOURCES.md), text.json, simulation output from ../results/.
