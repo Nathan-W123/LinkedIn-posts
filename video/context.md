@@ -31,4 +31,4 @@ Gotchas
 - The pressure equation leaves out the artificial viscosity. R in the orbit condition is the planet's equator.
 - Needs numpy, scipy, opencv, matplotlib, Pillow, ffmpeg and the Inter font.
 
-Depends on: `src/moonio.py`. Used by: `rebuild.sh` (short cut only).
+Depends on: `src/moonio.py`. Used by: `rebuild.sh` (the Reel only when the soundtrack is there).

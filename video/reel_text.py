@@ -51,7 +51,7 @@ def main():
     ap.add_argument("frames"); ap.add_argument("out"); ap.add_argument("--sheet", action="store_true")
     o = ap.parse_args()
     items = [(0, cfg["headline"]["end"], lines(cfg["headline"]["text"], cfg["headline"]["px"], cfg["headline"]["y"]))]
-    items += [(c["start"], c["end"], lines([c["text"]], cfg["caption_px"], CAPTION_Y)) for c in beats["captions"]]
+    items += [(max(c["start"], cfg["headline"]["end"]), c["end"], lines([c["text"]], cfg["caption_px"], CAPTION_Y)) for c in beats["captions"]]   # after the headline
     for e in cfg["equations"]:
         b = beats["beats"][e["beat"] - 1]
         items.append((b["start"], b["end"], equation_layer(e["tex"], e["px"])))
@@ -87,7 +87,7 @@ def main():
     # -t instead of -shortest: the MP3 carries 0.04 s of padding past the last frame.
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", mix,
                            "-filter_complex", f"[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,split[a][b];[b]crop={W}:1350:0:{CROP_Y}[c]",
-                           *sum([["-map", m, "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19", *colour, "-c:a", "aac", "-b:a", "256k",
+                           *sum([["-map", m, "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "23", *colour, "-c:a", "aac", "-b:a", "256k",
                                   "-t", str((last + 1) / FPS), "-movflags", "+faststart", f"{o.out}{suffix}.mp4"] for m, suffix in (("[a]", ""), ("[c]", "_4x5"))], [])],
                           stdin=subprocess.PIPE)
     for f in files:

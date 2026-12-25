@@ -31,3 +31,7 @@ for f in files[::10]:
         q = read_snapshot(f); k = (q["body"] == 0) & (q["mat"] == 0)
         X = np.stack([q[n][k] for n in "xyz"], 1); d = np.linalg.norm(X - np.median(X, 0), axis=1)
         print(f"  {t:.2f} h {np.median(d) * 1e3:.0f}  densest rock {np.percentile(q['rho'][(q['body']==0)&rock(q)],99)*1e6:.0f}  peak P {q['P'].max()*1e3:.0f} GPa")
+g = at(9)
+out = classify(g, m, 6.366, 0.8875 * M_EARTH)[0] > 0
+print(f"arm and spray outside the planet at hour {g['t']:.1f}: {(cls[out] > 0).mean():.0%} is still outside at hour {s['t']:.1f} "
+      f"({(cls[out] == 1).mean():.0%} in orbit, {(cls[out] == 2).mean():.0%} gone for good)")

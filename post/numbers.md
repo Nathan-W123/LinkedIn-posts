@@ -20,6 +20,7 @@
 |---|---|---|
 | Most of the ring came from Theia, about 60% | 60.5% at hour 16.2, 66% at hour 12 | `results/story_checks.txt` |
 | Theia's iron sank onto Earth's core | 97% of it is in the planet; half of it sits within 3,260 km of the centre, just outside Earth's own core | `results/story_checks.txt`; radii from the last snapshot |
+| Too fast to fall back | of the arm and spray outside the planet at hour 9, 60% is still outside at hour 16.2: 38% in orbit, 22% gone for good. The rest falls back | `results/story_checks.txt` |
 | Rang like a bell | the core's half-mass radius swells and shrinks by about 1%, every 20 to 25 minutes | `results/story_checks.txt` |
 | 1.7 times the Moon's mass | 1.70 | `results/summary.json` |
 | Moon rocks almost match Earth | published, see Canup 2012, https://pmc.ncbi.nlm.nih.gov/articles/PMC6476314 | published |

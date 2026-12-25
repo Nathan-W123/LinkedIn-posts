@@ -37,3 +37,4 @@ half-mass radius of the proto-Earth's core (km), the 'bell':
   4.00 h 2455  densest rock 5454  peak P 368 GPa
   4.33 h 2448  densest rock 5462  peak P 370 GPa
   4.67 h 2449  densest rock 5443  peak P 366 GPa
+arm and spray outside the planet at hour 9.0: 60% is still outside at hour 16.2 (38% in orbit, 22% gone for good)

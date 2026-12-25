@@ -26,5 +26,8 @@ Results are in `results/summary.json`, sources in `data/sources.md`, check resul
 | Same small run without and with one equation-of-state detail (`data/sources.md`) | 1.6 and 2.3 Moons in orbit | |
 | Total energy change | 0.03% | |
 
+## The 60 s Reel
+`video/reel.py` and `video/reel_text.py` make a vertical version with narration. It needs `video/audio/mix.mp3`, which is not in this repo; `rebuild.sh` skips the Reel without it.
+
 ## What it does not show
 It makes a **debris disk, not a finished Moon**. Kegerreis et al. (2022) found that at least 10 million particles are needed to follow a moon forming directly; this run has 200,000. At low resolution they also saw one large clump that falls back, so the fall-back here may depend on resolution. The number of particles in orbit is small, so clumps and iron content are rough. The Tillotson equation of state has no real melting or vapor phase, standard SPH smooths the core-mantle boundary, and neither planet spins before the impact.

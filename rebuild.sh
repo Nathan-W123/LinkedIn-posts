@@ -13,3 +13,7 @@ python3 experiments/analyze.py "runs/$NAME" "$N"
 python3 video/render.py "runs/$NAME/impact"
 python3 video/add_text.py "runs/frames_$NAME" "runs/$NAME.mp4"
 echo "video: runs/$NAME.mp4"
+if [ -f video/audio/mix.mp3 ]; then
+  python3 video/reel.py "runs/$NAME/impact" --out "runs/frames_reel_$NAME"
+  python3 video/reel_text.py "runs/frames_reel_$NAME" "runs/reel_$NAME"
+fi

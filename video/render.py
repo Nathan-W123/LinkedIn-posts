@@ -164,11 +164,12 @@ def colours(look, P0, c, u, P, mat, body, r):
     rgb = glow(u)
     if look == "origin":
         k = c.get("mix", 1.0)
-        tint = np.where((body == 1)[:, None], ORANGE * c.get("gain", 1), BLUE)
+        tint = np.where((body == 1)[:, None], (ORANGE + np.array([0, 1, 0], "f4") * c.get("amber", 0)) * c.get("gain", 1), BLUE)
         return (1 - k) * rgb + k * tint * (1 - c.get("dim", 0) * (1 - smoothstep(r, 7.0, 9.5)))[:, None]     # dim: hush the planet, keep the ring
     if look == "cores":
         steel = STEEL * (1 + c.get("mark", 0) * ((body == 1)[:, None] * np.array([5.0, 3.0, 1.6], "f4") - (body == 0)[:, None] * 0.45))
-        return np.where((mat == 0)[:, None], steel, 0.75 * np.minimum(rgb, 4))
+        closed = np.clip(c.get("cut", 0) / 7, 0, 1)                      # still whole: same brightness as the glow look
+        return np.where((mat == 0)[:, None], steel, (0.75 + 0.25 * closed) * np.minimum(rgb, 4 + 20 * closed))
     if look == "pressure":
         s = np.clip((P / P0 - 1) / 1.5, -0.5, 1)                    # change from the calm planet
         squeeze = np.stack([np.interp(s, [-0.3, 0, 0.1, 0.4, 1], q) for q in ([0.10, 0.30, 2.4, 5, 7], [0.01, 0.03, 0.50, 2.1, 5], [0.01, 0.01, 0.04, 0.30, 2.4])], 1)
@@ -222,7 +223,7 @@ def draw(run, c, dt_frame, scale, size=(W, H), centre_y=CENTRE_Y, look="glow", d
     near = np.flatnonzero(lone < 1)                                     # SPH-style average: a field, not single particles
     d, j = cKDTree(x[near]).query(x[near], k=NEIGHBOURS)
     wt = np.maximum(1 - (d / (2 * hs[near, None])) ** 2, 0) ** 2
-    if look in ("glow", "pressure"):
+    if look in ("glow", "pressure") or c.get("cut", 0) > 6.5:
         rgb[near] = (wt[..., None] * rgb[near][j]).sum(1) / wt.sum(1)[:, None]
     nrm, solid = surface_normals(x, h0)
     mu = np.maximum(-(nrm @ fwd.astype("f4")), 0)
@@ -233,9 +234,10 @@ def draw(run, c, dt_frame, scale, size=(W, H), centre_y=CENTRE_Y, look="glow", d
     light = 3 * (1 - np.exp(-LAMP * light / 3)) * (1 - smoothstep(u, 3, 8))    # hot matter outshines it
     rgb += light[:, None] * np.array([1.0, 0.28, 0.04], "f4")
     ones, zeros = np.ones_like(sx), np.zeros_like(sx)
-    body_tau = tau * (1 - 0.7 * lone) * (1 - 0.8 * smoothstep(hs / h0, 1.7, 3.0))
+    away = smoothstep(depth / dist, 0.5, 0.75)                          # matter drifting past the lens fades out instead of streaking by
+    body_tau = away * tau * (1 - 0.7 * lone) * (1 - 0.8 * smoothstep(hs / h0, 1.7, 3.0))
     ember = smoothstep(hs / h0, 1.7, 3.0)
-    thin = 1 - lone[:, None] * np.array([0.0, 0.45, 0.6], "f4")          # thin mist is redder than solid glow
+    thin = 1 - (look != "origin") * lone[:, None] * np.array([0.0, 0.45, 0.6], "f4")          # thin mist is redder than solid glow
     img = splat(w, h, sx, sy, 2 * size * px, 2 * size * px, ones, zeros, body_tau, depth, rgb * thin)
     A = img[..., 3]
     e = ember > 0.02
@@ -243,7 +245,7 @@ def draw(run, c, dt_frame, scale, size=(W, H), centre_y=CENTRE_Y, look="glow", d
     ln = np.hypot(sv[:, 0], sv[:, 1]) + 1e-6
     r = np.maximum(0.13 * h0 * px[e], 2.0 * scale)
     a = r + np.minimum(ln, 40 * scale)
-    embers = splat(w, h, sx[e], sy[e], a, r, sv[:, 0] / ln, sv[:, 1] / ln, 1.2 * ember[e] * np.sqrt(r / a), depth[e], 1.3 * rgb[e] * c.get("spark", 1) / c["exp"] ** 0.6)
+    embers = splat(w, h, sx[e], sy[e], a, r, sv[:, 0] / ln, sv[:, 1] / ln, 1.2 * away[e] * ember[e] * np.sqrt(r / a), depth[e], 1.3 * rgb[e] * c.get("spark", 1) / c["exp"] ** 0.6)
     rgb = img[..., :3] + embers[..., :3] * (1 - A[..., None]) ** 2       # lost in the glare in front of a surface
 
     rng = np.random.default_rng(4)                                      # faint fixed star field, background only
