@@ -1,0 +1,101 @@
+{
+ "_note": "All on-screen text. Times are video seconds. eq is LaTeX (matplotlib mathtext). One grouped block per beat, no numeric readouts.",
+ "fps": 30,
+ "crossfade_s": 0.35,
+ "white": "#FFFFFF",
+ "orange": "#FFBA6E",
+ "beats": [
+  {
+   "start": 0.0,
+   "end": 4.5,
+   "style": "headline",
+   "text": [
+    "I rebuilt the bridge",
+    "that tore itself apart."
+   ],
+   "clips": [
+    [
+     "A",
+     0,
+     2.4
+    ],
+    [
+     "F",
+     0,
+     2.1
+    ]
+   ]
+  },
+  {
+   "start": 4.5,
+   "end": 9.5,
+   "style": "beat",
+   "text": [
+    "Wind makes the deck twist."
+   ],
+   "eq": "$I\\,(\\ddot{\\alpha} + 2\\zeta\\omega\\,\\dot{\\alpha} + \\omega^2\\alpha) = M_{\\mathrm{wind}}$",
+   "clips": [
+    [
+     "B",
+     0,
+     5.0
+    ]
+   ]
+  },
+  {
+   "start": 9.5,
+   "end": 14.5,
+   "style": "beat",
+   "text": [
+    "The twist changes the wind,",
+    "and the wind feeds the twist."
+   ],
+   "eq": "$M_{\\mathrm{wind}} = \\rho B^4 \\left( \\omega A_2^{*}\\,\\dot{\\alpha} + \\omega^2 A_3^{*}\\,\\alpha + \\ldots \\right)$",
+   "clips": [
+    [
+     "C",
+     0,
+     2.5
+    ],
+    [
+     "flow",
+     65,
+     2.5
+    ]
+   ]
+  },
+  {
+   "start": 14.5,
+   "end": 19.5,
+   "style": "beat",
+   "text": [
+    "The wind cancels the damping,",
+    "so it keeps growing."
+   ],
+   "eq": "$\\zeta_{\\mathrm{total}} = \\zeta - \\frac{\\rho B^4 A_2^{*}}{2I} < 0$",
+   "clips": [
+    [
+     "D",
+     0,
+     5.0
+    ]
+   ]
+  },
+  {
+   "start": 19.5,
+   "end": 22.0,
+   "style": "end",
+   "text": [
+    "Tacoma Flutter"
+   ],
+   "sub": "Built from scratch in C++ and Python",
+   "clips": [
+    [
+     "E",
+     0,
+     2.5
+    ]
+   ]
+  }
+ ]
+}

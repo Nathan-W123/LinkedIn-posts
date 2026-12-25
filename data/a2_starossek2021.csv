@@ -1,0 +1,13 @@
+# Starossek & Starossek 2021, JWEIA 219:104804, Table 3. Water-tunnel test, simplified Tacoma H-section, Re 2e5, 8 deg amplitude.
+# ured = U/(omega b), b = B/2.  c2aa = c''_alpha,alpha = (16/pi) * A2*  in the convention of this repo (see src/context.md)
+ured,c2aa
+1.057,-0.535
+1.179,-0.209
+1.326,0.188
+1.515,0.545
+1.766,0.845
+2.118,1.360
+2.645,2.485
+3.521,5.078
+5.280,8.760
+6.000,10.27

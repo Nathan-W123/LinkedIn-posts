@@ -1,0 +1,90 @@
+{
+ "note": "Visual-only flow. Twist prescribed from results/span_run.csv; the flow does not drive the bridge model.",
+ "still_deck": {
+  "grid_cells_per_depth": 32,
+  "Re_depth": 5000,
+  "seconds_analysed": 33.0,
+  "resolution_in_St": 0.0039,
+  "strouhal_on_depth": {
+   "moment": {
+    "St_peak": 0.1133,
+    "slow_drift_power_ratio": 0.3
+   },
+   "lift": {
+    "St_peak": 0.0942,
+    "slow_drift_power_ratio": 3.68
+   },
+   "wake_probe": {
+    "St_peak": 0.1244,
+    "slow_drift_power_ratio": 0.12
+   }
+  },
+  "published_St": 0.11,
+  "mean_CD_on_depth": 2.26,
+  "rms_CL_on_depth": 2.35
+ },
+ "twisting_deck": {
+  "grid_cells_per_depth": 40,
+  "Re_depth": 5000,
+  "real_Re_depth_approx": 3100000.0,
+  "sign": "positive work = air feeds the twist",
+  "cycles": [
+   {
+    "t_start": 86.1,
+    "t_end": 91.17,
+    "peak_twist_deg": [
+     10.6,
+     12.7
+    ],
+    "flow_work_kJ_per_m": 1.59,
+    "model_wind_work_kJ_per_m": 2.75,
+    "rms_moment_coeff": 0.136
+   },
+   {
+    "t_start": 91.17,
+    "t_end": 96.23,
+    "peak_twist_deg": [
+     12.7,
+     15.2
+    ],
+    "flow_work_kJ_per_m": 1.43,
+    "model_wind_work_kJ_per_m": 3.95,
+    "rms_moment_coeff": 0.167
+   },
+   {
+    "t_start": 96.23,
+    "t_end": 101.29,
+    "peak_twist_deg": [
+     15.2,
+     18.2
+    ],
+    "flow_work_kJ_per_m": 3.44,
+    "model_wind_work_kJ_per_m": 5.66,
+    "rms_moment_coeff": 0.172
+   },
+   {
+    "t_start": 101.29,
+    "t_end": 106.36,
+    "peak_twist_deg": [
+     18.2,
+     21.8
+    ],
+    "flow_work_kJ_per_m": 3.91,
+    "model_wind_work_kJ_per_m": 8.08,
+    "rms_moment_coeff": 0.213
+   },
+   {
+    "t_start": 106.36,
+    "t_end": 111.42,
+    "peak_twist_deg": [
+     21.8,
+     26.1
+    ],
+    "flow_work_kJ_per_m": 4.3,
+    "model_wind_work_kJ_per_m": 11.62,
+    "rms_moment_coeff": 0.22
+   }
+  ],
+  "model_wind_work": "at the quarter point, from the growth of a02 plus structural damping"
+ }
+}

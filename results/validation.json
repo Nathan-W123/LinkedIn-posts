@@ -1,0 +1,143 @@
+{
+ "ring": {
+  "f_Hz": 0.2,
+  "zeta_measured": -0.0,
+  "energy_end_over_start": 1.0,
+  "energy_balance_error": 4.119e-11
+ },
+ "decay": {
+  "f_Hz": 0.2,
+  "zeta_measured": 0.0054,
+  "energy_end_over_start": 0.000291,
+  "energy_balance_error": 1.059e-11
+ },
+ "vertical_modes_cycles_per_min": {
+  "three_segments_model": 12.1,
+  "three_segments_1940": 12,
+  "eight_segments_model": 35.6,
+  "nine_segments_model": 41.2,
+  "eight_to_nine_segments_1940": 36,
+  "note": "Not fitted. One-segment mode is not modelled (it stretches the cable)."
+ },
+ "critical_speed": {
+  "main_mph": 23.54,
+  "main_ms": 10.521,
+  "range_mph": [
+   21.17,
+   38.11
+  ],
+  "wind_1940_mph": 42,
+  "cases": [
+   {
+    "a2": "starossek2021",
+    "zeta": 0.0054,
+    "f_t": 0.2,
+    "U_twist_only_ms": 10.958,
+    "U_coupled_ms": 10.521,
+    "U_coupled_mph": 23.54
+   },
+   {
+    "a2": "starossek2021",
+    "zeta": 0.0115,
+    "f_t": 0.2,
+    "U_twist_only_ms": 13.828,
+    "U_coupled_ms": 14.843,
+    "U_coupled_mph": 33.2
+   },
+   {
+    "a2": "starossek2021",
+    "zeta": 0.0054,
+    "f_t": 0.233,
+    "U_twist_only_ms": 12.766,
+    "U_coupled_ms": 12.312,
+    "U_coupled_mph": 27.54
+   },
+   {
+    "a2": "starossek2021",
+    "zeta": 0.0115,
+    "f_t": 0.233,
+    "U_twist_only_ms": 16.11,
+    "U_coupled_ms": 17.035,
+    "U_coupled_mph": 38.11
+   },
+   {
+    "a2": "tc",
+    "zeta": 0.0054,
+    "f_t": 0.2,
+    "U_twist_only_ms": 9.676,
+    "U_coupled_ms": 9.465,
+    "U_coupled_mph": 21.17
+   },
+   {
+    "a2": "tc",
+    "zeta": 0.0115,
+    "f_t": 0.2,
+    "U_twist_only_ms": 12.295,
+    "U_coupled_ms": 13.135,
+    "U_coupled_mph": 29.38
+   },
+   {
+    "a2": "tc",
+    "zeta": 0.0054,
+    "f_t": 0.233,
+    "U_twist_only_ms": 11.273,
+    "U_coupled_ms": 11.039,
+    "U_coupled_mph": 24.69
+   },
+   {
+    "a2": "tc",
+    "zeta": 0.0115,
+    "f_t": 0.233,
+    "U_twist_only_ms": 14.324,
+    "U_coupled_ms": 15.09,
+    "U_coupled_mph": 33.75
+   }
+  ],
+  "literature_check": {
+   "what": "Starossek 2021 gives 12.8 m/s, twist only, 0.233 Hz",
+   "model_ms": 12.766
+  }
+ },
+ "growth_at_42mph": {
+  "f_Hz": 0.1974,
+  "zeta_time_run": -0.02858,
+  "zeta_eigenvalue": -0.02855,
+  "zeta_twist_only": -0.02082,
+  "doubling_time_s": 19.5,
+  "half_to_35deg_s": 121.3,
+  "final_deg": 45.042,
+  "energy_balance_error": 1.176e-09
+ },
+ "vortex_only": {
+  "note": "cm is the sine amplitude, assumed 0.2; the still-deck 2D flow gives about 0.16 (rms 0.11). Twist is proportional to cm",
+  "at_42mph": {
+   "U": 18.8,
+   "f_shed_Hz": 0.8475,
+   "amp_deg": 0.065,
+   "f_response_Hz": 0.8475,
+   "cm_needed_for_35deg": 108.4
+  },
+  "at_resonance_10mph": {
+   "U": 4.436,
+   "f_shed_Hz": 0.2,
+   "amp_deg": 5.6452,
+   "f_response_Hz": 0.2,
+   "cm_needed_for_35deg": 1.24
+  }
+ },
+ "halving_time_step_changes_twist_by_deg": 5.729577980097982e-07,
+ "convention_check_flat_plate": {
+  "theodorsen": {
+   "H1": -0.913,
+   "H3": -0.533,
+   "A1": 0.228,
+   "A2": -0.072
+  },
+  "printed_streamlined_S_section_after_our_sign_rule": {
+   "H1": -0.78,
+   "H3": -0.452,
+   "A1": 0.259,
+   "A2": -0.061
+  }
+ }
+}
