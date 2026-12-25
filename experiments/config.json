@@ -1,0 +1,23 @@
+{
+ "_note": "Solver settings and run list. Physical car parameters live only in data/car.json (frozen).",
+ "solver": {"knot": 2, "levels": 5, "refine": 4, "smooth": 20, "ell": 5, "iters": 300, "ftol": 2e-6, "taus": "0.03,0.01,0.003,0"},
+ "comparison_lines": {
+  "shortest_path": {"goal": "length", "iters": 3000, "ftol": 1e-9},
+  "minimum_curvature": {"goal": "curvature", "iters": 3000, "ftol": 1e-7}
+ },
+ "sensitivity": {
+  "perantoni_aero": {"set": ["ClA_m2=4.5", "CdA_m2=1.35"]},
+  "grade_on": {"grade": 1},
+  "road_width_plus_0.5m": {"width-delta": 0.5},
+  "road_width_minus_0.5m": {"width-delta": -0.5},
+  "grip_plus_5pct": {"mu-scale": 1.05},
+  "grip_minus_5pct": {"mu-scale": 0.95}
+ },
+ "starts": ["left", "right", "random:1", "random:2", "random:3"],
+ "studies": {
+  "long_run": {"iters": 1500, "ftol": 1e-7, "levels": 6},
+  "knot": [10, 6, 4, 3, 1.5],
+  "smooth": [0, 5, 50, 200],
+  "refine": [2, 8]
+ }
+}

@@ -1,0 +1,253 @@
+{
+ "lap_time_start_center_s": 95.300661488,
+ "lap_time_final_s": 77.116187074,
+ "pole_time_s": 72.051,
+ "gap_to_pole_s": 5.065187073999994,
+ "gap_to_pole_pct": 7.030002462144869,
+ "path_length_m": 3259.2013,
+ "iterations": 1501,
+ "solve_seconds": 26.771,
+ "top_speed": {
+  "kmh": 321.76014119999996,
+  "s_m": 1969.973388
+ },
+ "min_speed": {
+  "kmh": 41.315209200000005,
+  "s_m": 1293.356388
+ },
+ "max_ellipse_usage": 1.0,
+ "min_room_to_limit_m": 0.000308856,
+ "share_flat_out_pct": 19.864223913587004,
+ "share_braking_pct": 33.26927973679603,
+ "share_rear_grip_limited_drive_pct": 46.10634206522856,
+ "share_other_pct": 0.760154284388411,
+ "smoothness": {
+  "curvature_total_variation": 1.71767878,
+  "min_radius_m": 7.272838348803872,
+  "road_wheel_rate_max_rad_s": 1.3008113494340272,
+  "road_wheel_rate_p99_rad_s": 0.36190111722179713
+ },
+ "energy_check": {
+  "note": "Sanity check only; the lap assumes the full 750 kW is always available.",
+  "flat_out_MJ": 5.361486225899999,
+  "flat_out_kWh": 1.4893017294166664,
+  "all_traction_MJ": 9.892471832334254,
+  "all_traction_kWh": 2.7479088423150704,
+  "battery_window_MJ": 4.0,
+  "recovery_limit_MJ_per_lap": [
+   8.5,
+   9.0
+  ],
+  "braking_energy_capped_at_350kW_MJ": 6.220347468828378
+ },
+ "mesh_check": {
+  "solver_mesh_m": 0.499,
+  "fine_mesh_m": 0.1247,
+  "lap_time_fine_mesh_s": 77.158131296,
+  "difference_s": 0.04194422199999792
+ },
+ "comparison_lines": {
+  "shortest_path": {
+   "min_radius_m": 3.6665368345973537,
+   "lap_time_s": 93.2668936,
+   "loss_s": 16.150706526000008,
+   "path_length_m": 3212.1239,
+   "mean_distance_from_fastest_m": 3.0570245048192772,
+   "max_distance_from_fastest_m": 7.395001
+  },
+  "minimum_curvature": {
+   "min_radius_m": 11.701569718771495,
+   "lap_time_s": 78.787909418,
+   "loss_s": 1.6717223440000026,
+   "path_length_m": 3275.4539,
+   "mean_distance_from_fastest_m": 0.8316850753012048,
+   "max_distance_from_fastest_m": 5.77351
+  }
+ },
+ "sensitivity_reoptimised": {
+  "perantoni_aero": {
+   "lap_time_s": 72.894313497,
+   "change_s": -4.221873576999997,
+   "gap_to_pole_s": 0.8433134969999969,
+   "top_speed_kmh": 303.9127956,
+   "min_speed_kmh": 42.040728
+  },
+  "grade_on": {
+   "lap_time_s": 77.171683394,
+   "change_s": 0.05549632000000315,
+   "gap_to_pole_s": 5.120683393999997,
+   "top_speed_kmh": 322.500726,
+   "min_speed_kmh": 40.698342
+  },
+  "road_width_plus_0.5m": {
+   "lap_time_s": 76.416238319,
+   "change_s": -0.6999487549999941,
+   "gap_to_pole_s": 4.3652383189999995,
+   "top_speed_kmh": 321.723594,
+   "min_speed_kmh": 40.447814400000006
+  },
+  "road_width_minus_0.5m": {
+   "lap_time_s": 77.89372551,
+   "change_s": 0.7775384360000004,
+   "gap_to_pole_s": 5.842725509999994,
+   "top_speed_kmh": 321.7510332,
+   "min_speed_kmh": 41.5887264
+  },
+  "grip_plus_5pct": {
+   "lap_time_s": 75.178276913,
+   "change_s": -1.9379101609999907,
+   "gap_to_pole_s": 3.127276913000003,
+   "top_speed_kmh": 323.1785232,
+   "min_speed_kmh": 42.4394208
+  },
+  "grip_minus_5pct": {
+   "lap_time_s": 79.24600059,
+   "change_s": 2.1298135159999987,
+   "gap_to_pole_s": 7.195000589999992,
+   "top_speed_kmh": 319.86946800000004,
+   "min_speed_kmh": 40.15782
+  }
+ },
+ "multi_start": {
+  "lap_times_s": {
+   "center": 77.116187074,
+   "left": 77.133929678,
+   "right": 77.109264891,
+   "random:1": 77.091450961,
+   "random:2": 77.144395294,
+   "random:3": 77.118242202
+  },
+  "lap_time_spread_s": 0.05294433299999923,
+  "line_spread_max_m": 6.876538,
+  "line_spread_max_at_s_m": 29.938805,
+  "line_spread_median_m": 0.11726700000000001,
+  "line_spread_max_in_corners_m": 1.734688,
+  "line_spread_max_in_corners_at_s_m": 1341.258477,
+  "line_spread_median_in_corners_m": 0.03561099999999984,
+  "corner_definition": "path radius below 100 m",
+  "long_run_from_center": {
+   "lap_time_s": 77.005494682,
+   "iterations": 5462
+  }
+ },
+ "studies": {
+  "knot": [
+   {
+    "value": 1.5,
+    "lap_time_s": 77.127700846,
+    "curvature_total_variation": 1.7117150700000001,
+    "min_radius_m": 6.940850626231307,
+    "road_wheel_rate_max_rad_s": 1.235329926601635,
+    "road_wheel_rate_p99_rad_s": 0.3636485172738254
+   },
+   {
+    "value": 2,
+    "lap_time_s": 77.116187074,
+    "curvature_total_variation": 1.71767878,
+    "min_radius_m": 7.272838348803872,
+    "road_wheel_rate_max_rad_s": 1.3008113494340272,
+    "road_wheel_rate_p99_rad_s": 0.36190111722179713
+   },
+   {
+    "value": 3,
+    "lap_time_s": 77.346174012,
+    "curvature_total_variation": 1.74436007,
+    "min_radius_m": 7.483071235021791,
+    "road_wheel_rate_max_rad_s": 1.4366609467480629,
+    "road_wheel_rate_p99_rad_s": 0.3839468648781362
+   },
+   {
+    "value": 4,
+    "lap_time_s": 77.71850569,
+    "curvature_total_variation": 1.82469534,
+    "min_radius_m": 7.344282483430932,
+    "road_wheel_rate_max_rad_s": 1.1988854825371198,
+    "road_wheel_rate_p99_rad_s": 0.43470303334447763
+   },
+   {
+    "value": 6,
+    "lap_time_s": 78.295917951,
+    "curvature_total_variation": 2.00599127,
+    "min_radius_m": 7.408539542005568,
+    "road_wheel_rate_max_rad_s": 0.9886269917570683,
+    "road_wheel_rate_p99_rad_s": 0.4620824191172993
+   },
+   {
+    "value": 10,
+    "lap_time_s": 79.975378347,
+    "curvature_total_variation": 2.35399133,
+    "min_radius_m": 7.604000099460322,
+    "road_wheel_rate_max_rad_s": 1.1948967273955533,
+    "road_wheel_rate_p99_rad_s": 0.4481482400443236
+   }
+  ],
+  "smooth": [
+   {
+    "value": 0,
+    "lap_time_s": 77.124430721,
+    "curvature_total_variation": 1.8523321,
+    "min_radius_m": 6.856819058556001,
+    "road_wheel_rate_max_rad_s": 1.49898455814498,
+    "road_wheel_rate_p99_rad_s": 0.5934353252971034
+   },
+   {
+    "value": 5,
+    "lap_time_s": 77.11254627,
+    "curvature_total_variation": 1.79230862,
+    "min_radius_m": 6.995507275362544,
+    "road_wheel_rate_max_rad_s": 1.429324767576018,
+    "road_wheel_rate_p99_rad_s": 0.4431716884590337
+   },
+   {
+    "value": 20,
+    "lap_time_s": 77.116187074,
+    "curvature_total_variation": 1.71767878,
+    "min_radius_m": 7.272838348803872,
+    "road_wheel_rate_max_rad_s": 1.3008113494340272,
+    "road_wheel_rate_p99_rad_s": 0.36190111722179713
+   },
+   {
+    "value": 50,
+    "lap_time_s": 77.217044601,
+    "curvature_total_variation": 1.61592772,
+    "min_radius_m": 7.575213537694413,
+    "road_wheel_rate_max_rad_s": 0.9207873908061522,
+    "road_wheel_rate_p99_rad_s": 0.342731984509325
+   },
+   {
+    "value": 200,
+    "lap_time_s": 77.541488798,
+    "curvature_total_variation": 1.46912476,
+    "min_radius_m": 8.958336300782232,
+    "road_wheel_rate_max_rad_s": 0.7023887680510348,
+    "road_wheel_rate_p99_rad_s": 0.30821424885932647
+   }
+  ],
+  "refine": [
+   {
+    "value": 2,
+    "lap_time_s": 77.058592451,
+    "curvature_total_variation": 1.6168107600000001,
+    "min_radius_m": 7.420730642170736,
+    "road_wheel_rate_max_rad_s": 1.2907181777186105,
+    "road_wheel_rate_p99_rad_s": 0.36779836281610057
+   },
+   {
+    "value": 4,
+    "lap_time_s": 77.116187074,
+    "curvature_total_variation": 1.71767878,
+    "min_radius_m": 7.272838348803872,
+    "road_wheel_rate_max_rad_s": 1.3008113494340272,
+    "road_wheel_rate_p99_rad_s": 0.36190111722179713
+   },
+   {
+    "value": 8,
+    "lap_time_s": 77.166087809,
+    "curvature_total_variation": 1.6777463600000002,
+    "min_radius_m": 7.279102178067512,
+    "road_wheel_rate_max_rad_s": 1.1592957545527258,
+    "road_wheel_rate_p99_rad_s": 0.3743608115138438
+   }
+  ]
+ }
+}

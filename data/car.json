@@ -1,0 +1,17 @@
+{
+ "_note": "Frozen 2026-12-25 before the first lap was computed. Never tuned to the real pole time. Sources: data/SOURCES.md",
+ "mass_kg": 768.0,
+ "g": 9.80665,
+ "rho_air": 1.225,
+ "ClA_m2": 2.18,
+ "CdA_m2": 0.88,
+ "Crr": 0.012,
+ "power_unit_W": 750000.0,
+ "driveline_efficiency": 0.85,
+ "mu_x_at_Fz1": 1.75, "mu_x_at_Fz2": 1.40,
+ "mu_y_at_Fz1": 1.80, "mu_y_at_Fz2": 1.45,
+ "Fz1_N": 2000.0, "Fz2_N": 6000.0,
+ "wheelbase_m": 3.4, "cg_to_front_axle_m": 1.8, "cp_to_front_axle_m": 1.9, "cg_height_m": 0.3,
+ "car_width_m": 1.9,
+ "wall_margin_m": 0.10
+}
