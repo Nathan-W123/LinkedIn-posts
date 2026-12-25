@@ -60,8 +60,8 @@ def text(lines, y, size, max_w, stroke=0, weight="Bold"):
     for l in lines: d.text((W / 2, y), l, font=font(size, weight), fill="white", anchor="mm", stroke_width=stroke, stroke_fill=(12, 16, 22)); y += round(size * 1.16)
     return im
 def eq_layer(lines):
-    im = Image.new("RGBA", (W, H)); es = [equation(l, 5000) for l in lines]
-    s = min(SAFE_W / max(e.width for e in es), 1.0); es = [e.resize((round(e.width * s), round(e.height * s)), Image.LANCZOS) for e in es]
+    im = Image.new("RGBA", (W, H)); es = [equation(l, 0, 1.0) for l in lines]            # one common scale for all lines
+    s = min(SAFE_W / max(e.width for e in es), (128 if len(es) > 1 else 190) / max(e.height for e in es)); es = [e.resize((round(e.width * s), round(e.height * s)), Image.LANCZOS) for e in es]
     y = CAP_Y - 78 - sum(e.height + 14 for e in es); band = Image.new("L", (W, H), 0); ImageDraw.Draw(band).rectangle([0, y - 5, W, CAP_Y + 40], fill=120)
     z = Image.new("L", (W, H), 0); out = Image.merge("RGBA", [z, z, z, band.filter(ImageFilter.GaussianBlur(45))])
     for e in es: im.alpha_composite(e, ((W - e.width) // 2, y)); y += e.height + 14

@@ -17,3 +17,19 @@ Runs: `python3 experiments/validate.py` -> `results/validation.json` (V below). 
 Range, not in the caption: published inputs move the critical speed from 21 to 38 mph (V critical_speed.range_mph). All stay below 42.
 
 On screen, the last equation is the twist-only damping, -2.1 % at 42 mph. The motion in the video comes from the coupled model, -2.9 % (V growth_at_42mph): the small vertical motion that follows the twist adds the rest.
+
+## The Reel: what the voice says
+| Line | From |
+|---|---|
+| November 7, 1940; twisting from around ten; in the water an hour later | aapt: torsion began about 10 a.m., centre span fell at 11:10 a.m. |
+| Four months old | opened 1 July 1940 (aapt, wsdot) |
+| People already called it Galloping Gertie; the road bounced | wsdot; aapt: only vertical waves were seen before 7 November |
+| Designed for 120 miles an hour | structuremag, "Revisiting the Galloping Gertie" |
+| Forty-two that morning | aapt, starossek2021 (18.8 m/s) |
+| Textbooks blamed resonance | billah1991 surveyed textbooks that do |
+| The wind pulsed about once a second, each twist took five | 0.85 Hz: V vortex_only; 0.20 Hz: aapt. Beat 6 shows both in real time |
+| The air twisted the deck even more | V growth_at_42mph; results/flow_check.json (air does positive work every cycle) |
+| More energy in than the bridge could lose | results/span_run.csv: over one cycle from t = 90 s the wind puts in 2.2 MJ and damping takes out 0.5 MJ |
+| Big bridges get tested in a wind tunnel | wsdot: the 1950 replacement was tested as a 1:50 model; standard practice since |
+
+Scenes: beat 8 jumps ahead inside each run (no wind: 0, 150, 350 s; 42 mph: 61, 91, 111 s). Beat 5 is a push at exactly the twist frequency, which in the model needs about 10 mph of wind, not 42. Its strength (coefficient 0.2) is assumed. The arcs are drawn; only their timing is computed.

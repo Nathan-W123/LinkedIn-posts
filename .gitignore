@@ -6,6 +6,7 @@ video/stills/
 __pycache__/
 video/cache/
 video/tacoma_flutter.mp4
+video/audio/mix.mp3
 video/reel_frames/
 video/reel_flow/
 video/reel_still/

@@ -13,11 +13,11 @@ def font(size, weight="Bold"):
     for p in (f"{FD}InterDisplay-{weight}.otf", f"{FD}Inter-{weight}.otf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
         if os.path.exists(p): return ImageFont.truetype(p, size)
     return ImageFont.load_default(size)
-def equation(tex, max_w):
+def equation(tex, max_w, scale=None):
     plt.rcParams["mathtext.fontset"] = "stix"
     fig = plt.figure(figsize=(12, 3), dpi=200); fig.text(0.5, 0.5, tex, fontsize=60, ha="center", va="center", color=T["orange"])
     b = io.BytesIO(); fig.savefig(b, transparent=True, bbox_inches="tight", pad_inches=0.05); plt.close(fig)
-    im = Image.open(b).convert("RGBA"); im = im.crop(im.getbbox()); im.putalpha(im.getchannel("A").filter(ImageFilter.MaxFilter(5))); s = min(max_w / im.width, 128 / im.height)
+    im = Image.open(b).convert("RGBA"); im = im.crop(im.getbbox()); im.putalpha(im.getchannel("A").filter(ImageFilter.MaxFilter(5))); s = scale or min(max_w / im.width, 128 / im.height)
     return im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
 def layer(b):
     """Transparent text block, all of it in the top 29 % of the frame, over a soft dark gradient."""
