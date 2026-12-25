@@ -29,7 +29,7 @@ Marinova 2011 for olivine; those two papers were not opened. The table labels ρ
 
 α goes with the exponent linear in (ρ0/ρ - 1) and β with the squared one, as in eq. A2 (yes). Both are 5, so a swap would change nothing.
 Negative pressure in stretched cold matter is set to zero, as in the paper (yes). The 0.5 km/s sound speed floor there is our choice.
-**Our one change to the equations:** between u_iv and u_cv the cold-branch pressure is floored at zero *before* it is blended with the vapor pressure (eq. A3 blends it as is). Without this, thin gas just below u_cv got sound speeds of hundreds of km/s, because the cold branch tends to B - A = -80 GPa there. It raised the 20,000-particle disk at 13 h from 1.7 to 2.3 Moons and cut its iron share from 15% to 8%.
+**Our one change to the equations:** between u_iv and u_cv the cold-branch pressure is floored at zero *before* it is blended with the vapor pressure (eq. A3 blends it as is). Without this, thin gas just below u_cv got sound speeds of hundreds of km/s, because the cold branch tends to B - A = -80 GPa there. With the same start and settings it raised the 20,000-particle disk at hour 13 from 1.56 to 2.27 Moons and cut its iron share from 27% to 8%.
 
 ## Impact setup
 

@@ -1,8 +1,8 @@
 """Render the text-free frames of the Moon-forming impact video from moonsim snapshots.
 
-python3 video/render.py runs/sample20k                      all frames, skipping those already written
-python3 video/render.py runs/sample20k --frames 0:120       one chunk
-python3 video/render.py runs/sample20k --at 0 5.5 --scale 0.5 --out /tmp/x      stills at video seconds
+python3 video/render.py runs/NAME/impact                      all frames, skipping those already written
+python3 video/render.py runs/NAME/impact --frames 0:120       one chunk
+python3 video/render.py runs/NAME/impact --at 0 5.5 --scale 0.5 --out /tmp/x      stills at video seconds
 """
 import argparse, bisect, ctypes, glob, os, sys, time
 import cv2
@@ -28,13 +28,16 @@ SHOTS = [
     [[ 0.0,  1.14,  19,   3.4,  0.4,  0,   -30,  34,  1.25],
      [ 3.5,  1.42,  22,   3.0,  1.6,  0,   -20,  38,  1.1]],
     [[ 3.5,  0.25,  32,   8.0, -7.0,  0,   -72,  32,  1.0],
-     [ 8.5,  1.02,  22,   3.5,  0.3,  0,   -42,  34,  1.0],
-     [11.0,  1.35,  26,  -0.3,  3.0,  0,   -18,  40,  1.0],
-     [13.5,  1.95,  34,  -4.0,  3.4,  0,    20,  45,  0.8],
-     [15.0,  2.75,  46,  -7.5,  2.6,  0,    40,  44,  0.6],
-     [16.5,  4.00,  46,  -4.5,  1.5,  0,    55,  42,  0.45],
-     [19.5,  8.00,  42,   0.0,  0.0,  1,    75,  34,  0.17],
-     [22.0, 11.50,  38,   0.0,  0.0,  1,    85,  27,  0.17]],
+     [ 7.9,  1.02,  22,   3.5,  0.3,  0,   -42,  34,  1.0],
+     [10.3,  1.35,  26,  -0.3,  3.0,  0,   -18,  40,  1.0],
+     [12.2,  1.95,  34,  -4.0,  3.4,  0,    20,  45,  0.8],
+     [13.3,  2.75,  44,  -7.5,  2.6,  0,    40,  44,  0.6],
+     [14.4,  4.30,  44,  -4.0,  1.5,  0,    57,  42,  0.42],
+     [15.9,  7.30,  46,   0.0,  0.0,  1,    72,  38,  0.26],
+     [17.4,  9.20,  62,   2.0,  6.0,  1,    80,  40,  0.28],
+     [18.6, 10.60,  58,   0.0,  3.0,  1,    86,  36,  0.27],
+     [20.6, 13.20,  44,   0.0,  0.0,  1,    92,  28,  0.25],
+     [23.0, 16.00,  38,   0.0,  0.0,  1,   100,  24,  0.25]],
 ]
 COLS = "sec t view x y trk az el exp".split()
 SECONDS = SHOTS[-1][-1][0]
@@ -52,8 +55,8 @@ NEIGHBOURS = 14          # particles averaged for the glow at each point
 RHO_ROCK = 0.0033        # crust density, 1e6 kg/m^3
 
 
-def camera(sec):
-    shot = next((s for s in SHOTS if sec < s[-1][0]), SHOTS[-1])
+def camera(sec, shots=SHOTS):
+    shot = next((s for s in shots if sec < s[-1][0]), shots[-1])
     k = np.array(shot, float)
     return dict(zip(COLS, [sec] + [float(PchipInterpolator(k[:, 0], c)(sec)) for c in k[:, 1:].T]))
 
@@ -67,6 +70,7 @@ class Run:
         first = self.load(self.times[0])
         self.h0 = float(np.median(first["h"][first["mat"] == 1]))      # smoothing length of undisturbed rock
         self.u0 = np.exp(first["lu"])
+        self.P0 = np.maximum(first["P"], 1e-3)
 
     def load(self, s):
         if s not in self.cache:
@@ -74,7 +78,7 @@ class Run:
                 self.cache.pop(next(iter(self.cache)))
             d = read_snapshot(self.files[s])
             self.cache[s] = dict(x=np.stack([d["x"], d["y"], d["z"]], 1), v=np.stack([d["vx"], d["vy"], d["vz"]], 1),
-                                 lu=np.log(np.maximum(d["u"], 0.1)), lh=np.log(d["h"]), h=d["h"], mat=d["mat"], body=d["body"])
+                                 lu=np.log(np.maximum(d["u"], 0.1)), lh=np.log(d["h"]), h=d["h"], mat=d["mat"], body=d["body"], P=d["P"])
         return self.cache[s]
 
     def at(self, hours):
@@ -86,7 +90,7 @@ class Run:
         x = ((1 + 2 * f) * (1 - f) ** 2 * a["x"] + f * (1 - f) ** 2 * dt * a["v"]
              + f * f * (3 - 2 * f) * b["x"] + f * f * (f - 1) * dt * b["v"])
         mix = lambda q: (1 - f) * a[q] + f * b[q]
-        return x, mix("v"), np.exp(mix("lu")), np.exp(mix("lh")), a["body"]
+        return x, mix("v"), np.exp(mix("lu")), np.exp(mix("lh")), a["body"], a["mat"], mix("P")
 
 
 lib = ctypes.CDLL(os.path.join(HERE, "libsplat.so")) if os.path.exists(os.path.join(HERE, "libsplat.so")) else None
@@ -147,26 +151,64 @@ def lamp_light(x, nrm, u, shocked, where):
     return E
 
 
+def glow(u):
+    return np.stack([np.exp(np.interp(np.log(u), np.log(RAMP[:, 0]), np.log(RAMP[:, k]))) for k in (1, 2, 3)], 1)
+
+
+BLUE, ORANGE, STEEL = (np.array(q, "f4") for q in ([0.10, 0.62, 3.0], [3.0, 0.62, 0.03], [0.22, 0.42, 0.85]))
+
+
+def colours(look, P0, c, u, P, mat, body, r):
+    """Light per particle. glow: temperature. cores: iron in steel blue, Theia's iron whiter as `mark` rises.
+    pressure: brighter where matter is squeezed harder than before the impact. origin: blue = Earth, orange = Theia."""
+    rgb = glow(u)
+    if look == "origin":
+        k = c.get("mix", 1.0)
+        tint = np.where((body == 1)[:, None], ORANGE, BLUE)
+        return (1 - k) * rgb + k * tint * (1 - c.get("dim", 0) * (1 - smoothstep(r, 7.0, 9.5)))[:, None]     # dim: hush the planet, keep the ring
+    if look == "cores":
+        steel = STEEL * (1 + c.get("mark", 0) * ((body == 1)[:, None] * np.array([5.0, 3.0, 1.6], "f4") - (body == 0)[:, None] * 0.45))
+        return np.where((mat == 0)[:, None], steel, 0.75 * np.minimum(rgb, 4))
+    if look == "pressure":
+        s = np.clip((P / P0 - 1) / 1.5, -0.5, 1)                    # change from the calm planet
+        squeeze = np.stack([np.interp(s, [-0.3, 0, 0.1, 0.4, 1], q) for q in ([0.10, 0.30, 2.4, 5, 7], [0.01, 0.03, 0.50, 2.1, 5], [0.01, 0.01, 0.04, 0.30, 2.4])], 1)
+        return np.where((P0 > 0.004)[:, None], squeeze, rgb)
+    return rgb
+
+
+def frame_time(sec, shots):
+    """Simulated time one frame spans, for the length of the streaks. Looks back at a cut or at the end."""
+    t = camera(sec, shots)["t"]
+    ahead = camera(sec + 1 / FPS, shots)["t"] if sec + 1 / FPS < shots[-1][-1][0] else -1
+    return abs((ahead if ahead > t else camera(sec - 1 / FPS, shots)["t"]) - t) * HOUR
+
+
 def render(run, sec, scale):
-    w, h = round(W * scale / 2) * 2, round(H * scale / 2) * 2
-    c = camera(sec)
-    x, v, u, hs, body = run.at(c["t"])
+    return draw(run, camera(sec), frame_time(sec, SHOTS), scale)
+
+
+def draw(run, c, dt_frame, scale, size=(W, H), centre_y=CENTRE_Y, look="glow", dither=0):
+    """One picture. c: camera row, optionally with cut = height above the orbit plane where the planets are sliced open."""
+    w, h = (round(q * scale / 2) * 2 for q in size)
+    x, v, u, hs, body, mat, P = run.at(c["t"])
     x = x.astype("f4")
-    dt_frame = abs(camera(min(sec + 1 / FPS, SECONDS))["t"] - camera(max(sec - 1 / FPS, 0))["t"]) * HOUR / 2
-    if dt_frame > 1:
-        dt_frame = 0                                                    # a cut, not motion
+    middle = np.median(x[body == 0], 0)
 
     # Camera basis: right, down, forward.
     az, el = np.radians([c["az"], c["el"]])
     fwd = -np.array([np.cos(el) * np.cos(az), np.cos(el) * np.sin(az), np.sin(el)])
     right = np.array([-np.sin(az), np.cos(az), 0])
     basis = np.stack([right, np.cross(fwd, right), fwd], 1).astype("f4")
-    target = np.array([c["x"], c["y"], 0]) + c["trk"] * np.median(x[body == 0], 0)
+    target = np.array([c["x"], c["y"], 0]) + c["trk"] * middle
     dist = c["view"] / (2 * np.tan(np.radians(FOV / 2)))
+    u0, P0 = run.u0, run.P0
+    if "cut" in c:                                                      # slice open: drop everything above the plane
+        k = x[:, 2] < c["cut"]
+        x, v, u, hs, body, mat, P, u0, P0 = (q[k] for q in (x, v, u, hs, body, mat, P, u0, P0))
     p, vc = (x - target.astype("f4")) @ basis, v @ basis
     depth = p[:, 2] + dist
     px = w / c["view"] * dist / np.maximum(depth, 1)                    # pixels per Mm at each particle
-    sx, sy = w / 2 + p[:, 0] * px, h * CENTRE_Y + p[:, 1] * px
+    sx, sy = w / 2 + p[:, 0] * px, h * centre_y + p[:, 1] * px
 
     # Dense matter is a surface of kernel-sized splats. Lone particles (large h) shrink to an ember
     # stretched along their motion during the frame, plus a wide faint mist with the rest of the light.
@@ -175,22 +217,23 @@ def render(run, sec, scale):
     mass = RHO_ROCK * h0**3                                             # up to a constant shared by all
     kappa = 1 / (RHO_ROCK * SKIN * h0)
     tau = 1.1 * kappa * mass / size**2                                  # column through the splat's centre
-    rgb = np.stack([np.exp(np.interp(np.log(u), np.log(RAMP[:, 0]), np.log(RAMP[:, k]))) for k in (1, 2, 3)], 1)
+    rgb = colours(look, P0, c, u, P, mat, body, np.linalg.norm(x - middle, axis=1)).astype("f4")
     lone = smoothstep(hs / h0, 1.25, 2.2)
     near = np.flatnonzero(lone < 1)                                     # SPH-style average: a field, not single particles
     d, j = cKDTree(x[near]).query(x[near], k=NEIGHBOURS)
     wt = np.maximum(1 - (d / (2 * hs[near, None])) ** 2, 0) ** 2
-    rgb[near] = (wt[..., None] * rgb[near][j]).sum(1) / wt.sum(1)[:, None]
+    if look in ("glow", "pressure"):
+        rgb[near] = (wt[..., None] * rgb[near][j]).sum(1) / wt.sum(1)[:, None]
     nrm, solid = surface_normals(x, h0)
     mu = np.maximum(-(nrm @ fwd.astype("f4")), 0)
     crust = solid * (1 - 0.4 * smoothstep(u, 4, 12))                    # shocked vapour is brighter and has a softer edge
     rgb *= (1 + crust * (LIMB + (1.15 - LIMB) * mu**2 - 1))[:, None]   # limb darkening
-    shocked = (u > 6) & (u > 1.5 * run.u0)                              # leaves out the cores, hot from the start
-    light = lamp_light(x, nrm, u, shocked, (solid > 0.05) & (mu > 0) & (depth > 0)) * solid
+    shocked = (u > 6) & (u > 1.5 * u0)                              # leaves out the cores, hot from the start
+    light = lamp_light(x, nrm, u, shocked, (solid > 0.05) & (mu > 0) & (depth > 0)) * solid * (look == "glow")
     light = 3 * (1 - np.exp(-LAMP * light / 3)) * (1 - smoothstep(u, 3, 8))    # hot matter outshines it
     rgb += light[:, None] * np.array([1.0, 0.28, 0.04], "f4")
     ones, zeros = np.ones_like(sx), np.zeros_like(sx)
-    body_tau = tau * (1 - 0.7 * lone) * (1 - 0.88 * smoothstep(hs / h0, 1.7, 3.0))
+    body_tau = tau * (1 - 0.7 * lone) * (1 - 0.8 * smoothstep(hs / h0, 1.7, 3.0))
     ember = smoothstep(hs / h0, 1.7, 3.0)
     thin = 1 - lone[:, None] * np.array([0.0, 0.45, 0.6], "f4")          # thin mist is redder than solid glow
     img = splat(w, h, sx, sy, 2 * size * px, 2 * size * px, ones, zeros, body_tau, depth, rgb * thin)
@@ -198,9 +241,9 @@ def render(run, sec, scale):
     e = ember > 0.02
     sv = vc[e, :2] * px[e, None] * dt_frame * 0.45
     ln = np.hypot(sv[:, 0], sv[:, 1]) + 1e-6
-    r = np.maximum(0.13 * h0 * px[e], 2.4 * scale)
+    r = np.maximum(0.13 * h0 * px[e], 2.0 * scale)
     a = r + np.minimum(ln, 40 * scale)
-    embers = splat(w, h, sx[e], sy[e], a, r, sv[:, 0] / ln, sv[:, 1] / ln, 1.2 * ember[e] * np.sqrt(r / a), depth[e], 1.3 * rgb[e] / c["exp"] ** 0.6)
+    embers = splat(w, h, sx[e], sy[e], a, r, sv[:, 0] / ln, sv[:, 1] / ln, 1.2 * ember[e] * np.sqrt(r / a), depth[e], 1.3 * rgb[e] * c.get("spark", 1) / c["exp"] ** 0.6)
     rgb = img[..., :3] + embers[..., :3] * (1 - A[..., None]) ** 2       # lost in the glare in front of a surface
 
     rng = np.random.default_rng(4)                                      # faint fixed star field, background only
@@ -211,11 +254,11 @@ def render(run, sec, scale):
 
     # Bloom, exposure, filmic curve (ACES fit by Narkowicz 2015), sRGB.
     small = cv2.resize(rgb, (w // 4, h // 4), interpolation=cv2.INTER_AREA)
-    glow = sum(k * blur(small, s * scale / 4) for k, s in ((0.10, 8), (0.07, 28), (0.05, 90)))
-    rgb = (rgb * 0.9 + cv2.resize(glow, (w, h), interpolation=cv2.INTER_LINEAR)) * c["exp"]
+    bloom = sum(k * blur(small, s * scale / 4) for k, s in ((0.10, 8), (0.07, 28), (0.05, 90)))
+    rgb = (rgb * 0.9 + cv2.resize(bloom, (w, h), interpolation=cv2.INTER_LINEAR)) * c["exp"]
     rgb = rgb * (2.51 * rgb + 0.03) / (rgb * (2.43 * rgb + 0.59) + 0.14)
     rgb = np.clip(rgb, 0, 1) ** (1 / 2.2)
-    dither = np.random.default_rng(int(sec * FPS)).random((h, w, 1), "f4") - 0.5
+    dither = np.random.default_rng(dither).random((h, w, 1), "f4") - 0.5
     return np.clip(rgb * 255 + dither, 0, 255).round().astype("u1")
 
 

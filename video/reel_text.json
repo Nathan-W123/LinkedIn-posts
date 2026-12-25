@@ -1,0 +1,9 @@
+{
+  "headline": {"text": ["The day we", "got the Moon"], "px": 92, "y": 1180, "end": 2.9},
+  "caption_px": 72,
+  "equations": [
+    {"beat": 3, "px": 62, "tex": "$\\mathbf{a}_i = -G\\,\\sum_j \\dfrac{m_j\\,(\\mathbf{r}_i-\\mathbf{r}_j)}{(|\\mathbf{r}_i-\\mathbf{r}_j|^2+\\varepsilon^2)^{3/2}}$"},
+    {"beat": 5, "px": 46, "tex": "$\\mathbf{a}_i = -\\sum_j m_j \\left[\\dfrac{P_i}{\\Omega_i\\rho_i^2}\\nabla W(h_i) + \\dfrac{P_j}{\\Omega_j\\rho_j^2}\\nabla W(h_j)\\right]$"},
+    {"beat": 7, "px": 62, "tex": "$\\dfrac{1}{2}\\,v^2 < \\dfrac{GM}{r} \\quad\\mathrm{and}\\quad \\dfrac{j_z^2}{GM} > R$"}
+  ]
+}

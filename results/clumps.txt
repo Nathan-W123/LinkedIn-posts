@@ -1,0 +1,18 @@
+t 4.00 disk 3.34 esc 0.16 peri 2.60 imp 0.72 fe 0.05 Mpl 0.9819
+   clump n6515 2.715 moons r 30.7 a 22.6 e 0.37 peri 14.3 apo 30.9 fe 0.04 imp 0.76
+t 5.00 disk 4.00 esc 0.13 peri 2.98 imp 0.78 fe 0.30 Mpl 0.9742
+   clump n7674 3.197 moons r 28.4 a 19.2 e 0.55 peri 8.7 apo 29.7 fe 0.36 imp 0.85
+t 6.00 disk 4.64 esc 0.12 peri 3.87 imp 0.79 fe 0.27 Mpl 0.9665
+   clump n9000 3.750 moons r 23.4 a 20.3 e 0.56 peri 9.0 apo 31.6 fe 0.32 imp 0.86
+   clump n74 0.031 moons r 20.6 a 26.5 e 0.85 peri 4.1 apo 49.0 fe 0.00 imp 0.69
+t 8.00 disk 2.55 esc 0.98 peri 1.91 imp 0.69 fe 0.17 Mpl 0.9816
+   clump n5568 2.320 moons r 13.2 a 19.6 e 0.54 peri 9.0 apo 30.2 fe 0.17 imp 0.80
+t 10.00 disk 2.40 esc 0.75 peri 1.70 imp 0.68 fe 0.12 Mpl 0.9862
+   clump n1474 0.614 moons r 33.0 a 25.2 e 0.64 peri 9.0 apo 41.4 fe 0.01 imp 0.90
+   clump n282 0.117 moons r 47.0 a -69.7 e 1.20 peri 14.1 apo -153.6 fe 0.00 imp 0.93
+   clump n174 0.072 moons r 7.0 a 7.8 e 0.25 peri 5.8 apo 9.8 fe 0.41 imp 0.91
+   clump n149 0.062 moons r 50.3 a -31.9 e 1.50 peri 16.0 apo -79.8 fe 0.00 imp 0.97
+t 16.20 disk 1.70 esc 0.73 peri 1.33 imp 0.60 fe 0.04 Mpl 0.9951
+   clump n40 0.017 moons r 126.9 a -120.8 e 1.10 peri 12.2 apo -253.7 fe 0.00 imp 0.97
+   clump n36 0.015 moons r 127.1 a -76.2 e 1.17 peri 12.6 apo -165.1 fe 0.00 imp 0.92
+   clump n31 0.013 moons r 63.0 a 36.3 e 0.75 peri 9.2 apo 63.5 fe 0.00 imp 0.90

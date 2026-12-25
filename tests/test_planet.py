@@ -1,14 +1,11 @@
-"""Settled planets against their 1D hydrostatic profile. usage: test_planet.py [runs/NAME]"""
+"""Settled planets against their 1D hydrostatic profile. usage: test_planet.py runs/NAME"""
 import sys
 from pathlib import Path
 import numpy as np
-from common import BLUE, INK, RESULTS, ROOT, WORK, Report, load_state, moonsim, plotter
+from common import BLUE, INK, RESULTS, Report, load_state, plotter
 
-run = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "runs/sample20k_settled"
-new = any(run.glob("settle_*"))
-BODIES = {"target": ("settle_target", "target_profile.csv") if new else ("rt", "t.csv"),
-          "impactor": ("settle_impactor", "impactor_profile.csv") if new else ("ri", "i.csv")}
-MASS = {"target": 0.8875, "impactor": 0.1375}            # Earth masses, as in experiments/run_impact.sh
+run = Path(sys.argv[1])
+BODIES = {b: (f"settle_{b}", f"{b}_profile.csv") for b in ("target", "impactor")}
 R = Report("planet")
 plt = plotter()
 fig, axs = plt.subplots(1, 2, figsize=(10, 4.2))
@@ -26,12 +23,7 @@ for ax, (body, (folder, prof)) in zip(axs, BODIES.items()):
     R.check(f"{body}: rms speed left / escape speed (rms {rms * 1e3:.0f} m/s)", 100 * rms / vesc, 1, "%")
     ax.plot(r * 1e3, s["rho"][order] * 1e6, ".", ms=2, color=BLUE, alpha=.3, label="SPH particles")
     ax.set(title=f"{body}, {r.size:,} particles", xlabel="radius (km)", ylabel="density (kg/m³)")
-    path = run / prof
-    if not path.exists():                                  # the 20k sample kept only the target's profile
-        path = WORK / prof
-        moonsim("planet", f"mass={MASS[body]}", "mpart=1e-3", f"out={WORK}/tmp.chk", f"profile={path}")
-        R.note(f"{body}: 1D profile recomputed, none was stored with the run")
-    p = np.genfromtxt(path, delimiter=",", names=True)
+    p = np.genfromtxt(run / prof, delimiter=",", names=True)
     pr, pm, prho = p["r_km"] / 1e3, p["m_earth"] / p["m_earth"][-1], p["rho_kgm3"]
     ax.plot(p["r_km"], prho, color=INK, label="1D hydrostatic solution")
     # Radii holding a fixed share of the mass compare like with like; the outermost particle does not.
@@ -54,7 +46,7 @@ for ax, (body, (folder, prof)) in zip(axs, BODIES.items()):
     R.check(f"{body}: median |density error| in the smooth parts", 100 * np.median(np.abs(s["rho"][order][use] * 1e6 / np.interp(r[use], pr, prho) - 1)), 2, "%")
 if len(R.rows) > 8:                                        # both bodies present
     axs[0].legend(loc="lower left", markerscale=5)
-    fig.savefig(RESULTS / f"planet_profile{'' if new else '_sample20k'}.png")
+    fig.savefig(RESULTS / "planet_profile.png")
 if not R.rows:
     sys.exit(f"no settled planets in {run}")
 R.finish()

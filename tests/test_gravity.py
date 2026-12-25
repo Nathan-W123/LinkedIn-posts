@@ -1,9 +1,9 @@
 """Barnes-Hut tree against the direct sum on a settled two-body particle set."""
 import sys
 import numpy as np
-from common import ROOT, Report, lib
+from common import Report, lib
 
-chk = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "runs/sample20k_settled/s20.chk")
+chk = sys.argv[1]                                        # a checkpoint, normally RUN_DIR/start.chk
 R = Report("gravity")
 n = lib().c_count(chk.encode())
 t, d = np.empty((n, 4)), np.empty((n, 4))

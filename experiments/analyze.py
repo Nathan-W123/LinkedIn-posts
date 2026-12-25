@@ -22,10 +22,7 @@ ROCK = 3.5e-3                                             # olivine rho0, code u
 
 def target_radius(run):
     """Radius of the 1D hydrostatic target, which sets the planet's mean density in classify()."""
-    for f in (run / "target_profile.csv", run.with_name(run.name + "_settled") / "t.csv"):
-        if f.exists():
-            return float(f.read_text().split()[-1].split(",")[0]) / 1e3
-    raise SystemExit(f"no target profile for {run}")
+    return float((run / "target_profile.csv").read_text().split()[-1].split(",")[0]) / 1e3
 
 
 def strict_canup(s, m, rho=5.5e-3, K=0.335):

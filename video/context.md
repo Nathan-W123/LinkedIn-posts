@@ -1,5 +1,5 @@
 # video/
-Turns moonsim snapshots into the LinkedIn video (1080x1350, 30 fps, 22 s, H.264, no audio).
+Turns moonsim snapshots into the LinkedIn video (1080x1350, 30 fps, 23 s, H.264, no audio).
 
 ## Files
 - `render.py`: camera and time keyframes (`SHOTS`), colour ramp (`RAMP`), look settings, frame loop. No text.
@@ -9,12 +9,12 @@ Turns moonsim snapshots into the LinkedIn video (1080x1350, 30 fps, 22 s, H.264,
 
 ## Inputs and outputs
 - In: a folder of `snap_*.bin`, read with `src/moonio.py`.
-- Out: `runs/frames_<name>/f0000.png` ... `f0659.png`, `layers/`, the MP4.
+- Out: `runs/frames_<name>/f0000.png` ... `f0689.png`, `layers/`, the MP4.
 
 ## Run (from the repo root)
     make -C video
     python3 video/render.py runs/<name>/impact --frames 0:330      # chunks; written frames are skipped
-    python3 video/render.py runs/<name>/impact --frames 330:660
+    python3 video/render.py runs/<name>/impact --frames 330:690
     python3 video/render.py runs/<name>/impact --at 0 12 --scale 0.5 --out /tmp/stills
     python3 video/add_text.py runs/frames_<name> sheet.png --sheet
     python3 video/add_text.py runs/frames_<name> video.mp4

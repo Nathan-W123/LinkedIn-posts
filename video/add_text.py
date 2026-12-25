@@ -1,7 +1,7 @@
 """Burn the text of text.json into rendered frames.
 
-python3 video/add_text.py runs/frames_sample20k out.mp4             layers + MP4
-python3 video/add_text.py runs/frames_sample20k sheet.png --sheet   contact sheet: first frame, one per beat, last
+python3 video/add_text.py runs/frames_NAME out.mp4             layers + MP4
+python3 video/add_text.py runs/frames_NAME sheet.png --sheet   contact sheet: first frame, one per beat, last
 """
 import argparse, glob, io, json, os, subprocess
 import matplotlib

@@ -1,5 +1,5 @@
 // Tree build and gravity. The layout (Morton sort, depth-first threaded nodes, quadrupoles)
-// follows nbody/tree.py in Nathan's Galaxy-Collision-Sim; here a block of particles shares one
+// follows nbody/tree.py in my Galaxy-Collision-Sim; here a block of particles shares one
 // walk so the force loops vectorize.
 #include "tree.hpp"
 #include <algorithm>

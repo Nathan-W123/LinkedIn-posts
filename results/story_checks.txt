@@ -1,0 +1,39 @@
+hour 16.2
+ring from Theia: 60.5%
+  before hour 12 it was higher: 66.0%
+Theia's iron now in the planet: 97.2%, inside 3222 km (holds 90% of all the planet's iron): 40.2%
+Theia's rock: planet 81.3%, orbit 12.2%, escaped 6.5%
+rock whose internal energy rose by more than 2 MJ/kg: 61%
+half-mass radius of the proto-Earth's core (km), the 'bell':
+  0.83 h 2434  densest rock 5666  peak P 386 GPa
+  0.92 h 2438  densest rock 5665  peak P 387 GPa
+  1.00 h 2445  densest rock 5666  peak P 387 GPa
+  1.08 h 2448  densest rock 5713  peak P 387 GPa
+  1.17 h 2416  densest rock 6020  peak P 450 GPa
+  1.25 h 2415  densest rock 5989  peak P 432 GPa
+  1.33 h 2460  densest rock 5768  peak P 360 GPa
+  1.42 h 2484  densest rock 5528  peak P 331 GPa
+  1.50 h 2468  densest rock 5620  peak P 351 GPa
+  1.58 h 2446  densest rock 5774  peak P 394 GPa
+  1.67 h 2442  densest rock 5814  peak P 422 GPa
+  1.75 h 2461  densest rock 5653  peak P 482 GPa
+  1.83 h 2465  densest rock 5647  peak P 801 GPa
+  1.92 h 2456  densest rock 5791  peak P 869 GPa
+  2.00 h 2446  densest rock 5790  peak P 1021 GPa
+  2.08 h 2466  densest rock 5723  peak P 1024 GPa
+  2.17 h 2483  densest rock 5678  peak P 1045 GPa
+  2.25 h 2479  densest rock 5697  peak P 1080 GPa
+  2.33 h 2465  densest rock 5781  peak P 1091 GPa
+  2.42 h 2461  densest rock 5743  peak P 1067 GPa
+  2.50 h 2477  densest rock 5581  peak P 833 GPa
+  2.58 h 2476  densest rock 5579  peak P 695 GPa
+  2.67 h 2459  densest rock 5639  peak P 673 GPa
+  2.75 h 2454  densest rock 5662  peak P 553 GPa
+  2.83 h 2450  densest rock 5671  peak P 391 GPa
+  2.92 h 2455  densest rock 5663  peak P 378 GPa
+  3.00 h 2453  densest rock 5683  peak P 384 GPa
+  3.33 h 2457  densest rock 5592  peak P 578 GPa
+  3.67 h 2458  densest rock 5479  peak P 366 GPa
+  4.00 h 2455  densest rock 5454  peak P 368 GPa
+  4.33 h 2448  densest rock 5462  peak P 370 GPa
+  4.67 h 2449  densest rock 5443  peak P 366 GPa

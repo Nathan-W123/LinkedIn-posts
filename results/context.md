@@ -9,13 +9,14 @@ Run: `python3 experiments/analyze.py runs/NAME N_PARTICLES` (N as given to run_i
 | `summary.json` | final disk mass, errors, composition, largest clump | analyze.py |
 | `orbit_history.csv` | the same measures for every snapshot | analyze.py |
 | `orbit_mass.png`, `conservation.png` | orbiting mass and conservation against time | analyze.py |
-| `planet_profile*.png`, `test_*.png` | checks against exact answers | tests/ |
+| `clumps.txt` | largest clumps at chosen hours | `experiments/clumps.py`, saved by hand |
+| `planet_profile.png`, `test_*.png` | checks against exact answers | tests/ |
 
-- Inputs: `runs/NAME/impact` (or snapshots directly in `runs/NAME`), `target_profile.csv` or `runs/NAME_settled/t.csv`.
+- Inputs: `runs/NAME/impact` (or snapshots directly in `runs/NAME`), `target_profile.csv`.
 - Depends on it: nothing in the code reads these files.
 
 Gotchas
-- **The files now here come from the 20,000 particle sample.** Look at `run` in `summary.json`. The next run overwrites them.
+- These files come from the posted 200,000-particle run, stopped at hour 16.2. The next `analyze.py` run overwrites them.
 - Rows before about 2 h mean little: the impactor still counts as "escaping" or "in orbit" until it has merged.
 - `disk_mass_moons` uses classify() in `src/moonio.py`. `disk_mass_strict_canup_5500_moons` is a separate count with the paper's 5.5 g/cm³.
 - `disk_mass_counting_error_moons` is only sqrt(N) of the disk particles. It leaves out resolution, equation of state and time dependence.
