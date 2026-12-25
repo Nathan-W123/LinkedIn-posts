@@ -1,0 +1,9 @@
+{
+ "accent": "#FFBA6E",
+ "headline_lines": ["The lap that", "wins Monaco"],
+ "equations": {
+  "4": "\\left(\\frac{F_x}{\\mu_x N}\\right)^{\\!2}+\\left(\\frac{F_y}{\\mu_y N}\\right)^{\\!2}\\le 1",
+  "5": "N = mg+\\tfrac{1}{2}\\,\\rho\\, C_L A\\, v^{2}",
+  "8": "\\min_{\\mathrm{path}}\\; T=\\oint \\frac{ds}{v(s)}"
+ }
+}

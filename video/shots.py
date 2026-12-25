@@ -10,7 +10,7 @@ T = np.genfromtxt(f"{ROOT}/data/processed/track.csv", delimiter=",", names=True)
 C, N, Z, S = np.c_[T["x"], T["y"]], np.c_[T["nx"], T["ny"]], T["z"] + .05, T["s"]; LEN = S[-1] + S[1]
 b = open(f"{ROOT}/results/iterations.bin", "rb").read(); NI, NN = struct.unpack("<2i", b[:8]); IT = np.frombuffer(b[8:], "<f4").reshape(NI, NN, 2)
 CAR = json.load(open(f"{ROOT}/data/car.json"))
-FIELDS = 52
+FIELDS = 58
 
 
 class Lap:
@@ -45,10 +45,10 @@ def tire_accel(ps):
     return ps["ax"] + (.5 * CAR["rho_air"] * CAR["CdA_m2"] * v * v + CAR["Crr"] * n) / CAR["mass_kg"], ps["ay"]
 
 
-def pack(cam, tgt, fov, pcam, ptgt, pfov, shutter=.5, car=None, it=NI - 1, width=.55, minpx=1.6, glow=1., alpha=1., ghosts=(), ell=None, dim=1., shade=0., pulse=-1.):
+def pack(cam, tgt, fov, pcam, ptgt, pfov, shutter=.5, car=None, it=NI - 1, width=.55, minpx=1.6, glow=1., alpha=1., ghosts=(), ell=None, dim=1., shade=0., pulse=-1., reveal=None, lamps=0., ref=None):
     p = car or dict(p=[0, 0, 0], yaw=0, pitch=0, spin=0, steer=0); g = (list(ghosts) + [(0, 0)] * 8)[:8]
     a = [*cam, *tgt, fov, *pcam, *ptgt, pfov, shutter, car is not None, *p["p"], p["yaw"], p["pitch"], p["spin"], p["steer"],
-         it, width, minpx, glow, alpha, *[q for h in g for q in h], *(ell or [0, 1, 1, 0, 0]), dim, shade, pulse]
+         it, width, minpx, glow, alpha, *[q for h in g for q in h], *(ell or [0, 1, 1, 0, 0]), dim, shade, pulse, *(reveal or (0, 9e9)), lamps, *((1, *ref) if ref else (0, 1, 1))]
     assert len(a) == FIELDS + 0, (len(a), FIELDS); return struct.pack(f"<{len(a)}f", *[float(x) for x in a])
 
 

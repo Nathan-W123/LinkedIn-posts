@@ -1,0 +1,491 @@
+{
+ "video": "monaco",
+ "headline": "The lap that wins Monaco",
+ "duration": 60.4,
+ "voice": "Kokoro am_adam, pitched up 14%, speed 1.0",
+ "music": "sketchbook-2025-12-14",
+ "music_license": "CC0",
+ "beats": [
+  {
+   "n": 1,
+   "start": 0.12,
+   "end": 5.443,
+   "line": "June, twenty twenty-six. Kimi Antonelli takes pole at Monaco. By four hundredths of a second.",
+   "visual": "Best chase shot from frame one. Headline on screen."
+  },
+  {
+   "n": 2,
+   "start": 6.587,
+   "end": 11.325,
+   "line": "Around here, that's everything. The walls are so close, almost nobody gets past you on Sunday.",
+   "visual": "Low shot between the barriers."
+  },
+  {
+   "n": 3,
+   "start": 12.468,
+   "end": 15.489,
+   "line": "So where does a lap like that come from? Not the engine. The line.",
+   "visual": "Glowing line appears along the empty track."
+  },
+  {
+   "n": 4,
+   "start": 16.682,
+   "end": 21.139,
+   "line": "Every corner is a deal with your tires. What you spend on turning, you can't spend on braking.",
+   "visual": "Friction ring and force arrow on the car. Equation: friction limit."
+  },
+  {
+   "n": 5,
+   "start": 22.182,
+   "end": 26.644,
+   "line": "Go faster, and the air presses the car into the road. Now you've got more grip to spend.",
+   "visual": "The ring grows with speed. Equation: tire load from weight plus downforce."
+  },
+  {
+   "n": 6,
+   "start": 27.838,
+   "end": 32.44,
+   "line": "Drivers take years to feel this. So I gave the streets to something that had never seen a race.",
+   "visual": "Car alone on the center line, start of the search."
+  },
+  {
+   "n": 7,
+   "start": 33.534,
+   "end": 37.584,
+   "line": "Its first lap was awful. Right down the middle. Twenty-three seconds off the pace.",
+   "visual": "Center-line lap through the hairpin."
+  },
+  {
+   "n": 8,
+   "start": 38.877,
+   "end": 42.645,
+   "line": "Then it changed its line, just a little, and tried again. Fifteen hundred times.",
+   "visual": "The line moves through its own saved steps. Equation: lap time."
+  },
+  {
+   "n": 9,
+   "start": 43.839,
+   "end": 48.211,
+   "line": "And slowly, it found what the drivers know. Go in wide. Clip the inside. Let it run.",
+   "visual": "Chase through a corner on the finished line."
+  },
+  {
+   "n": 10,
+   "start": 49.355,
+   "end": 55.449,
+   "line": "Seventy-seven seconds. The real pole was seventy-two. That last five is the car, the track, and the human being.",
+   "visual": "Whole circuit, light running the lap."
+  },
+  {
+   "n": 11,
+   "start": 56.643,
+   "end": 58.056,
+   "line": "Which track should it learn next?",
+   "visual": "Back to the opening chase shot, so it loops."
+  }
+ ],
+ "sfx": [
+  {
+   "sound": "whoosh-cinematic",
+   "at": 0.12
+  },
+  {
+   "sound": "whoosh",
+   "at": 16.53
+  },
+  {
+   "sound": "vine-boom",
+   "at": 37.48
+  },
+  {
+   "sound": "riser",
+   "at": 41.84
+  },
+  {
+   "sound": "ding",
+   "at": 49.35
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.12,
+   "end": 0.53,
+   "text": "June,"
+  },
+  {
+   "start": 0.53,
+   "end": 1.0,
+   "text": "twenty"
+  },
+  {
+   "start": 1.0,
+   "end": 1.82,
+   "text": "twenty-six."
+  },
+  {
+   "start": 1.82,
+   "end": 2.58,
+   "text": "Kimi Antonelli"
+  },
+  {
+   "start": 2.58,
+   "end": 3.26,
+   "text": "takes pole at"
+  },
+  {
+   "start": 3.26,
+   "end": 3.58,
+   "text": "Monaco."
+  },
+  {
+   "start": 3.58,
+   "end": 4.4,
+   "text": "By four"
+  },
+  {
+   "start": 4.4,
+   "end": 5.02,
+   "text": "hundredths of a"
+  },
+  {
+   "start": 5.02,
+   "end": 5.54,
+   "text": "second."
+  },
+  {
+   "start": 6.59,
+   "end": 7.11,
+   "text": "Around here,"
+  },
+  {
+   "start": 7.11,
+   "end": 7.38,
+   "text": "that's"
+  },
+  {
+   "start": 7.38,
+   "end": 8.24,
+   "text": "everything."
+  },
+  {
+   "start": 8.24,
+   "end": 8.74,
+   "text": "The walls are"
+  },
+  {
+   "start": 8.74,
+   "end": 9.4,
+   "text": "so close,"
+  },
+  {
+   "start": 9.4,
+   "end": 9.94,
+   "text": "almost nobody"
+  },
+  {
+   "start": 9.94,
+   "end": 10.68,
+   "text": "gets past you"
+  },
+  {
+   "start": 10.68,
+   "end": 11.42,
+   "text": "on Sunday."
+  },
+  {
+   "start": 12.47,
+   "end": 12.82,
+   "text": "So where does"
+  },
+  {
+   "start": 12.82,
+   "end": 13.26,
+   "text": "a lap like"
+  },
+  {
+   "start": 13.26,
+   "end": 14.22,
+   "text": "that come from?"
+  },
+  {
+   "start": 14.22,
+   "end": 14.98,
+   "text": "Not the engine."
+  },
+  {
+   "start": 14.98,
+   "end": 15.59,
+   "text": "The line."
+  },
+  {
+   "start": 16.68,
+   "end": 17.46,
+   "text": "Every corner is"
+  },
+  {
+   "start": 17.46,
+   "end": 17.88,
+   "text": "a deal with"
+  },
+  {
+   "start": 17.88,
+   "end": 18.88,
+   "text": "your tires."
+  },
+  {
+   "start": 18.88,
+   "end": 19.28,
+   "text": "What you spend"
+  },
+  {
+   "start": 19.28,
+   "end": 19.96,
+   "text": "on turning,"
+  },
+  {
+   "start": 19.96,
+   "end": 20.46,
+   "text": "you can't spend"
+  },
+  {
+   "start": 20.46,
+   "end": 21.24,
+   "text": "on braking."
+  },
+  {
+   "start": 22.18,
+   "end": 22.68,
+   "text": "Go faster,"
+  },
+  {
+   "start": 22.68,
+   "end": 23.28,
+   "text": "and the air"
+  },
+  {
+   "start": 23.28,
+   "end": 24.08,
+   "text": "presses the car"
+  },
+  {
+   "start": 24.08,
+   "end": 25.2,
+   "text": "into the road."
+  },
+  {
+   "start": 25.2,
+   "end": 25.66,
+   "text": "Now you've got"
+  },
+  {
+   "start": 25.66,
+   "end": 26.2,
+   "text": "more grip to"
+  },
+  {
+   "start": 26.2,
+   "end": 26.74,
+   "text": "spend."
+  },
+  {
+   "start": 27.84,
+   "end": 28.42,
+   "text": "Drivers take"
+  },
+  {
+   "start": 28.42,
+   "end": 29.12,
+   "text": "years to feel"
+  },
+  {
+   "start": 29.12,
+   "end": 29.68,
+   "text": "this."
+  },
+  {
+   "start": 29.68,
+   "end": 30.2,
+   "text": "So I gave"
+  },
+  {
+   "start": 30.2,
+   "end": 30.82,
+   "text": "the streets to"
+  },
+  {
+   "start": 30.82,
+   "end": 31.3,
+   "text": "something that"
+  },
+  {
+   "start": 31.3,
+   "end": 31.88,
+   "text": "had never seen"
+  },
+  {
+   "start": 31.88,
+   "end": 32.54,
+   "text": "a race."
+  },
+  {
+   "start": 33.53,
+   "end": 34.16,
+   "text": "Its first lap"
+  },
+  {
+   "start": 34.16,
+   "end": 34.98,
+   "text": "was awful."
+  },
+  {
+   "start": 34.98,
+   "end": 35.58,
+   "text": "Right down the"
+  },
+  {
+   "start": 35.58,
+   "end": 35.92,
+   "text": "middle."
+  },
+  {
+   "start": 35.92,
+   "end": 36.46,
+   "text": "Twenty-three"
+  },
+  {
+   "start": 36.46,
+   "end": 37.2,
+   "text": "seconds off the"
+  },
+  {
+   "start": 37.2,
+   "end": 37.68,
+   "text": "pace."
+  },
+  {
+   "start": 38.88,
+   "end": 39.36,
+   "text": "Then it changed"
+  },
+  {
+   "start": 39.36,
+   "end": 39.86,
+   "text": "its line,"
+  },
+  {
+   "start": 39.86,
+   "end": 40.34,
+   "text": "just a little,"
+  },
+  {
+   "start": 40.34,
+   "end": 41.06,
+   "text": "and tried again."
+  },
+  {
+   "start": 41.06,
+   "end": 41.78,
+   "text": "Fifteen hundred"
+  },
+  {
+   "start": 41.78,
+   "end": 42.75,
+   "text": "times."
+  },
+  {
+   "start": 43.84,
+   "end": 44.24,
+   "text": "And slowly,"
+  },
+  {
+   "start": 44.24,
+   "end": 44.76,
+   "text": "it found what"
+  },
+  {
+   "start": 44.76,
+   "end": 45.16,
+   "text": "the drivers"
+  },
+  {
+   "start": 45.16,
+   "end": 45.84,
+   "text": "know."
+  },
+  {
+   "start": 45.84,
+   "end": 46.7,
+   "text": "Go in wide."
+  },
+  {
+   "start": 46.7,
+   "end": 47.66,
+   "text": "Clip the inside."
+  },
+  {
+   "start": 47.66,
+   "end": 48.31,
+   "text": "Let it run."
+  },
+  {
+   "start": 49.35,
+   "end": 49.88,
+   "text": "Seventy-seven"
+  },
+  {
+   "start": 49.88,
+   "end": 50.74,
+   "text": "seconds."
+  },
+  {
+   "start": 50.74,
+   "end": 51.32,
+   "text": "The real pole"
+  },
+  {
+   "start": 51.32,
+   "end": 52.52,
+   "text": "was seventy-two."
+  },
+  {
+   "start": 52.52,
+   "end": 53.24,
+   "text": "That last five"
+  },
+  {
+   "start": 53.24,
+   "end": 54.04,
+   "text": "is the car,"
+  },
+  {
+   "start": 54.04,
+   "end": 54.52,
+   "text": "the track,"
+  },
+  {
+   "start": 54.52,
+   "end": 54.96,
+   "text": "and the human"
+  },
+  {
+   "start": 54.96,
+   "end": 55.55,
+   "text": "being."
+  },
+  {
+   "start": 56.64,
+   "end": 57.06,
+   "text": "Which track"
+  },
+  {
+   "start": 57.06,
+   "end": 57.54,
+   "text": "should it learn"
+  },
+  {
+   "start": 57.54,
+   "end": 58.16,
+   "text": "next?"
+  }
+ ]
+}

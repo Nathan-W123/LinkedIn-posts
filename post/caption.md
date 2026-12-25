@@ -18,7 +18,7 @@ The check. The real 2026 pole was 72.051 s, so my lap is 7% slower. Six differen
 
 Nobody told it the racing line. Entering wide and clipping the inside came out of the physics.
 
-The crazy part: no game engine and no driving data. Even the renderer is my own C++ ray tracer. (Yachts, trees and window lights are scenery, and I opened up the tunnel so you can see the line.)
+The crazy part: no game engine and no driving data. Even the renderer is my own C++ ray tracer. (Yachts, trees and lights are scenery, and I opened up the tunnel so you can see the line.)
 
 Which track should it drive next?
 

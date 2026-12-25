@@ -30,6 +30,14 @@ video: frames
 	ffmpeg -y -loglevel error -f concat -i video/build/list.txt -c copy video/build/silent.mkv
 	python3 video/add_text.py burn video/build/silent.mkv monaco_lap_optimizer.mp4
 
+reel: video/build/render
+	python3 video/scene.py
+	python3 video/reel.py
+	sh video/render.sh 1080 video/build/reel 0 1812 video/build/reel_frames.bin
+	for f in video/build/reel/*.mkv; do echo "file 'reel/$$(basename $$f)'"; done > video/build/reel_list.txt
+	ffmpeg -y -loglevel error -f concat -i video/build/reel_list.txt -c copy video/build/reel_silent.mkv
+	python3 video/reel_text.py video/build/reel_silent.mkv monaco_reel_9x16.mp4 monaco_reel_4x5.mp4
+
 all: track core lap test video
 
-.PHONY: core lap test track frames video all
+.PHONY: core lap test track frames video reel all

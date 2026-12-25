@@ -174,6 +174,13 @@ def main():
         v = np.stack([np.c_[A, Z[j] + .95], np.c_[B, Z[j] + .95]], 1).reshape(-1, 3); u = np.stack([np.c_[ss, 0 * ss + .95]] * 2, 1).reshape(-1, 2)
         sc.add(v, [t for i in range(n) for t in ([2 * i, 2 * i + 2, 2 * i + 1], [2 * i + 1, 2 * i + 2, 2 * i + 3])], BARRIER, u)
 
+    # street lamps every 32 m on alternating sides (decorative)
+    for k in range(int(LEN // 32)):
+        i = int(k * 32 / LEN * n) % n; g = 1 if k & 1 else -1; a = C[i] + N[i] * g * (HW[i] + .8); tt = np.array([N[i][1], -N[i][0]])
+        def bx(c, hx, hy, z0, z1, m):
+            q = Polygon([c + N[i] * sx * hx + tt * sy * hy for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]); prism(sc, q, z0, z1, m, m, 0)
+        bx(a, .07, .07, Z[i] - .5, Z[i] + 7.4, 8); bx(a - N[i] * g * .65, .75, .05, Z[i] + 7.34, Z[i] + 7.44, 8); bx(a - N[i] * g * 1.2, .32, .13, Z[i] + 7.25, Z[i] + 7.34, 9)
+
     # buildings
     corridor = unary_union([LineString(C[np.arange(i, i + 81) % n]).buffer(HW[np.arange(i, i + 81) % n].max() + 3.5) for i in range(0, n, 80)])
     wide = unary_union([LineString(C[k]).buffer(16) for k in [np.flatnonzero((S > 1180) & (S < 1500))]]).union(corridor)

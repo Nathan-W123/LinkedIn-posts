@@ -1,0 +1,6 @@
+numpy
+scipy
+shapely
+mapbox_earcut
+opencv-python-headless
+Pillow

@@ -119,11 +119,13 @@ struct Frame {
     float iter, width, minpx, glow, alpha;                                // which optimizer iteration to draw
     float ghost[8][2];                                                    // earlier iterations: index, opacity
     float ellOn, rx, ry, fx, fy;                                          // friction limit and tire force, in metres drawn
-    float dim, shade, pulse;                                                     // scenery dimming, darker top for the text
+    float dim, shade, pulse;                                              // shade < 0 darkens the bottom instead
+    float r0, rlen, lamps, refRing;                                       // line drawn from r0 for rlen metres, street lamps, faint standstill grip ring
+    float refx, refy;                                                     // scenery dimming, darker top for the text
 };
 
 static Mesh world; struct Part { Mesh m; V off; int kind; }; static vector<Part> parts;
-static int X0, Y0, NX, NY, NT, NI, UP; static vector<uint8_t> land, park; static vector<float> coast; static vector<float> gs, gl; static float LEN;
+static int X0, Y0, NX, NY, NT, NI, UP; static vector<uint8_t> land, park; static vector<float> coast, garden; static vector<float> gs, gl; static float LEN;
 struct TP { float x, y, z, nx, ny, hw; }; static vector<TP> tr; static vector<float> it;
 static Frame F; static vector<float> ln, lv, gn[8];                        // interpolated line for this frame
 static const V SUN = norm({-.80f, -.42f, .36f});
@@ -138,6 +140,10 @@ static V sky(V d) {
     V c = mix(hor, mid, ss(0, .22f, h)); c = mix(c, top, ss(.10f, .75f, h));
     float b = noise(d.x / (h + .12f) * 1.3f, d.y / (h + .12f) * 1.3f) * .6f + noise(d.x / (h + .12f) * 3.1f, d.y / (h + .12f) * 3.1f) * .4f;
     return c + mix({.05f, .04f, .07f}, {.45f, .18f, .10f}, az) * (ss(.50f, .85f, b) * ss(.02f, .10f, h) * (1 - ss(.35f, .6f, h)) * .7f);
+}
+static float soft(const vector<float> &m, V p) {                              // bilinear lookup of a blurred 0..1 mask
+    float x = p.x - X0 - .5f, y = p.y - Y0 - .5f; int i = (int)std::floor(x), j = (int)std::floor(y); if (i < 0 || j < 0 || i >= NX - 1 || j >= NY - 1) return 0; x -= i; y -= j; const float *c = &m[(size_t)j * NX + i];
+    return (c[0] * (1 - x) + c[1] * x) * (1 - y) + (c[NX] * (1 - x) + c[NX + 1] * x) * y;
 }
 static float shore(V p) {                                                   // smooth land mask: above .5 is land
     float x = p.x - X0 - .5f, y = p.y - Y0 - .5f; int i = (int)std::floor(x), j = (int)std::floor(y); if (i < 0 || j < 0 || i >= NX - 1 || j >= NY - 1) return p.z > 1 ? 1 : 0; x -= i; y -= j; const float *c = &coast[(size_t)j * NX + i];
@@ -155,22 +161,33 @@ static Near nearTrack(V p) {                                               // ex
     }
     return r;
 }
+static inline float shown(float s) { if (F.rlen > LEN) return 1; float q = std::fmod(s - F.r0 + 2 * LEN, LEN); return ss(-1, 7, F.rlen - q); }
+static inline float tip(float s) { if (F.rlen > LEN || F.rlen < 0) return 0; float q = F.rlen - std::fmod(s - F.r0 + 2 * LEN, LEN); return q > 0 ? std::exp(-q / 28) : 0; }
 static inline float at(const vector<float> &a, const Near &n) { return a[n.i] * (1 - n.f) + a[(n.i + 1) % NT] * n.f; }
 static V lineEmit(const Near &n, float px) {                               // glowing line painted on the ground, antialiased
-    V c = {0, 0, 0}; float w = max(F.width * .5f, F.minpx * px * .5f); if (F.pulse >= 0) { float q = std::fmod(F.pulse - n.s + LEN, LEN); if (q < 260) w *= 1 + .55f * std::exp(-q / 80) * ss(0, 14, q); } float e = max(px * .7f, .02f);
+    float vis = shown(n.s); if (vis <= 0) return {0, 0, 0};
+    V c = {0, 0, 0}; float w = max(F.width * .5f, F.minpx * px * .5f); if (F.pulse >= 0) { float q = std::fmod(F.pulse - n.s + LEN, LEN); if (q < 260) w *= 1 + 1.1f * std::exp(-q / 70) * ss(0, 14, q); } float e = max(px * .7f, .02f);
     for (int g = 0; g < 8; g++) if (F.ghost[g][1] > 0) {
         float d = std::fabs(n.lat - at(gn[g], n)), wg = max(.05f, px * .55f); c = c + V{.34f, .50f, .95f} * (F.ghost[g][1] * (1 - ss(wg - e * .5f, wg + e, d)));
     }
     float d = std::fabs(n.lat - at(ln, n)); V col = speedColor(at(lv, n));
-    float core = 1 - ss(w - e, w + e, d), hot = 1 - ss(0, w * .75f, d), r = w * 2.6f + .35f;
+    float tp = tip(n.s); w *= 1 + .8f * tp; col = mix(col, {1.8f, 1.7f, 1.5f}, .8f * tp); float core = 1 - ss(w - e, w + e, d), hot = 1 - ss(0, w * .75f, d), r = w * 2.6f + .35f;
     if (F.pulse >= 0) { float q = std::fmod(F.pulse - n.s + LEN, LEN), a = q < 260 ? std::exp(-q / 90) : 0; col = mix(col, {1.7f, 1.6f, 1.5f}, .85f * a); core *= 1 + .6f * a; }   // light running along the lap
-    return c + (col * (core * 3.2f + F.glow * .30f / (1 + (d / r) * (d / r) * 2)) + V{1, 1, 1} * (hot * hot * core * .7f)) * F.alpha;
+    return c + (col * (core * 3.2f + F.glow * .30f / (1 + (d / r) * (d / r) * 2)) + V{1, 1, 1} * (hot * hot * core * .7f)) * (F.alpha * vis);
 }
 static V lineLight(V p, V n) {                                             // light the line throws on nearby surfaces
     Near q = nearTrack(p); if (!q.ok) return {0, 0, 0};
     float dl = at(ln, q) - q.lat, dz = q.z + .05f - p.z, d2 = dl * dl + dz * dz; if (d2 > 900) return {0, 0, 0};
     V L = {tr[q.i].nx * dl, tr[q.i].ny * dl, dz}; float c = dot(n, norm(L)) * .6f + .4f;
-    return speedColor(at(lv, q)) * (F.glow * F.alpha * 1.5f * max(c, 0.f) / (1.2f + d2));
+    return speedColor(at(lv, q)) * (F.glow * F.alpha * shown(q.s) * 1.5f * max(c, 0.f) / (1.2f + d2));
+}
+static V lampLight(V p, V n) {                                             // warm street lamps every 32 m, alternating sides (decorative)
+    if (F.lamps <= 0) return {0, 0, 0}; Near q = nearTrack(p); if (!q.ok || std::fabs(q.lat) > 28) return {0, 0, 0}; int k0 = (int)std::floor(q.s / 32), n1 = (int)(LEN / 32); float e = 0;
+    for (int k = k0 - 1; k <= k0 + 2; k++) {
+        int kk = (k + n1) % n1; float ds = kk * 32 - q.s; if (ds > LEN / 2) ds -= LEN; if (ds < -LEN / 2) ds += LEN; int i = (int)(kk * 32 / LEN * NT) % NT; float side = kk & 1 ? 1 : -1, dl = side * (tr[i].hw - .5f) - q.lat, dz = tr[i].z + 7.2f - p.z; if (dz < .2f) continue;
+        V t = {tr[q.i].ny, -tr[q.i].nx, 0}, L = {t.x * ds + tr[q.i].nx * dl, t.y * ds + tr[q.i].ny * dl, dz}; float d2 = dot(L, L), c = max(0.f, dot(n, L) / std::sqrt(d2)), down = dz / std::sqrt(d2); e += c * down * down / d2;
+    }
+    return V{1.f, .62f, .30f} * (e * 34 * F.lamps);
 }
 struct Xf { float c, s, cp, sp; V o; } cx;
 static inline V toCar(V p) { V q = p - cx.o; float x = q.x * cx.c + q.y * cx.s, y = -q.x * cx.s + q.y * cx.c; return {x * cx.cp + q.z * cx.sp, y, -x * cx.sp + q.z * cx.cp}; }
@@ -226,7 +243,7 @@ static Surf shade(V o, V d, float cone, int depth) {
             if (std::fabs(turn) > .028f && nt.lat * turn > 0 && al > hw - .85f) { float t = nt.s * .7f; bool r = (int)std::floor(t) & 1; V kerb = r ? V{.62f, .05f, .05f} : V{.72f, .72f, .72f}; alb = px > .5f ? V{.55f, .3f, .3f} : kerb; }
             refl = .02f;
         } else {
-            V tc = in && park[k] == 1 ? V{.035f, .085f, .040f} : V{.115f, .110f, .115f}; float sl = 1 - ss(.55f, .8f, n.z); if (!in || p.z > 60) tc = mix({.05f, .075f, .055f}, {.16f, .15f, .14f}, noise(p.x * .02f, p.y * .02f)); float st = noise(p.z * 1.1f + noise(p.x * .15f, p.y * .15f) * 3, (p.x + p.y) * .06f), vg = ss(.42f, .62f, noise(p.x * .13f + p.z * .1f, p.y * .13f + 7)); alb = mix(tc * (.8f + .4f * noise(p.x * .2f, p.y * .2f)), mix(V{.20f, .165f, .14f} * (.55f + .75f * st), V{.04f, .085f, .045f}, vg), sl);
+            float gm = soft(garden, p), gw = max(.04f, pg * .12f), gd = 1 / (1 + px * 6); V tc = mix(V{.115f, .110f, .115f}, V{.035f, .085f, .040f} * (1 + gd * (noise(p.x * 5, p.y * 5) - .5f) * .7f), ss(.5f - gw, .5f + gw, gm)); float sl = 1 - ss(.55f, .8f, n.z); if (!in || p.z > 60) tc = mix({.05f, .075f, .055f}, {.16f, .15f, .14f}, noise(p.x * .02f, p.y * .02f)); float st = noise(p.z * 1.1f + noise(p.x * .15f, p.y * .15f) * 3, (p.x + p.y) * .06f), vg = ss(.42f, .62f, noise(p.x * .13f + p.z * .1f, p.y * .13f + 7)); alb = mix(tc * (.8f + .4f * noise(p.x * .2f, p.y * .2f)), mix(V{.20f, .165f, .14f} * (.55f + .75f * st), V{.04f, .085f, .045f}, vg), sl);
             if (!in || p.x < -480 || p.y > 720) {                          // distant hillside lights
                 int hx = (int)std::floor(p.x / 26), hy = (int)std::floor(p.y / 26); if (rnd(hx, hy, 3) < .30f) { float ex = (hx + .2f + .6f * rnd(hx, hy, 8)) * 26 - p.x, ey = (hy + .2f + .6f * rnd(hx, hy, 9)) * 26 - p.y, r = max(1.6f, px * .9f); em = V{1.5f, .85f, .38f} * (std::exp(-(ex * ex + ey * ey) / (r * r)) * min(1.f, 2.f / r) * 1.3f); }
             }
@@ -246,6 +263,7 @@ static Surf shade(V o, V d, float cone, int depth) {
     } else if (mat == 4) { float hr = rnd((int)(ax * 9973), 4, 1); alb = hr < .45f ? V{.34f, .15f, .09f} : V{.24f, .23f, .23f}; alb = alb * (.8f + .3f * noise(p.x * .8f, p.y * .8f)); }
     else if (mat == 5) { alb = {.80f, .80f, .82f}; refl = .05f; }
     else if (mat == 6) { alb = {.05f, .05f, .06f}; float r = rnd((int)std::floor(u * .5f), (int)(ax * 999), 2); em = V{1.7f, 1.05f, .5f} * (r < .6f ? .75f : .1f); refl = .1f; }
+    else if (mat == 8) { alb = {.10f, .10f, .11f}; } else if (mat == 9) { alb = {.5f, .5f, .5f}; em = V{4.2f, 2.5f, 1.15f} * F.lamps; }
     else if (mat == 7) { alb = V{.035f, .080f, .040f} * (.5f + .6f * ax + .6f * noise(p.x * 2.3f + p.z, p.y * 2.3f + p.z)); }
     else if (mat == 10) { alb = {.80f, .80f, .80f}; refl = .06f; V l = toCar(p); if (h.part == 0 && std::fabs(l.y) < .075f + .03f * ss(0, 2, l.x) * 0 && l.z > .3f && l.x > -2 && n.z > .12f) alb = {.95f, .27f, .02f}; } else if (mat == 11) { alb = {.95f, .27f, .02f}; refl = .06f; }
     else if (mat == 12) { alb = {.028f, .028f, .032f}; refl = .05f; } else if (mat == 13) { alb = {.030f, .030f, .031f}; refl = .012f; }
@@ -255,6 +273,7 @@ static Surf shade(V o, V d, float cone, int depth) {
     V amb = mix({.085f, .075f, .095f}, {.20f, .25f, .43f}, .5f + .5f * n.z) + V{.30f, .16f, .12f} * (.22f * max(0.f, dot(n, norm({SUN.x, SUN.y, 0})))) ;
     V col = alb * (amb * ao + sun * (max(nl, 0.f) * sh * (.4f + .6f * ao)));
     if (!line) col = col + alb * lineLight(p, n);
+    if (h.part >= 0 || mat <= 3) col = col + alb * lampLight(p, n);
     if (refl > 0 && depth < 1) {
         float cs = max(0.f, -dot(n, d)), fr = refl + (1 - refl) * std::pow(1 - cs, 5.f) * (mat >= 10 ? .75f : mat == 1 ? .12f : .25f); V r = d + n * (2 * cs);
         if (mat >= 10 || (mat == 1 && fr > .03f && false)) { V rc = r.z > -.02f && mat != 14 ? shade(po, norm(r), cone * 3 + .004f, depth + 1).c : V{.04f, .04f, .05f}; col = col * (1 - fr) + rc * fr; V hv = norm(SUN - d); float sp = std::pow(max(0.f, dot(n, hv)), 260.f) * sh; col = col + sun * (sp * (mat == 13 ? .1f : 1.6f)); }
@@ -270,8 +289,9 @@ static V friction(V o, V d, float maxT, float cone) {                      // fr
     if (F.ellOn <= 0 || d.z >= 0) return {0, 0, 0}; float t = (F.car[2] + .12f - o.z) / d.z; if (t > maxT) return {0, 0, 0}; V l = toCar(o + d * t); float px = cone * t;
     float r = std::sqrt(l.x * l.x / (F.rx * F.rx) + l.y * l.y / (F.ry * F.ry)), g = std::sqrt(l.x * l.x / std::pow(F.rx, 4.f) + l.y * l.y / std::pow(F.ry, 4.f)) / max(r, .01f), e = max(px, .02f);
     float dist = std::fabs(r - 1) / max(g, .01f), ring = 1 - ss(.07f, .07f + e, dist); V c = V{1.f, .50f, .16f} * (ring * 2.6f + .5f / (1 + dist * dist * 10)) + V{1.f, .5f, .16f} * (r < 1 ? .05f : 0);
-    float L = std::sqrt(F.fx * F.fx + F.fy * F.fy); if (L > .6f) { float dx = F.fx / L, dy = F.fy / L, a = l.x * dx + l.y * dy, b = std::fabs(-l.x * dy + l.y * dx), hd = .75f;
-        float s = a > 0 && a < L - hd ? 1 - ss(.11f, .11f + e, b) : a >= L - hd && a < L ? 1 - ss((L - a) * .48f, (L - a) * .48f + e, b) : 0; c = mix(c, {3.f, 2.6f, 2.0f}, s); }
+    if (F.refRing > 0) { float r2 = std::sqrt(l.x * l.x / (F.refx * F.refx) + l.y * l.y / (F.refy * F.refy)), g2 = std::sqrt(l.x * l.x / std::pow(F.refx, 4.f) + l.y * l.y / std::pow(F.refy, 4.f)) / max(r2, .01f), a = std::atan2(l.y, l.x) * 14 / 3.14159265f; float dd = std::fabs(r2 - 1) / max(g2, .01f); c = c + V{.9f, .9f, 1.f} * ((1 - ss(.05f, .05f + e, dd)) * (std::fmod(a + 28, 2.f) < 1.15f ? .9f : 0.f) * F.refRing); }
+    float L = std::sqrt(F.fx * F.fx + F.fy * F.fy); if (L > .6f) { float dx = F.fx / L, dy = F.fy / L, a = l.x * dx + l.y * dy, b = std::fabs(-l.x * dy + l.y * dx), hd = 1.05f;
+        float s = a > 0 && a < L - hd ? 1 - ss(.16f, .16f + e, b) : a >= L - hd && a < L ? 1 - ss((L - a) * .48f, (L - a) * .48f + e, b) : 0; c = mix(c, {3.f, 2.6f, 2.0f}, s); }
     return c * F.ellOn;
 }
 
@@ -284,6 +304,7 @@ int main(int argc, char **argv) {
     vector<float> q(6 * NT); r += fread(q.data(), 4, 6 * NT, fp) + fread(&LEN, 4, 1, fp); tr.resize(NT); for (int i = 0; i < NT; i++) tr[i] = {q[6 * i], q[6 * i + 1], q[6 * i + 2], q[6 * i + 3], q[6 * i + 4], q[6 * i + 5]};
     int np; r += fread(&np, 4, 1, fp); parts.resize(np); for (auto &p : parts) { p.m.read(fp); r += fread(&p.off, 4, 3, fp) + fread(&p.kind, 4, 1, fp); } fclose(fp);
     coast.assign(N, 0); for (int j = 0; j < NY; j++) for (int i = 0; i < NX; i++) { float s = 0; for (int b = -1; b <= 1; b++) for (int a = -1; a <= 1; a++) s += land[(size_t)min(NY - 1, max(0, j + b)) * NX + min(NX - 1, max(0, i + a))]; coast[(size_t)j * NX + i] = s / 9; }
+    garden.assign(N, 0); for (int j = 2; j < NY - 2; j++) for (int i = 2; i < NX - 2; i++) { float s = 0; for (int b = -2; b <= 2; b++) for (int a = -2; a <= 2; a++) s += park[(size_t)(j + b) * NX + i + a] == 1; garden[(size_t)j * NX + i] = s / 25; }
     fp = fopen(argv[2], "rb"); if (!fp) { perror(argv[2]); return 1; } int hd[2]; r += fread(hd, 4, 2, fp); NI = hd[0]; int NN = hd[1]; UP = NT / NN; if (NT % NN) { fprintf(stderr, "node count mismatch\n"); return 1; } it.resize((size_t)2 * NI * NN); r += fread(it.data(), 8, (size_t)NI * NN, fp); fclose(fp);
     FILE *ff = fopen(argv[3], "rb"); if (!ff) { perror(argv[3]); return 1; }
     ln.resize(NT); lv.resize(NT); for (auto &x : gn) x.resize(NT); vector<V> hdr(W * H), tmp(W * H); vector<float> dep(W * H); vector<uint8_t> isCar(W * H), out(3 * W * H); int nth = max(1u, std::thread::hardware_concurrency());
@@ -315,7 +336,7 @@ int main(int argc, char **argv) {
             float wt = .13f; par([&](int y) { for (int x = 0; x < W; x++) { float fx = (x + .5f) * a / W - .5f, fy = (y + .5f) * b / H - .5f; int i = clamp(std::floor(fx), 0, a - 2), j = clamp(std::floor(fy), 0, b - 2); fx = clamp(fx - i, 0, 1); fy = clamp(fy - j, 0, 1); bl[y * W + x] = bl[y * W + x] + mix(mix(dn[j * a + i], dn[j * a + i + 1], fx), mix(dn[(j + 1) * a + i], dn[(j + 1) * a + i + 1], fx), fy) * wt; } });
             lvl = dn; w2 = a; h2 = b;
         }
-        par([&](int y) { for (int x = 0; x < W; x++) { V c = hdr[y * W + x] + bl[y * W + x]; float dx = (x - W * .5f) / W, dy = (y - H * .5f) / H, vg = 1 - .45f * (dx * dx + dy * dy); float tp = 1 - F.shade * (1 - ss(.10f, .42f, (float)y / H)); c = c * (vg * tp * 1.18f);
+        par([&](int y) { for (int x = 0; x < W; x++) { V c = hdr[y * W + x] + bl[y * W + x]; float dx = (x - W * .5f) / W, dy = (y - H * .5f) / H, vg = 1 - .45f * (dx * dx + dy * dy); float tp = F.shade >= 0 ? 1 - F.shade * (1 - ss(.10f, .42f, (float)y / H)) : 1 + F.shade * ss(.56f, .72f, (float)y / H); c = c * (vg * tp * 1.18f);
             auto tm = [](float v) { v = max(v, 0.f); return clamp(v * (2.51f * v + .03f) / (v * (2.43f * v + .59f) + .14f), 0, 1); }; float o[3] = {tm(c.x), tm(c.y), tm(c.z)}; for (int k = 0; k < 3; k++) out[3 * (y * W + x) + k] = (uint8_t)clamp(std::pow(o[k], 1 / 2.2f) * 255 + rnd(x, y, k + 11), 0, 255); } });
         fwrite(out.data(), 1, out.size(), stdout); fflush(stdout); fprintf(stderr, "frame %d\n", fr);
     }

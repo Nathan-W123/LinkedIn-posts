@@ -1,5 +1,4 @@
 build/
+video/build/
 __pycache__/
-*.pyc
-video/work/
-*.mkv
+*.mp4
