@@ -3,6 +3,7 @@ Run scripts for the impact and the measurement of what stays in orbit.
 
 - `run_impact.sh NAME N HOURS [WALL_SECONDS] [ANGLE]`: settles both planets for 4 h, joins them one hour before contact, runs the impact. Exit 3 = paused, call it again to continue.
 - `analyze.py RUN_DIR N`: reads the snapshots and writes `results/summary.json`, `orbit_history.csv` and plots.
+- `story_checks.py RUN_DIR N`: checks the Reel's lines (Theia's iron, share of the ring, ringing core).
 - `clumps.py RUN_DIR N HOUR ...`: lists the largest clumps outside the planet and their orbits.
 
 **In:** `build/moonsim`. **Out:** `runs/NAME/` (large, not in the repo).

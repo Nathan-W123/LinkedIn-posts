@@ -1,34 +1,34 @@
 # video/
-Turns moonsim snapshots into the LinkedIn video (1080x1350, 30 fps, 23 s, H.264, no audio).
+Turns moonsim snapshots into two videos: a 23 s short cut (1080x1350) and a 60 s Reel with voiceover (1080x1920).
 
-## Files
-- `render.py`: camera and time keyframes (`SHOTS`), colour ramp (`RAMP`), look settings, frame loop. No text.
-- `splat.cpp`, `Makefile`: `libsplat.so`, front-to-back kernel splatting, called through ctypes.
-- `text.json`: all on-screen text and equations with start and end seconds.
-- `add_text.py`: draws `layers/block*.png`, burns them in, encodes the MP4 or makes a contact sheet.
+| File | Job |
+|---|---|
+| splat.cpp, Makefile | `libsplat.so`, front-to-back kernel splatting, called through ctypes |
+| render.py | snapshots, colours and drawing for both videos; camera table of the short cut |
+| text.json, add_text.py | short cut: text, equations, MP4 or contact sheet |
+| reel.py | Reel: shot table, cutaways and colour modes |
+| reel_beats.json | Reel: timeline of voice, captions and sound cues (made with the soundtrack) |
+| reel_text.json, reel_text.py | Reel: headline, equations, captions, audio, 4:5 crop |
 
-## Inputs and outputs
-- In: a folder of `snap_*.bin`, read with `src/moonio.py`.
-- Out: `runs/frames_<name>/f0000.png` ... `f0689.png`, `layers/`, the MP4.
+**In:** a folder of `snap_*.bin`; for the Reel also `audio/mix.mp3` (narration, CC0 music and effects, 60.4 s), made outside this repo together with `reel_beats.json`. Both must come from the same soundtrack version.
+**Out:** `runs/frames_<name>/`, `runs/frames_reel/`, `layers/`, the MP4 files.
 
-## Run (from the repo root)
     make -C video
-    python3 video/render.py runs/<name>/impact --frames 0:330      # chunks; written frames are skipped
-    python3 video/render.py runs/<name>/impact --frames 330:690
-    python3 video/render.py runs/<name>/impact --at 0 12 --scale 0.5 --out /tmp/stills
-    python3 video/add_text.py runs/frames_<name> sheet.png --sheet
-    python3 video/add_text.py runs/frames_<name> video.mp4
+    python3 video/render.py runs/<name>/impact --frames 0:330          # chunks; written frames are skipped
+    python3 video/add_text.py runs/frames_<name> video.mp4             # --sheet: contact sheet
+    python3 video/reel.py runs/<name>/impact --frames 0:900
+    python3 video/reel_text.py runs/frames_reel runs/reel              # reel.mp4 and reel_4x5.mp4
 
-## How the picture is made
-- Colour comes only from internal energy u, brightness falls towards the limb, and shocked matter lights cool rock near it.
-- Surface normals come from the particle density on a grid. The star field is the only thing not from the run.
-- Particles with a large h become a short streak (motion during the frame) plus a faint mist.
+Colour modes: glow = internal energy; cores = iron in steel blue, Theia's iron nearly white after the hit;
+pressure = squeezed more than in the calm planet; origin = blue Earth, orange Theia.
 
-## Gotchas
-- After changing `SHOTS`, `RAMP` or the look, delete the old frames: existing ones are skipped.
-- Sizes scale with h of undisturbed rock, read from the first snapshot, so keep that snapshot in the folder.
-- `exp` drops after the impact because the whole planet is white-hot by then.
-- The equations match `src/tree.cpp` (softened gravity) and `src/sph.cpp` (pressure force, viscosity left out).
+Gotchas
+- The shot times in `reel.py` are typed in by hand. A new soundtrack means moving them too.
+- In the origin shot of the ring every Theia particle is drawn 1.8 times brighter (`THEIA_GAIN`).
+- After changing a camera table or colours, delete the old frames: existing ones are skipped.
+- Sizes scale with the smoothing length in the first snapshot, so keep that snapshot in the folder.
+- The star field is the only thing on screen that is not from the run.
+- The pressure equation leaves out the artificial viscosity. R in the orbit condition is the planet's equator.
 - Needs numpy, scipy, opencv, matplotlib, Pillow, ffmpeg and the Inter font.
 
-Used by: `post/` (the final MP4). Depends on: `src/moonio.py`.
+Depends on: `src/moonio.py`. Used by: `rebuild.sh` (short cut only).

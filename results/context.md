@@ -10,6 +10,7 @@ Run: `python3 experiments/analyze.py runs/NAME N_PARTICLES` (N as given to run_i
 | `orbit_history.csv` | the same measures for every snapshot | analyze.py |
 | `orbit_mass.png`, `conservation.png` | orbiting mass and conservation against time | analyze.py |
 | `clumps.txt` | largest clumps at chosen hours | `experiments/clumps.py`, saved by hand |
+| `story_checks.txt` | numbers behind the Reel's lines | `experiments/story_checks.py`, saved by hand |
 | `planet_profile.png`, `test_*.png` | checks against exact answers | tests/ |
 
 - Inputs: `runs/NAME/impact` (or snapshots directly in `runs/NAME`), `target_profile.csv`.

@@ -164,7 +164,7 @@ def colours(look, P0, c, u, P, mat, body, r):
     rgb = glow(u)
     if look == "origin":
         k = c.get("mix", 1.0)
-        tint = np.where((body == 1)[:, None], ORANGE, BLUE)
+        tint = np.where((body == 1)[:, None], ORANGE * c.get("gain", 1), BLUE)
         return (1 - k) * rgb + k * tint * (1 - c.get("dim", 0) * (1 - smoothstep(r, 7.0, 9.5)))[:, None]     # dim: hush the planet, keep the ring
     if look == "cores":
         steel = STEEL * (1 + c.get("mark", 0) * ((body == 1)[:, None] * np.array([5.0, 3.0, 1.6], "f4") - (body == 0)[:, None] * 0.45))

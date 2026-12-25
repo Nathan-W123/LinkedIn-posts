@@ -2,10 +2,11 @@
 The text for the LinkedIn post. The video itself is delivered separately.
 
 - `caption.md`: the post. Under 1,500 characters.
+- `instagram_caption.md`: the caption for the Reel.
 - `first_comment.md`: the first comment. Replace [REPO LINK] before posting.
 - `numbers.md`: every number in the caption, with its value and source.
 
-**In:** `results/summary.json`, `results/clumps.txt`, `data/sources.md`. **Out:** nothing; nothing in the code reads these files.
+**In:** `results/summary.json`, `results/clumps.txt`, `results/story_checks.txt`, `data/sources.md`. **Out:** nothing; nothing in the code reads these files.
 **Update by hand** after a new run, since no script writes them.
 
 Gotchas

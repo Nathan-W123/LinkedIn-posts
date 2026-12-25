@@ -35,10 +35,14 @@ def lines(rows, px, y, weight="Bold", stroke=6):
 
 def equation_layer(tex, px):
     im = Image.new("RGBA", (W, H))
-    e = equation(tex, px, "#FFBA6E")
-    if e.width > SAFE:
-        raise SystemExit(f"equation is {e.width} px wide, limit {SAFE}")
-    im.alpha_composite(e, ((W - e.width) // 2, EQ_BOTTOM - e.height))
+    rows, y = [equation(t, px, "#FFBA6E") for t in ([tex] if isinstance(tex, str) else tex)], EQ_BOTTOM
+    left = min((W - e.width) // 2 for e in rows)
+    for k, e in reversed(list(enumerate(rows))):
+        if e.width > SAFE:
+            raise SystemExit(f"equation is {e.width} px wide, limit {SAFE}")
+        y -= e.height
+        im.alpha_composite(e, (left if k == 0 else W - left - e.width, y))      # second row hangs to the right
+        y -= 24
     return halo(im, 12, 1.6)
 
 
