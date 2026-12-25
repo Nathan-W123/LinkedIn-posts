@@ -1,0 +1,528 @@
+{
+ "video": "tacoma",
+ "headline": "The bridge that shook itself apart",
+ "duration": 60.44,
+ "voice": "Kokoro am_adam, pitched up 14%, speed 1.0",
+ "music": "patreon-challenge-04",
+ "music_license": "CC0",
+ "beats": [
+  {
+   "n": 1,
+   "start": 0.12,
+   "end": 4.156,
+   "line": "November seventh, nineteen forty. A brand new bridge starts twisting in the wind.",
+   "visual": "Deck at its biggest twist. Headline on screen."
+  },
+  {
+   "n": 2,
+   "start": 4.876,
+   "end": 10.109,
+   "line": "It was four months old. People already called it Galloping Gertie, because the road bounced when the wind blew.",
+   "visual": "Gentle vertical waves along the span."
+  },
+  {
+   "n": 3,
+   "start": 10.829,
+   "end": 15.411,
+   "line": "It was designed to take a hundred and twenty miles an hour. That morning, the wind was forty-two.",
+   "visual": "Wide shot, calm deck, dark sky."
+  },
+  {
+   "n": 4,
+   "start": 16.181,
+   "end": 19.573,
+   "line": "Around ten, the bouncing stopped. And the whole road began to twist.",
+   "visual": "Waves fade, the twist begins."
+  },
+  {
+   "n": 5,
+   "start": 20.343,
+   "end": 25.472,
+   "line": "For years, textbooks blamed resonance. Gusts pushing in time with the bridge, like a kid on a swing.",
+   "visual": "Side view, wind pulses drawn as gentle waves."
+  },
+  {
+   "n": 6,
+   "start": 26.092,
+   "end": 30.502,
+   "line": "But the timing doesn't fit. The wind pulsed about once a second. Each twist took five.",
+   "visual": "Pulses and deck side by side, out of step."
+  },
+  {
+   "n": 7,
+   "start": 31.272,
+   "end": 37.147,
+   "line": "Something else was going on. When the deck twisted, it bent the air around it. And that air twisted the deck even more.",
+   "visual": "Airflow close-up. Equation: wind moment."
+  },
+  {
+   "n": 8,
+   "start": 37.817,
+   "end": 43.845,
+   "line": "A healthy bridge calms down after a push. This one couldn't. The wind fed in more energy than the bridge could lose.",
+   "visual": "No-wind twist fades, then the windy one grows. Equations: torsion motion, then total damping below zero."
+  },
+  {
+   "n": 9,
+   "start": 44.565,
+   "end": 46.402,
+   "line": "So every twist was bigger than the last.",
+   "visual": "Growth run from calm to extreme."
+  },
+  {
+   "n": 10,
+   "start": 47.622,
+   "end": 49.241,
+   "line": "An hour later, it was in the water.",
+   "visual": "Hold on the extreme twist, cut to still water and an empty horizon. The breakup is not simulated."
+  },
+  {
+   "n": 11,
+   "start": 50.261,
+   "end": 55.655,
+   "line": "It's called flutter. And since Tacoma, big bridges get tested in a wind tunnel before anyone builds them.",
+   "visual": "Airflow around the deck, calmer."
+  },
+  {
+   "n": 12,
+   "start": 56.375,
+   "end": 58.52,
+   "line": "If you'd been the engineer, what would you have changed?",
+   "visual": "Back to the opening shot, so it loops."
+  }
+ ],
+ "sfx": [
+  {
+   "sound": "whoosh-cinematic",
+   "at": 0.12
+  },
+  {
+   "sound": "swoosh",
+   "at": 20.19
+  },
+  {
+   "sound": "whoosh",
+   "at": 31.12
+  },
+  {
+   "sound": "riser",
+   "at": 45.32
+  },
+  {
+   "sound": "thud",
+   "at": 49.14
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.12,
+   "end": 0.65,
+   "text": "November"
+  },
+  {
+   "start": 0.65,
+   "end": 1.18,
+   "text": "seventh,"
+  },
+  {
+   "start": 1.18,
+   "end": 2.12,
+   "text": "nineteen forty."
+  },
+  {
+   "start": 2.12,
+   "end": 2.58,
+   "text": "A brand new"
+  },
+  {
+   "start": 2.58,
+   "end": 3.14,
+   "text": "bridge starts"
+  },
+  {
+   "start": 3.14,
+   "end": 3.78,
+   "text": "twisting in the"
+  },
+  {
+   "start": 3.78,
+   "end": 4.26,
+   "text": "wind."
+  },
+  {
+   "start": 4.88,
+   "end": 5.28,
+   "text": "It was four"
+  },
+  {
+   "start": 5.28,
+   "end": 6.2,
+   "text": "months old."
+  },
+  {
+   "start": 6.2,
+   "end": 6.66,
+   "text": "People already"
+  },
+  {
+   "start": 6.66,
+   "end": 7.12,
+   "text": "called it"
+  },
+  {
+   "start": 7.12,
+   "end": 7.59,
+   "text": "Galloping"
+  },
+  {
+   "start": 7.59,
+   "end": 7.96,
+   "text": "Gertie,"
+  },
+  {
+   "start": 7.96,
+   "end": 8.72,
+   "text": "because the road"
+  },
+  {
+   "start": 8.72,
+   "end": 9.42,
+   "text": "bounced when the"
+  },
+  {
+   "start": 9.42,
+   "end": 10.21,
+   "text": "wind blew."
+  },
+  {
+   "start": 10.83,
+   "end": 11.34,
+   "text": "It was designed"
+  },
+  {
+   "start": 11.34,
+   "end": 11.67,
+   "text": "to take a"
+  },
+  {
+   "start": 11.67,
+   "end": 12.01,
+   "text": "hundred and"
+  },
+  {
+   "start": 12.01,
+   "end": 12.96,
+   "text": "twenty miles an"
+  },
+  {
+   "start": 12.96,
+   "end": 13.72,
+   "text": "hour."
+  },
+  {
+   "start": 13.72,
+   "end": 14.34,
+   "text": "That morning,"
+  },
+  {
+   "start": 14.34,
+   "end": 14.82,
+   "text": "the wind was"
+  },
+  {
+   "start": 14.82,
+   "end": 15.51,
+   "text": "forty-two."
+  },
+  {
+   "start": 16.18,
+   "end": 16.8,
+   "text": "Around ten,"
+  },
+  {
+   "start": 16.8,
+   "end": 17.16,
+   "text": "the bouncing"
+  },
+  {
+   "start": 17.16,
+   "end": 17.94,
+   "text": "stopped."
+  },
+  {
+   "start": 17.94,
+   "end": 18.34,
+   "text": "And the whole"
+  },
+  {
+   "start": 18.34,
+   "end": 19.12,
+   "text": "road began to"
+  },
+  {
+   "start": 19.12,
+   "end": 19.67,
+   "text": "twist."
+  },
+  {
+   "start": 20.34,
+   "end": 20.88,
+   "text": "For years,"
+  },
+  {
+   "start": 20.88,
+   "end": 21.54,
+   "text": "textbooks blamed"
+  },
+  {
+   "start": 21.54,
+   "end": 22.72,
+   "text": "resonance."
+  },
+  {
+   "start": 22.72,
+   "end": 23.34,
+   "text": "Gusts pushing in"
+  },
+  {
+   "start": 23.34,
+   "end": 23.86,
+   "text": "time with the"
+  },
+  {
+   "start": 23.86,
+   "end": 24.18,
+   "text": "bridge,"
+  },
+  {
+   "start": 24.18,
+   "end": 24.76,
+   "text": "like a kid"
+  },
+  {
+   "start": 24.76,
+   "end": 25.57,
+   "text": "on a swing."
+  },
+  {
+   "start": 26.09,
+   "end": 26.56,
+   "text": "But the timing"
+  },
+  {
+   "start": 26.56,
+   "end": 27.48,
+   "text": "doesn't fit."
+  },
+  {
+   "start": 27.48,
+   "end": 28.32,
+   "text": "The wind pulsed"
+  },
+  {
+   "start": 28.32,
+   "end": 28.74,
+   "text": "about once a"
+  },
+  {
+   "start": 28.74,
+   "end": 29.32,
+   "text": "second."
+  },
+  {
+   "start": 29.32,
+   "end": 29.92,
+   "text": "Each twist took"
+  },
+  {
+   "start": 29.92,
+   "end": 30.6,
+   "text": "five."
+  },
+  {
+   "start": 31.27,
+   "end": 31.74,
+   "text": "Something else"
+  },
+  {
+   "start": 31.74,
+   "end": 32.8,
+   "text": "was going on."
+  },
+  {
+   "start": 32.8,
+   "end": 33.2,
+   "text": "When the deck"
+  },
+  {
+   "start": 33.2,
+   "end": 33.76,
+   "text": "twisted,"
+  },
+  {
+   "start": 33.76,
+   "end": 34.2,
+   "text": "it bent the"
+  },
+  {
+   "start": 34.2,
+   "end": 35.2,
+   "text": "air around it."
+  },
+  {
+   "start": 35.2,
+   "end": 35.7,
+   "text": "And that air"
+  },
+  {
+   "start": 35.7,
+   "end": 36.42,
+   "text": "twisted the deck"
+  },
+  {
+   "start": 36.42,
+   "end": 37.25,
+   "text": "even more."
+  },
+  {
+   "start": 37.82,
+   "end": 38.56,
+   "text": "A healthy bridge"
+  },
+  {
+   "start": 38.56,
+   "end": 39.44,
+   "text": "calms down after"
+  },
+  {
+   "start": 39.44,
+   "end": 40.18,
+   "text": "a push."
+  },
+  {
+   "start": 40.18,
+   "end": 40.54,
+   "text": "This one"
+  },
+  {
+   "start": 40.54,
+   "end": 41.32,
+   "text": "couldn't."
+  },
+  {
+   "start": 41.32,
+   "end": 41.96,
+   "text": "The wind fed"
+  },
+  {
+   "start": 41.96,
+   "end": 42.66,
+   "text": "in more energy"
+  },
+  {
+   "start": 42.66,
+   "end": 43.14,
+   "text": "than the bridge"
+  },
+  {
+   "start": 43.14,
+   "end": 43.95,
+   "text": "could lose."
+  },
+  {
+   "start": 44.56,
+   "end": 45.26,
+   "text": "So every twist"
+  },
+  {
+   "start": 45.26,
+   "end": 45.86,
+   "text": "was bigger than"
+  },
+  {
+   "start": 45.86,
+   "end": 46.5,
+   "text": "the last."
+  },
+  {
+   "start": 47.62,
+   "end": 48.28,
+   "text": "An hour later,"
+  },
+  {
+   "start": 48.28,
+   "end": 48.68,
+   "text": "it was in"
+  },
+  {
+   "start": 48.68,
+   "end": 49.34,
+   "text": "the water."
+  },
+  {
+   "start": 50.26,
+   "end": 50.66,
+   "text": "It's called"
+  },
+  {
+   "start": 50.66,
+   "end": 51.48,
+   "text": "flutter."
+  },
+  {
+   "start": 51.48,
+   "end": 51.78,
+   "text": "And since"
+  },
+  {
+   "start": 51.78,
+   "end": 52.36,
+   "text": "Tacoma,"
+  },
+  {
+   "start": 52.36,
+   "end": 53.1,
+   "text": "big bridges get"
+  },
+  {
+   "start": 53.1,
+   "end": 53.76,
+   "text": "tested in a"
+  },
+  {
+   "start": 53.76,
+   "end": 54.26,
+   "text": "wind tunnel"
+  },
+  {
+   "start": 54.26,
+   "end": 54.92,
+   "text": "before anyone"
+  },
+  {
+   "start": 54.92,
+   "end": 55.76,
+   "text": "builds them."
+  },
+  {
+   "start": 56.38,
+   "end": 56.74,
+   "text": "If you'd been"
+  },
+  {
+   "start": 56.74,
+   "end": 57.58,
+   "text": "the engineer,"
+  },
+  {
+   "start": 57.58,
+   "end": 57.86,
+   "text": "what would you"
+  },
+  {
+   "start": 57.86,
+   "end": 58.62,
+   "text": "have changed?"
+  }
+ ]
+}

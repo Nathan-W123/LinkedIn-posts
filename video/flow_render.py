@@ -12,10 +12,8 @@ import numpy as np
 from numba import njit, prange, set_num_threads
 from PIL import Image
 
-W, H, FPS, SPEED = 1080, 1350, 30, 4.0
+FPS, SPEED = 30, 4.0
 B, D, U = 11.88, 2.44, 18.8
-PX = 55.0                       # pixels per metre: the deck spans about 60 % of the frame width
-CX, CY = 0.475 * W, 0.605 * H   # deck centre in the frame
 PITCH = 0.86                    # spacing of the pale smoke sheets, m
 CO = 4                          # pixels per backtrace node
 ap = argparse.ArgumentParser()
@@ -23,7 +21,13 @@ ap.add_argument('--bin', default='build/flow/final.bin')
 ap.add_argument('--out', default='video/flow_frames')
 ap.add_argument('--only', default='', help='comma list of frames to write (all are still computed)')
 ap.add_argument('--last', type=int, default=149)
+ap.add_argument('--reel', action='store_true', help='1080x1920 for the Reel: deck higher, mirrored so the wind comes from the right as in the 3D shots')
+ap.add_argument('--start', type=float, default=None, help='simulated time of frame 0 (default: start of the saved window)')
 a = ap.parse_args()
+W, H = 1080, 1920 if a.reel else 1350
+PX = 60.0 if a.reel else 55.0                       # pixels per metre: the deck spans about 60 % of the frame width
+CX, CY = 0.475 * W, 720.0 if a.reel else 0.605 * H  # deck centre in the frame
+FADE = (1270.0, -170.0) if a.reel else (0.235 * H, 0.12 * H)   # where the tracers fade out behind the text: edge, width in pixels
 set_num_threads(2)
 
 raw = open(a.bin, 'rb')
@@ -168,8 +172,8 @@ def shade(img, acc, om, al, bg, px, cx, cy, ml, gx0, gy0, dx, wall):
             sx = min(max((X - gx0) / dx, 0.0), om.shape[1] - 1.001); sy = min(max((Y - gy0) / dx, 0.0), om.shape[0] - 1.001)
             ii = int(sx); jj = int(sy); fx = sx - ii; fy = sy - jj
             o = (om[jj, ii] * (1 - fx) + om[jj, ii + 1] * fx) * (1 - fy) + (om[jj + 1, ii] * (1 - fx) + om[jj + 1, ii + 1] * fx) * fy
-            # cosmetic: tracers fade out towards the top of the frame, which is kept calm for a text block
-            tf = min(max((j / H - 0.235) / 0.12, 0.0), 1.0); tf = tf * tf * (3 - 2 * tf)
+            # cosmetic: tracers fade out behind the text block
+            tf = min(max((j - FADE[0]) / FADE[1], 0.0), 1.0); tf = tf * tf * (3 - 2 * tf)
             cool *= tf; warm *= tf
             spin = (1 - np.exp(-abs(o) / 14.0)) * tf
             r, g, b = bg[j, 0], bg[j, 1], bg[j, 2]
@@ -208,7 +212,7 @@ q[..., 0] = seed((CY - np.arange(GH) - 0.5) / PX, ts)[:, None]
 dis = np.zeros((GH // CO + 2, GW // CO + 2, 2), 'f4')
 kc, kw = np.exp(-dt / 6.0), np.exp(-dt / 3.0)       # slow fading of the tracers
 img = np.zeros((H, W, 3), 'f4')
-n0 = int(round((t0 - ts) * rate))
+n0 = int(round(((t0 if a.start is None else a.start) - ts) * rate))
 _, _, v0 = load(0)
 acc = np.zeros_like(q); tic = time.time()
 SHUT = 0.4 * SPEED / FPS                            # shutter open for 0.4 of a frame, in simulated seconds
@@ -224,7 +228,7 @@ for k in range(1, nrec):
     if only is None or fr in only:
         expose(acc, q, v1, SHUT, PX, CX, CY, ML, gx0, gy0, dx)
         shade(img, acc, vort(v1, dx), al, bg, PX, CX, CY, ML, gx0, gy0, dx, wall)
-        Image.fromarray((np.clip(img * 255 + 0.5 + dither, 0, 255)).astype('u1')).save(f'{a.out}/{fr:05d}.png', compress_level=3)
+        Image.fromarray((np.clip(img * 255 + 0.5 + dither, 0, 255)).astype('u1')[:, ::-1 if a.reel else 1]).save(f'{a.out}/{fr:05d}.png', compress_level=3)
     if fr == a.last:
         break
 print(f'done, last frame {fr}, t={t:.2f} s, {time.time() - tic:.0f} s')

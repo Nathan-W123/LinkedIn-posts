@@ -18,11 +18,16 @@ HB = B / 2
 SUN_AZ = math.radians(-10)                                # centre of the low sun break, beyond the far tower
 SUN_LAMP = (-42, 14)                                     # key light (az, el deg): same side, wider so girders catch it
 # ------------------------------------------------------------------ simulation data
-_raw = [l for l in open(f"{ROOT}/results/span_run.csv") if l[0] != "#"]
-_cols = _raw[0].strip().split(",")
-_dat = np.array([[float(v) for v in l.split(",")] for l in _raw[1:]])
-_hc = [(int(c[1:]), _cols.index(c)) for c in _cols if c[0] == "h" and c[1:].isdigit()]
-T_END = _dat[-1, 0]
+RUNS = {}
+def load_run(path):
+    """Make a results CSV the current motion (cached). Same columns as results/span_run.csv."""
+    global _dat, _cols, _hc, T_END
+    if path not in RUNS:
+        raw = [l for l in open(f"{ROOT}/{path}") if l[0] != "#"]; cols = raw[0].strip().split(",")
+        dat = np.array([[float(v) for v in l.split(",")] for l in raw[1:]])
+        RUNS[path] = dat, cols, [(int(c[1:]), cols.index(c)) for c in cols if c[0] == "h" and c[1:].isdigit()]
+    _dat, _cols, _hc = RUNS[path]; T_END = _dat[-1, 0]
+load_run("results/span_run.csv")
 def modes(t):
     """Linear interpolation between the 1/30 s simulation rows."""
     if t > T_END + 1e-6: raise ValueError(f"sim time {t:.3f} is past the end of the data ({T_END:.3f} s)")
@@ -277,7 +282,7 @@ def land(mats):
 # ------------------------------------------------------------------ scene
 class Scene:
     def __init__(s, width=1080, height=1350):
-        bpy.ops.wm.read_factory_settings(use_empty=True); s.sc = sc = bpy.context.scene
+        s.height = height; bpy.ops.wm.read_factory_settings(use_empty=True); s.sc = sc = bpy.context.scene
         os.makedirs(f"{HERE}/cache", exist_ok=True); sp, sl, pp = f"{HERE}/cache/sky_sharp.hdr", f"{HERE}/cache/sky_light.hdr", f"{HERE}/cache/patches.png"
         if not os.path.exists(sp): env_maps.sky(sp, sl, SUN_AZ)
         if not os.path.exists(pp): env_maps.patches(pp)
@@ -327,6 +332,10 @@ class Scene:
     def camera(s, pos, look, lens, shift_y=0.0):
         s.cam.location = pos; s.cam.rotation_euler = (Vector(look) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
         s.cam.data.lens = lens; s.cam.data.shift_y = shift_y
+    def show_bridge(s, on):
+        """Reel beat 10: the same water with no bridge (scenery, not a simulated collapse)."""
+        for o in s.sc.objects:
+            if o.name.startswith(("deck", "cables", "tower")): o.hide_render = not on
     def lod(s, eye, px):
         """Purely visual: far stiffeners sink into the web and far flange edges stay about one pixel thick, so neither shimmers."""
         r = s.deck_rest.copy(); d = np.linalg.norm(r + [0, 0, ROAD_Z] - eye, axis=1)
@@ -335,7 +344,7 @@ class Scene:
         return r
     def pose(s, t):
         """Deck, hangers, cables and sea at simulated time t. Call after camera(): wires keep a minimum width of ~1 pixel."""
-        eye = np.array(s.cam.location); px = 24 / s.cam.data.lens / 1350
+        eye = np.array(s.cam.location); px = 24 / s.cam.data.lens / s.height
         h, a = shape(s.deck_rest[:, 0], t); set_co(s.deck, deform(s.lod(eye, px), h, a))
         rad = lambda p, r, k: np.maximum(r, k * px * np.linalg.norm(p - eye, axis=1))
         V = []; F = []; n = 0
