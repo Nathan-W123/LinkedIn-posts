@@ -1,0 +1,20 @@
+{
+  "_about": "All on-screen text. Times in seconds; x, y in 1080x1350 px (left edge / top of block). Equations are LaTeX.",
+  "beats": [
+    {"id": "headline", "start": 0.0, "end": 3.7, "x": 72, "y": 84, "align": "left", "fade_in": 0.0,
+     "headline": ["I simulated Apollo 13's", "way home."]},
+    {"id": "gravity", "start": 4.1, "end": 9.1, "x": 72, "y": 84, "align": "left",
+     "lines": ["Three bodies pull on the ship", "at once: Earth, Moon and Sun."],
+     "equation": "\\ddot{\\mathbf r}=-\\sum_i GM_i\\,\\frac{\\mathbf r-\\mathbf r_i}{\\lvert\\mathbf r-\\mathbf r_i\\rvert^{3}}"},
+    {"id": "bend", "start": 9.4, "end": 13.3, "x": 72, "y": 84, "align": "left",
+     "lines": ["The Moon bends the path", "back toward Earth."]},
+    {"id": "grow", "start": 13.8, "end": 17.9, "x": 72, "y": 84, "align": "left",
+     "lines": ["A tiny error in the burn", "grows all the way home."],
+     "equation": "\\delta\\mathbf r(t)=\\Phi_{rv}(t,t_0)\\,\\delta\\mathbf v_0"},
+    {"id": "gold", "start": 18.1, "end": 22.0, "x": 72, "y": 84, "align": "left",
+     "lines": ["Only the gold paths", "make it home."]},
+    {"id": "end", "start": 22.2, "end": 24.0, "x": 72, "y": 84, "align": "left", "fade_out": 0.0, "headline_lead": 1.35,
+     "headline": ["Apollo 13 Return"],
+     "lines": ["Built from scratch in C++ and Python"]}
+  ]
+}

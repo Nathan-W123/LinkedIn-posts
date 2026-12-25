@@ -1,0 +1,10 @@
+# experiments/
+| File | What |
+|---|---|
+| baseline.py | Checks with nothing fitted; the nominal path and its one fitted trim; writes the Monte Carlo configs |
+| analyze.py | Class counts, smallest harmful error, error growth (state-transition matrix), rounding spread, sensitivity |
+
+Order: baseline.py -> build/apollo13_dispersion results/dispersion.cfg (and dispersion_tight.cfg) -> analyze.py. `../run_all.sh` does it.
+In: data/, src/. Out: results/. Used by video/ and post/numbers.md.
+Gotchas: burn errors are Gaussian. dispersion = 1% size, 1 deg direction per axis (large, so the fan is visible). dispersion_tight = a tenth of that.
+Burns are instant velocity changes at mid-burn. No corrections after the speed-up burn. No atmosphere.
