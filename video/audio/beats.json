@@ -1,0 +1,486 @@
+{
+ "video": "blackhole",
+ "headline": "The shadow that gave it away",
+ "duration": 60.4,
+ "voice": "Kokoro am_adam, pitched up 14%, speed 1.0",
+ "music": "sketchbook-2024-02-14_l03",
+ "music_license": "CC0",
+ "beats": [
+  {
+   "n": 1,
+   "start": 0.12,
+   "end": 4.516,
+   "line": "In nineteen fifteen, a soldier on the Russian front solved a problem Einstein hadn't.",
+   "visual": "Near edge-on black hole, bright disk. Headline on screen."
+  },
+  {
+   "n": 2,
+   "start": 5.702,
+   "end": 10.041,
+   "line": "His name was Karl Schwarzschild. And hiding in his math was the first black hole.",
+   "visual": "Slow push toward the shadow."
+  },
+  {
+   "n": 3,
+   "start": 11.277,
+   "end": 15.031,
+   "line": "It was perfect. And perfectly still. From any side, its shadow is a circle.",
+   "visual": "Disk hidden, round shadow from several angles."
+  },
+  {
+   "n": 4,
+   "start": 16.267,
+   "end": 20.904,
+   "line": "But real stars spin. When one collapses, that spin has nowhere to go. It gets faster.",
+   "visual": "Spin begins to rise."
+  },
+  {
+   "n": 5,
+   "start": 22.09,
+   "end": 26.779,
+   "line": "It took almost fifty years for someone to solve that one. Roy Kerr. Nineteen sixty-three.",
+   "visual": "Shadow edge trembles, starts to shift."
+  },
+  {
+   "n": 6,
+   "start": 28.066,
+   "end": 31.654,
+   "line": "And his black hole does something strange. It drags space around with it.",
+   "visual": "Dust spokes wind up. Equation: frame dragging."
+  },
+  {
+   "n": 7,
+   "start": 32.841,
+   "end": 37.826,
+   "line": "Light going with the spin slips past. Light going against it gets caught. So the circle breaks.",
+   "visual": "Shadow slides and flattens, dashed ring shows no spin. Equation: light path."
+  },
+  {
+   "n": 8,
+   "start": 39.112,
+   "end": 43.049,
+   "line": "Gas can circle almost five times closer, at more than half the speed of light.",
+   "visual": "Disk's inner edge slides in. Equation: orbital speed."
+  },
+  {
+   "n": 9,
+   "start": 44.236,
+   "end": 46.326,
+   "line": "And the side racing toward you burns brighter.",
+   "visual": "Edge-on disk, bright side."
+  },
+  {
+   "n": 10,
+   "start": 47.612,
+   "end": 52.3,
+   "line": "Nothing here is painted. Every pixel is a ray of light, followed back through his equations.",
+   "visual": "Traced edge lands on the exact curve."
+  },
+  {
+   "n": 11,
+   "start": 53.537,
+   "end": 58.014,
+   "line": "So if you ever see a black hole's shadow, look for the flat side. That's how you know it's spinning.",
+   "visual": "Back to the opening shot, so it loops."
+  }
+ ],
+ "sfx": [
+  {
+   "sound": "whoosh-cinematic",
+   "at": 0.12
+  },
+  {
+   "sound": "swoosh",
+   "at": 16.12
+  },
+  {
+   "sound": "riser",
+   "at": 34.93
+  },
+  {
+   "sound": "thud",
+   "at": 37.53
+  },
+  {
+   "sound": "whoosh",
+   "at": 47.51
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.12,
+   "end": 0.79,
+   "text": "In nineteen"
+  },
+  {
+   "start": 0.79,
+   "end": 1.3,
+   "text": "fifteen,"
+  },
+  {
+   "start": 1.3,
+   "end": 1.98,
+   "text": "a soldier on"
+  },
+  {
+   "start": 1.98,
+   "end": 2.34,
+   "text": "the Russian"
+  },
+  {
+   "start": 2.34,
+   "end": 3.1,
+   "text": "front solved a"
+  },
+  {
+   "start": 3.1,
+   "end": 3.94,
+   "text": "problem Einstein"
+  },
+  {
+   "start": 3.94,
+   "end": 4.62,
+   "text": "hadn't."
+  },
+  {
+   "start": 5.7,
+   "end": 6.2,
+   "text": "His name was"
+  },
+  {
+   "start": 6.2,
+   "end": 6.61,
+   "text": "Karl"
+  },
+  {
+   "start": 6.61,
+   "end": 7.84,
+   "text": "Schwarzschild."
+  },
+  {
+   "start": 7.84,
+   "end": 8.36,
+   "text": "And hiding in"
+  },
+  {
+   "start": 8.36,
+   "end": 8.94,
+   "text": "his math was"
+  },
+  {
+   "start": 8.94,
+   "end": 9.64,
+   "text": "the first black"
+  },
+  {
+   "start": 9.64,
+   "end": 10.14,
+   "text": "hole."
+  },
+  {
+   "start": 11.28,
+   "end": 11.86,
+   "text": "It was perfect."
+  },
+  {
+   "start": 11.86,
+   "end": 12.5,
+   "text": "And perfectly"
+  },
+  {
+   "start": 12.5,
+   "end": 13.32,
+   "text": "still."
+  },
+  {
+   "start": 13.32,
+   "end": 13.88,
+   "text": "From any side,"
+  },
+  {
+   "start": 13.88,
+   "end": 14.5,
+   "text": "its shadow is"
+  },
+  {
+   "start": 14.5,
+   "end": 15.13,
+   "text": "a circle."
+  },
+  {
+   "start": 16.27,
+   "end": 16.9,
+   "text": "But real stars"
+  },
+  {
+   "start": 16.9,
+   "end": 17.68,
+   "text": "spin."
+  },
+  {
+   "start": 17.68,
+   "end": 18.0,
+   "text": "When one"
+  },
+  {
+   "start": 18.0,
+   "end": 18.38,
+   "text": "collapses,"
+  },
+  {
+   "start": 18.38,
+   "end": 19.1,
+   "text": "that spin has"
+  },
+  {
+   "start": 19.1,
+   "end": 20.0,
+   "text": "nowhere to go."
+  },
+  {
+   "start": 20.0,
+   "end": 21.0,
+   "text": "It gets faster."
+  },
+  {
+   "start": 22.09,
+   "end": 22.61,
+   "text": "It took almost"
+  },
+  {
+   "start": 22.61,
+   "end": 23.36,
+   "text": "fifty years for"
+  },
+  {
+   "start": 23.36,
+   "end": 23.96,
+   "text": "someone to solve"
+  },
+  {
+   "start": 23.96,
+   "end": 24.96,
+   "text": "that one."
+  },
+  {
+   "start": 24.96,
+   "end": 25.4,
+   "text": "Roy Kerr."
+  },
+  {
+   "start": 25.4,
+   "end": 25.96,
+   "text": "Nineteen"
+  },
+  {
+   "start": 25.96,
+   "end": 26.88,
+   "text": "sixty-three."
+  },
+  {
+   "start": 28.07,
+   "end": 28.5,
+   "text": "And his black"
+  },
+  {
+   "start": 28.5,
+   "end": 28.95,
+   "text": "hole does"
+  },
+  {
+   "start": 28.95,
+   "end": 29.22,
+   "text": "something"
+  },
+  {
+   "start": 29.22,
+   "end": 30.1,
+   "text": "strange."
+  },
+  {
+   "start": 30.1,
+   "end": 30.92,
+   "text": "It drags space"
+  },
+  {
+   "start": 30.92,
+   "end": 31.75,
+   "text": "around with it."
+  },
+  {
+   "start": 32.84,
+   "end": 33.5,
+   "text": "Light going with"
+  },
+  {
+   "start": 33.5,
+   "end": 34.2,
+   "text": "the spin slips"
+  },
+  {
+   "start": 34.2,
+   "end": 35.16,
+   "text": "past."
+  },
+  {
+   "start": 35.16,
+   "end": 35.52,
+   "text": "Light going"
+  },
+  {
+   "start": 35.52,
+   "end": 36.14,
+   "text": "against it gets"
+  },
+  {
+   "start": 36.14,
+   "end": 36.74,
+   "text": "caught."
+  },
+  {
+   "start": 36.74,
+   "end": 37.28,
+   "text": "So the circle"
+  },
+  {
+   "start": 37.28,
+   "end": 37.93,
+   "text": "breaks."
+  },
+  {
+   "start": 39.11,
+   "end": 39.84,
+   "text": "Gas can circle"
+  },
+  {
+   "start": 39.84,
+   "end": 40.5,
+   "text": "almost five"
+  },
+  {
+   "start": 40.5,
+   "end": 41.58,
+   "text": "times closer,"
+  },
+  {
+   "start": 41.58,
+   "end": 42.04,
+   "text": "at more than"
+  },
+  {
+   "start": 42.04,
+   "end": 42.58,
+   "text": "half the speed"
+  },
+  {
+   "start": 42.58,
+   "end": 43.15,
+   "text": "of light."
+  },
+  {
+   "start": 44.24,
+   "end": 44.68,
+   "text": "And the side"
+  },
+  {
+   "start": 44.68,
+   "end": 45.32,
+   "text": "racing toward"
+  },
+  {
+   "start": 45.32,
+   "end": 45.78,
+   "text": "you burns"
+  },
+  {
+   "start": 45.78,
+   "end": 46.43,
+   "text": "brighter."
+  },
+  {
+   "start": 47.61,
+   "end": 48.28,
+   "text": "Nothing here is"
+  },
+  {
+   "start": 48.28,
+   "end": 49.04,
+   "text": "painted."
+  },
+  {
+   "start": 49.04,
+   "end": 49.78,
+   "text": "Every pixel is"
+  },
+  {
+   "start": 49.78,
+   "end": 50.24,
+   "text": "a ray of"
+  },
+  {
+   "start": 50.24,
+   "end": 50.52,
+   "text": "light,"
+  },
+  {
+   "start": 50.52,
+   "end": 51.26,
+   "text": "followed back"
+  },
+  {
+   "start": 51.26,
+   "end": 51.62,
+   "text": "through his"
+  },
+  {
+   "start": 51.62,
+   "end": 52.4,
+   "text": "equations."
+  },
+  {
+   "start": 53.54,
+   "end": 53.84,
+   "text": "So if you"
+  },
+  {
+   "start": 53.84,
+   "end": 54.32,
+   "text": "ever see a"
+  },
+  {
+   "start": 54.32,
+   "end": 54.94,
+   "text": "black hole's"
+  },
+  {
+   "start": 54.94,
+   "end": 55.22,
+   "text": "shadow,"
+  },
+  {
+   "start": 55.22,
+   "end": 55.72,
+   "text": "look for the"
+  },
+  {
+   "start": 55.72,
+   "end": 56.72,
+   "text": "flat side."
+  },
+  {
+   "start": 56.72,
+   "end": 57.2,
+   "text": "That's how you"
+  },
+  {
+   "start": 57.2,
+   "end": 57.6,
+   "text": "know it's"
+  },
+  {
+   "start": 57.6,
+   "end": 58.11,
+   "text": "spinning."
+  }
+ ]
+}

@@ -1,18 +1,23 @@
 # video
 
+Two videos share the same shading: the 24 s short cut (LinkedIn) and the 60.4 s Reel (Instagram).
+
 | File | Job |
 |---|---|
-| `render.py` | scenes, spin ramps, frames, cross-fades, encode |
 | `shade.py` | ray map -> picture; all artistic choices are listed at the top |
-| `text.json` | every word and equation on screen |
-| `add_text.py` | draws the text layers |
-| `layers/` | text layers as transparent PNGs (generated) |
+| `render.py`, `text.json`, `add_text.py`, `layers/` | short cut: scenes, words, text layers |
+| `reel.py` | Reel: shot list, frames, sound, 4:5 crop |
+| `reel_text.py`, `reel_text.json` | Reel headline, word captions, equations |
+| `audio/` | ready-made soundtrack and its timeline |
 | `work/` | sky textures and finished frames (generated, not shipped) |
 
-Run: `python3 video/render.py` (full), `--scale 0.5` (preview), `--stills` (contact sheet), `--only shadow` (one scene).
-In: `build/libkerr.so`, `src/disk.py`. Out: `video/spinning-black-hole.mp4`, 1080x1350, 30 fps.
+Run: `python3 video/render.py` (short), `python3 video/reel.py` then `python3 video/reel.py --finish` (Reel).
+Previews: `--stills` on either one. One Reel shot: `--only 6`.
+In: `build/libkerr.so`, `src/disk.py`, `src/critical.py`. Out: MP4s in this folder.
 
 Gotchas
-- Finished frames are reused. Delete `work/s1080` after changing shading or scenes. Text changes need no re-render.
-- Steady scenes trace rays once; spin ramps trace a new map per frame.
+- Finished frames are reused. Delete `work/s1080` or `work/reel` after changing shading or shots. Text changes need no re-render.
+- Steady views trace rays once; anything that moves the camera or the spin traces a new map per frame.
+- Reel shot times are tied to `audio/beats.json`. If the soundtrack changes, check SHOTS in `reel.py` and the times in `reel_text.json`.
+- The Reel's last frame runs into its first, so it loops.
 - Fonts: Inter Display if installed, otherwise DejaVu Sans Bold.

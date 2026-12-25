@@ -44,4 +44,6 @@ inline double Wpoly(double w, const Consts& k) {
 // sx, sy: tangent-plane screen coordinates (right, up); view centre looks at the hole.
 void launch(const Camera& c, double sx, double sy, double y[N], Consts& k);
 Ray trace(const Camera& c, double sx, double sy, double tol, bool monitor);
+// Same method, eight rays side by side (no drift monitor). Used for full pictures.
+void trace_batch(const Camera& c, int n, const double* sx, const double* sy, double tol, Ray* out);
 }  // namespace kerr

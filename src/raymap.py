@@ -13,6 +13,7 @@ _lib = C.CDLL(os.path.abspath(LIB))
 _lib.trace_map.restype = C.c_int64
 _lib.trace_map.argtypes = [_d, _d, _d, _i, _i, _d, _d, _d, _d, _d, _d, _d, _i, _d, _i, C.c_void_p, C.c_int64]
 _lib.trace_rays.argtypes = [_i, _d, _d, _d, C.c_void_p, C.c_void_p, _d, C.c_void_p]
+_lib.compare_batch.argtypes = _lib.trace_rays.argtypes
 assert _lib.sample_size() == SAMPLE.itemsize
 
 
@@ -23,6 +24,14 @@ def trace_rays(a, rcam, theta, sx, sy, tol=1e-9):
     out = np.zeros((sx.size, 16))
     _lib.trace_rays(sx.size, a, rcam, theta, sx.ctypes.data, sy.ctypes.data, tol, out.ctypes.data)
     return {k: out[:, i] for i, k in enumerate(FIELDS)}
+
+
+def compare_batch(a, rcam, theta, sx, sy, tol=1e-6):
+    """(mismatches, max relative crossing-radius gap, max sky-direction gap), batch vs single tracer."""
+    sx, sy = np.ascontiguousarray(sx, float), np.ascontiguousarray(sy, float)
+    out = np.zeros(3)
+    _lib.compare_batch(sx.size, a, rcam, theta, sx.ctypes.data, sy.ctypes.data, tol, out.ctypes.data)
+    return tuple(out)
 
 
 def trace_map(a, rcam, theta, W, H, cx, cy, m_per_px, roll=0.0, r_lo=0.0, r_keep=1e9,

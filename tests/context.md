@@ -1,7 +1,7 @@
 # tests/
 
 Physics checks for the ray tracer (`build/libkerr.so` through `src/raymap.py`) and `src/disk.py`.
-The reference side never imports from `src/`.
+`reference.py` never imports from `src/`.
 
 Files
 - `reference.py`: shadow curve (Bardeen 1973), bisection of the shadow edge, a Cartesian
@@ -10,6 +10,8 @@ Files
 - `test_independent.py`: ray-by-ray comparison with the Kerr-Schild integrator.
 - `test_conserved.py`: drift limits, convergence, disk hits at the render tolerance.
 - `test_disk.py`: ISCO, orbits, flux, redshift, frame dragging.
+- `test_batch.py`: eight-at-a-time tracer vs the one-at-a-time tracer.
+- `test_critical.py`: exact edge curve (`src/critical.py`) vs traced rays at the video camera.
 
 Run: `make test`, or `python3 -m pytest -q tests` after `make`. About 30 s on 2 cores.
 Inputs: the built library. Outputs: none.

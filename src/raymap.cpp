@@ -62,15 +62,27 @@ int64_t trace_map(double a, double rcam, double theta, int W, int H, double cx, 
                   double sky_px, int layers, Sample* out, int64_t cap) {
   Camera c{a, rcam, theta};
   const double cr = std::cos(roll), sr = std::sin(roll), s = m_per_px / rcam;
-  auto ray = [&](double px, double py) {
-    double x = (px - cx) * s, y = -(py - cy) * s;
-    return trace(c, x * cr + y * sr, -x * sr + y * cr, tol, false);
+  // trace n rays given by pixel positions
+  auto rays = [&](int n, const double* px, const double* py, Ray* R) {
+    std::vector<double> u(n), v(n);
+    for (int i = 0; i < n; i++) {
+      double x = (px[i] - cx) * s, y = -(py[i] - cy) * s;
+      u[i] = x * cr + y * sr; v[i] = -x * sr + y * cr;
+    }
+    trace_batch(c, n, u.data(), v.data(), tol, R);
   };
   std::vector<Sample> base((size_t)W * H);
-#pragma omp parallel for schedule(dynamic, 8)
-  for (int j = 0; j < H; j++)
-    for (int i = 0; i < W; i++)
-      base[(size_t)j * W + i] = pack(ray(i + 0.5, j + 0.5), j * W + i, 1.f, r_lo, r_keep);
+#pragma omp parallel
+  {
+    std::vector<double> px(W), py(W);
+    std::vector<Ray> R(W);
+#pragma omp for schedule(dynamic, 8)
+    for (int j = 0; j < H; j++) {
+      for (int i = 0; i < W; i++) { px[i] = i + 0.5; py[i] = j + 0.5; }
+      rays(W, px.data(), py.data(), R.data());
+      for (int i = 0; i < W; i++) base[(size_t)j * W + i] = pack(R[i], j * W + i, 1.f, r_lo, r_keep);
+    }
+  }
   std::vector<uint8_t> edge((size_t)W * H, 0);
   const double sky_cos = std::cos(sky_px * s);
   if (ss > 1)
@@ -86,14 +98,42 @@ int64_t trace_map(double a, double rcam, double theta, int W, int H, double cx, 
   int64_t need = (int64_t)(edge.size() - list.size()) + (int64_t)list.size() * ss * ss;
   if (need > cap) return -need;
   for (size_t p = 0; p < edge.size(); p++) if (!edge[p]) out[n++] = base[p];
-#pragma omp parallel for schedule(dynamic, 64)
-  for (int64_t q = 0; q < (int64_t)list.size(); q++) {
-    int64_t p = list[q]; int i = p % W, j = p / W;
-    for (int v = 0; v < ss; v++) for (int u = 0; u < ss; u++)
-      out[n + q * ss * ss + v * ss + u] =
-          pack(ray(i + (u + 0.5) / ss, j + (v + 0.5) / ss), (int)p, 1.f / (ss * ss), r_lo, r_keep);
+  const int q2 = ss * ss, chunk = 32;
+  const int64_t blocks = ((int64_t)list.size() + chunk - 1) / chunk;
+#pragma omp parallel
+  {
+    std::vector<double> px(chunk * q2), py(chunk * q2);
+    std::vector<Ray> R(chunk * q2);
+#pragma omp for schedule(dynamic, 8)
+    for (int64_t b = 0; b < blocks; b++) {
+      int64_t q0 = b * chunk;
+      int m = (int)std::min<int64_t>(chunk, (int64_t)list.size() - q0);
+      for (int q = 0; q < m; q++)
+        for (int v = 0; v < ss; v++) for (int u = 0; u < ss; u++) {
+          px[q * q2 + v * ss + u] = list[q0 + q] % W + (u + 0.5) / ss;
+          py[q * q2 + v * ss + u] = list[q0 + q] / W + (v + 0.5) / ss;
+        }
+      rays(m * q2, px.data(), py.data(), R.data());
+      for (int e = 0; e < m * q2; e++)
+        out[n + q0 * q2 + e] = pack(R[e], (int)list[q0 + e / q2], 1.f / q2, r_lo, r_keep);
+    }
   }
   return need;
+}
+// Largest difference between the batch and the one-at-a-time tracer over n rays:
+// out = {status/hit-count mismatches, crossing radius (relative), sky direction}
+void compare_batch(int n, double a, double rcam, double theta, const double* sx, const double* sy,
+                   double tol, double* out) {
+  Camera c{a, rcam, theta};
+  std::vector<Ray> B(n);
+  trace_batch(c, n, sx, sy, tol, B.data());
+  out[0] = out[1] = out[2] = 0;
+  for (int i = 0; i < n; i++) {
+    Ray R = trace(c, sx[i], sy[i], tol, false);
+    if (R.status != B[i].status || R.nhit != B[i].nhit) { out[0]++; continue; }
+    for (int j = 0; j < R.nhit; j++) out[1] = std::max(out[1], std::fabs(R.r_hit[j] / B[i].r_hit[j] - 1));
+    for (int j = 0; j < 3; j++) out[2] = std::max(out[2], std::fabs(R.sky[j] - B[i].sky[j]));
+  }
 }
 int sample_size() { return sizeof(Sample); }
 }

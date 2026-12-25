@@ -11,6 +11,15 @@ M is the hole's mass in length units. Spin is a/M.
 | Perfect circle without spin | worst of 540 points: 1.0e-7 M off 3*sqrt(3) M, 6 viewing angles | same |
 | Light traced for every pixel | 1080 x 1350 rays per map, 9 per pixel on edges | `src/raymap.cpp` |
 
+Reel only (spoken lines and Instagram caption):
+
+| Claim | Value | Source |
+|---|---|---|
+| Gas circles "almost five times closer" | 6 M / 1.237 M = 4.85 | `isco()` |
+| "More than half the speed of light" | 0.565 c at the inner edge, spin 0.998, measured by a local non-rotating observer: v = varpi (Omega - omega) / alpha | `omega()`, `frame_drag()` in `src/disk.py`; Bardeen, Press & Teukolsky 1972 |
+| Light with the spin slips past, light against it is caught | seen from the equator: caught inside 2.11 M with the spin, 7.00 M against it, 5.20 M without spin | photon orbits, `src/critical.py` |
+| Schwarzschild 1915, Kerr 1963 | exact solutions published 1916 and 1963 (found December 1915) | Schwarzschild 1916, Sitzungsber. Preuss. Akad. Wiss. 189; Kerr 1963, Phys. Rev. Lett. 11, 237 |
+
 Not in the caption, useful in replies:
 
 | Fact | Value | Source |

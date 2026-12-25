@@ -2,7 +2,8 @@
 
 | File | Job |
 |---|---|
-| `geodesic.hpp/.cpp` | one light ray in the Kerr metric: launch, adaptive Dormand-Prince 5(4), disk crossings, drift monitor |
+| `geodesic.hpp/.cpp` | one light ray in the Kerr metric: launch, adaptive Dormand-Prince 5(4), one at a time or eight side by side, disk crossings, drift monitor |
+| `critical.py` | exact shadow edge from theory, independent of the tracer |
 | `raymap.cpp` | C interface: ray lists, and full-frame maps supersampled at edges |
 | `raymap.py` | ctypes wrapper, returns numpy arrays |
 | `disk.py` | innermost stable orbit, orbital speed, frame dragging, Page-Thorne heating, redshift |
