@@ -1,0 +1,952 @@
+{
+ "camera_radius": 50.0,
+ "passed": 78,
+ "failed": [],
+ "not_run": [],
+ "rows": [
+  {
+   "check": "zero spin, edge impact parameter, 540 points, tol 1e-06, max error (M)",
+   "reference": "3 sqrt(3) = 5.196152",
+   "value": 1.0254691762412449e-07,
+   "text": null,
+   "criterion": "< 1e-05",
+   "passed": true
+  },
+  {
+   "check": "zero spin, edge from screen angle, tol 1e-06, max error (M)",
+   "reference": "static observer relation",
+   "value": 1.0254691762412449e-07,
+   "text": null,
+   "criterion": "< 1e-05",
+   "passed": true
+  },
+  {
+   "check": "zero spin, edge impact parameter, 540 points, tol 1e-10, max error (M)",
+   "reference": "3 sqrt(3) = 5.196152",
+   "value": 4.105160655853979e-12,
+   "text": null,
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "zero spin, edge from screen angle, tol 1e-10, max error (M)",
+   "reference": "static observer relation",
+   "value": 4.105160655853979e-12,
+   "text": null,
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "spin 0.5, 85 deg, tol 1e-06: edge vs critical curve, 720 points, max (M)",
+   "reference": "Bardeen 1973",
+   "value": 9.14962699913747e-08,
+   "text": "rms 7.57e-08 M, max is 8.9e-07% of the shadow width",
+   "criterion": "< 1e-05",
+   "passed": true
+  },
+  {
+   "check": "spin 0.5, 85 deg, tol 1e-10: edge vs critical curve, 720 points, max (M)",
+   "reference": "Bardeen 1973",
+   "value": 1.8964392274840045e-10,
+   "text": "rms 1.20e-10 M, max is 1.9e-09% of the shadow width",
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "spin 0.5, 85 deg, tol 1e-10: shadow centre shift (M)",
+   "reference": "curve 1.017139",
+   "value": 1.0171387581763836,
+   "text": "left -4.100073, right 6.134350",
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.5, 85 deg, tol 1e-10: shadow width (M)",
+   "reference": "curve 10.234423; zero spin 10.392305",
+   "value": 10.234422749028372,
+   "text": "1.519% narrower than zero spin",
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.5, 85 deg, tol 1e-10: shadow height (M)",
+   "reference": "curve 10.391208",
+   "value": 10.3911961716563,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.5, 40 deg, tol 1e-06: edge vs critical curve, 720 points, max (M)",
+   "reference": "Bardeen 1973",
+   "value": 1.0795022354660342e-07,
+   "text": "rms 9.03e-08 M, max is 1.1e-06% of the shadow width",
+   "criterion": "< 1e-05",
+   "passed": true
+  },
+  {
+   "check": "spin 0.5, 40 deg, tol 1e-10: edge vs critical curve, 720 points, max (M)",
+   "reference": "Bardeen 1973",
+   "value": 1.7719679017456216e-10,
+   "text": "rms 1.15e-10 M, max is 1.7e-09% of the shadow width",
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "spin 0.5, 40 deg, tol 1e-10: shadow centre shift (M)",
+   "reference": "curve 0.660118",
+   "value": 0.6601180436943563,
+   "text": "left -4.458216, right 5.778452",
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.5, 40 deg, tol 1e-10: shadow width (M)",
+   "reference": "curve 10.236668; zero spin 10.392305",
+   "value": 10.236668004464669,
+   "text": "1.498% narrower than zero spin",
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.5, 40 deg, tol 1e-10: shadow height (M)",
+   "reference": "curve 10.305311",
+   "value": 10.305222091533384,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.9, 85 deg, tol 1e-06: edge vs critical curve, 720 points, max (M)",
+   "reference": "Bardeen 1973",
+   "value": 1.1275785027442144e-07,
+   "text": "rms 6.44e-08 M, max is 1.2e-06% of the shadow width",
+   "criterion": "< 1e-05",
+   "passed": true
+  },
+  {
+   "check": "spin 0.9, 85 deg, tol 1e-10: edge vs critical curve, 720 points, max (M)",
+   "reference": "Bardeen 1973",
+   "value": 2.3239116432299933e-10,
+   "text": "rms 1.24e-10 M, max is 2.4e-09% of the shadow width",
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "spin 0.9, 85 deg, tol 1e-10: shadow centre shift (M)",
+   "reference": "curve 1.987094",
+   "value": 1.9870943334277453,
+   "text": "left -2.851280, right 6.825468",
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.9, 85 deg, tol 1e-10: shadow width (M)",
+   "reference": "curve 9.676748; zero spin 10.392305",
+   "value": 9.676747943626893,
+   "text": "6.885% narrower than zero spin",
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.9, 85 deg, tol 1e-10: shadow height (M)",
+   "reference": "curve 10.388749",
+   "value": 10.388746996546775,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.9, 40 deg, tol 1e-06: edge vs critical curve, 720 points, max (M)",
+   "reference": "Bardeen 1973",
+   "value": 7.789656737346936e-08,
+   "text": "rms 6.28e-08 M, max is 8.0e-07% of the shadow width",
+   "criterion": "< 1e-05",
+   "passed": true
+  },
+  {
+   "check": "spin 0.9, 40 deg, tol 1e-10: edge vs critical curve, 720 points, max (M)",
+   "reference": "Bardeen 1973",
+   "value": 2.129057033540438e-10,
+   "text": "rms 1.24e-10 M, max is 2.2e-09% of the shadow width",
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "spin 0.9, 40 deg, tol 1e-10: shadow centre shift (M)",
+   "reference": "curve 1.312111",
+   "value": 1.3121106461383112,
+   "text": "left -3.552071, right 6.176292",
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.9, 40 deg, tol 1e-10: shadow width (M)",
+   "reference": "curve 9.728363; zero spin 10.392305",
+   "value": 9.728362878412206,
+   "text": "6.389% narrower than zero spin",
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.9, 40 deg, tol 1e-10: shadow height (M)",
+   "reference": "curve 10.090654",
+   "value": 10.090642375565043,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.998, 85 deg, tol 1e-06: edge vs critical curve, 720 points, max (M)",
+   "reference": "Bardeen 1973",
+   "value": 3.7400714632396757e-07,
+   "text": "rms 1.03e-07 M, max is 4.1e-06% of the shadow width",
+   "criterion": "< 1e-05",
+   "passed": true
+  },
+  {
+   "check": "spin 0.998, 85 deg, tol 1e-10: edge vs critical curve, 720 points, max (M)",
+   "reference": "Bardeen 1973",
+   "value": 2.678704311216244e-10,
+   "text": "rms 1.45e-10 M, max is 2.9e-09% of the shadow width",
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "spin 0.998, 85 deg, tol 1e-10: shadow centre shift (M)",
+   "reference": "curve 2.435280",
+   "value": 2.4352804392886274,
+   "text": "left -2.118508, right 6.989069",
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.998, 85 deg, tol 1e-10: shadow width (M)",
+   "reference": "curve 9.107577; zero spin 10.392305",
+   "value": 9.10757729398117,
+   "text": "12.362% narrower than zero spin",
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.998, 85 deg, tol 1e-10: shadow height (M)",
+   "reference": "curve 10.387931",
+   "value": 10.387925417600213,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.998, 40 deg, tol 1e-06: edge vs critical curve, 720 points, max (M)",
+   "reference": "Bardeen 1973",
+   "value": 7.288026192234031e-08,
+   "text": "rms 5.42e-08 M, max is 7.8e-07% of the shadow width",
+   "criterion": "< 1e-05",
+   "passed": true
+  },
+  {
+   "check": "spin 0.998, 40 deg, tol 1e-10: edge vs critical curve, 720 points, max (M)",
+   "reference": "Bardeen 1973",
+   "value": 2.5677670794341816e-10,
+   "text": "rms 1.38e-10 M, max is 2.7e-09% of the shadow width",
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "spin 0.998, 40 deg, tol 1e-10: shadow centre shift (M)",
+   "reference": "curve 1.597161",
+   "value": 1.5971609932821822,
+   "text": "left -3.071891, right 6.266213",
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.998, 40 deg, tol 1e-10: shadow width (M)",
+   "reference": "curve 9.338104; zero spin 10.392305",
+   "value": 9.338103736915667,
+   "text": "10.144% narrower than zero spin",
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "spin 0.998, 40 deg, tol 1e-10: shadow height (M)",
+   "reference": "curve 10.011724",
+   "value": 10.011656619048837,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "sensitivity: 0.998 edge vs 0.997 curve, max (M)",
+   "reference": "must be large",
+   "value": 0.025284932224140848,
+   "text": null,
+   "criterion": "> 0.001",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 85 deg, tol 1e-06: 60 rays, status or crossing-count mismatches",
+   "reference": "Kerr-Schild DOP853",
+   "value": 0.0,
+   "text": null,
+   "criterion": "< 0.5",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 85 deg, tol 1e-06: first crossing radius, max relative",
+   "reference": "Kerr-Schild DOP853",
+   "value": 2.5906275479615843e-05,
+   "text": null,
+   "criterion": "< 0.001",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 85 deg, tol 1e-06: first crossing azimuth, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 7.721935544324765e-07,
+   "text": null,
+   "criterion": "< 0.001",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 85 deg, tol 1e-06: escape direction, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 4.995063388659074e-06,
+   "text": null,
+   "criterion": "< 0.001",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 30 deg, tol 1e-06: 40 rays, status or crossing-count mismatches",
+   "reference": "Kerr-Schild DOP853",
+   "value": 0.0,
+   "text": null,
+   "criterion": "< 0.5",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 30 deg, tol 1e-06: first crossing radius, max relative",
+   "reference": "Kerr-Schild DOP853",
+   "value": 7.440327588116023e-07,
+   "text": null,
+   "criterion": "< 0.001",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 30 deg, tol 1e-06: first crossing azimuth, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 1.277954714495877e-06,
+   "text": null,
+   "criterion": "< 0.001",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 30 deg, tol 1e-06: escape direction, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 5.812800078019785e-06,
+   "text": null,
+   "criterion": "< 0.001",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, through the spin axis, 85 deg, tol 1e-06: 20 rays, status or crossing-count mismatches",
+   "reference": "Kerr-Schild DOP853",
+   "value": 0.0,
+   "text": null,
+   "criterion": "< 0.5",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, through the spin axis, 85 deg, tol 1e-06: first crossing radius, max relative",
+   "reference": "Kerr-Schild DOP853",
+   "value": 8.595228019740125e-06,
+   "text": null,
+   "criterion": "< 0.001",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, through the spin axis, 85 deg, tol 1e-06: first crossing azimuth, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 4.796267387696673e-07,
+   "text": null,
+   "criterion": "< 0.001",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, through the spin axis, 85 deg, tol 1e-06: escape direction, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 4.33732485259596e-06,
+   "text": null,
+   "criterion": "< 0.001",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, camera 0.5 deg from the axis, tol 1e-06: 20 rays, status or crossing-count mismatches",
+   "reference": "Kerr-Schild DOP853",
+   "value": 0.0,
+   "text": null,
+   "criterion": "< 0.5",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, camera 0.5 deg from the axis, tol 1e-06: first crossing radius, max relative",
+   "reference": "Kerr-Schild DOP853",
+   "value": 5.719852888057749e-07,
+   "text": null,
+   "criterion": "< 0.001",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, camera 0.5 deg from the axis, tol 1e-06: first crossing azimuth, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 2.4857731064642508e-06,
+   "text": null,
+   "criterion": "< 0.001",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, camera 0.5 deg from the axis, tol 1e-06: escape direction, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 5.824649685861174e-06,
+   "text": null,
+   "criterion": "< 0.001",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, within 1e-4 to 0.3 M of the edge, tol 1e-06: 48 rays, status or crossing-count mismatches",
+   "reference": "Kerr-Schild DOP853",
+   "value": 0.0,
+   "text": null,
+   "criterion": "< 0.5",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, within 1e-4 to 0.3 M of the edge, tol 1e-06: first crossing radius, max relative",
+   "reference": "Kerr-Schild DOP853",
+   "value": 4.236322787384474e-07,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "independent integrator, within 1e-4 to 0.3 M of the edge, tol 1e-06: first crossing azimuth, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 6.252898407055341e-06,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "independent integrator, within 1e-4 to 0.3 M of the edge, tol 1e-06: escape direction, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 0.0005116618526065522,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "independent integrator, random, 85 deg, tol 1e-12: 60 rays, status or crossing-count mismatches",
+   "reference": "Kerr-Schild DOP853",
+   "value": 0.0,
+   "text": null,
+   "criterion": "< 0.5",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 85 deg, tol 1e-12: first crossing radius, max relative",
+   "reference": "Kerr-Schild DOP853",
+   "value": 4.809266736314697e-12,
+   "text": null,
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 85 deg, tol 1e-12: first crossing azimuth, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 9.103828801926284e-14,
+   "text": null,
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 85 deg, tol 1e-12: escape direction, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 3.689113082018909e-12,
+   "text": null,
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 85 deg, tol 1e-12: reference's own Lz / Carter drift",
+   "reference": "0",
+   "value": 1.1023455693093533e-10,
+   "text": null,
+   "criterion": "< 1e-08",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 30 deg, tol 1e-12: 40 rays, status or crossing-count mismatches",
+   "reference": "Kerr-Schild DOP853",
+   "value": 0.0,
+   "text": null,
+   "criterion": "< 0.5",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 30 deg, tol 1e-12: first crossing radius, max relative",
+   "reference": "Kerr-Schild DOP853",
+   "value": 1.0464216976602375e-12,
+   "text": null,
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 30 deg, tol 1e-12: first crossing azimuth, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 6.843414723789465e-13,
+   "text": null,
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 30 deg, tol 1e-12: escape direction, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 9.159255057205504e-12,
+   "text": null,
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, random, 30 deg, tol 1e-12: reference's own Lz / Carter drift",
+   "reference": "0",
+   "value": 8.906854410901223e-11,
+   "text": null,
+   "criterion": "< 1e-08",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, through the spin axis, 85 deg, tol 1e-12: 20 rays, status or crossing-count mismatches",
+   "reference": "Kerr-Schild DOP853",
+   "value": 0.0,
+   "text": null,
+   "criterion": "< 0.5",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, through the spin axis, 85 deg, tol 1e-12: first crossing radius, max relative",
+   "reference": "Kerr-Schild DOP853",
+   "value": 2.0624936358439894e-12,
+   "text": null,
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, through the spin axis, 85 deg, tol 1e-12: first crossing azimuth, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 1.0880185641326534e-13,
+   "text": null,
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, through the spin axis, 85 deg, tol 1e-12: escape direction, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 2.7976294028820452e-12,
+   "text": null,
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, through the spin axis, 85 deg, tol 1e-12: reference's own Lz / Carter drift",
+   "reference": "0",
+   "value": 3.396354861018731e-10,
+   "text": null,
+   "criterion": "< 1e-08",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, camera 0.5 deg from the axis, tol 1e-12: 20 rays, status or crossing-count mismatches",
+   "reference": "Kerr-Schild DOP853",
+   "value": 0.0,
+   "text": null,
+   "criterion": "< 0.5",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, camera 0.5 deg from the axis, tol 1e-12: first crossing radius, max relative",
+   "reference": "Kerr-Schild DOP853",
+   "value": 8.957467398840041e-13,
+   "text": null,
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, camera 0.5 deg from the axis, tol 1e-12: first crossing azimuth, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 1.2323475573339238e-12,
+   "text": null,
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, camera 0.5 deg from the axis, tol 1e-12: escape direction, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 6.320990339136872e-12,
+   "text": null,
+   "criterion": "< 1e-07",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, camera 0.5 deg from the axis, tol 1e-12: reference's own Lz / Carter drift",
+   "reference": "0",
+   "value": 1.0817715790294939e-09,
+   "text": null,
+   "criterion": "< 1e-08",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, within 1e-4 to 0.3 M of the edge, tol 1e-12: 48 rays, status or crossing-count mismatches",
+   "reference": "Kerr-Schild DOP853",
+   "value": 0.0,
+   "text": null,
+   "criterion": "< 0.5",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, within 1e-4 to 0.3 M of the edge, tol 1e-12: first crossing radius, max relative",
+   "reference": "Kerr-Schild DOP853",
+   "value": 4.6021287470577064e-12,
+   "text": null,
+   "criterion": "< 1e-05",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, within 1e-4 to 0.3 M of the edge, tol 1e-12: first crossing azimuth, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 1.0721201704200212e-11,
+   "text": null,
+   "criterion": "< 1e-05",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, within 1e-4 to 0.3 M of the edge, tol 1e-12: escape direction, max (rad)",
+   "reference": "Kerr-Schild DOP853",
+   "value": 6.9507028829489746e-09,
+   "text": null,
+   "criterion": "< 1e-05",
+   "passed": true
+  },
+  {
+   "check": "independent integrator, within 1e-4 to 0.3 M of the edge, tol 1e-12: reference's own Lz / Carter drift",
+   "reference": "0",
+   "value": 7.440221115856416e-11,
+   "text": null,
+   "criterion": "< 1e-08",
+   "passed": true
+  },
+  {
+   "check": "independent integrator: rays compared per tolerance",
+   "reference": "",
+   "value": 188.0,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "worst relative drift of radial null condition, 800000 rays, tol 1e-06",
+   "reference": "0",
+   "value": 6.513366244292909e-08,
+   "text": null,
+   "criterion": "< 1e-05",
+   "passed": true
+  },
+  {
+   "check": "worst relative drift of Lz/E, 800000 rays, tol 1e-06",
+   "reference": "0",
+   "value": 2.223815649744547e-07,
+   "text": null,
+   "criterion": "< 1e-05",
+   "passed": true
+  },
+  {
+   "check": "worst relative drift of Carter/E^2, 800000 rays, tol 1e-06",
+   "reference": "0",
+   "value": 2.202938306383392e-06,
+   "text": null,
+   "criterion": "< 1e-05",
+   "passed": true
+  },
+  {
+   "check": "worst relative drift of radial null condition, 800000 rays, tol 1e-10",
+   "reference": "0",
+   "value": 4.480527060469707e-12,
+   "text": null,
+   "criterion": "< 1e-09",
+   "passed": true
+  },
+  {
+   "check": "worst relative drift of Lz/E, 800000 rays, tol 1e-10",
+   "reference": "0",
+   "value": 1.656659504263094e-10,
+   "text": null,
+   "criterion": "< 1e-09",
+   "passed": true
+  },
+  {
+   "check": "worst relative drift of Carter/E^2, 800000 rays, tol 1e-10",
+   "reference": "0",
+   "value": 3.016648140832967e-10,
+   "text": null,
+   "criterion": "< 1e-09",
+   "passed": true
+  },
+  {
+   "check": "convergence, tol 0.0001: escape direction error, median (rad)",
+   "reference": "tol 1e-13 run",
+   "value": 0.0007486079513878802,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "convergence, tol 0.0001: disk hit radius (r < 30 M) error, max relative",
+   "reference": "tol 1e-13 run",
+   "value": 1.0,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "convergence, tol 0.0001: rays with a different status or crossing count",
+   "reference": "tol 1e-13 run",
+   "value": 143.0,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "convergence, tol 1e-06: escape direction error, median (rad)",
+   "reference": "tol 1e-13 run",
+   "value": 3.4741343016170213e-06,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "convergence, tol 1e-06: disk hit radius (r < 30 M) error, max relative",
+   "reference": "tol 1e-13 run",
+   "value": 9.171269672147986e-06,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "convergence, tol 1e-06: rays with a different status or crossing count",
+   "reference": "tol 1e-13 run",
+   "value": 0.0,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "convergence, tol 1e-08: escape direction error, median (rad)",
+   "reference": "tol 1e-13 run",
+   "value": 1.710041282162975e-08,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "convergence, tol 1e-08: disk hit radius (r < 30 M) error, max relative",
+   "reference": "tol 1e-13 run",
+   "value": 4.301953326901753e-08,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "convergence, tol 1e-08: rays with a different status or crossing count",
+   "reference": "tol 1e-13 run",
+   "value": 0.0,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "convergence, tol 1e-10: escape direction error, median (rad)",
+   "reference": "tol 1e-13 run",
+   "value": 9.637742572016314e-11,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "convergence, tol 1e-10: disk hit radius (r < 30 M) error, max relative",
+   "reference": "tol 1e-13 run",
+   "value": 2.2313439984600336e-10,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "convergence, tol 1e-10: rays with a different status or crossing count",
+   "reference": "tol 1e-13 run",
+   "value": 0.0,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "convergence, tol 1e-12: escape direction error, median (rad)",
+   "reference": "tol 1e-13 run",
+   "value": 5.895813211845442e-13,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "convergence, tol 1e-12: disk hit radius (r < 30 M) error, max relative",
+   "reference": "tol 1e-13 run",
+   "value": 1.7186252421197423e-12,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "convergence, tol 1e-12: rays with a different status or crossing count",
+   "reference": "tol 1e-13 run",
+   "value": 0.0,
+   "text": null,
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "ISCO radius at spin 0 (M)",
+   "reference": "6",
+   "value": 6.0,
+   "text": "difference 0.0e+00",
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "ISCO radius at spin 0.998 (M)",
+   "reference": "1.237",
+   "value": 1.2369706551751847,
+   "text": "difference -2.9e-05",
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "ISCO radius at spin 1 (M)",
+   "reference": "1",
+   "value": 1.0,
+   "text": "difference 0.0e+00",
+   "criterion": null,
+   "passed": null
+  },
+  {
+   "check": "ISCO, 101 spins from 0 to 1, max difference (M)",
+   "reference": "Bardeen, Press & Teukolsky 1972",
+   "value": 2.6645352591003757e-15,
+   "text": null,
+   "criterion": "< 1e-10",
+   "passed": true
+  },
+  {
+   "check": "ISCO, 5 spins, max difference (M)",
+   "reference": "zero of d2V/dr2, 40-digit",
+   "value": 7.549516567451064e-15,
+   "text": null,
+   "criterion": "< 1e-08",
+   "passed": true
+  },
+  {
+   "check": "orbital frequency, 800 radii, max relative",
+   "reference": "geodesic equation from the metric",
+   "value": 4.440892098500626e-16,
+   "text": null,
+   "criterion": "< 1e-10",
+   "passed": true
+  },
+  {
+   "check": "orbit u^t, 800 radii, max relative",
+   "reference": "u.u = -1",
+   "value": 9.547918011776346e-15,
+   "text": null,
+   "criterion": "< 1e-09",
+   "passed": true
+  },
+  {
+   "check": "u.u + 1 from disk.py's own omega and ut, max",
+   "reference": "0",
+   "value": 1.9095836023552692e-14,
+   "text": null,
+   "criterion": "< 1e-09",
+   "passed": true
+  },
+  {
+   "check": "redshift g, 800 random photons, max relative",
+   "reference": "(u.p) camera / (u.p) disk",
+   "value": 9.325873406851315e-15,
+   "text": null,
+   "criterion": "< 1e-09",
+   "passed": true
+  },
+  {
+   "check": "frame dragging rate, 600 radii, max relative",
+   "reference": "-g_tphi / g_phiphi",
+   "value": 4.440892098500626e-16,
+   "text": null,
+   "criterion": "< 1e-12",
+   "passed": true
+  },
+  {
+   "check": "flux at spin 0, 9 radii, spread of the ratio to theory",
+   "reference": "Page & Thorne 1974 integral",
+   "value": 5.401603253574194e-08,
+   "text": "disk.flux = 1 x theory for Mdot = 1",
+   "criterion": "< 0.0001",
+   "passed": true
+  },
+  {
+   "check": "flux at spin 0.5, 9 radii, spread of the ratio to theory",
+   "reference": "Page & Thorne 1974 integral",
+   "value": 2.3665513992909837e-11,
+   "text": "disk.flux = 1 x theory for Mdot = 1",
+   "criterion": "< 0.0001",
+   "passed": true
+  },
+  {
+   "check": "flux at spin 0.9, 9 radii, spread of the ratio to theory",
+   "reference": "Page & Thorne 1974 integral",
+   "value": 8.591438671601281e-11,
+   "text": "disk.flux = 1 x theory for Mdot = 1",
+   "criterion": "< 0.0001",
+   "passed": true
+  },
+  {
+   "check": "flux at spin 0.998, 9 radii, spread of the ratio to theory",
+   "reference": "Page & Thorne 1974 integral",
+   "value": 2.4630875117281903e-10,
+   "text": "disk.flux = 1 x theory for Mdot = 1",
+   "criterion": "< 0.0001",
+   "passed": true
+  },
+  {
+   "check": "zero spin: redshift, max relative",
+   "reference": "earlier non-spinning code",
+   "value": 2.220446049250313e-16,
+   "text": null,
+   "criterion": "< 1e-12",
+   "passed": true
+  },
+  {
+   "check": "zero spin, face-on, distant camera: redshift, max relative",
+   "reference": "sqrt(1 - 3/r)",
+   "value": 2.220446049250313e-16,
+   "text": null,
+   "criterion": "< 1e-12",
+   "passed": true
+  }
+ ]
+}

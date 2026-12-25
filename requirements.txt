@@ -1,0 +1,8 @@
+numpy
+scipy
+numba
+opencv-python-headless
+Pillow
+matplotlib
+mpmath
+pytest
