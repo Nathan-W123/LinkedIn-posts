@@ -1,0 +1,29 @@
+{
+  "run": "sample20k",
+  "particles": 20000,
+  "particle_mass_moons": 0.0041666,
+  "hours": 13.0,
+  "disk_mass_moons": 1.7125,
+  "disk_particles": 411,
+  "disk_mass_counting_error_moons": 0.084469,
+  "disk_mass_range_last_2h": [
+    1.6957885481894908,
+    1.9291157194391504
+  ],
+  "disk_mass_strict_canup_5500_moons": 1.7291,
+  "disk_mass_periapsis_moons": 1.6208,
+  "disk_beyond_roche_moons": 0.74998,
+  "disk_impactor_fraction": 0.6837,
+  "disk_iron_fraction": 0.14842,
+  "escaped_mass_moons": 0.48749,
+  "largest_clump_linked_moons": 0.22083,
+  "largest_clump_bound_moons": 0.22083,
+  "largest_clump_bound_particles": 53,
+  "energy_error_end": -5.634e-05,
+  "energy_error_max": 0.0001106,
+  "angular_momentum_error_end": 0.0013734,
+  "angular_momentum_error_max": 0.0014005,
+  "angular_momentum_start_LEM": 1.3197,
+  "peak_internal_energy_J": 4.1647e+31,
+  "peak_kinetic_energy_J": 3.4434e+31
+}
