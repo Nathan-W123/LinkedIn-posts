@@ -79,17 +79,18 @@ def opener(s, sc, clock=None):
 
 def lifeboat(s, sc):
     """Coasting away from Earth after the explosion (hour 55:55). Camera rides ahead of the ship, looking back."""
-    t = keys(s, [5.8, 11.6], np.array([55.92, 61.3]) * H); p = S.ship(t); u = smoothstep(s, 5.6, 11.8)
-    back = unit(p); side = unit(np.cross((0, 0, 1), back)); d = 15000 - 6000 * u
-    cam = p + back * d + (side * (.030 - .012 * u) + np.array([0, 0, .040 + .004 * u])) * d
-    f = base(look_two(cam, p, O, (.10 - .04 * u, -.02), (-.06, .36), scale=sc, fov=18 - 3.5 * u), t)
-    q = _cut(S.t, S.p, t - 14 * H, t); f.tracks(q, WARM, np.linspace(0, 1.2, len(q)), 3.0); f.dot(p, size=9, power=3.6, halo=.2); return f.finish(bloom=.22)
+    t = keys(s, [5.8, 11.6], np.array([55.92, 61.3]) * H); p = S.ship(t); u = float(np.clip((s - 5.8) / 5.7, 0, 1)); u = .7 * u + .3 * float(smoothstep(u))
+    back = unit(p); R_ = unit(np.cross(-back, (0, 0, 1))); U_ = np.cross(R_, -back); d = 30000 - 16000 * u; T_ = np.tan(np.radians(6.4 - 1.0 * u) / 2)
+    e, q = np.array([-.10 + .03 * u, .27]), np.array([-.02 + .22 * u, .20 - .27 * u])     # screen places of Earth and ship; the camera moves to get them
+    cam = p + back * d - ((q - e)[0] * R_ + (q - e)[1] * U_) * T_ * d
+    f = base(look_two(cam, p, O, tuple(q), tuple(e), scale=sc), t)
+    w = _cut(S.t, S.p, t - 5 * H, t); f.tracks(w, WARM, np.linspace(0, 1.3, len(w)), 3.2); f.dot(p, size=10 + 4 * u, power=3.8, halo=.22); return f.finish(bloom=.22)
 
 
 def way_home(s, sc):
     """With the free-return burn (warm) and without it (blue): both real coasts from hour 30."""
-    t = keys(s, [11.0, 13.4, 14.6, 15.8], np.array([62, 100, 149, 158]) * H); u = smoothstep(s, 10.8, 15.8)
-    f = base(look_two(orbit(S.moon(77.35 * H), 40000 + 22000 * u, -5 - 3 * u, 8.5 + 2.5 * u), S.moon(77.35 * H), O, (.03, -.03), (.13, .37), scale=sc), 77.35 * H)
+    t = keys(s, [11.0, 12.6, 13.4, 14.6, 15.8], np.array([75.0, 81, 104, 149, 158]) * H); u = smoothstep(s, 10.8, 15.8)
+    f = base(look_two(orbit(S.moon(77.35 * H), keys(s, [10.9, 12.4, 15.6], [21000, 28000, 62000]), -5 - 3 * u, 8.5 + 2.5 * u), S.moon(77.35 * H), O, (.03, -.03), (.13, .37), scale=sc), 77.35 * H)
     outbound(f, .8, t1=M.T_FREE)
     for (T_, P), c, i, w in ((R["noburn"], BLUE, .6, 2.0), (R["freeret"], WARM, 1.5, 2.6)):
         f.tracks(_cut(T_, P, T_[0], t), c, i, w); q = at(t, T_, P)

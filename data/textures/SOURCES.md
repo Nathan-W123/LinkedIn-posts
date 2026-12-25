@@ -17,3 +17,13 @@ The Earth and cloud maps were identified by name, size and look only.
 
 Not real data: stars fainter than magnitude 6 are random (fixed seed); the clouds are a 2001-02 composite, not
 the April 1970 weather; the Moon map's contrast is raised at load time.
+
+## If these files are missing (for example in the GitHub copy)
+The physics (run_all.sh) does not need them; only video/ does. To rebuild them:
+| File | Download | Then |
+|---|---|---|
+| moon_color.jpg | https://raw.githubusercontent.com/CarlosEOL/Render-Engine/main/assets/moon/lroc.jpg | resize to 6144x3072 (area), JPEG quality 88 |
+| moon_height.png | https://raw.githubusercontent.com/CarlosEOL/Render-Engine/main/assets/moon/lola.png | 2x2 area average, divide by 4, 16-bit PNG |
+| earth_color.jpg | `pip download --no-deps basemap-data==2.0.0`, unzip the wheel, take bmng.jpg | rename |
+| earth_clouds.jpg | https://raw.githubusercontent.com/DannyMichaud/expanse-style-starship-shooter/main/assets/earth/cloud_combined_2048.jpg | convert to grey, JPEG quality 90 |
+| stars.csv | https://raw.githubusercontent.com/ofrohn/d3-celestial/master/data/stars.6.json | one row per star: RA (longitude, add 360 if negative), Dec, mag, bv; first line `# ra_deg_J2000,dec_deg_J2000,vmag,b_minus_v`, sorted by magnitude |
