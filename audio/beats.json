@@ -597,7 +597,7 @@
  "sfx": [
   {
    "sound": "own/four.wav",
-   "at": 0.12
+   "at": 0.367
   },
   {
    "sound": "own/shot.wav",
@@ -625,7 +625,7 @@
   },
   {
    "sound": "own/payoff.wav",
-   "at": 56.923
+   "at": 56.667
   }
  ],
  "voice": "Kokoro am_adam, pitched up 14%",

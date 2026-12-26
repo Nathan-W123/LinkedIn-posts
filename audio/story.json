@@ -118,10 +118,10 @@
   {
    "line": 0,
    "at": "start",
-   "offset": 0,
+   "offset": 0.247,
    "sound": "own/four.wav",
-   "gain": -15,
-   "len": 2.6
+   "gain": -14,
+   "len": 2.7
   },
   {
    "line": 2,
@@ -156,8 +156,8 @@
    "at": "start",
    "offset": 0.6,
    "sound": "own/one.wav",
-   "gain": -14,
-   "len": 3.6
+   "gain": -11,
+   "len": 4.4
   },
   {
    "line": 19,
@@ -169,10 +169,10 @@
   {
    "line": 20,
    "at": "end",
-   "offset": -0.1,
+   "offset": -0.356,
    "sound": "own/payoff.wav",
    "gain": -9,
-   "len": 3.0
+   "len": 5.0
   }
  ]
 }

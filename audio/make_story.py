@@ -22,14 +22,15 @@ L = [  # say, visual, pause after
  ("Every part is there to get you to the next fire.", "whole engine running", 2.4),
  ("Which one would you have forgotten?", "back to the first picture", .6),
 ]
-C = [dict(line=0, at='start', offset=0, sound=V+'four.wav', gain=-15, len=2.6),
+# the three engine tracks start on the first fire seen in their shot (times printed by make_engine_sounds.py)
+C = [dict(line=0, at='start', offset=.247, sound=V+'four.wav', gain=-14, len=2.7),
      dict(line=2, at='end', offset=.05, sound=V+'shot.wav', gain=-9),
      dict(line=6, at='start', offset=.75, sound='thud', gain=-11),
      dict(line=8, at='start', offset=1.35, sound='pop', gain=-14),
      dict(line=9, at='start', offset=1.0, sound='whoosh', gain=-13),
-     dict(line=16, at='start', offset=.6, sound=V+'one.wav', gain=-14, len=3.6),
+     dict(line=16, at='start', offset=.6, sound=V+'one.wav', gain=-11, len=4.4),
      dict(line=19, at='start', offset=.1, sound='swoosh', gain=-14),
-     dict(line=20, at='end', offset=-.1, sound=V+'payoff.wav', gain=-9, len=3.0)]
+     dict(line=20, at='end', offset=-.356, sound=V+'payoff.wav', gain=-9, len=5.0)]
 json.dump(dict(video='car engine', headline='Why is an engine so complicated?', min_length=60,
    lines=[dict(say=a, visual=b, pause=p) for a, b, p in L], cues=C),
    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'story.json'), 'w'), indent=1)
