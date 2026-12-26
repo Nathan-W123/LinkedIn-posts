@@ -1,5 +1,5 @@
 """Frames + words + sound -> films.  python3 video/assemble.py FRAMES_DIR MIX.mp3 OUT_DIR
-Writes reel.mp4 (1080x1920), reel_4x5.mp4 (1080x1350, rows 285-1635) and preview.mp4 (360x640, under 4 MB).
+Writes reel.mp4 (1080x1920), reel_4x5.mp4 (1080x1350) and preview.mp4 (360x640, under 4 MB).
 Add --words audio/beats-jam.json for the second-voice cut (reel_jam.mp4 ...).
 python3 video/assemble.py --draft FRAMES_DIR MIX.mp3 OUT.mp4   small film from every 2nd or 3rd frame"""
 import os
@@ -26,16 +26,16 @@ def main(src, mix, out, tag=""):
     x264 = ["-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", "-colorspace", "bt709",
             "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart"]
     length = ["-t", f"{FRAMES / FPS:.3f}"]
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-",
-                          *sound(mix), "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-map", "0:v", "-map", "1:a", *x264, *aac, *length,
-                          f"{out}/reel{tag}.mp4"], stdin=subprocess.PIPE)
-    for f in range(FRAMES):
-        p.stdin.write(text.draw(Image.open(f"{src}/{f:04d}.png"), f).tobytes())
-    p.stdin.close()
-    if p.wait():
-        sys.exit("ffmpeg failed")
+    for name, h, wide in ((f"reel{tag}", 1920, False), (f"reel_4x5{tag}", 1350, True)):
+        p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"1080x{h}", "-r", str(FPS), "-i", "-",
+                              *sound(mix), "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-map", "0:v", "-map", "1:a", *x264, *aac, *length,
+                              f"{out}/{name}.mp4"], stdin=subprocess.PIPE)
+        for f in range(FRAMES):
+            p.stdin.write(text.draw(Image.open(f"{src}/{f:04d}.png"), f, wide).tobytes())
+        p.stdin.close()
+        if p.wait():
+            sys.exit("ffmpeg failed")
     run = lambda *a: subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{out}/reel{tag}.mp4", *a], check=True)
-    run("-vf", "crop=1080:1350:0:285", *x264, "-c:a", "copy", f"{out}/reel_4x5{tag}.mp4")
     run("-vf", "scale=360:640:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-b:v", "330k", "-maxrate", "420k", "-bufsize", "840k",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", f"{out}/preview{tag}.mp4")
     for n in ("reel", "reel_4x5", "preview"):

@@ -6,7 +6,7 @@ from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from shots import B, FPS, HEAD_END  # noqa: E402
+from shots import B, FPS, HEAD_END, shot_of  # noqa: E402
 
 FONTS = ("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 ORANGE = (255, 186, 110)                  # FFBA6E
@@ -93,13 +93,24 @@ def items(f):
     return out
 
 
-def draw(im, f):
-    """Frame image of any size -> 1080x1920 RGB with its words."""
+TALL = {"piston", "bottom", "flywheel", "wind_down", "doors", "breathe", "weak", "cam", "strokes", "belt", "lurch", "lurch2"}
+
+
+def draw(im, f, wide=False):
+    """Frame image of any size -> 1080x1920 RGB with its words; wide=True gives the 1080x1350 cut, whose window sits
+    higher in the shots of the tall one-cylinder machine (it only changes on cuts)."""
     if im.size != (1080, 1920):
         im = im.convert("RGB").resize((1080, 1920), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 45, 2))
+    top = 0
+    if wide:
+        y = 130 if shot_of(f) in TALL else 285
+        im, top = im.crop((0, y, 1080, y + 1350)), 285
     im = im.convert("RGBA")
     for kind, text, op, *line in items(f):
         la = layer(kind, text, *line)
+        if wide:
+            k = top - (28 if kind == "head" else 135 if shot_of(f) == "belt" else 0)      # clear of the small belt wheel
+            la = la.crop((0, k, 1080, k + 1350))
         if op < 1:
             la = la.copy()
             la.putalpha(la.getchannel("A").point(lambda v: int(v * op)))

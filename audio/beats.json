@@ -24,7 +24,7 @@
   {
    "n": 3,
    "start": 4.615,
-   "end": 6.866,
+   "end": 6.865,
    "line": "Take a tube, a plug, and some fuel. Light it.",
    "visual": "tube aimed up like a cannon, plug slides in, fuel, fire",
    "equation": ""
@@ -160,7 +160,7 @@
   {
    "n": 20,
    "start": 52.361,
-   "end": 54.472,
+   "end": 54.473,
    "line": "So water in the walls carries the heat away.",
    "visual": "water flows through the passages, glow fades",
    "equation": ""
@@ -168,7 +168,7 @@
   {
    "n": 21,
    "start": 54.872,
-   "end": 57.023,
+   "end": 57.022,
    "line": "Every part is there to get you to the next fire.",
    "visual": "whole engine running",
    "equation": ""
@@ -176,8 +176,8 @@
   {
    "n": 22,
    "start": 59.423,
-   "end": 60.879,
-   "line": "Which one would you have forgotten?",
+   "end": 60.892,
+   "line": "And that's it. You made an engine.",
    "visual": "back to the first picture",
    "equation": ""
   }
@@ -580,18 +580,13 @@
   },
   {
    "start": 59.42,
-   "end": 59.9,
-   "text": "Which one would"
+   "end": 60.2,
+   "text": "And that's it."
   },
   {
-   "start": 59.9,
-   "end": 60.18,
-   "text": "you have"
-  },
-  {
-   "start": 60.18,
-   "end": 60.98,
-   "text": "forgotten?"
+   "start": 60.2,
+   "end": 60.99,
+   "text": "You made an engine."
   }
  ],
  "sfx": [

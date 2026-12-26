@@ -4,6 +4,6 @@ Every other part is there to get you to the next fire. The fire peaks above 2,00
 
 Warning: this one contains a strong word. The narrator is a computer voice. This is the logic of the machine, not its history. The engine is cut open and the motion is slowed. Blue is fresh air and fuel, bright is burning, grey is burnt. The metal's glow is a heat map, and the stall and the jerking are exaggerated so you can see them.
 
-Which one would you have forgotten?
+Which part would you have forgotten?
 
 #engineering #cars #howthingswork #engine

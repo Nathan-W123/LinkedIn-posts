@@ -10,4 +10,4 @@ python3 audio/make_story.py
 python3 audio/make_engine_sounds.py "$OUT/own"
 python3 video/render.py --scale 0.8 --spp 3 --out "$OUT/frames"
 python3 video/assemble.py "$OUT/frames" "${MIX:-none}" "$OUT"
-python3 video/assemble.py "$OUT/frames" "${JAM:-none}" "$OUT" --words audio/beats-jam.json
+if [ -f audio/beats-jam.json ]; then python3 video/assemble.py "$OUT/frames" "${JAM:-none}" "$OUT" --words audio/beats-jam.json; fi

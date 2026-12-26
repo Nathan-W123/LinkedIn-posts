@@ -2,6 +2,7 @@
  "video": "car engine",
  "headline": "Why is an engine so complicated?",
  "min_length": 60,
+ "lock": "beats.json",
  "lines": [
   {
    "say": "A car engine is a fire in a tube.",
@@ -109,7 +110,7 @@
    "pause": 2.4
   },
   {
-   "say": "Which one would you have forgotten?",
+   "say": "And that's it. You made an engine.",
    "visual": "back to the first picture",
    "pause": 0.6
   }
