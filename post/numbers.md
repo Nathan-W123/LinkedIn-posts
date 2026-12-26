@@ -33,3 +33,6 @@ On screen, the last equation is the twist-only damping, -2.1 % at 42 mph. The mo
 | Big bridges get tested in a wind tunnel | wsdot: the 1950 replacement was tested as a 1:50 model; standard practice since |
 
 Scenes: beat 8 jumps ahead inside each run (no wind: 0, 150, 350 s; 42 mph: 76, 91, 111 s). Beat 5 is a push at exactly the twist frequency, which in the model needs about 10 mph of wind, not 42. Its strength (coefficient 0.2) is assumed. The arcs are drawn; only their timing is computed.
+
+Sea clock: the water is scenery and runs in real time, while the bridge runs at 4x (beat 6: real time).
+

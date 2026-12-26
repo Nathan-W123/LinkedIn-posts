@@ -11,3 +11,6 @@ video/reel_frames/
 video/reel_flow/
 video/reel_still/
 video/*.mp4
+video/reel_frames_*/
+video/frames_*/
+

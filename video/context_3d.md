@@ -14,7 +14,7 @@ Run: `flock /tmp/heavy.lock python3.13 video/render.py --shot all` (safe to stop
 Motion rules
 - Each deck slice is rigid: lift h, then rotation a. Hangers have fixed length, so cable points follow the deck edges. Side spans are static.
 - Rows are linearly interpolated in time. No gain, no keyframes. Asking for a time past the end of the CSV raises an error.
-- The sea is scenery. The short cut ran it on the sim clock; the Reel runs it in real time (sea0 in reel_shots.json).
+- The sea is scenery. It runs in real time (sea0 in the shot lists), while the bridge runs at 4x.
 
 Gotchas
 - After changing sea_img, call update_tag(): without it Cycles keeps the first water picture of the process (this froze the sea in the 22 s cut).
@@ -26,3 +26,4 @@ Gotchas
 - The bridge is not reflected in the water; towers get a soft dark streak. No motion blur (Cycles `velocity` attribute works, +30% time).
 - Not exact: lamp posts, tower ornament, land, floor framing and colours are plausible, not from drawings.
 - If you replace the CSV, check the `t0` of A: its first frame must sit on a positive a02 peak (windward edge up reads best from this side).
+

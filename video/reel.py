@@ -109,11 +109,12 @@ def main():
     n = EDIT[-1][2]; miss = [(nm, i) for nm, s, e in EDIT if nm not in SECTION for i in range(e - s) if not os.path.exists(f"{HERE}/{FRAMES[nm]}/{i:05d}.png" if nm in FRAMES else f"{HERE}/reel_frames/{nm}/{i:05d}.png")]
     if miss: sys.exit(f"{len(miss)} frames missing, first {miss[0]}")
     tmp = f"{HERE}/layers/reel_silent.mp4"; os.makedirs(f"{HERE}/layers", exist_ok=True)
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", "13M", "-bufsize", "26M", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
     for i in range(n): p.stdin.write(compose(i).tobytes())
     p.stdin.close(); assert p.wait() == 0
     mix = f"{HERE}/audio/mix.mp3"; out = f"{HERE}/tacoma_reel.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", out], check=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out, "-vf", "crop=1080:1350:0:285", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", f"{HERE}/tacoma_reel_4x5.mp4"], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out, "-vf", "crop=1080:1350:0:285", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", "10M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", f"{HERE}/tacoma_reel_4x5.mp4"], check=True)
     print(n, "frames ->", out)
 if __name__ == "__main__": main()
+
