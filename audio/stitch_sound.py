@@ -13,7 +13,7 @@ SR, FPS = 48000, 30
 B = json.load(open(f'{H}/beats.json')); L17, L18 = B['beats'][16], B['beats'][17]
 F0, F1 = int(L17['start'] * FPS), B['frames']            # shot 17 starts on this frame; end of the video
 T0, T1 = F0 / FPS, F1 / FPS
-SLOW, FAST, LAST = 2.0, 6.5, 1.0                        # stitches per second: start, top speed, under the last line
+SLOW, FAST, LAST = 2.0, 5.0, 1.0                        # stitches per second: start, top speed, under the last line
 RAMP0, EASE = T0 + .35, 1.5                              # s: ramp starts, slowing down takes
 
 

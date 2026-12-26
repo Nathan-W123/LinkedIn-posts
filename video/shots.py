@@ -158,8 +158,8 @@ def bobbin(P, S, glow=0, off=(0, 0, 0), a=.16, finger=1.0, dim=None, wind=True, 
     P.add("bobbin_core", Mt(R, o), glow=glow * .8, dim=dim)
     if wind: P.add("bobbin_wind", Mt(R, o), dim=dim)
     if finger:
-        P.add("finger", dim=dim, glow=finger_glow, a=finger if finger < 1 else None)
-        P.add("finger_mount", a=.07 * finger, order=21)
+        P.add("finger", Mt(p=off), dim=dim, glow=finger_glow, a=finger if finger < 1 else None)
+        P.add("finger_mount", Mt(p=off), a=.07 * finger, order=21)
 
 
 def dogs(P, S, front=True, back=True, link=True, glow=0, dim=None):
@@ -242,7 +242,7 @@ def clear_needle(Q, r, S, fat, sc):
     return Q
 
 
-def red(P, th, sc, r=.18, r_up=None, xray=0, seg=10, yarn=None, cutlen=None, info=None, key="red", dim=None, slack=0, fat=1.0, **o):
+def red(P, th, sc, r=.18, r_up=None, xray=0, seg=10, yarn=None, cutlen=None, info=None, key="red", dim=None, slack=0, fat=1.0, draw=True, **o):
     info = {} if info is None else info
     T = m.threads(th, sc, info, **o)
     Q = T["top"].copy()
@@ -260,7 +260,8 @@ def red(P, th, sc, r=.18, r_up=None, xray=0, seg=10, yarn=None, cutlen=None, inf
     w = np.clip((Q[:, 2] - z0) / 14, 0, 1)
     rad = r + (r_up - r) * w
     Q = clear_needle(Q, rad, m.state(th, sc, **o), fat, sc)
-    P.tube(key, Q, rad, "red", seg=seg, yarn=yarn or .30 / r, **({"xray": xray} if xray else {}), **({"dim": dim} if dim else {}))
+    info.update(Q=Q, rad=rad)
+    if draw: P.tube(key, Q, rad, "red", seg=seg, yarn=yarn or .30 / r, **({"xray": xray} if xray else {}), **({"dim": dim} if dim else {}))
     return T, info
 
 
@@ -538,7 +539,7 @@ def s9(P, t, D):
     k = ease_out(t / .75)
     off = np.array([0, -26 * (1 - k), 7 * (1 - k)])
     g = arrive(t, .55, .45)
-    bobbin(P, S, glow=g, off=off, a=.13 + .1 * g, finger=sm((t - .55) / .5))
+    bobbin(P, S, glow=g, off=off, a=.13 + .1 * g, finger_glow=g)
     T, i = red(P, th, "one_stitch", r=.24, seg=12)
     blue(P, T, r=.24, seg=12, reveal=sm((t - .75) / 1.7) if t < 2.6 else 1.0, off=off if t < .75 else (0, 0, 0))
     cloth(P, S, dx=0, holes=[[0, .5]], back=.30)
@@ -574,39 +575,70 @@ def frame_parts(P, dim=.8, casing=True):
     P.add("bed", dim=dim)
 
 
-def mess(k, grow):
-    """loose thread left on the cloth by stitch k: out of the hole, a drooping tangle, back to the hole. Size and place vary."""
+LOOSE = [(-3.9, -1.1, -7.6), (-8.4, -2.3, -16.6), (-10.6, -1.5, -8.8), (-6.3, -3.2, -12.9), (-12.4, -2.6, -14.2), (-5.0, -1.9, -9.9), (-9.6, -3.6, -18.4), (-7.4, -1.3, -7.0), (-11.0, -3.0, -11.5)]
+
+
+def rounded(b):
     from scipy.interpolate import CubicSpline
-    q = np.random.RandomState([11, 5, 23, 8, 31, 2, 17, 44, 9][k % 9])
-    side = -1 if k % 2 else 1
-    n = 5
-    x = side * np.array([0] + list(np.sort(q.uniform(1.5, 10.5, 3))) + [q.uniform(1, 5)] + [0.])
-    y = np.array([-.1] + list(q.uniform(-1.8, 1.4, 4)) + [-.1])
-    z = np.array([0, q.uniform(2.2, 4.8), q.uniform(.6, 2.6), q.uniform(2.0, 5.2), q.uniform(.5, 2.0), 0])
-    u = np.array([0, .22, .42, .62, .82, 1.0])
-    P = CubicSpline(u, np.stack([x, y, z], 1))(np.linspace(0, 1, 110)) * grow
-    P[:, 0] = side * (1.0 + np.maximum(side * P[:, 0], 0))
-    P[:, 2] = m.ZT + .12 + np.maximum(P[:, 2], .03 * k)
-    return P
+    b = b[np.r_[True, np.linalg.norm(np.diff(b, axis=0), axis=1) > 1e-3]]
+    return m.smooth(CubicSpline(m.arc(b), b)(np.linspace(0, m.arc(b)[-1], 110)), 14)
+
+
+def untidy(P, k):
+    """hanging legs bow and wander a little instead of running dead straight; nothing changes near the hole or on the hook side"""
+    x, z = P[:, 0], P[:, 2]
+    w = k * np.clip((-1.2 - x) / 2.5, 0, 1) * np.clip((-3.0 - z) / 3, 0, 1)
+    P = P + w[:, None] * np.stack([.9 * np.sin(.62 * z + .5 * x), -.45 + .5 * np.sin(.7 * x + .3 * z), -1.1 * np.sin(np.clip(-x / 9, 0, 1) * np.pi) + .5 * np.sin(.9 * x)], 1)
+    fx, fz = m.GEO["finger"]["at"]                    # lie beside the stop finger, not in it
+    f = np.clip((1.9 - np.abs(P[:, 2] - fz)) / .6, 0, 1) * (P[:, 1] > -10) * k
+    P[:, 0] += f * np.minimum(fx - 1.45 - P[:, 0], 0) * (P[:, 0] < fx + 1.2)
+    return m.smooth(P, 4)
+
+
+def slack_above(e, grow, sway):
+    """the one loose thread above the cloth: from the needle's eye (or its hole while the eye is below) down in a slack belly, a lazy uneven S over the cloth,
+    one bight fallen over the cut edge, back to the hole. e = eye position."""
+    from scipy.interpolate import CubicSpline
+    ZT = m.ZT + .14
+    top = np.array([e[0], .0, max(e[2], ZT)]); h = top[2] - ZT; g = grow * (1 - .30 * min(h / 25, 1))
+    P = [top]
+    P += [np.array(q) * [g, 1, 1] for q in ((-4.4, .9, ZT + .5 + .05 * h), (-8.3 - sway, 2.3, ZT), (-11.6, 3.4, ZT + .1), (-12.6 - sway, 1.6, ZT + .3), (-10.1, -.45, ZT - 1.3), (-8.0, -.75, ZT - 2.6 + .3 * sway), (-5.9, -.3, ZT + .3), (-3.4, .7, ZT + 1.7 * g), (-1.5, .35, ZT + .7))] + [np.array([-.35, -.05, ZT - .1])]
+    P = np.array(P); u = np.r_[0, np.cumsum(np.sqrt(np.linalg.norm(np.diff(P, axis=0), axis=1)))]
+    Q = CubicSpline(u, P)(np.linspace(0, u[-1], 200))
+    q = np.sin(np.pi * np.clip(np.linspace(0, 1, 200) / .22, 0, 1)) * min(h / 8, 1); Q[:, 1] -= .9 * q; Q[:, 2] -= .10 * h * q      # belly of the hanging part
+    Q[:, 2] = np.where(Q[:, 1] > .1, np.maximum(Q[:, 2], ZT), Q[:, 2])
+    lie = (Q[:, 2] < ZT) & (Q[:, 1] > -.12)                                       # in front of the cut face, not in it
+    Q[lie, 1] = -.12
+    return m.smooth(Q, 3)
 
 
 def s11(P, t, D):
-    n0 = 3
-    th = 360 * n0 + 205 + 318 * t
+    th = 360 * 4 + 205 + 318 * t
     o = dict(nmax=9)
     S = m.state(th, "no_takeup", **o); needle(P, S); hook(P, S); bobbin(P, S, a=.14); head(P, S, lever=False); thread_guides(P, spool=False)
     P.o.pop("bar_lug", None)
-    T, i = red(P, th, "no_takeup", r=.27, r_up=.5, seg=10, slack=9 + 3 * np.sin(np.radians(th)), **o)
+    keep, m.loose_var = m.loose_var, lambda k: LOOSE[int(k) % len(LOOSE)]          # loose loops of very different length and spread
+    try: T, i = red(P, th, "no_takeup", r=.27, r_up=.5, seg=10, slack=9 + 3 * np.sin(np.radians(th)), draw=False, **o)
+    finally: m.loose_var = keep
+    Q, rad = i["Q"], i["rad"]; L = i["live"]; e = S["eye"]
+    k = np.clip((np.linspace(0, 1, L.stop - L.start) - .02) / .1, 0, 1) * sm(i["s"] - 1)
+    Q[L] = untidy(Q[L], k)
+    blk = [b for b in Q[L.stop:-m.NTAIL].reshape(-1, m.NSLOT, 3) if m.plen(b) > 1]                      # finished loops: rounder ends, lazy legs
+    blk = [untidy(rounded(b), 1.0) for b in blk]
+    Q = np.vstack([Q[:L.stop]] + blk + [Q[-m.NTAIL:]]); rad = np.r_[rad[:L.stop], np.full(len(Q) - L.stop, .27)]
+    W = slack_above(e, .88 + .16 * t / D, .5 * np.sin(1.3 * t))
+    if e[2] > m.ZT:                                 # needle up: the thread between eye and cloth is the slack one
+        j = L.start + int(np.argmax(Q[L][:, 2] < m.ZT + .05))
+        Q, rad = np.vstack([Q[:L.start], W, Q[j:]]), np.r_[rad[:L.start], np.full(len(W), .27), rad[j:]]
+        P.tube("red", Q, rad, "red", seg=10, yarn=1.1)
+    else:
+        P.tube("red", Q, rad, "red", seg=10, yarn=1.1); P.tube("slack", W, .27, "red", seg=10, yarn=1.1)
     blue(P, T, r=.24, seg=10)
-    done = (th - 60) / 360                          # a new curl drops on the cloth each time the needle comes up slack
-    for k in range(9):
-        g = sm((done - k) / .45)
-        if g > .02: P.tube(f"mess{k}", mess(k, g), .27, "red", seg=9, yarn=1.1)
     cloth(P, S, dx=0, holes=holes_for(S, th, "no_takeup", o), edge=62, depth=60); plate(P)
     P.add("bushing"); P.add("bed")
     u = t / D
-    cam(P, (-.3, 0, -4.8 + .8 * sm(u)), 16 + 12 * u, 5 + 4 * u, 25 + 5 * sm(u), fov=26, cy=800)
-    return light(22, 6, (0, 2, -4), 48, ao=3.2, fill=.24)
+    cam(P, (-3.2, 0, -5.4 + .8 * sm(u)), 16 + 10 * u, 11 + 3 * u, 28 + 4 * sm(u), fov=26, cy=800)
+    return light(22, 11, (-2, 2, -4), 48, ao=3.2, fill=.24)
 
 
 def s12(P, t, D):
@@ -615,7 +647,7 @@ def s12(P, t, D):
     o = dict(nmax=2)
     S = m.state(th, "no_feed", **o); needle(P, S); hook(P, S); bobbin(P, S, a=.14); head(P, S, glow=arrive(t, .5, .55, 1.0)); thread_guides(P, spool=False)
     main_shaft(P, S, wheel=False)
-    v = sm((t - .95) / 1.15)
+    v = sm((t - .72) / 1.5)
     T, i = red(P, th, "no_feed", r=lerp(.42, .25, v), r_up=lerp(.8, .5, v), seg=12, **o)
     blue(P, T, r=lerp(.36, .23, v), seg=12)
     cloth(P, S, dx=0, holes=holes_for(S, th, "no_feed", o), edge=62, depth=60); plate(P)
@@ -679,11 +711,11 @@ def s16(P, t, D):
     P.add("casing_full", a=.055, order=20)
     P.add("table", Mt(p=(0, 0, -47.2)))
     plate(P)
-    cloth(P, S, holes=holes_for(S, th, "full", o), depth=46, edge=62)
+    cloth(P, S, holes=holes_for(S, th, "full", o), depth=46, edge=62, len=116)
     v = sm((t - 1.0) / 1.7)
     T, i = red(P, th, "full", r=lerp(.5, .3, v), r_up=lerp(.8, .55, v), seg=9, **o); blue(P, T, r=lerp(.45, .28, v), seg=9)
     u = t / D
-    cam(P, (lerp(8, 2, v), lerp(92, 0, v), lerp(56, 1.5, v)), lerp(70, 34, v) - 5 * u, lerp(21, 7, v), lerp(258, 53, v) - 5 * u, fov=32, cy=800)
+    cam(P, (lerp(8, 2, v), lerp(92, 0, v), lerp(56, 1.5, v)), lerp(70, 34, v) - 5 * u, lerp(21, 7, v), lerp(226, 53, v) - 5 * u, fov=32, cy=lerp(850, 800, v))
     return light(50, 15, (8, lerp(80, 5, v), lerp(35, 5, v)), lerp(190, 70, v), ao=lerp(12, 4, v), keyC=2.8, fill=.24, bg=1.15, sky=1.3)
 
 
