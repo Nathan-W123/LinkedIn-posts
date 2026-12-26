@@ -65,8 +65,8 @@
   {
    "n": 9,
    "start": 42.607,
-   "end": 46.586,
-   "line": "There's just one problem. When I simulated it, most of that ring came from Theia.",
+   "end": 46.445,
+   "line": "There's just one problem. When simulated, most of that ring came from Theia.",
    "visual": "Same debris, colored by planet of origin."
   },
   {
@@ -374,27 +374,22 @@
   },
   {
    "start": 43.92,
-   "end": 44.6,
-   "text": "When I simulated"
+   "end": 44.84,
+   "text": "When simulated,"
   },
   {
-   "start": 44.6,
-   "end": 44.94,
-   "text": "it,"
-  },
-  {
-   "start": 44.94,
-   "end": 45.4,
+   "start": 44.84,
+   "end": 45.24,
    "text": "most of that"
   },
   {
-   "start": 45.4,
-   "end": 46.08,
+   "start": 45.24,
+   "end": 45.9,
    "text": "ring came from"
   },
   {
-   "start": 46.08,
-   "end": 46.69,
+   "start": 45.9,
+   "end": 46.55,
    "text": "Theia."
   },
   {

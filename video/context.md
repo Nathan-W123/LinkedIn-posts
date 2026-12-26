@@ -10,7 +10,7 @@ Turns moonsim snapshots into two videos: a 23 s short cut (1080x1350) and a 60 s
 | reel_beats.json | Reel: timeline of voice, captions and sound cues (made with the soundtrack) |
 | reel_text.json, reel_text.py | Reel: headline, equations, captions, audio, 4:5 crop |
 
-**In:** a folder of `snap_*.bin`; for the Reel also `audio/mix.mp3` (narration, CC0 music and effects, 60.4 s), made outside this repo together with `reel_beats.json`. Both must come from the same soundtrack version.
+**In:** a folder of `snap_*.bin`; for the Reel also `audio/mix.mp3` (narration, CC0 music and effects, 60.4 s), made outside this repo together with `reel_beats.json`; the line at 42.6 s was re-recorded later as "When simulated". Both must come from the same soundtrack version.
 **Out:** `runs/frames_<name>/`, `runs/frames_reel/`, `layers/`, the MP4 files.
 
     make -C video
