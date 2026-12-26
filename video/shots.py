@@ -266,7 +266,7 @@ BIG9 = dict(eye=(-1.62, 8.17, 1.72), target=(.0, 8.03, .10), roll=9., fov=37.)
 
 
 def shot9a():
-    """from the turbine ring in the engine straight in to one of its blades; ends on exactly the pose shot 9 starts with"""
+    """from the turbine ring in the engine in towards one of its blades; shot 9 takes over (CUT9) before it arrives"""
     a, b = cut(11), P9; fi = ring_gas(phase(.42, a, b), K((a, 1.), (b-.42, 1.), (b-.05, .10))); can_ = Fire(model.can_fire(), source=1.5, travel=phase(.95, a, b), scale=4.2, density=K((a, 14.), (b-.42, 14.), (b-.05, 2.)), bright=.9, sector=SEC(1., .4, 108), steps=16)          # it thins as the camera dips into it
     k = K((a+.12, 0.), (b, 1.)); e0_, e1_, g0, g1 = [np.array(q, float) for q in (HOOK['eye'], BIG9['eye'], HOOK['target'], BIG9['target'])]; d0, d1 = e0_-g0, e1_-g1; n0, n1 = np.linalg.norm(d0), np.linalg.norm(d1)
     tgt = lambda t: g0*(1-k(t))+g1*k(t); aim = lambda t: (lambda d: d/np.linalg.norm(d))(d0/n0*(1-k(t))+d1/n1*k(t))*n0**(1-k(t))*n1**k(t)            # even zoom: the distance shrinks by the same factor each frame
@@ -280,7 +280,8 @@ def shot9():
     """failure: the solid blade goes red, orange, yellow-orange, and its tip leans over"""
     a, b = P9, cut(12); h = K((a, .12), (a+1.0, .56), (e0(11), .84)); bend = K((event('blade bend start', cap('than the', 11)+.2), 0.), (event('blade bend max', e0(11)+.15), 1.)); fi, fl = gas(a, b, K((a-.3, .5), (a+.8, 1.)))
     sag = lambda k: dict(glow=h, drill=0., bend=lambda t: (.13*k*bend(t), .22*k*bend(t), 7.80, 8.43))
-    return big(dict(eye=path((a, BIG9['eye']), (b, (-1.80, 8.20, 1.92)), v0=(0, 0, 0), v1=(.05, 0, 0)), target=path((a, BIG9['target']), (b, (.08, 8.02, .24))), roll=K((a, 9.), (b, 6.)), fov=37.),
+    pe = path((a, BIG9['eye']), (b, (-1.80, 8.20, 1.92)), v0=(0, 0, 0), v1=(.05, 0, 0)); back = np.subtract(BIG9['eye'], BIG9['target'])*.6
+    return big(dict(eye=lambda t: pe(t)+back*min(t-a, 0)**2, target=path((a, BIG9['target']), (b, (.08, 8.02, .24))), roll=K((a, 9.), (b, 6.)), fov=37.),
                parts=[('blade', sag(1.)), ('neighbour', sag(.55)), ('passages', dict(visible=0.)), ('channel', dict(glow=K((a, .12), (a+1.2, .34), (b, .38)))), ('overhead', dict(shadow=False))], flows=fl, fires=fi, key=K((a, 2.0), (a+1.7, .9)), env=K((a, .9), (a+1.7, .45)))
 
 
@@ -368,9 +369,10 @@ def shot15():
                  roll=60., fov=K((t1, 35.), (m1+.2, 31.), (m2-.1, 26.), (f1, 39.5)), shadow_center=(1.2, 0, 0), shadow_radius=2.3, ao=.14)
 
 
-P9 = round((s0(11)+.80)*30)/30                     # ring -> single blade
+P9 = round((s0(11)+.80)*30)/30                     # ring -> single blade: where the two camera paths meet
+CUT9 = P9-12/30                                    # the picture cuts before that, while the can's fire is still behind the blades
 P11 = round((s0(13)+.55)*30)/30                    # compressor air -> glass blade
-SHOTS = [(0., shot1), (cut(3), shot2), (cut(4), shot3), (cut(5), shot4), (cut(6), shot5), (cut(7), shot6), (cut(8), shot6b), (cut(9), shot7), (cut(10), shot8), (cut(11), shot9a), (P9, shot9), (cut(12), shot10), (cut(13), shot11a), (P11, shot11),
+SHOTS = [(0., shot1), (cut(3), shot2), (cut(4), shot3), (cut(5), shot4), (cut(6), shot5), (cut(7), shot6), (cut(8), shot6b), (cut(9), shot7), (cut(10), shot8), (cut(11), shot9a), (CUT9, shot9), (cut(12), shot10), (cut(13), shot11a), (P11, shot11),
          (cut(14), shot12), (cut(15), shot13), (cut(16), shot14), (cut(17), shot15), (cut(18), shot16a), (P16B, shot16b), (cut(19), shot17)]
 NAMES = [(cap('flame in', 10), e0(10), 'combustor'), (cap('thin film', 14)-.25, e0(14)+.05, 'film cooling')]
 AMBER = [(s0(4), e0(4)+.2, 'compressor'), (s0(7), e0(7), 'turbine'), (s0(17), e0(17), 'turbine'), (s0(17), e0(17)+.2, 'fan')]           # part names said while the part is new
