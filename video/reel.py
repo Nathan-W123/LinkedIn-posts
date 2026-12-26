@@ -99,10 +99,12 @@ def way_home(s, sc):
     return f.finish(bloom=.22)
 
 
+TUG = (-95, 38, 26000, (-.10, .06), (.12, .43))      # azimuth, elevation, distance, screen places of Moon and ship
 def tug(s, sc):
     """The three pulls on the ship as it nears the Moon."""
     t = keys(s, [15.0, 17.6, 20.4], np.array([71.6, 74.6, 76.6]) * H); m = S.moon(t); u = smoothstep(s, 14.8, 20.6); p = S.ship(t)
-    cam = look_two(orbit(m, 27000 - 10500 * u, 4 - 10 * u, 23 - 3 * u), m, O, (-.24 + .02 * u, .11), (-.05, .52), scale=sc)
+    az, el, dd, pm, pp = TUG; v0 = orbit(O, 1, az + 6 * u, el)      # an angle that spreads the three arrows apart
+    cam = look_two(m + v0 * (dd * (1 - .36 * u)), m, p, pm, pp, scale=sc)
     e, mn, sn = (float(np.clip((s - x) / .2, 0, 1)) for x in (17.41, 17.68, 17.98)); f = base(cam, t)
     f.tracks(_cut(S.t, S.p, 40 * H, t), WARM, 1.0, 2.6); d = np.linalg.norm(p - cam.pos)
     for gm, q, col, k in ((398600.436233, O, (.2, .55, 1.0), e), (4902.800076, m, (.85, .9, 1.0), mn), (132712440040.944, axes(t) @ F.sun(t)[0], (1.0, .62, .1), sn)):
