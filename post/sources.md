@@ -26,9 +26,9 @@ This is the logic of the machine, not its history.
 | 13 | It wraps each blade in a thin film that helps hold back the heat. | True with limits | This is film cooling. "Helps" is right: inside cooling and a ceramic coat also do much of the work, and the film thins out behind each row of holes. "Each blade" means each cooled blade. | A [R], C [R], Q |
 | 14 | And that cooler air? Still hotter than your oven. | True with limits | 700 to 800 C by an engineer, 618 C in our model, at high power. Most home ovens stop at 550 F (288 C). | A [R], P [R], R [R] |
 | 15 | But a thin, fast jet is loud, and it wastes fuel. | True | The best way to cut jet noise is to slow the jet. Speeding a little air up a lot costs more energy for the same push. "Wastes" means compared with a big slow jet. | S [R], T [R] |
-| 16 | So a second turbine, on its own shaft, spins a huge fan. | True with limits | Turbofans "usually" have a separate turbine and shaft for the fan, running through the core shaft. Some have a gearbox or a third shaft. The line describes this engine. | G [R], U [R] |
+| 16 | So put a second turbine behind the first, on its own shaft. That one spins a huge fan. | True with limits | Turbofans "usually" have a separate turbine and shaft for the fan, running through the core shaft. Some have a gearbox or a third shaft. The line describes this engine. | G [R], U [R] |
 | 17 | On an airliner, most of the push comes from air that never goes near the fire. | True with limits | Modern high-bypass engines only: "the fan produces most of the thrust". Model: 83% from air that goes round. "Airliner" here means a jet airliner. | V [R], U [R] |
-| 18 | Would you still sit next to the engine? | Question | | |
+| 18 | And that's it. You made a jet engine. | No factual claim | The viewer has followed every part in this video. A real engine also needs a starter, fuel system, bearings and controls, which the video leaves out. | none needed |
 
 ## Four key claims, opened again
 
