@@ -1,0 +1,702 @@
+{
+ "video": "jet-engine",
+ "headline": "Why dis jet engine nah melt?",
+ "duration": 64.967,
+ "frames": 1949,
+ "fps": 30,
+ "beats": [
+  {
+   "n": 1,
+   "start": 0.12,
+   "end": 2.831,
+   "line": "Yow! Dis fire could melt di engine own blade dem!",
+   "visual": "hero",
+   "equation": "",
+   "main_line": "The fire in this engine could melt the engine's own blades.",
+   "speed": 1
+  },
+  {
+   "n": 2,
+   "start": 3.084,
+   "end": 4.331,
+   "line": "So how it nah melt?",
+   "visual": "hero push",
+   "equation": "",
+   "main_line": "So why doesn't it?",
+   "speed": 1
+  },
+  {
+   "n": 3,
+   "start": 4.473,
+   "end": 8.292,
+   "line": "Start wid fire inna tube. It blow out both end, so yuh nah go nowhere!",
+   "visual": "tube, fire both ways",
+   "equation": "",
+   "main_line": "Start with a fire in a tube. It blows out both ends, so you go nowhere.",
+   "speed": 1.02
+  },
+  {
+   "n": 4,
+   "start": 8.432,
+   "end": 12.062,
+   "line": "So put spinning blade a di front fi ram air in. Dat a di compressor.",
+   "visual": "compressor arrives",
+   "equation": "",
+   "main_line": "So put spinning blades at the front, to cram air in. That's the compressor.",
+   "speed": 1.04
+  },
+  {
+   "n": 5,
+   "start": 12.198,
+   "end": 13.906,
+   "line": "Now di easy way out a di back.",
+   "visual": "flame swept rearward",
+   "equation": "",
+   "main_line": "Now the easy way out is the back.",
+   "speed": 1
+  },
+  {
+   "n": 6,
+   "start": 14.217,
+   "end": 18.48,
+   "line": "But nutten nah tun di blade dem! Dem a slow down, an di fire a creep forward!",
+   "visual": "coast down",
+   "equation": "",
+   "main_line": "But nothing is turning those blades. They slow down, and the fire creeps forward.",
+   "speed": 1
+  },
+  {
+   "n": 7,
+   "start": 18.774,
+   "end": 21.875,
+   "line": "So put turbine inna di exhaust, an one shaft join di two.",
+   "visual": "turbine and shaft arrive",
+   "equation": "",
+   "main_line": "So put a turbine in the exhaust, and join the two with a shaft.",
+   "speed": 1
+  },
+  {
+   "n": 8,
+   "start": 22.107,
+   "end": 24.301,
+   "line": "Now di fire a drive it own compressor!",
+   "visual": "all turn together",
+   "equation": "",
+   "main_line": "Now the fire drives its own compressor.",
+   "speed": 1
+  },
+  {
+   "n": 9,
+   "start": 24.447,
+   "end": 28.116,
+   "line": "But now di air a rush in so fast, it blow out di fire! Cho, man!",
+   "visual": "flame out",
+   "equation": "",
+   "main_line": "But now the air rushes in so fast, it blows the fire out.",
+   "speed": 1.04
+  },
+  {
+   "n": 10,
+   "start": 28.53,
+   "end": 32.695,
+   "line": "So widen di path fi slow di air, an hide di flame inna one can full a hole.",
+   "visual": "combustor arrives",
+   "equation": "",
+   "main_line": "So widen the path to slow the air, and shelter the flame in a can full of holes.",
+   "speed": 1
+  },
+  {
+   "n": 11,
+   "start": 32.956,
+   "end": 36.661,
+   "line": "BOMBOCLAAT! Di gas hotter dan di melting point a di turbine blade dem!",
+   "visual": "blade glows, sags",
+   "equation": "",
+   "main_line": "But now the gas is hotter than the melting point of the turbine blades.",
+   "speed": 1
+  },
+  {
+   "n": 12,
+   "start": 37.189,
+   "end": 38.461,
+   "line": "So mek dem hollow.",
+   "visual": "blade opens",
+   "equation": "",
+   "main_line": "So make them hollow.",
+   "speed": 1.07
+  },
+  {
+   "n": 13,
+   "start": 38.584,
+   "end": 42.642,
+   "line": "Cooler air from di compressor run up inside, an leak out tru tiny likkle hole.",
+   "visual": "air up the blade, out of the holes",
+   "equation": "",
+   "main_line": "Cooler air from the compressor runs inside, and leaks out through tiny holes.",
+   "speed": 1.01
+  },
+  {
+   "n": 14,
+   "start": 42.782,
+   "end": 46.059,
+   "line": "It wrap each blade inna one thin film weh help hold back di heat.",
+   "visual": "film forms, blade cools",
+   "equation": "",
+   "main_line": "It wraps each blade in a thin film that helps hold back the heat.",
+   "speed": 1.03
+  },
+  {
+   "n": 15,
+   "start": 46.184,
+   "end": 48.377,
+   "line": "An dat cooler air? Hotter dan yuh oven, man!",
+   "visual": "blade holds",
+   "equation": "",
+   "main_line": "And that cooler air? Still hotter than your oven.",
+   "speed": 1
+  },
+  {
+   "n": 16,
+   "start": 48.965,
+   "end": 51.795,
+   "line": "But one skinny, fast jet loud, an it a waste fuel!",
+   "visual": "needle jet",
+   "equation": "",
+   "main_line": "But a thin, fast jet is loud, and it wastes fuel.",
+   "speed": 1
+  },
+  {
+   "n": 17,
+   "start": 51.936,
+   "end": 56.807,
+   "line": "So put one more turbine behind di first, pon it own shaft. Dat spin one huge fan!",
+   "visual": "LP turbine, shaft, fan",
+   "equation": "",
+   "main_line": "So put a second turbine behind the first, on its own shaft. That one spins a huge fan.",
+   "speed": 1.03
+  },
+  {
+   "n": 18,
+   "start": 56.958,
+   "end": 60.7,
+   "line": "Pon airliner, most a di push come from air weh never go near di fire.",
+   "visual": "payoff",
+   "equation": "",
+   "main_line": "On an airliner, most of the push comes from air that never goes near the fire.",
+   "speed": 1
+  },
+  {
+   "n": 19,
+   "start": 62.967,
+   "end": 64.423,
+   "line": "Yuh woulda still sit next to it?",
+   "visual": "push back to frame 0",
+   "equation": "",
+   "main_line": "Would you still sit next to the engine?",
+   "speed": 1
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.12,
+   "end": 0.52,
+   "text": "Yow!"
+  },
+  {
+   "start": 0.52,
+   "end": 1.04,
+   "text": "Dis fire could"
+  },
+  {
+   "start": 1.04,
+   "end": 1.76,
+   "text": "melt di engine"
+  },
+  {
+   "start": 1.76,
+   "end": 2.83,
+   "text": "own blade dem!"
+  },
+  {
+   "start": 3.08,
+   "end": 3.72,
+   "text": "So how it"
+  },
+  {
+   "start": 3.72,
+   "end": 4.33,
+   "text": "nah melt?"
+  },
+  {
+   "start": 4.47,
+   "end": 5.03,
+   "text": "Start wid fire"
+  },
+  {
+   "start": 5.03,
+   "end": 5.82,
+   "text": "inna tube."
+  },
+  {
+   "start": 5.82,
+   "end": 6.31,
+   "text": "It blow out"
+  },
+  {
+   "start": 6.31,
+   "end": 7.23,
+   "text": "both end,"
+  },
+  {
+   "start": 7.23,
+   "end": 7.63,
+   "text": "so yuh nah"
+  },
+  {
+   "start": 7.63,
+   "end": 8.29,
+   "text": "go nowhere!"
+  },
+  {
+   "start": 8.43,
+   "end": 9.11,
+   "text": "So put spinning"
+  },
+  {
+   "start": 9.11,
+   "end": 9.61,
+   "text": "blade a di"
+  },
+  {
+   "start": 9.61,
+   "end": 10.29,
+   "text": "front fi ram"
+  },
+  {
+   "start": 10.29,
+   "end": 11.09,
+   "text": "air in."
+  },
+  {
+   "start": 11.09,
+   "end": 11.47,
+   "text": "Dat a di"
+  },
+  {
+   "start": 11.47,
+   "end": 12.06,
+   "text": "compressor."
+  },
+  {
+   "start": 12.2,
+   "end": 12.84,
+   "text": "Now di easy"
+  },
+  {
+   "start": 12.84,
+   "end": 13.54,
+   "text": "way out a"
+  },
+  {
+   "start": 13.54,
+   "end": 13.91,
+   "text": "di back."
+  },
+  {
+   "start": 14.22,
+   "end": 14.78,
+   "text": "But nutten nah"
+  },
+  {
+   "start": 14.78,
+   "end": 15.3,
+   "text": "tun di blade"
+  },
+  {
+   "start": 15.3,
+   "end": 16.1,
+   "text": "dem!"
+  },
+  {
+   "start": 16.1,
+   "end": 16.52,
+   "text": "Dem a slow"
+  },
+  {
+   "start": 16.52,
+   "end": 17.1,
+   "text": "down,"
+  },
+  {
+   "start": 17.1,
+   "end": 17.56,
+   "text": "an di fire"
+  },
+  {
+   "start": 17.56,
+   "end": 18.48,
+   "text": "a creep forward!"
+  },
+  {
+   "start": 18.77,
+   "end": 19.45,
+   "text": "So put turbine"
+  },
+  {
+   "start": 19.45,
+   "end": 20.45,
+   "text": "inna di exhaust,"
+  },
+  {
+   "start": 20.45,
+   "end": 21.03,
+   "text": "an one shaft"
+  },
+  {
+   "start": 21.03,
+   "end": 21.88,
+   "text": "join di two."
+  },
+  {
+   "start": 22.11,
+   "end": 22.81,
+   "text": "Now di fire"
+  },
+  {
+   "start": 22.81,
+   "end": 23.41,
+   "text": "a drive it"
+  },
+  {
+   "start": 23.41,
+   "end": 24.3,
+   "text": "own compressor!"
+  },
+  {
+   "start": 24.45,
+   "end": 24.85,
+   "text": "But now di"
+  },
+  {
+   "start": 24.85,
+   "end": 25.25,
+   "text": "air a rush"
+  },
+  {
+   "start": 25.25,
+   "end": 26.07,
+   "text": "in so fast,"
+  },
+  {
+   "start": 26.07,
+   "end": 26.61,
+   "text": "it blow out"
+  },
+  {
+   "start": 26.61,
+   "end": 27.47,
+   "text": "di fire!"
+  },
+  {
+   "start": 27.47,
+   "end": 27.79,
+   "text": "Cho,"
+  },
+  {
+   "start": 27.79,
+   "end": 28.12,
+   "text": "man!"
+  },
+  {
+   "start": 28.53,
+   "end": 29.19,
+   "text": "So widen di"
+  },
+  {
+   "start": 29.19,
+   "end": 29.79,
+   "text": "path fi slow"
+  },
+  {
+   "start": 29.79,
+   "end": 30.47,
+   "text": "di air,"
+  },
+  {
+   "start": 30.47,
+   "end": 30.99,
+   "text": "an hide di"
+  },
+  {
+   "start": 30.99,
+   "end": 31.69,
+   "text": "flame inna one"
+  },
+  {
+   "start": 31.69,
+   "end": 32.37,
+   "text": "can full a"
+  },
+  {
+   "start": 32.37,
+   "end": 32.7,
+   "text": "hole."
+  },
+  {
+   "start": 32.96,
+   "end": 33.73,
+   "text": "BOMBOCLAAT!"
+  },
+  {
+   "start": 33.73,
+   "end": 34.32,
+   "text": "Di gas hotter"
+  },
+  {
+   "start": 34.32,
+   "end": 34.76,
+   "text": "dan di melting"
+  },
+  {
+   "start": 34.76,
+   "end": 35.5,
+   "text": "point a di"
+  },
+  {
+   "start": 35.5,
+   "end": 36.18,
+   "text": "turbine blade"
+  },
+  {
+   "start": 36.18,
+   "end": 36.66,
+   "text": "dem!"
+  },
+  {
+   "start": 37.19,
+   "end": 37.91,
+   "text": "So mek dem"
+  },
+  {
+   "start": 37.91,
+   "end": 38.46,
+   "text": "hollow."
+  },
+  {
+   "start": 38.58,
+   "end": 39.14,
+   "text": "Cooler air from"
+  },
+  {
+   "start": 39.14,
+   "end": 39.64,
+   "text": "di compressor"
+  },
+  {
+   "start": 39.64,
+   "end": 40.87,
+   "text": "run up inside,"
+  },
+  {
+   "start": 40.87,
+   "end": 41.48,
+   "text": "an leak out"
+  },
+  {
+   "start": 41.48,
+   "end": 42.32,
+   "text": "tru tiny likkle"
+  },
+  {
+   "start": 42.32,
+   "end": 42.64,
+   "text": "hole."
+  },
+  {
+   "start": 42.78,
+   "end": 43.34,
+   "text": "It wrap each"
+  },
+  {
+   "start": 43.34,
+   "end": 44.1,
+   "text": "blade inna one"
+  },
+  {
+   "start": 44.1,
+   "end": 45.12,
+   "text": "thin film weh"
+  },
+  {
+   "start": 45.12,
+   "end": 45.77,
+   "text": "help hold back"
+  },
+  {
+   "start": 45.77,
+   "end": 46.06,
+   "text": "di heat."
+  },
+  {
+   "start": 46.18,
+   "end": 46.7,
+   "text": "An dat cooler"
+  },
+  {
+   "start": 46.7,
+   "end": 47.17,
+   "text": "air?"
+  },
+  {
+   "start": 47.17,
+   "end": 47.7,
+   "text": "Hotter dan yuh"
+  },
+  {
+   "start": 47.7,
+   "end": 48.11,
+   "text": "oven,"
+  },
+  {
+   "start": 48.11,
+   "end": 48.38,
+   "text": "man!"
+  },
+  {
+   "start": 48.97,
+   "end": 49.81,
+   "text": "But one skinny,"
+  },
+  {
+   "start": 49.81,
+   "end": 50.84,
+   "text": "fast jet loud,"
+  },
+  {
+   "start": 50.84,
+   "end": 51.11,
+   "text": "an it a"
+  },
+  {
+   "start": 51.11,
+   "end": 51.8,
+   "text": "waste fuel!"
+  },
+  {
+   "start": 51.94,
+   "end": 52.56,
+   "text": "So put one"
+  },
+  {
+   "start": 52.56,
+   "end": 53.2,
+   "text": "more turbine"
+  },
+  {
+   "start": 53.2,
+   "end": 54.09,
+   "text": "behind di first,"
+  },
+  {
+   "start": 54.09,
+   "end": 54.52,
+   "text": "pon it own"
+  },
+  {
+   "start": 54.52,
+   "end": 55.41,
+   "text": "shaft."
+  },
+  {
+   "start": 55.41,
+   "end": 56.08,
+   "text": "Dat spin one"
+  },
+  {
+   "start": 56.08,
+   "end": 56.81,
+   "text": "huge fan!"
+  },
+  {
+   "start": 56.96,
+   "end": 57.76,
+   "text": "Pon airliner,"
+  },
+  {
+   "start": 57.76,
+   "end": 58.18,
+   "text": "most a di"
+  },
+  {
+   "start": 58.18,
+   "end": 58.86,
+   "text": "push come from"
+  },
+  {
+   "start": 58.86,
+   "end": 59.72,
+   "text": "air weh never"
+  },
+  {
+   "start": 59.72,
+   "end": 60.42,
+   "text": "go near di"
+  },
+  {
+   "start": 60.42,
+   "end": 60.7,
+   "text": "fire."
+  },
+  {
+   "start": 62.97,
+   "end": 63.55,
+   "text": "Yuh woulda still"
+  },
+  {
+   "start": 63.55,
+   "end": 64.15,
+   "text": "sit next to"
+  },
+  {
+   "start": 64.15,
+   "end": 64.42,
+   "text": "it?"
+  }
+ ],
+ "sfx": [
+  {
+   "sound": "whoosh-cinematic",
+   "at": 4.473
+  },
+  {
+   "sound": "thud",
+   "at": 9.552
+  },
+  {
+   "sound": "gen/coastdown.wav",
+   "at": 14.917
+  },
+  {
+   "sound": "pop",
+   "at": 19.974
+  },
+  {
+   "sound": "gen/flameout.wav",
+   "at": 25.317
+  },
+  {
+   "sound": "suspense-sting",
+   "at": 32.546
+  },
+  {
+   "sound": "ding",
+   "at": 48.454
+  },
+  {
+   "sound": "gen/spoolup.wav",
+   "at": 55.596
+  }
+ ],
+ "voice": "Kokoro am_onyx + bm_lewis, deepened, Jamaican sounds",
+ "music": "music.mp3 (the track from the last Shorts studio video)"
+}

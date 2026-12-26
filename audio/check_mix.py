@@ -1,7 +1,8 @@
-"""Checks the finished soundtrack by numbers (nobody has listened to it).  python3 audio/check_mix.py <kit output folder>"""
+"""Checks the finished soundtrack by numbers (nobody has listened to it).  python3 audio/check_mix.py <kit output folder> [<main cut's kit output folder> <kit folder>]
+The last two are for a jamkit output, which holds only mix and voice: effects and music are rebuilt the way jamkit makes them."""
 import json, os, re, subprocess as sp, sys
 import numpy as np
-from scipy.signal import butter, sosfiltfilt
+from scipy.signal import butter, fftconvolve, sosfiltfilt
 O = sys.argv[1]; SR = 48000; B = json.load(open(f'{O}/beats.json')); H = os.path.dirname(os.path.abspath(__file__)); S = json.load(open(f'{H}/story.json')); bad = []
 
 
@@ -11,7 +12,18 @@ def load(n): return np.frombuffer(sp.run(['ffmpeg', '-v', 'error', '-i', f'{O}/{
 def check(what, ok, text): print('ok  ' if ok else 'FAIL', what+':', text); bad.extend([] if ok else [what])
 
 
-V, M, F = map(load, ('voice', 'music', 'sfx')); n = min(map(len, (V, M, F))); V, M, F = V[:n], M[:n], F[:n]
+def lufs(p): return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', sp.run(['ffmpeg', '-hide_banner', '-nostats', '-i', p, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
+
+
+if len(sys.argv) > 3:
+    db = lambda q: 10**(q/20); V = load('voice'); lv = lufs(f'{O}/voice.mp3'); J, O = O, sys.argv[2]; F = load('sfx')*db(lv-lufs(f'{O}/voice.mp3'))      # effects keep their level against the voice
+    O = sys.argv[3]; M = load('music'); M = M*db(-15.5-lufs(f'{O}/music.mp3')); O = J; N = B['frames']*SR//B['fps']; x = SR*2; r = np.linspace(0, 1, x)[:, None]
+    while len(M) < N: M = np.concatenate([M[:-x], M[-x:]*(1-r)+M[:x]*r, M[x:]])
+    e = np.zeros(N)
+    for b in B['beats']: e[int(max(0, b['start']-.12)*SR):int((b['end']+.15)*SR)] = 1
+    w = np.hanning(int(.18*SR)); e = fftconvolve(e, w/w.sum(), 'same')[:, None]; M = M[:N]*db(-10)*(1-e*(1-db(-6)))*db(lv+15.5)
+else: V, M, F = map(load, ('voice', 'music', 'sfx'))
+n = min(map(len, (V, M, F))); V, M, F = V[:n], M[:n], F[:n]
 sos = butter(4, (300, 3000), 'bp', fs=SR, output='sos'); W = int(.4*SR); lev = lambda x: 10*np.log10((x**2).mean()+1e-10)
 talk = np.zeros(n, bool)
 for b in B['beats']: talk[int(b['start']*SR):int(b['end']*SR)] = 1
