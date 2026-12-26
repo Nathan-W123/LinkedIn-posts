@@ -1,15 +1,11 @@
 {
- "hook_strike": {
-  "frame": 101,
-  "time": 3.367
- },
- "hook_die": {
-  "frame": 156,
-  "time": 5.2
+ "knock": {
+  "frame": 31,
+  "time": 1.033
  },
  "tap_string": {
-  "frame": 214,
-  "time": 7.133
+  "frame": 118,
+  "time": 3.933
  },
  "tap_board": {
   "frame": 376,

@@ -1,7 +1,7 @@
 // Renders frame N: shots.js describes the scene at a time, this file draws it with jittered passes, tonemaps and adds the text.
 import * as T from 'three';
 import {halton,cl,lerp,ss,D2R} from './util.js';
-import {box,Hero,Row,Board,Case,MATS,tint,XA,XB,YS,ORANGE} from './model.js';
+import {clawHammer,woodBlock,box,Hero,Row,Board,Case,MATS,tint,XA,XB,YS,ORANGE} from './model.js';
 import {makeShots} from './shots.js';
 const W=1080,H=1920,Q=new URLSearchParams(location.search),scale=+(Q.get('scale')||1),w=Math.round(W*scale),h=Math.round(H*scale);
 const [M,BE,CUE]=await Promise.all([['../src/out/motion.json'],['../audio/beats.json','../audio/out/beats.json'],['../audio/cue_times.json']].map(async l=>{for(const u of l){const r=await fetch(u);if(r.ok)return r.json()}throw Error('missing '+l)}));
@@ -47,7 +47,9 @@ const pad=new T.Group();S.add(pad);{const seg=(a,b,r0,r1)=>{const L=a.distanceTo
 // light standing in a gap, behind the part that floats free
 const lampM=()=>new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{k:{value:1}},vertexShader:'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float k;varying vec2 v;void main(){float r=v.x*v.x+v.y*v.y,g=exp(-r*5.)*smoothstep(1.,.6,r);gl_FragColor=vec4(vec3(1.,.74,.42)*g*k,1.);}'});
 const lamps=[0,1].map(()=>{const o=new T.Mesh(new T.PlaneGeometry(2,2),lampM());o.frustumCulled=false;o.renderOrder=7;S.add(o);return o});
-const tapG=new T.SphereGeometry(5.2,28,18),tap=mk(tapG,'felt'),stick=mk(new T.CylinderGeometry(1.3,1.6,150,16).translate(0,76,0),'steel');
+const tool=clawHammer(),anvil=woodBlock();S.add(tool,anvil);
+const table=new T.Mesh(new T.CircleGeometry(1,72).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:0x1d1611,roughness:1,transparent:true,depthWrite:false}));table.receiveShadow=true;table.renderOrder=-4;S.add(table);
+{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'#fff');g.addColorStop(.25,'#c0c0c0');g.addColorStop(.55,'#3a3a3a');g.addColorStop(.8,'#0a0a0a');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,256,256);table.material.alphaMap=new T.CanvasTexture(c)}
 const trail=[0,1].map(()=>{const g=new T.BufferGeometry(),n=60;g.setAttribute('position',new T.BufferAttribute(new Float32Array(n*2*3),3));g.setAttribute('a',new T.BufferAttribute(new Float32Array(n*2),1));const ix=[];for(let i=0;i<n-1;i++)ix.push(2*i,2*i+1,2*i+2,2*i+1,2*i+3,2*i+2);g.setIndex(ix);
   const o=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,vertexShader:'attribute float a;varying float A;void main(){A=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float A;void main(){gl_FragColor=vec4(vec3(1.,.36,.07)*1.1,A);}'}));o.frustumCulled=false;o.renderOrder=6;S.add(o);return o});
 function setTrail(o,t){o.visible=!!t&&t.pts.length>1;if(!o.visible)return;const p=o.geometry.attributes.position,a=o.geometry.attributes.a,n=60;for(let i=0;i<n;i++){const k=i/(n-1)*(t.pts.length-1),j=Math.min(t.pts.length-2,Math.floor(k)),f=k-j,A=t.pts[j],B=t.pts[j+1],x=lerp(A[0],B[0],f),y=lerp(A[1],B[1],f),u=i/(n-1);for(const s of[0,1]){p.setXYZ(2*i+s,x+(s?1:-1)*t.w*(.2+.8*u)*.5,y,(t.z||0)+(s?-1:1)*t.w*.3);a.array[2*i+s]=t.a*Math.pow(u,1.3)}}p.needsUpdate=a.needsUpdate=true}
@@ -85,8 +87,10 @@ function apply(T0,i,N){const s=shots(T0),c=s.cam,first=i===0;
   const lvl=((i*.61803+.5)%1),on=u=>u===undefined||u>lvl;board.g.visible=!!s.board&&on(s.board.fade);if(s.board&&first)board.set(s.board.field,s.board.off,s.board.st||{});
   kase.set(s.case||{show:0});if(s.case?.fade){const f=s.case.fade;kase.low.visible=on(f.low);kase.plate.visible=on(f.plate);kase.top.visible=on(f.top);kase.lid.visible=on(f.lid);kase.prop.visible=on(f.lid)}curW=c.w>12&&c.w<900?c.w:0;
   setString(s.str,Math.sin(2*Math.PI*((i+.5)/N*1.0)+.4));
-  const pn=s.pins||{};plate.visible=stud.visible=pn.a!==0;post.visible=block.visible=!!pn.b;if(pn.off)for(const o of[post,block])o.position.set(...pn.off);else for(const o of[post,block])o.position.set(0,0,0);for(const o of[plate,stud,post,block]){tint(o,{or:0,glow:0,dim:pn.dim??1})}if(pn.plateOnly)stud.visible=true;
-  pad.visible=!!s.pad;if(s.pad){pad.position.set(s.pad[0],s.pad[1],0);pad.rotation.z=s.pad[2]||0;pad.position.z=s.pad[3]||0}tap.visible=stick.visible=!!s.tap;if(s.tap){tap.position.set(s.tap[0],s.tap[1]+5.2,0);stick.position.set(s.tap[0],s.tap[1]+5.2,0);stick.rotation.z=.35;tap.scale.setScalar(s.tap[2]||1);stick.scale.setScalar(s.tap[2]||1)}
+  const pn=s.pins||{};plate.visible=stud.visible=pn.a!==0;plate.visible=stud.visible=plate.visible&&on(pn.af);post.visible=block.visible=!!pn.b&&on(pn.bf);if(pn.off)for(const o of[post,block])o.position.set(...pn.off);else for(const o of[post,block])o.position.set(0,0,0);for(const o of[plate,stud,post,block]){tint(o,{or:0,glow:0,dim:pn.dim??1})}if(pn.plateOnly)stud.visible=true;
+  pad.visible=!!s.pad;if(s.pad){pad.position.set(s.pad[0],s.pad[1],0);pad.rotation.z=s.pad[2]||0;pad.position.z=s.pad[3]||0}// tool: face position, heading, swing angle, size, opacity; anvil: top centre, shudder
+  tool.visible=!!s.tool&&on(s.tool.fade);if(s.tool){const o=s.tool;tool.position.set(...o.at);tool.rotation.y=o.turn;tool.userData.pivot.rotation.z=o.swing;tool.scale.setScalar(o.size||1)}
+  anvil.visible=table.visible=!!s.anvil;if(s.anvil){const o=s.anvil;anvil.position.set(o.at[0],o.at[1]+(o.dy||0),o.at[2]);anvil.rotation.set(0,.32,o.tilt||0);table.position.set(o.at[0],o.at[1]-92,o.at[2]);table.scale.setScalar(620)}
   lamps.forEach((o,j)=>{const l=s.lamps?.[j];o.visible=!!l&&l[5]>.01;if(o.visible){{const y=c.yaw*D2R,p=c.pitch*D2R;o.position.set(l[0]-l[2]*Math.sin(y)*Math.cos(p),l[1]+l[2]*Math.sin(p),l[2]*Math.cos(y)*Math.cos(p))}o.rotation.set(0,-c.yaw*D2R,l[6]||0);o.scale.set(l[3],l[4],1);o.material.uniforms.k.value=l[5]}});
   setTrail(trail[0],s.trails?.[0]);setTrail(trail[1],s.trails?.[1]);if(first)setDots(s.dots);if(s.dots?.c)dots.material.uniforms.c.value.set(...s.dots.c);else dots.material.uniforms.c.value.set(1,.93,.84);
   floor.visible=!!s.floor;mirror.visible=!!s.floor&&kase.low.visible;if(s.floor)floor.material.uniforms.k.value=s.floor[4]??1;if(s.floor){floor.position.set(s.floor[0],s.floor[1],s.floor[2]);floor.scale.setScalar(s.floor[3])}

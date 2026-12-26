@@ -10,7 +10,7 @@
 - `tap_string` is the bare string. In the model it is 43 dB under the soundboard version (39 dB for C4). In the video it is only about 14 dB under it, or nobody would hear it. Do not quote the video's difference as the real one.
 - `repeat_then_double` is one file with two blows, each the string at rest driven by the simulated hammer force of that blow: the wanted repeat (`repeat_nocheck`, 1.20 m/s) and the unwanted bounce hit (`letoff`, 0.51 m/s, 4.0 dB weaker in the model, 5.6 dB here because it lands on the word "twice"). The model's gap between a hit and its bounce is 0.14 s; the video shows 2.7 s because the picture is in slow motion.
 - `ring_damped`: the blow lands on "catches" (line 14), 2 s after the unwanted hit, and rings until the damper on "drops" (line 16).
-- `hook`, `ring` and `ring_damped` have slow gain ramps that hold the ringing note up against voice and music. The real note fades faster. Where the felt damper lands and how the note dies comes from the model.
+- `ring` and `ring_damped` have slow gain ramps that hold the ringing note up against voice and music. The real note fades faster. Where the felt damper lands and how the note dies comes from the model.
 - Payoff: D3 F#3 B3 D4 F#4 B4 D5, same model, softer blow, string length scaled to pitch (same wire, tension and hammer), on the music's eighth notes. Each note's level is set by hand.
 - No stock effects or meme sounds are used.
 - `action.simulate` needs a length that is a whole number of 0.25 ms steps; other lengths write past an array and crash.
@@ -18,5 +18,8 @@
 ## Checks
 Measured by computer and by spectrogram only. Nobody has listened to it.
 
+## Locked lines
+Lines 4 to 17 are already filmed. `lock.json` holds their start times (the kit keeps them) and `pin.py` puts their filmed ends and captions back after the speech check, so no finished frame has to change.
+
 ## Second cut (Jamaican voice)
-`story-jam.json` has one line for each main line. `python3 kit/jamkit.py story-jam.json out/ out-jam/` (run in audio/ after build.sh) keeps the main timeline and effects; copy `out-jam/beats.json` to the committed `beats-jam.json`. No Patois speaker has checked the script.
+Waits for Nathan's recording by the ElevenLabs voice Denzel. No other voice may be used. `story-jam.json` is ready, one line for each main line. Then: `python3 kit/jamkit.py story-jam.json take.mp3 out/ out-jam/`. No Patois speaker has checked the script.

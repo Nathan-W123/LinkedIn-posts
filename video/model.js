@@ -24,7 +24,7 @@ export const MATS={
   maple:()=>S(0xe6c99c,.42,0,{map:tex.maple}),beech:()=>S(0xd9b487,.45,0,{map:tex.maple}),pear:()=>S(0x94664a,.4,0,{map:tex.maple}),
   spruce:()=>S(0xd9b67e,.72,0,{map:tex.spruce}),felt:()=>S(0xf1ece0,.96,0,{bumpMap:tex.felt,bumpScale:1.6}),red:()=>S(0x9c2f2a,.95,0,{bumpMap:tex.felt,bumpScale:1.2}),green:()=>S(0x3f6b4c,.95,0,{bumpMap:tex.felt,bumpScale:1.2}),
   leather:()=>S(0xb98d62,.85,0,{bumpMap:tex.felt,bumpScale:.6}),brass:()=>S(0xe3b556,.24,1),steel:()=>S(0xe6eaee,.3,1),rail:()=>S(0x3b332d,.5,0,{map:tex.maple}),
-  lacquer:()=>S(0x0d0b0b,.22,0),satin:()=>S(0x0c0a0a,.62,0),ivory:()=>S(0xdcd6c9,.4,0),ebony:()=>S(0x121112,.28,0),gold:()=>S(0xa57c38,.52,.85),pad:()=>S(0x9fb2c2,.62,0),joint:()=>S(0x6d8093,.5,0),floor:()=>S(0x1b1613,.55,0)};
+  lacquer:()=>S(0x0d0b0b,.22,0),satin:()=>S(0x0c0a0a,.62,0),ivory:()=>S(0xdcd6c9,.4,0),ebony:()=>S(0x121112,.28,0),gold:()=>S(0xa57c38,.52,.85),pad:()=>S(0x9fb2c2,.62,0),joint:()=>S(0x6d8093,.5,0),handle:()=>S(0xb06a35,.36,0,{map:tex.maple}),forged:()=>S(0x6d737b,.34,1),polish:()=>S(0xe9edf1,.13,1),floor:()=>S(0x1b1613,.55,0)};
 // ---------- geometry helpers ----------
 const uvPlanar=(g,ax,sc)=>{ // texture u along part axis ax (radians in xy), v across or depth
   const p=g.attributes.position,n=g.attributes.normal,u=new Float32Array(p.count*2),c=Math.cos(ax),s=Math.sin(ax);
@@ -89,7 +89,7 @@ export class Hero{
     for(const[k,o]of Object.entries(this.p)){const s={show:1,or:0,glow:0,dim:1,...all,...(st[this.grp[k]]||{}),...(st[k]||{})};o.visible=s.show>0&&(s.fade===undefined||s.fade>this.lvl);if(!o.visible)continue;
       o.matrix.copy(B[o.userData.body]);if(s.off){const m=new T.Matrix4().makeTranslation(...s.off);if(s.rot)m.multiply(new T.Matrix4().makeRotationZ(s.rot));o.matrix.premultiply(m)}
       o.matrixWorldNeedsUpdate=true;tint(o,s);if(mute&&WOOD.has(o.userData.mat)){const k=mute*(1-s.or),c=o.material.color,l=.3*c.r+.59*c.g+.11*c.b;c.lerp(GREY.setRGB(l,l*.97,l*.93),.72*k).multiplyScalar(1-.45*k)}const g=(s.ghost||0)>0;if(o.material.transparent!==g){o.material.transparent=g;o.material.needsUpdate=true}o.material.opacity=1-(s.ghost||0);o.material.depthWrite=!g;o.castShadow=(s.ghost||0)<.5}
-    const s={show:1,or:0,glow:0,dim:1,...all,...(st.lever||{}),...(st.spring||{})};this.sp.visible=s.show>0;if(s.show>0){this.spring(B,s.off);tint(this.sp,s)}}
+    const s={show:1,or:0,glow:0,dim:1,...all,...(st.lever||{}),...(st.spring||{})};this.sp.visible=s.show>0&&(s.fade===undefined||s.fade>this.lvl);if(this.sp.visible){this.spring(B,s.off);tint(this.sp,s)}}
   spring(B,off){const a=V(330,63,0),b=V(304.5,79.2,0),W=B.whippen,R=B.repetition_lever,pts=[];const c=V(324.8,62,7.2);
     for(let i=0;i<=40;i++){const t=i/40*Math.PI*2*3.6;pts.push(c.clone().add(V(Math.cos(t)*4.6,Math.sin(t)*4.6,-1.6+i/40*3.2)).applyMatrix4(W))}
     const e=b.clone().setZ(7.4).applyMatrix4(R),s=pts[pts.length-1];for(let i=1;i<=14;i++){const t=i/14,p=s.clone().lerp(e,t);p.y-=Math.sin(t*Math.PI)*5;pts.push(p)}
@@ -98,6 +98,17 @@ export function tint(o,s){const m=o.material,b=o.userData.base;m.color.copy(b);i
   if(m.map===undefined)return;const k=.10*(s.or||0)+.16*(s.glow||0);m.emissive.setRGB(k,k*.42,k*.09);if(s.glow)m.color.lerp(ORG,.6*Math.min(1,s.glow));if(b&&m.metalness>.5&&s.or)m.metalness=1-.0*s.or}
 export function bodies(M,q,hamX=0){const c=(p,a)=>new T.Matrix4().makeTranslation(p[0],p[1],0).multiply(new T.Matrix4().makeRotationZ(a)).multiply(new T.Matrix4().makeTranslation(-p[0],-p[1],0)),K=M.contacts;
   const W=c(K.whippen_pivot,q.whippen_angle);return{fixed:new T.Matrix4(),key:c(K.balance,q.key_angle),whippen:W,jack:W.clone().multiply(c(K.jack_pivot,q.jack_angle)),repetition_lever:W.clone().multiply(c(K.lever_pivot,q.rep_angle)),hammer:c(K.hammer_pivot,q.hammer_angle+hamX),damper:new T.Matrix4().makeTranslation(0,q.damper_y,0)}}
+// ---------- a plain carpenter's hammer: striking face at the origin looking down, handle towards -x ----------
+export function clawHammer(){const g=new T.Group(),add=(geo,mat)=>{const o=new T.Mesh(geo,MATS[mat]());o.castShadow=o.receiveShadow=true;g.add(o)};
+  const L=(p,n=48)=>toCreasedNormals(new T.LatheGeometry(p.map(q=>new T.Vector2(...q)),n),.5);
+  add(L([[.01,0],[12.6,0],[14.2,1.1],[14.8,3],[14.8,14],[14,16.5]]),'polish');add(L([[14,16.5],[11.4,20],[10.6,27],[11.2,35],[11.2,46]]),'forged');
+  add(ext([[-13.5,38],[13.5,38],[15.5,46],[15.5,78],[12,88],[-9,90],[-15.5,80],[-15.5,46]],25,3.2,5),'forged');
+  const c=(o,b)=>new T.CatmullRomCurve3(o.map(q=>V(...q))).getPoints(18).map(v=>[v.x,v.y]);
+  const top=c([[13,82],[8,101],[-7,117],[-31,127],[-53,128]]),low=c([[-54,125],[-34,117],[-18,103],[-12,82]]);
+  for(const s of[-1,1]){const h=ext([...top,...low],8.6,1.8,4),p=h.attributes.position;for(let i=0;i<p.count;i++){const t=cl((p.getY(i)-84)/44+(-p.getX(i))/140);p.setZ(i,p.getZ(i)*(1-.25*t)+s*(5.0+3.6*t))}h.computeVertexNormals();add(toCreasedNormals(h,.6),'polish')}
+  const prof=[[-17.5,.01],[-17,10],[-15,11.4],[16,11.4],[40,10.6],[110,10],[180,12.2],[250,14.4],[300,14.8],[322,16.2],[330,13],[333,.01]],hd=toCreasedNormals(new T.LatheGeometry(prof.map(([x,r])=>new T.Vector2(r,x)),44),.6);hd.rotateZ(Math.PI/2);hd.scale(1,1.12,.84);hd.translate(0,62,0);add(uvPlanar(hd,0,150),'handle');
+  const inner=new T.Group();inner.add(...g.children.slice());inner.position.set(300,-62,0);const pivot=new T.Group();pivot.add(inner);pivot.position.set(-300,62,0);const outer=new T.Group();outer.add(pivot);outer.userData={pivot};return outer}
+export function woodBlock(){const o=new T.Group(),b=new T.Mesh(box(-92,92,-92,0,-62,62,6,0,190),MATS.beech());b.castShadow=b.receiveShadow=true;o.add(b);return o}
 // ---------- the row ----------
 export const strLen=i=>i>=20?620*Math.pow(2,-(i-HERO)*.93/12):lerp(2010,1705,i/20);
 export class Row{ // 88 simple actions, hero slot left empty
@@ -113,10 +124,10 @@ export class Row{ // 88 simple actions, hero slot left empty
     this.str=new T.InstancedMesh(new T.CylinderGeometry(1,1,1,6).rotateZ(Math.PI/2).translate(.5,0,0),MATS.steel(),88);this.str.frustumCulled=false;this.str.userData={base:this.str.material.color.clone()};this.g.add(this.str)}
   // pose(i)->channels, vis(i)->{show,off:[x,y,z]}, sr = drawn string radius
   set(pose,vis,sr=.5,dim=1,lvl=0){const m=new T.Matrix4(),Z=new T.Matrix4().makeScale(0,0,0),cache=[];
-    for(let i=0;i<88;i++){const v=i===HERO?null:vis(i);cache[i]=v&&v.show&&(v.fade===undefined||v.fade>lvl)?{B:bodies(this.M,pose(i)),k:keyInfo(i),v}:null}
-    for(const o of this.im){for(let i=0;i<88;i++){const c=cache[i];if(!c||(o.userData.pcs&&!o.userData.pcs.includes(c.k.pc))||(o.userData.body==='damper'&&i>66)){o.setMatrixAt(i,Z);continue}
+    for(let i=0;i<88;i++){const v=i===HERO?null:vis(i);cache[i]=v&&v.show&&(v.fade===undefined||v.fade>lvl)?{B:bodies(this.M,pose(i)),k:keyInfo(i),v,rest:v.rest===undefined||v.rest>lvl}:null}
+    for(const o of this.im){for(let i=0;i<88;i++){const c=cache[i];if(!c||(!c.rest&&o.userData.body!=='hammer')||(o.userData.pcs&&!o.userData.pcs.includes(c.k.pc))||(o.userData.body==='damper'&&i>66)){o.setMatrixAt(i,Z);continue}
         m.makeTranslation(c.v.off?.[0]||0,c.v.off?.[1]||0,c.k.z+(c.v.off?.[2]||0)).multiply(c.B[o.userData.body]);o.setMatrixAt(i,m)}o.instanceMatrix.needsUpdate=true;o.material.color.copy(o.userData.base).multiplyScalar(dim)}
-    for(let i=0;i<88;i++){const c=cache[i];if(!c){this.str.setMatrixAt(i,Z);continue}const r=sr*(i<20?1.7:1);m.makeScale(strLen(i),r,r).setPosition(XA+(c.v.off?.[0]||0),YS+(c.v.off?.[1]||0),c.k.z+(c.v.off?.[2]||0));this.str.setMatrixAt(i,m)}
+    for(let i=0;i<88;i++){const c=cache[i];if(!c){this.str.setMatrixAt(i,Z);continue}const r=sr*(i<20?1.7:1);m.makeScale(strLen(i),r*(1+(c.v.vib||0)),r).setPosition(XA+(c.v.off?.[0]||0),YS+(c.v.off?.[1]||0),c.k.z+(c.v.off?.[2]||0));this.str.setMatrixAt(i,m)}
     this.str.instanceMatrix.needsUpdate=true;this.str.material.color.copy(this.str.userData.base).multiplyScalar(dim)}}
 // ---------- soundboard, bridge, case ----------
 const cr=(pts,n)=>new T.CatmullRomCurve3(pts.map(q=>V(q[0],0,q[1])),false,'centripetal').getPoints(n).map(v=>[v.x,v.z]);

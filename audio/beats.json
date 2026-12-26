@@ -1,6 +1,6 @@
 {
  "video": "piano",
- "headline": "Nothing is pushing this hammer",
+ "headline": "",
  "duration": 60.0,
  "frames": 1800,
  "fps": 30,
@@ -8,24 +8,24 @@
   {
    "n": 1,
    "start": 0.12,
-   "end": 3.385,
-   "line": "At the moment a piano hammer hits its string, nothing is pushing it.",
+   "end": 2.39,
+   "line": "Take a hammer, hit something, and it makes a sound.",
    "visual": "",
    "equation": ""
   },
   {
    "n": 2,
-   "start": 3.872,
-   "end": 5.533,
-   "line": "If anything was, the note would die.",
+   "start": 3.05,
+   "end": 5.247,
+   "line": "But hit a single string, and you barely hear it.",
    "visual": "",
    "equation": ""
   },
   {
    "n": 3,
-   "start": 6.12,
-   "end": 9.549,
-   "line": "Start with just a string. It slices through the air, so you barely hear it.",
+   "start": 6.0,
+   "end": 9.643,
+   "line": "It's so thin, it slices right through the air, and hardly moves any of it.",
    "visual": "",
    "equation": ""
   },
@@ -143,9 +143,9 @@
   },
   {
    "n": 18,
-   "start": 58.115,
-   "end": 59.313,
-   "line": "What should we invent next?",
+   "start": 57.6,
+   "end": 59.117,
+   "line": "And that's it. You made a piano.",
    "visual": "",
    "equation": ""
   }
@@ -153,73 +153,68 @@
  "captions": [
   {
    "start": 0.12,
-   "end": 0.5,
-   "text": "At the moment"
+   "end": 0.78,
+   "text": "Take a hammer,"
   },
   {
-   "start": 0.5,
-   "end": 1.28,
-   "text": "a piano hammer"
+   "start": 0.78,
+   "end": 1.42,
+   "text": "hit something,"
   },
   {
-   "start": 1.28,
-   "end": 2.36,
-   "text": "hits its string,"
+   "start": 1.42,
+   "end": 1.76,
+   "text": "and it makes"
   },
   {
-   "start": 2.36,
-   "end": 2.84,
-   "text": "nothing is"
+   "start": 1.76,
+   "end": 2.49,
+   "text": "a sound."
   },
   {
-   "start": 2.84,
-   "end": 3.48,
-   "text": "pushing it."
+   "start": 3.05,
+   "end": 3.44,
+   "text": "But hit a"
   },
   {
-   "start": 3.87,
-   "end": 4.72,
-   "text": "If anything was,"
+   "start": 3.44,
+   "end": 4.26,
+   "text": "single string,"
   },
   {
-   "start": 4.72,
-   "end": 5.14,
-   "text": "the note would"
+   "start": 4.26,
+   "end": 4.74,
+   "text": "and you barely"
   },
   {
-   "start": 5.14,
-   "end": 5.63,
-   "text": "die."
+   "start": 4.74,
+   "end": 5.35,
+   "text": "hear it."
   },
   {
-   "start": 6.12,
-   "end": 6.6,
-   "text": "Start with just"
+   "start": 6.0,
+   "end": 6.78,
+   "text": "It's so thin,"
   },
   {
-   "start": 6.6,
-   "end": 7.38,
-   "text": "a string."
+   "start": 6.78,
+   "end": 7.52,
+   "text": "it slices right"
   },
   {
-   "start": 7.38,
-   "end": 7.84,
-   "text": "It slices"
-  },
-  {
-   "start": 7.84,
-   "end": 8.54,
+   "start": 7.52,
+   "end": 8.4,
    "text": "through the air,"
   },
   {
-   "start": 8.54,
-   "end": 9.06,
-   "text": "so you barely"
+   "start": 8.4,
+   "end": 9.14,
+   "text": "and hardly moves"
   },
   {
-   "start": 9.06,
-   "end": 9.65,
-   "text": "hear it."
+   "start": 9.14,
+   "end": 9.74,
+   "text": "any of it."
   },
   {
    "start": 10.09,
@@ -547,24 +542,29 @@
    "text": "hush."
   },
   {
-   "start": 58.12,
-   "end": 58.52,
-   "text": "What should we"
+   "start": 57.6,
+   "end": 58.28,
+   "text": "And that's it."
   },
   {
-   "start": 58.52,
-   "end": 59.41,
-   "text": "invent next?"
+   "start": 58.28,
+   "end": 58.6,
+   "text": "You made a"
+  },
+  {
+   "start": 58.6,
+   "end": 59.22,
+   "text": "piano."
   }
  ],
  "sfx": [
   {
-   "sound": "cues/hook.wav",
-   "at": 3.368
+   "sound": "cues/knock.wav",
+   "at": 1.033
   },
   {
    "sound": "cues/tap_string.wav",
-   "at": 7.133
+   "at": 3.933
   },
   {
    "sound": "cues/tap_board.wav",

@@ -37,32 +37,34 @@ export function makeShots(M,BE,CUE){
   const flex=(t,A,om=17,life=2.2)=>(x,z)=>{if(t<=0)return 0;const r=Math.hypot(x-XB,(z)*1.15),d=t-r/2600;return d<0?0:A*Math.sin(om*d)*Math.exp(-d/life)*Math.exp(-r*r/(620*620))*ss(490,640,x)};
   // ---- the row: a wave of playing keys that repeats every 60 s exactly ----
   const wv=pchip([[0,.05],[.22,.082],[.32,.0935],[.36,.0985],[.42,.112],[.66,.555],[.76,.622],[.88,.70],[1,.94]]);
-  const G=T=>T<cut(3)?.05*T+.75*.55*(1-Math.exp(-T/.55)):48+.8*(T-END); // quick, then slow motion with the hammer; seamless from the last frame to the first
-  const wave=(T,len=17)=>i=>{const f=G(T)+(i-HERO)/len+.71;return at('full',wv(f-Math.floor(f)))};
-  const pressDip=k=>k;
   const all={show:0};
   // ---------------------------------------------------------------- shots
   const S={};
-  const hookCam={t:[400,144,0],w:109,yaw:39,pitch:3,sy:.425,ap:.7,fov:36};
-  { const c=cut(1),e=cut(2),hit=at0('hook_strike');const tm=pchip([[c,.09275],[2.6,.09301],[hit,.09375],[hit+.08,.0940],[hit+.3,.0948],[e,.0985]]);
-    const cm=cam([[c,hookCam],[1.1,{...hookCam,w:98,yaw:36,t:[402,147,0]}],[2.6,{t:[409,156,0],w:62,yaw:29,pitch:1.5,sy:.47,ap:.4,fov:32}],[e,{t:[411,157,0],w:58,yaw:25,pitch:1,sy:.47,ap:.4,fov:32}]]);
-    S[1]=T=>{const q=at('full',tm(T)),r=ss(hit,hit+.12,T);return{cam:cm(T),q,hero:{},str:{amp:2.6*r,y:bend(q),r:.6},row:{pose:wave(T),vis:i=>({show:i<HERO&&i>HERO-30}),dim:.42},pins:{a:0},lamps:[tip(q,3.4*(1-r))],bg:[.58,.56,.34,1.5],L:{size:260}}} }
-  const gone=(k)=>({show:0});
-  { const c=cut(2),e=cut(3),die=at0('hook_die'),hit=die;const tm=pchip([[c,.0835],[hit-.35,.0915],[hit,.09375],[hit+.12,.0960],[e,.0962]]);
-    const cm=cam([[c,{t:[418,152,0],w:120,yaw:14,pitch:-5,sy:.42}],[die,{t:[424,154,0],w:104,yaw:8,pitch:-3,sy:.42}],[e,{t:[470,159,0],w:170,yaw:30,pitch:4,sy:.42}]]);
-    S[2]=T=>{const q=at('stuck',tm(T));q.damper_y=Math.max(q.damper_y,4.6);const a=1-ss(hit,die+.12,T),st={};const jam=ss(hit,hit+.12,T)*(1-ss(die+.26,die+.5,T));return{cam:cm(T),q,hero:st,heroFade:1-ss(die+.24,die+.72,T),hamX:jam*.012,str:{amp:3.4*a,env:x=>Math.sin(Math.PI*(x-XA)/(XB-XA))**.5,y:bend(q,jam*.012,.35+.4*jam),r:.6},bg:[.5,.6,.4,.75],L:{size:200}}} }
-  { const c=cut(3),e=cut(4),tp=at0('tap_string'),sl=fr(tp+.62),bk=fr(say(3,'hear it'));
-    const cA=cam([[c,{t:[600,157,0],w:250,yaw:66,pitch:17,sy:.46,ap:1.4,fov:34}],[sl,{t:[640,157,0],w:268,yaw:60,pitch:21,sy:.45,ap:1.4,fov:34}]]),cC=cam([[bk,{t:[600,155,0],w:330,yaw:38,pitch:20,sy:.42,ap:1.2}],[e,{t:[610,155,0],w:440,yaw:33,pitch:24,sy:.42,ap:1.2}]]);
-    const cB=cam([[sl,{t:[640,YS,0],w:11.5,yaw:80,pitch:5,sy:.42,ap:.03,fov:5}],[bk,{t:[640,YS,0],w:8.4,yaw:74,pitch:8,sy:.42,ap:.03,fov:5}]]);
+  const stroke=pchip([[-.2,.05],[-.06,.083],[0,.09375],[.03,.0985],[.07,.112],[.24,.553],[.36,.622],[.46,.69],[.55,.80],[.6,.94]]),rest={...at('full',.94),key_angle:0};
+  const player=ev=>(j,T)=>{let u=null;for(const[t]of ev[j])if(T>=t-.2)u=T-t;if(u===null)return null;const q=at('full',stroke(u));q.key_angle*=1.5;q.damper_y*=1.5;return q};
+  // ---- an everyday hammer: on a block of wood, on one string, on a string over the soundboard ----
+  const HIT=[640,YS,0];
+  // swing angle: wind-up, falling faster and faster, contact exactly at t=0, a real little bounce, then lifted away
+  const swing=(t,{up=.62,fall=.62,bounce=.1,away=.9,lift=.7})=>t<-fall?up:t<0?up*(1-Math.pow(1+t/fall,2)):bounce*Math.abs(Math.sin(Math.min(t,.55)*Math.PI/.275))*Math.exp(-t*3.4)*(t<.55?1:0)+lift*ss(away,away+.75,t);
+  { const e=cut(2),k=at0('knock');
+    const cm=cam([[0,{t:[674,YS+118,0],w:220,yaw:15,pitch:7,sy:.42,ap:.9,fov:30}],[.5,{t:[674,YS+106,0],w:216,yaw:16.5,pitch:7.6,sy:.42,ap:.9,fov:30}],[k,{t:[672,YS+56,0],w:206,yaw:19,pitch:9,sy:.42,ap:.9,fov:30}],[k+.3,{t:[668,YS+54,0],w:214,yaw:20,pitch:9.5,sy:.42,ap:.9,fov:30}],[e,{t:[656,YS+54,0],w:262,yaw:26,pitch:12,sy:.42,ap:1.1,fov:30}]]);
+    S[1]=T=>{const t=T-k,C=cm(T),q=t<0?0:Math.exp(-t/.09);return{cam:C,tool:{at:HIT,turn:2.72,swing:swing(t,{up:.40,fall:.98,bounce:.13,away:1.2,lift:.62})},anvil:{at:HIT,dy:-1.6*q*Math.abs(Math.cos(t*48)),tilt:.006*q*Math.sin(t*60)},pins:{a:0},
+      dots:t>0?ringsFace(C,ages(t,.21,9),{c:HIT,v:200,reach:190,s:5.6,gap:13,a:1.1,back:75}):null,bg:[.52,.60,.42,1.15+.35*q],L:{size:380,r:1.5,at:[650,YS+20,0]}}} }
+  { const c=cut(2),e=cut(3),k=at0('tap_string');
+    const cm=cam([[c,{t:[612,YS+24,0],w:432,yaw:61,pitch:13,sy:.43,ap:1.6,fov:34}],[k,{t:[618,YS+18,0],w:408,yaw:60,pitch:13.5,sy:.43,ap:1.5,fov:34}],[k+.9,{t:[635,YS+6,0],w:335,yaw:57,pitch:15,sy:.43,ap:1.3,fov:34}],[e,{t:[640,YS,0],w:285,yaw:54,pitch:16,sy:.43,ap:1.2,fov:34}]]);
+    S[2]=T=>{const t=T-k,C=cm(T);return{cam:C,tool:{at:[HIT[0],HIT[1]+.7,0],turn:1.95,swing:swing(t,{up:.50,fall:.86,bounce:.05,away:.12,lift:.95}),fade:1-ss(.75,1.15,t)},str:{amp:t<0?0:5*Math.exp(-t/2.4),y:t>-.02&&t<.06?kink(640,-1.8*Math.sin((t+.02)/.08*Math.PI)):null,r:.7,fat:1.25},pins:{b:1},
+      dots:t>0?ringsFace(C,ages(t,.3,4),{c:HIT,v:34,reach:27,s:1.9,gap:5,a:.62,back:3}):null,bg:[.5,.60,.45,.55],L:{size:430,r:1.5}}} }
+  { const c=cut(3),e=cut(4),k=at0('tap_string'),sl=fr(say(3,'it slices')),bk=fr(say(3,'and hardly'));
+    const cA=cam([[c,{t:[640,YS,0],w:120,yaw:58,pitch:14,sy:.42,ap:.8,fov:30}],[sl,{t:[640,YS,0],w:30,yaw:72,pitch:9,sy:.42,ap:.22,fov:16}]]),cC=cam([[bk,{t:[610,155,0],w:270,yaw:42,pitch:16,sy:.42,ap:1.2}],[e,{t:[625,155,0],w:400,yaw:35,pitch:21,sy:.42,ap:1.2}]]);
+    const cB=cam([[sl,{t:[640,YS,0],w:12.5,yaw:80,pitch:5,sy:.42,ap:.03,fov:5}],[bk,{t:[640,YS,0],w:7.6,yaw:73,pitch:8,sy:.42,ap:.03,fov:5}]]);
     const R3=rng(9),lat=[];for(let i=-17;i<=17;i++)for(let j=-26;j<=26;j++)lat.push([(i+(j&1)*.5)*.42+(R3()-.5)*.1,j*.37+(R3()-.5)*.1]);const ra=.62;
     const flow=Y=>{D.n=0;const n=Math.max(4,Math.ceil(Math.abs(Y)/.04)),h=Y/n;for(const p of lat){let x=p[0],y=p[1],Yc=0;const l0=Math.hypot(x,y);if(l0<ra*1.06)continue;const v=(x,y,Yc)=>{const dy=y-Yc,r2=Math.max(ra*ra,x*x+dy*dy),k=ra*ra/(r2*r2);return[2*x*dy*k,(dy*dy-x*x)*k]};for(let i=0;i<n;i++){const a=v(x,y,Yc),m=v(x+a[0]*h/2,y+a[1]*h/2,Yc+h/2);x+=m[0]*h;y+=m[1]*h;Yc+=h}
         const d=Math.hypot(x,y-Yc),f=Math.exp(-Math.pow(Math.hypot(p[0],p[1])/4.6,4));put(639.6,YS+y,x,.17,(.35+.65*Math.exp(-Math.pow((d-ra)/.7,2)))*f)}return D};
     S[3]=T=>{if(T>=sl&&T<bk){const Y=1.5*Math.sin((T-sl)*2*Math.PI*1.9);return{cam:cB(T),str:{amp:0,y:()=>Y,xa:640,xb:900,r:ra,noblur:1,dim:.3},pins:{a:0},dots:flow(Y),bg:[.5,.58,.35,.55],L:{size:12,at:[642,YS,0],k:.32,r:.35,d:.4,e:.6}}}
-      const t=T-tp,A=t<0?0:5.2*Math.exp(-t/2.6),far=T>=bk,dn=t<0?ss(-.42,0,t):1-ss(0,.35,t);const y=t<0?kink(640,-ss(-.1,0,t)*2.5):null;
-      return{cam:(far?cC:cA)(T),str:{amp:A,y,r:far?.8:.62},pins:{b:1},tap:t<.5&&!far?[640,YS+.4+(1-dn)*70-(t<0?ss(-.1,0,t)*2.5:0)]:null,dots:t>0?ringsString(t,{s:far?2.6:1.7,reach:far?58:55,v:62,lam:20,life:2.6,a:far?.75:.9,planes:far?[400,520,640,760,880]:[440,540,640,740,840]}):null,bg:[.5,.62,.45,.4],L:{size:far?420:330}}} }
+      const far=T>=bk,t=T-k;return{cam:(far?cC:cA)(T),str:{amp:far?4.2*Math.exp(-(T-bk)/2.2):lerp(2.1,.12,ss(c,sl-.05,T)),r:far?.8:.62},pins:{b:1},dots:far?ringsString(T-bk+1.2,{s:1.9,reach:20,v:26,lam:13,life:1.6,a:.6,planes:[440,540,640,740,840]}):null,bg:[.5,.62,.45,.4],L:{size:far?420:330}}} }
   { const c=cut(4),e=cut(5),tp=at0('tap_board'),land=Math.min(say(4,'the soundboard'),tp-.3);
     const cm=cam([[c,{t:[760,140,-20],w:760,yaw:34,pitch:23,sy:.42,ap:3}],[land,{t:[1130,120,-60],w:1500,yaw:36,pitch:31,sy:.40,ap:4}],[e,{t:[1190,170,-60],w:1720,yaw:31,pitch:27,sy:.44,ap:4}]]);
-    S[4]=T=>{const u=out(c+.15,land,T),t=T-tp,d=t<0?ss(-.4,0,t):1-ss(0,.4,t);return{cam:cm(T),str:{amp:t>0?22*Math.exp(-t/2.5):0,r:4.4,dim:1.5,xb:985,y:t>0?(x=>flex(t,62,13)(XB,0)*ss(XA,XB,x)):null},pins:{b:u<.02?1:0},board:{off:[0,-(1-u)*620,0],field:t>0?flex(t,62,13):null,st:{or:1-ss(land+.5,e+.3,T)}},tap:Math.abs(t)<.45?[600,YS+1+(1-d)*220,3.2]:null,dots:t>.02?ringsBoard(t,{}):null,hot:['soundboard'],bg:[.5,.66,.5,.45],L:{size:1500,at:[1200,120,0]}}} }
+    S[4]=T=>{const u=out(c+.15,land,T),t=T-tp;return{cam:cm(T),str:{amp:t>0?22*Math.exp(-t/2.5):0,r:4.4,dim:1.5,xb:985,y:t>0?(x=>flex(t,62,13)(XB,0)*ss(XA,XB,x)):null},pins:{b:u<.02?1:0},board:{off:[0,-(1-u)*620,0],field:t>0?flex(t,62,13):null,st:{or:1-ss(land+.5,e+.3,T)}},tool:t>-1&&t<.95?{at:[600,YS+4.5,0],turn:.95,size:2.1,swing:swing(t,{up:.55,fall:.6,bounce:.05,away:.1,lift:.75}),fade:ss(-1,-.7,t)}:null,dots:t>.02?ringsBoard(t,{}):null,hot:['soundboard'],bg:[.5,.66,.5,.45],L:{size:1500,at:[1200,120,0]}}} }
   { const c=cut(5),e=cut(6),slow=say(5,'slow'),thud=say(5,'thud');const cm=cam([[c,{t:[640,166,0],w:120,yaw:30,pitch:7,sy:.47,ap:1}],[thud,{t:[640,155,0],w:92,yaw:36,pitch:10,sy:.47,ap:.8}],[e,{t:[640,153,0],w:86,yaw:39,pitch:11,sy:.47,ap:.8}]]);
     const t1=c+.8,up=t1+1.0,py=pchip([[c,40],[c+.35,15],[t1,0],[t1+.5,-13.5],[t1+.72,-14],[up,0],[up+.13,6],[thud-.12,0],[thud+.12,-8.5],[thud+.5,-9],[e,-3]]),puff=(T,t,A)=>T<t?0:A*Math.exp(-(T-t)/.09); // press, let go: one tiny blur; try again: a dull thud
     S[5]=T=>{const y=py(T),t=T-thud;return{cam:cm(T),str:{amp:puff(T,up,2.2)+puff(T,thud,1.3),y:kink(640,Math.min(0,y)),r:.75},pins:{},pad:[640,YS+y+.6,0],board:{field:t>0?flex(t,1.2,24,.25):null,st:{dim:.75}},bg:[.5,.62,.4,.45],L:{size:230}}} }
@@ -115,21 +117,19 @@ export function makeShots(M,BE,CUE){
     const cm=cam([[c,{t:[448,163,0],w:122,yaw:32,pitch:-4,sy:.42,ap:.9}],[land,{t:[453,161,0],w:92,yaw:27,pitch:-3,sy:.43,ap:.7}],[e,{t:[455,161,0],w:78,yaw:20,pitch:-2,sy:.43,ap:.6}]]);
     S[16]=T=>{const q=at('full',.94),a=1-ss(land-.01,land+.3,T);return{cam:cm(T),q,hero:{all:{show:1,dim:.75},post:{show:0},damper:{show:1,or:1-ss(e-.35,e,T),off:[0,dy(T),0]}},str:{amp:4.6*a,r:.62,env:x=>Math.sqrt(Math.max(0,Math.sin(Math.PI*(x-XA)/(XB-XA))))},pins:{dim:.7},board:{st:{dim:.16}},dots:T<land+.5?ringsFace(cm(T),ages(T-c+1.5,.4),{s:1.3,v:44,reach:62,a:.85*a,back:26,c:[455,YS,0]}):null,hot:['damper'],bg:[.5,.58,.4,1],L:{size:190,r:.6}}} }
   { // one clean stroke; its 87 brothers fan out beside it, the piano fades in around them and plays; cut back to the first picture
-    const c=cut(17),r=b[16].end-.04,e=END,back=fr(END-1.1),th=say(17,'throw'),lt=say(17,'let go'),ca=say(17,'catch'),rs=say(17,'reset'),hu=say(17,'hush'),pay=[1,2,3,4,5,6,7].map(i=>at0('payoff_'+i));
-    const tm=pchip([[c,.062],[th,.083],[lt,.0928],[lt+.16,.094],[ca+.05,.1035],[ca+.2,.12],[rs-.14,.556],[rs+.06,.606],[hu+.0,.6219],[hu+.13,.663],[hu+.28,.700],[hu+.48,.80],[hu+.66,.94]]),tb=pchip([[back,.0912],[e,.09275]]);
+    const c=cut(17),r=b[16].end-.04,e=END,th=say(17,'throw'),lt=say(17,'let go'),ca=say(17,'catch'),rs=say(17,'reset'),hu=say(17,'hush'),pay=[1,2,3,4,5,6,7].map(i=>at0('payoff_'+i));
+    const tm=pchip([[c,.062],[th,.083],[lt,.0928],[lt+.16,.094],[ca+.05,.1035],[ca+.2,.12],[rs-.14,.556],[rs+.06,.606],[hu+.0,.6219],[hu+.13,.663],[hu+.28,.700],[hu+.48,.80],[hu+.66,.94]]);
     const g=(a,x,T)=>ss(a-.08,a+.08,T)*(1-ss(x,x+.3,T));
     // who plays when: each note of the figure starts a wave that runs outward from its key; afterwards one long wave up and down
     const ev=Array.from({length:88},()=>[]),t7=pay[6]+.55; // single keys and small chords; every other key stays exactly level
     [[29,17],[33],[38,26],[41,57],[45,21],[50,62],[53,29,65]].forEach((l,n)=>l.forEach(j=>ev[j].push([pay[n]])));
-    [[38,50],[33,57],[29,45,69],[41,62,17]].forEach((l,n)=>l.forEach(j=>ev[j].push([pay[6]+.34+n*.33])));
+    [[38,50],[33,57],[29,45,69],[41,62,17],[38,53],[33,26],[45,57,21],[50,29],[41,65],[38,17,53],[33,45],[57,24]].forEach((l,n)=>l.forEach(j=>ev[j].push([pay[6]+.34+n*.33]))); // runs on past 60 s: the first shot is the same take
     for(let j=22;j<HERO;j++){const t=pay[0]+(HERO-j)*.026;if(ev[j].every(x=>Math.abs(x[0]-t)>.62)){ev[j].push([t]);ev[j].sort((a,b)=>a[0]-b[0])}} // the light passes along the row as a ripple
-    const stroke=pchip([[-.2,.05],[-.06,.083],[0,.09375],[.03,.0985],[.07,.112],[.24,.553],[.36,.622],[.46,.69],[.55,.80],[.6,.94]]);
-    const play=(j,T)=>{let u=null;for(const[t]of ev[j])if(T>=t-.2)u=T-t;if(u===null)return null;const q=at('full',stroke(u));q.key_angle*=1.5;q.damper_y*=1.5;return q},rest={...at('full',.94),key_angle:0};
+    const play=player(ev);
     const start={t:[352,95,0],w:222,yaw:24,pitch:7,sy:.43,ap:.8,fov:28},W=(w,yaw,pitch,x={})=>({t:[930,130,40],w,yaw,pitch,sy:.435,ap:3,fov:30,...x});
-    const cm=cam([[c,start],[r,{...start,w:204,yaw:29,t:[358,98,0]}],[r+.72,{t:[392,104,-70],w:372,yaw:35,pitch:13,sy:.44,ap:1.3,fov:30}],[r+1.02,{t:[350,60,-235],w:900,yaw:35,pitch:23,sy:.46,ap:2,fov:30}],[r+1.34,{t:[690,100,-60],w:1800,yaw:35,pitch:26,sy:.45,ap:3,fov:30}],[r+1.62,W(2430,36,25,{t:[868,130,40]})],[pay[6]+.2,W(2330,42,26,{t:[800,130,40]})],[back,W(1930,56,28,{t:[560,120,30],ap:2.5})]]);
-    const cB=cam([[back,{...hookCam,w:150,yaw:44,pitch:5,t:[396,140,0]}],[e,hookCam]]);
-    S[17]=S[18]=T=>{ if(T>=back){const q=at('full',tb(T));return{cam:cB(T),q,hero:{},str:{amp:0,r:.6},row:{pose:wave(T),vis:i=>({show:i<HERO&&i>HERO-30}),dim:.42},pins:{a:0},lamps:[tip(q,3.4)],bg:[.58,.56,.34,1.5],L:{size:260}}}
-      const op=(a,d)=>ss(r+a,r+a+d,T),q=(T>r+.3&&play(HERO,T))||at('full',tm(T)),em=pay.concat([t7-.1,t7+.25,t7+.6,t7+.95]).map(t=>T-t);
+    const cm=cam([[c,start],[r,{...start,w:204,yaw:29,t:[358,98,0]}],[r+.72,{t:[392,104,-70],w:372,yaw:35,pitch:13,sy:.44,ap:1.3,fov:30}],[r+1.02,{t:[350,60,-235],w:900,yaw:35,pitch:23,sy:.46,ap:2,fov:30}],[r+1.34,{t:[690,100,-60],w:1800,yaw:35,pitch:26,sy:.45,ap:3,fov:30}],[r+1.62,W(2430,36,25,{t:[868,130,40]})],[pay[6]+.2,W(2330,42,26,{t:[800,130,40]})],[END-1.2,W(2190,47,24.5,{t:[705,130,-30],sy:.505})],[END,W(2100,49,22.5,{t:[655,130,-70],sy:.56})],[END+.33,W(2060,49.6,22.5,{t:[645,130,-70],sy:.56})],[END+.85,{t:[430,140,20],w:560,yaw:50,pitch:24,sy:.5,ap:2,fov:30}]]);
+    S[17]=S[18]=T=>{
+      const op=(a,d)=>ss(r+a,r+a+d,T),q=(T>r+.3&&play(HERO,T))||at('full',tm(T)),em=pay.concat([t7-.1,t7+.25,t7+.6,t7+.95,t7+1.3,t7+1.65,t7+2,t7+2.35,t7+2.7,t7+3.05]).map(t=>T-t);
       // brothers appear in their places: first those behind, in a wave away from the front one; those before it once the camera is out of their way
       const vis=i=>{const d=Math.abs(i-HERO);const f=i<HERO?op(-.04+d*.0125,.24):op(.86+d*.0055,.22);return{show:f>0,fade:f}},wide=op(1.12,.3);
       return{shutter:.16,cam:cm(T),q,hero:{all:{show:1},...(wide>.5?Object.fromEntries(['front_rail','front_rail_felt','balance_rail','balance_felt','back_rail','back_rail_felt','whippen_rail','hammer_rail','letoff_rail','hammer_rest'].map(k=>[k,{show:0}])):{}),post:{show:0},hammer:{glow:.8*g(th,lt,T)},jack:{glow:g(lt,ca-.05,T)},check:{glow:g(ca,rs-.05,T)},lever:{glow:g(rs,hu-.02,T)},damper:{glow:g(hu,hu+.2,T)}},

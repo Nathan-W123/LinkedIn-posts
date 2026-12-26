@@ -40,10 +40,11 @@ def main():
     os.makedirs(f'{H}/cues',exist_ok=True); D4=hz(62); string(D4); cues=[]; hits=[]
     st=json.load(open(f'{H}/story.json')); bp=f'{H}/out/beats.json'
     if not os.path.exists(bp): sys.exit('run the kit first: python3 audio/kit/reelkit.py audio/story.json audio/out (cues that are missing: empty the cues list, make_cues.py fills it)')
-    beats=json.load(open(bp))['beats']; at=lambda line,e,o:round((beats[line-1][e]+o)*FPS)       # nearest video frame
+    beats=json.load(open(bp))['beats']; LK=json.load(open(f'{H}/'+st['lock']))['beats'] if st.get('lock') else beats   # the kit places cues from the locked line times
+    at=lambda line,e,o:round((beats[line-1][e]+o)*FPS)       # nearest video frame
     def cue(n,x,line,e,gain,ln,ids):
         """ids: (id, frame, what must be seen); the first one is the blow at 5 ms into x"""
-        o=save(n,x); t=ids[0][1]/FPS-o; cues.append(dict(line=line-1,at=e,offset=round(t-beats[line-1][e],4),sound=f'cues/{n}.wav',gain=gain,len=round(ln,3))); hits.extend(ids)
+        o=save(n,x); t=ids[0][1]/FPS-o; cues.append(dict(line=line-1,at=e,offset=round(t-LK[line-1][e],4),sound=f'cues/{n}.wav',gain=gain,len=round(ln,3))); hits.extend(ids)
     P=pressed
     def damped(land):    # key let up so that the damper lands `land` seconds after the blow
         up=land-.02
@@ -51,12 +52,13 @@ def main():
             up=round(up/2.5e-4)*2.5e-4               # whole output steps, or action.run writes past its arrays
             r=A.simulate(B.press(.04)+[(up,10.6),(up+.12,-.3),(up+1.,-.3)],up+1.); s0=B.strikes(r)[0]['t']; d=B.events('full',r)['damper_down']-s0; up+=land-d
         print('damper lands',round(d,4),'wanted',round(land,4)); return cut(S.notes(r)[0],s0)
-    # line 1: the hit in the gap after the line; the string dies on the word "die"
-    a,b=at(1,'end',-.018),at(2,'start',1.32); x=damped((b-a)/FPS)
-    cue('hook',x*env(len(x),[(0,0),(.4,0),(1.7,10.5),(9,10.5)]),1,'end',-11,(b-a)/FPS+.55,[('hook_strike',a,'hammer hits the string'),('hook_die',b,'string stops dead (felt lands)')])
     held=P(4.); s0=B.strikes(held)[0]['t']; b,w=(cut(x,s0) for x in S.notes(held))
     k=slice(0,SR); print('board minus bare string, dB:',round(20*np.log10(S.rms(b[k])/S.rms(w[k])),1))
-    cue('tap_string',w,3,'start',-25,.9,[('tap_string',at(3,'start',1.),'tap on the bare string')])
+    # opening: a hammer on a block of wood. Modes of a free wooden bar (1 : 2.756 : 5.404 : 8.933), tuned to the track's D, damped like wood, plus the short click of contact
+    t=np.arange(int(1.2*SR))/SR; f=hz(74); x=sum(g*np.sin(2*np.pi*f*r*t)*np.exp(-t/d) for r,g,d in ((1,1,.16),(2.756,.5,.07),(5.404,.22,.03),(8.933,.1,.015)))
+    x+=.25*np.random.default_rng(3).normal(size=len(t))*np.exp(-t/.004); x=np.concatenate([np.zeros(int(.005*SR)),x*np.minimum(1,t/.0008)])
+    cue('knock',x,1,'start',-10,1.1,[('knock',at(1,'start',.92),'hammer hits the block of wood')])
+    cue('tap_string',w,2,'start',-24,.9,[('tap_string',at(2,'start',.9),'the same hammer taps one bare string')])
     cue('tap_board',b,4,'end',-10,1.05,[('tap_board',at(4,'end',0),'same tap, now with the soundboard')])
     r=P(1.2,force=8.,letoff=False); q=B.strikes(r); cue('choked',cut(S.notes(r)[0],q[0]['t']),7,'start',-10,.9,[('choke',at(7,'start',1.045),'hammer hits and stays on the string')])
     # gain ramps in hook, ring and ring_damped hold the ringing note up against the voice: levels are mixed, not measured
@@ -78,7 +80,7 @@ def main():
     for f,m,nm,g in zip(fr,M,N,V):
         string(hz(m),False); r=P(3.,.075); q=B.strikes(r); x=cut(S.notes(r)[0],q[0]['t']); x=x/S.rms(x[:SR//4])*db(g); print(nm,round(hz(m),1),'Hz, hammer',round(q[0]['v'],2),'m/s, blows',len(q))
         x[-4800:]*=np.linspace(1,0,4800); i=int((f-fr[0])/FPS*SR); x=x[:len(y)-i]; y[i:i+len(x)]+=x
-    cue('payoff',y,17,'end',-7,beats[17]['start']+.04-fr[0]/FPS,[(f'payoff_{i+1}',f,f'note {nm}') for i,(f,nm) in enumerate(zip(fr,N))])
+    cue('payoff',y,17,'end',-7,beats[17]['start']+.25-fr[0]/FPS,[(f'payoff_{i+1}',f,f'note {nm}') for i,(f,nm) in enumerate(zip(fr,N))])
     st['cues']=cues; json.dump(st,open(f'{H}/story.json','w'),indent=1,ensure_ascii=False)
     json.dump({i:dict(frame=f,time=round(f/FPS,3)) for i,f,_ in hits},open(f'{H}/cue_times.json','w'),indent=1)
     with open(f'{H}/cue_times.md','w') as g:

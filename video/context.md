@@ -12,6 +12,8 @@ Hits land on the frames in `audio/cue_times.json` (`at0('ring')` in shots.js). C
 
 Choices worth knowing: beats 12-13 are one take of `repeat_nocheck`; in the whole piano only the played keys move, with 1.5 times their real travel so they can be seen; beats 6-7 use a straight pusher (`post`) instead of the jack, so the jack can be new in beat 8; beats 8-10 use `letoff_nolever`. In beats 2 and 7 the jam is pushed up to about 2 mm extra so the bent string can be seen. String vibration, soundboard bending and the light in the gaps are exaggerated. The near cheek of the repetition lever is cut away at its slot so the jack tip can be seen.
 
+Opening (Dec 26, second re-cut): an ordinary hammer (`clawHammer` in model.js, posed by `tool` = face position, heading, swing angle, size, fade) hits a block (`anvil`), then one string, then the string over the soundboard; contact is on `knock`, `tap_string`, `tap_board`. The piano is not seen before the pull-back at the end. `S[18]` runs on a little past 60 s, which is only needed for a loop. An earlier opening that built the piano out of strings was dropped.
+
 Depends on: src (motion.json), audio (beats.json, cue_times.json, mix.mp3). Nothing depends on this folder.
 
 ## Two cuts

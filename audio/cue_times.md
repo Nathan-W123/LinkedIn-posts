@@ -4,9 +4,8 @@ Put the visible contact on the frame given. Written by make_cues.py together wit
 
 | Id | What must be seen | Time (s) | Frame |
 |---|---|---|---|
-| hook_strike | hammer hits the string | 3.367 | 101 |
-| hook_die | string stops dead (felt lands) | 5.200 | 156 |
-| tap_string | tap on the bare string | 7.133 | 214 |
+| knock | hammer hits the block of wood | 1.033 | 31 |
+| tap_string | the same hammer taps one bare string | 3.933 | 118 |
 | tap_board | same tap, now with the soundboard | 12.533 | 376 |
 | choke | hammer hits and stays on the string | 21.867 | 656 |
 | ring | hammer hits, free flight | 32.467 | 974 |

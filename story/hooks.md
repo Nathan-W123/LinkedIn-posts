@@ -1,3 +1,5 @@
+**Settled by Nathan, 26 Dec, 3:15 PM:** "should just be like take a hammer hit smth and it makes a sound but.. then go on from there and keep building parts until you have a piano." So the Reel opens on an everyday hammer with "Take a hammer, hit something, and it makes a sound. But hit a single string, and you barely hear it." No headline, no piano before the end. The earlier openings are kept below.
+
 # Hooks
 
 Scores, my judgement, not audience data: stopping power / clear in 1 second with sound off / true / link to story.

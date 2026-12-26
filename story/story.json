@@ -1,99 +1,145 @@
 {
  "video": "piano",
- "headline": "Nothing is pushing this hammer",
- "min_length": 60,
- "speak": {},
+ "headline": "",
+ "lock": "lock.json",
  "lines": [
   {
-   "say": "At the moment a piano hammer hits its string, nothing is pushing it.",
-   "visual": "",
-   "pause": 0.3
+   "say": "Take a hammer, hit something, and it makes a sound.",
+   "visual": ""
   },
   {
-   "say": "If anything was, the note would die.",
-   "visual": "",
-   "pause": 0.4
+   "say": "But hit a single string, and you barely hear it.",
+   "visual": ""
   },
   {
-   "say": "Start with just a string. It slices through the air, so you barely hear it.",
-   "visual": "",
-   "pause": 0.35
+   "say": "It's so thin, it slices right through the air, and hardly moves any of it.",
+   "visual": ""
   },
   {
    "say": "So let it shake a big sheet of wood: the soundboard.",
-   "visual": "",
-   "pause": 0.45
+   "visual": ""
   },
   {
-   "say": "But your finger's too slow. All you get is a thud.",
-   "visual": "",
-   "pause": 0.35
+   "say": "But your finger's slow and soft. You only get a thud.",
+   "visual": ""
   },
   {
    "say": "So the key's a seesaw, throwing a hammer about five times faster than your finger.",
-   "visual": "",
-   "pause": 0.35
+   "visual": ""
   },
   {
    "say": "But the key keeps shoving. The hammer jams on the string and chokes it.",
-   "visual": "",
-   "pause": 0.45
+   "visual": ""
   },
   {
    "say": "So push it with an L-shaped piece, the jack.",
-   "visual": "",
-   "pause": 0.3
+   "visual": ""
   },
   {
    "say": "Just before the string, it hits a stop and slips out.",
-   "visual": "",
-   "pause": 0.4
+   "visual": ""
   },
   {
    "say": "The hammer flies the last millimeter or two alone, and the note rings.",
-   "visual": "",
-   "pause": 0.6
+   "visual": ""
   },
   {
    "say": "But press again quickly, and nothing. The jack's still out of place.",
-   "visual": "",
-   "pause": 0.35
+   "visual": ""
   },
   {
    "say": "So a springy lever holds the hammer up, and the jack slips back under.",
-   "visual": "",
-   "pause": 0.4
+   "visual": ""
   },
   {
    "say": "But that spring can kick the hammer back up, so it hits twice.",
-   "visual": "",
-   "pause": 0.35
+   "visual": ""
   },
   {
    "say": "So a padded block catches it: the back check.",
-   "visual": "",
-   "pause": 0.4
+   "visual": ""
   },
   {
    "say": "But let go, and the note won't stop.",
-   "visual": "",
-   "pause": 0.35
+   "visual": ""
   },
   {
    "say": "So a felt damper drops on the string.",
-   "visual": "",
-   "pause": 0.45
+   "visual": ""
   },
   {
    "say": "One press: throw, let go, catch, reset, hush.",
-   "visual": "",
-   "pause": 2.8
+   "visual": ""
   },
   {
-   "say": "What should we invent next?",
-   "visual": "",
-   "pause": 0.5
+   "say": "And that's it. You made a piano.",
+   "visual": ""
   }
  ],
- "cues": []
+ "cues": [
+  {
+   "line": 0,
+   "at": "start",
+   "offset": 0.9134,
+   "sound": "cues/knock.wav",
+   "gain": -10,
+   "len": 1.1
+  },
+  {
+   "line": 1,
+   "at": "start",
+   "offset": 0.8832,
+   "sound": "cues/tap_string.wav",
+   "gain": -24,
+   "len": 0.9
+  },
+  {
+   "line": 3,
+   "at": "end",
+   "offset": 0.0108,
+   "sound": "cues/tap_board.wav",
+   "gain": -10,
+   "len": 1.05
+  },
+  {
+   "line": 6,
+   "at": "start",
+   "offset": 1.057,
+   "sound": "cues/choked.wav",
+   "gain": -10,
+   "len": 0.9
+  },
+  {
+   "line": 9,
+   "at": "end",
+   "offset": -1.1339,
+   "sound": "cues/ring.wav",
+   "gain": -9,
+   "len": 1.95
+  },
+  {
+   "line": 11,
+   "at": "end",
+   "offset": 0.2584,
+   "sound": "cues/repeat_then_double.wav",
+   "gain": -9,
+   "len": 3.617
+  },
+  {
+   "line": 13,
+   "at": "end",
+   "offset": -1.2346,
+   "sound": "cues/ring_damped.wav",
+   "gain": -15.2,
+   "len": 5.733
+  },
+  {
+   "line": 16,
+   "at": "end",
+   "offset": 0.0759,
+   "sound": "cues/payoff.wav",
+   "gain": -7,
+   "len": 2.65
+  }
+ ]
 }

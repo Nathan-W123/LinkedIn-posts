@@ -1,0 +1,596 @@
+{
+ "video": "piano",
+ "headline": "",
+ "duration": 60.0,
+ "frames": 1800,
+ "fps": 30,
+ "beats": [
+  {
+   "n": 1,
+   "start": 0.12,
+   "end": 3.385,
+   "line": "At the moment a piano hammer hits its string, nothing is pushing it.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 2,
+   "start": 3.05,
+   "end": 5.533,
+   "line": "If anything was, the note would die.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 3,
+   "start": 6.0,
+   "end": 9.549,
+   "line": "Start with just a string. It slices through the air, so you barely hear it.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 4,
+   "start": 10.086,
+   "end": 12.524,
+   "line": "So let it shake a big sheet of wood: the soundboard.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 5,
+   "start": 13.161,
+   "end": 15.803,
+   "line": "But your finger's slow and soft. You only get a thud.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 6,
+   "start": 16.34,
+   "end": 20.274,
+   "line": "So the key's a seesaw, throwing a hammer about five times faster than your finger.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 7,
+   "start": 20.811,
+   "end": 23.941,
+   "line": "But the key keeps shoving. The hammer jams on the string and chokes it.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 8,
+   "start": 24.578,
+   "end": 26.695,
+   "line": "So push it with an L-shaped piece, the jack.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 9,
+   "start": 27.183,
+   "end": 29.581,
+   "line": "Just before the string, it hits a stop and slips out.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 10,
+   "start": 30.169,
+   "end": 33.602,
+   "line": "The hammer flies the last millimeter or two alone, and the note rings.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 11,
+   "start": 34.39,
+   "end": 37.337,
+   "line": "But press again quickly, and nothing. The jack's still out of place.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 12,
+   "start": 37.875,
+   "end": 41.243,
+   "line": "So a springy lever holds the hammer up, and the jack slips back under.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 13,
+   "start": 41.831,
+   "end": 44.679,
+   "line": "But that spring can kick the hammer back up, so it hits twice.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 14,
+   "start": 45.216,
+   "end": 47.436,
+   "line": "So a padded block catches it: the back check.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 15,
+   "start": 48.023,
+   "end": 49.79,
+   "line": "But let go, and the note won't stop.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 16,
+   "start": 50.327,
+   "end": 52.178,
+   "line": "So a felt damper drops on the string.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 17,
+   "start": 52.815,
+   "end": 55.127,
+   "line": "One press: throw, let go, catch, reset, hush.",
+   "visual": "",
+   "equation": ""
+  },
+  {
+   "n": 18,
+   "start": 57.6,
+   "end": 59.313,
+   "line": "What should we invent next?",
+   "visual": "",
+   "equation": ""
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.12,
+   "end": 0.5,
+   "text": "At the moment"
+  },
+  {
+   "start": 0.5,
+   "end": 1.28,
+   "text": "a piano hammer"
+  },
+  {
+   "start": 1.28,
+   "end": 2.36,
+   "text": "hits its string,"
+  },
+  {
+   "start": 2.36,
+   "end": 2.84,
+   "text": "nothing is"
+  },
+  {
+   "start": 2.84,
+   "end": 3.48,
+   "text": "pushing it."
+  },
+  {
+   "start": 3.87,
+   "end": 4.72,
+   "text": "If anything was,"
+  },
+  {
+   "start": 4.72,
+   "end": 5.14,
+   "text": "the note would"
+  },
+  {
+   "start": 5.14,
+   "end": 5.63,
+   "text": "die."
+  },
+  {
+   "start": 6.12,
+   "end": 6.6,
+   "text": "Start with just"
+  },
+  {
+   "start": 6.6,
+   "end": 7.38,
+   "text": "a string."
+  },
+  {
+   "start": 7.38,
+   "end": 7.84,
+   "text": "It slices"
+  },
+  {
+   "start": 7.84,
+   "end": 8.54,
+   "text": "through the air,"
+  },
+  {
+   "start": 8.54,
+   "end": 9.06,
+   "text": "so you barely"
+  },
+  {
+   "start": 9.06,
+   "end": 9.65,
+   "text": "hear it."
+  },
+  {
+   "start": 10.09,
+   "end": 10.48,
+   "text": "So let it"
+  },
+  {
+   "start": 10.48,
+   "end": 10.86,
+   "text": "shake a big"
+  },
+  {
+   "start": 10.86,
+   "end": 11.82,
+   "text": "sheet of wood:"
+  },
+  {
+   "start": 11.82,
+   "end": 12.62,
+   "text": "the soundboard."
+  },
+  {
+   "start": 13.16,
+   "end": 13.96,
+   "text": "But your finger's slow"
+  },
+  {
+   "start": 13.96,
+   "end": 14.74,
+   "text": "and soft."
+  },
+  {
+   "start": 14.74,
+   "end": 15.28,
+   "text": "You only get"
+  },
+  {
+   "start": 15.28,
+   "end": 15.9,
+   "text": "a thud."
+  },
+  {
+   "start": 16.34,
+   "end": 16.8,
+   "text": "So the key's"
+  },
+  {
+   "start": 16.8,
+   "end": 17.66,
+   "text": "a seesaw,"
+  },
+  {
+   "start": 17.66,
+   "end": 18.1,
+   "text": "throwing a"
+  },
+  {
+   "start": 18.1,
+   "end": 18.54,
+   "text": "hammer about"
+  },
+  {
+   "start": 18.54,
+   "end": 19.2,
+   "text": "five times"
+  },
+  {
+   "start": 19.2,
+   "end": 19.84,
+   "text": "faster than your"
+  },
+  {
+   "start": 19.84,
+   "end": 20.37,
+   "text": "finger."
+  },
+  {
+   "start": 20.81,
+   "end": 21.16,
+   "text": "But the key"
+  },
+  {
+   "start": 21.16,
+   "end": 22.02,
+   "text": "keeps shoving."
+  },
+  {
+   "start": 22.02,
+   "end": 22.74,
+   "text": "The hammer jams"
+  },
+  {
+   "start": 22.74,
+   "end": 23.3,
+   "text": "on the string"
+  },
+  {
+   "start": 23.3,
+   "end": 24.04,
+   "text": "and chokes it."
+  },
+  {
+   "start": 24.58,
+   "end": 25.04,
+   "text": "So push it"
+  },
+  {
+   "start": 25.04,
+   "end": 25.58,
+   "text": "with an L-shaped"
+  },
+  {
+   "start": 25.58,
+   "end": 26.18,
+   "text": "piece,"
+  },
+  {
+   "start": 26.18,
+   "end": 26.8,
+   "text": "the jack."
+  },
+  {
+   "start": 27.18,
+   "end": 27.76,
+   "text": "Just before the"
+  },
+  {
+   "start": 27.76,
+   "end": 28.16,
+   "text": "string,"
+  },
+  {
+   "start": 28.16,
+   "end": 28.56,
+   "text": "it hits a"
+  },
+  {
+   "start": 28.56,
+   "end": 29.16,
+   "text": "stop and slips"
+  },
+  {
+   "start": 29.16,
+   "end": 29.68,
+   "text": "out."
+  },
+  {
+   "start": 30.17,
+   "end": 30.84,
+   "text": "The hammer flies"
+  },
+  {
+   "start": 30.84,
+   "end": 31.32,
+   "text": "the last"
+  },
+  {
+   "start": 31.32,
+   "end": 31.86,
+   "text": "millimeter or"
+  },
+  {
+   "start": 31.86,
+   "end": 32.68,
+   "text": "two alone,"
+  },
+  {
+   "start": 32.68,
+   "end": 33.08,
+   "text": "and the note"
+  },
+  {
+   "start": 33.08,
+   "end": 33.7,
+   "text": "rings."
+  },
+  {
+   "start": 34.39,
+   "end": 34.96,
+   "text": "But press again"
+  },
+  {
+   "start": 34.96,
+   "end": 36.12,
+   "text": "quickly, and nothing."
+  },
+  {
+   "start": 36.12,
+   "end": 36.7,
+   "text": "The jack's still"
+  },
+  {
+   "start": 36.7,
+   "end": 37.44,
+   "text": "out of place."
+  },
+  {
+   "start": 37.88,
+   "end": 38.46,
+   "text": "So a springy"
+  },
+  {
+   "start": 38.46,
+   "end": 39.1,
+   "text": "lever holds the"
+  },
+  {
+   "start": 39.1,
+   "end": 39.8,
+   "text": "hammer up,"
+  },
+  {
+   "start": 39.8,
+   "end": 40.3,
+   "text": "and the jack"
+  },
+  {
+   "start": 40.3,
+   "end": 40.84,
+   "text": "slips back"
+  },
+  {
+   "start": 40.84,
+   "end": 41.34,
+   "text": "under."
+  },
+  {
+   "start": 41.83,
+   "end": 42.38,
+   "text": "But that spring"
+  },
+  {
+   "start": 42.38,
+   "end": 42.86,
+   "text": "can kick the"
+  },
+  {
+   "start": 42.86,
+   "end": 43.68,
+   "text": "hammer back up,"
+  },
+  {
+   "start": 43.68,
+   "end": 44.18,
+   "text": "so it hits"
+  },
+  {
+   "start": 44.18,
+   "end": 44.78,
+   "text": "twice."
+  },
+  {
+   "start": 45.22,
+   "end": 45.68,
+   "text": "So a padded"
+  },
+  {
+   "start": 45.68,
+   "end": 46.3,
+   "text": "block catches"
+  },
+  {
+   "start": 46.3,
+   "end": 47.02,
+   "text": "it: the back"
+  },
+  {
+   "start": 47.02,
+   "end": 47.54,
+   "text": "check."
+  },
+  {
+   "start": 48.02,
+   "end": 48.56,
+   "text": "But let go,"
+  },
+  {
+   "start": 48.56,
+   "end": 49.1,
+   "text": "and the note"
+  },
+  {
+   "start": 49.1,
+   "end": 49.89,
+   "text": "won't stop."
+  },
+  {
+   "start": 50.33,
+   "end": 50.74,
+   "text": "So a felt"
+  },
+  {
+   "start": 50.74,
+   "end": 51.66,
+   "text": "damper drops on"
+  },
+  {
+   "start": 51.66,
+   "end": 52.28,
+   "text": "the string."
+  },
+  {
+   "start": 52.81,
+   "end": 53.48,
+   "text": "One press:"
+  },
+  {
+   "start": 53.48,
+   "end": 54.14,
+   "text": "throw, let go,"
+  },
+  {
+   "start": 54.14,
+   "end": 54.48,
+   "text": "catch,"
+  },
+  {
+   "start": 54.48,
+   "end": 54.82,
+   "text": "reset,"
+  },
+  {
+   "start": 54.82,
+   "end": 55.23,
+   "text": "hush."
+  },
+  {
+   "start": 58.12,
+   "end": 58.52,
+   "text": "What should we"
+  },
+  {
+   "start": 58.52,
+   "end": 59.41,
+   "text": "invent next?"
+  }
+ ],
+ "sfx": [
+  {
+   "sound": "cues/hook.wav",
+   "at": 3.368
+  },
+  {
+   "sound": "cues/tap_string.wav",
+   "at": 7.133
+  },
+  {
+   "sound": "cues/tap_board.wav",
+   "at": 12.535
+  },
+  {
+   "sound": "cues/choked.wav",
+   "at": 21.868
+  },
+  {
+   "sound": "cues/ring.wav",
+   "at": 32.468
+  },
+  {
+   "sound": "cues/repeat_then_double.wav",
+   "at": 41.501
+  },
+  {
+   "sound": "cues/ring_damped.wav",
+   "at": 46.201
+  },
+  {
+   "sound": "cues/payoff.wav",
+   "at": 55.203
+  }
+ ],
+ "voice": "Kokoro am_adam, pitched up 14%",
+ "music": "music.mp3 (the track from the last Shorts studio video)"
+}
