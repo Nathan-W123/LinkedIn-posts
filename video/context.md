@@ -11,12 +11,13 @@ Real-time style 3D (three.js in headless Chromium, software GL), driven only by 
 - `clearance.py`: thread-to-solid distances as drawn, whole video.
 - `fonts/`: Inter Display ExtraBold (SIL Open Font Licence). `requirements.txt`: pinned Python packages.
 
-Rebuild from the repo root (about 2 h on 2 CPU cores, no GPU, two render processes: `--workers`; MIX is the soundtrack, which is not in the repo):
+Rebuild from the repo root (about 3 h on 2 CPU cores, no GPU, two render processes: `--workers`; MIX is the soundtrack, which is not in the repo):
 
     pip install -r video/requirements.txt && playwright install chromium && python3 video/render.py --out build/frames && python3 video/assemble.py build/frames MIX build/out
 
 The first run builds the solids into `build/parts` and installs `three@0.188.0` with npm into `build/npm` (needs node; or set `THREE_DIR` to a folder with three.module.js). `SEWING_BUILD` moves the build folder. ffmpeg must be on the path.
 All times come from beats.json and rhythm.json; after new words, copy both and re-render. After editing `scene.py`, delete `build/parts`.
 
-Not from the model: hand sewing (2), thread route (3), hole sliding to the tip (4), loop slipping out with no bobbin (8), slack thread on top of the cloth and the wander of the loose loops (11), ghost of the straight needle (15).
+Not from the model: hand sewing (2), thread route (3), hole sliding to the tip (4), loop slipping out with no bobbin (8), the one big loose loop and the slack arc on the cloth (11, 12), ghost of the straight needle (15).
 Drawn for clarity: threads 0.38-0.54 mm thick in close-ups, up to 1.6 mm above the needle in wide shots (real 0.24); needle 1.8x thicker in shots 1, 17, 18; the leg behind the bobbin case shows through it; guide on the arm 5 mm further forward so the lever clears the thread; bobbin lead leaves the case beside the stop finger.
+Passes per frame are raised where parts move fast (`quality` in shots.py: shot 17 up to 32, full shutter). In shots 1 and 18 the head fades into the dark behind the headline (`fade`).

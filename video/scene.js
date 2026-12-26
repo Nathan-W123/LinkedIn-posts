@@ -37,12 +37,13 @@ vec3 env(vec3 R,float r){ float b=.05+r*1.1; float up=R.z*.5+.5;
  c+=envR.w*vec3(.8,.9,1.)*sbox(R,B3[2],B3[0],B3[1],vec2(.9,.22),b);
  return c; }
 float ggx(vec3 N,vec3 V,vec3 L,float r){vec3 H=normalize(V+L);float a=r*r,a2=a*a,nh=max(dot(N,H),0.),d=nh*nh*(a2-1.)+1.;float nl=max(dot(N,L),0.),nv=max(dot(N,V),.05);float k=(r+1.)*(r+1.)/8.;return a2/(3.1416*d*d)*nl/(4.*(nl*(1.-k)+k)*(nv*(1.-k)+k));}
-float shadow(vec3 N){ vec3 p=lp.xyz*.5+.5; if(any(lessThan(p,vec3(0.)))||any(greaterThan(p,vec3(1.))))return 1.; float s=0.;float e=1.3/float(textureSize(tSh,0).x);
- p.z-=shBias*(1.+2.*(1.-abs(dot(N,keyD)))); s+=texture(tSh,vec3(p.xy+e*vec2(-.9,-.4),p.z));s+=texture(tSh,vec3(p.xy+e*vec2(.4,-.9),p.z));s+=texture(tSh,vec3(p.xy+e*vec2(.9,.4),p.z));s+=texture(tSh,vec3(p.xy+e*vec2(-.4,.9),p.z)); return s*.25; }
+uniform float shR,passI; float shadow(vec3 N){ vec3 p=lp.xyz*.5+.5; if(any(lessThan(p,vec3(0.)))||any(greaterThan(p,vec3(1.))))return 1.; float s=0.;float e=shR/float(textureSize(tSh,0).x); p.z-=shBias*(1.+2.*(1.-abs(dot(N,keyD))))*max(1.,shR*.6); float t=6.2832*fract(h21(gl_FragCoord.xy)+passI*.618); for(int i=0;i<5;i++){float r=sqrt((float(i)+.5)/5.),k=t+float(i)*2.4; s+=texture(tSh,vec3(p.xy+e*r*vec2(cos(k),sin(k)),p.z));} return s*.2; }
+vec3 fing(vec3 p){vec2 d=p.xz-vec2(-2.95,-11.2);return vec3(d.x*.95630+d.y*.29237,p.y,-d.x*.29237+d.y*.95630);} // the stop finger's own axes (slant -17 deg)
+bool hitb(vec3 a,vec3 b,vec3 lo,vec3 hi){vec3 d=b-a;vec3 u=(lo-a)/d,v=(hi-a)/d;vec3 n=min(u,v),f=max(u,v);float t0=max(max(n.x,n.y),n.z),t1=min(min(f.x,f.y),f.z);return t0<t1&&t1>0.&&t0<1.;}
 void main(){
  vec3 V=normalize(eye-wp),N=normalize(n); if(dot(N,V)<0.&&type!=2)N=-N;
  vec3 b=base; float m=metal,r=rough,occ=1.,sheen=0.,al=alpha; vec3 em=emis;
- if(xray>0.){ if(any(lessThan(wp,xbox0.xyz))||any(greaterThan(wp,xbox1.xyz)))discard; }
+ if(xray>0.){ if(any(lessThan(wp,xbox0.xyz))||any(greaterThan(wp,xbox1.xyz)))discard; vec3 a=fing(eye),q=fing(wp); if(hitb(a,q,vec3(-.66,-3.7,-.96),vec3(.66,1.66,.96))||hitb(a,q,vec3(-1.06,-9.56,-1.21),vec3(1.06,-2.6,1.21)))discard; }
  if(type==0||type==3){ r*=.93+.14*vn(op.xz*2.+op.y*1.3); }
  if(type==1){ // cloth. vuv.x = length along the seam, vuv.y = depth or height, tt.x = face: 0 top, 1 cut face, 2 bottom
   float p=cloth.y; float s=(vuv.x)/p; float fw=clamp(1.-1.6*fwidth(s),0.,1.);
@@ -68,7 +69,7 @@ void main(){
  else if(type==6){ float k=wind>1.5?atan(op.x,op.z):atan(op.y-13.3,op.x-22.7); float ax=wind>1.5?op.y:op.z; float sc=wind>1.5?9.:15.; float w=k*sc+ax*(wind>1.5?7.:3.); float fw=clamp(1.-.7*fwidth(w),0.,1.); occ*=mix(.9,.75+.25*sin(w*2.),fw); em+=b*.13; sheen=.12; }
  vec3 gl=vec3(1.,.36,.055); float G=glow; b=mix(b,vec3(1.,.43,.10),G*.95); m*=1.-.45*G; r=mix(r,.32,G*.6);
  float ao=xray>0.?1.:texture(tAO,gl_FragCoord.xy/res).r; ao*=occ; float sh=(type==5||xray>0.)?1.:shadow(N); sh=mix(1.,sh,shadeS);
- float nl=dot(N,keyD); float wrap=(type==1||type==2||type==6)?.28:0.; float kd=max((nl+wrap)/(1.+wrap),0.)*sh; float rl=max(dot(N,rimD),0.);
+ float nl=dot(N,keyD); float wrap=(type==1||type==2||type==6)?.28:0.; if(type==1) sh*=smoothstep(.0,.22,nl); float kd=max((nl+wrap)/(1.+wrap),0.)*sh; float rl=max(dot(N,rimD),0.);
  vec3 amb=mix(gndC,skyC,N.z*.5+.5)*2.2+fillC*max(dot(N,V),0.);
  vec3 dif=b*(1.-m)*(keyC*kd*mix(1.,occ,.6)+rimC*rl*.5*ao+amb*ao);
  vec3 F0=mix(vec3(.045),b,m); float nv=max(dot(N,V),0.); vec3 R=reflect(-V,N); R=normalize(R+.55*(wp-foc.xyz)/foc.w);
@@ -95,7 +96,7 @@ const U0 = {}; // shared uniforms
 const sh = (k, v) => U0[k] = { value: v };
 sh('eye', new T.Vector3()); sh('keyD', new T.Vector3()); sh('keyC', new T.Vector3()); sh('rimD', new T.Vector3()); sh('rimC', new T.Vector3()); sh('fillC', new T.Vector3()); sh('skyC', new T.Vector3()); sh('gndC', new T.Vector3());
 sh('res', new T.Vector2()); sh('tAO', null); sh('tSh', null); sh('envR', new T.Vector4()); sh('VP', new T.Matrix4()); sh('LP', new T.Matrix4()); sh('time', 0); sh('shadeS', 1); sh('shBias', .001); sh('xbox0', new T.Vector4()); sh('xbox1', new T.Vector4()); sh('cloth', new T.Vector2(0, .55)); sh('rot', new T.Vector4(0, 80, 420, 0));
-for (let i = 0; i < 4; i++) sh('B' + i, new T.Matrix3()); sh('B4', new T.Vector3()); sh('foc', new T.Vector4(0, 0, 0, 1));
+for (let i = 0; i < 4; i++) sh('B' + i, new T.Matrix3()); sh('B4', new T.Vector3()); sh('shR', 1.3); sh('passI', 0); sh('foc', new T.Vector4(0, 0, 0, 1));
 const white = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); white.needsUpdate = true;
 
 function material(name) {
@@ -164,7 +165,7 @@ function setCloth(o, c) {
     // path over the bed edge
     let px = s, pz = C0, nx = 0, nz = 1; const a = Math.abs(s) - e, sg = Math.sign(s);
     if (a > 0) { const q = Math.PI / 2 * br; if (a < q) { const t = a / br; px = sg * (e + br * Math.sin(t)); pz = C0 - br * (1 - Math.cos(t)); nx = sg * Math.sin(t); nz = Math.cos(t); } else { const dn = a - q, lim = 46 - 2 * br; if (dn < lim) { px = sg * (e + br + dn * .06); pz = C0 - br - dn; nx = sg; nz = 0; } else { const t = Math.min((dn - lim) / br, Math.PI / 2), rest = Math.max(dn - lim - br * Math.PI / 2, 0); px = sg * (e + br + lim * .06 + br * (1 - Math.cos(t)) + rest); pz = C0 - br - lim - br * Math.sin(t); nx = sg * Math.cos(t); nz = Math.sin(t); } } }
-    const wv = (y) => { const f = Math.min(Math.max((Math.abs(s) - 62) / 60, 0), 1) * 5; return f * Math.sin(y * .16 + s * .02) * .6; };
+    const wv = (y) => { const f = Math.min(Math.max((Math.abs(s) - 62) / 60, 0), 1) * 5; return f * Math.sin(y * .16 + s * .02) * .6 * (1 - Math.exp(-Math.max(y - .3, 0) / 22)); };
     for (let j = 0; j < m; j++) {
       const [f, d, z] = rows[j], k = (i * m + j) * 3, y = f == 1 ? y0 : (side > 0 ? y0 + (depth - y0) * d / 60 : y0 - (depth + y0) * d / 60), w = wv(y); const zz = f == 2 ? 0 : f == 0 ? 2 : z; const hh = zz + w;
       p[k] = px + nx * hh; p[k + 1] = y; p[k + 2] = pz + nz * hh;
@@ -187,11 +188,11 @@ void main(){ float d0=texture(tD,q).r; if(d0>.99999){o=vec4(1.);return;} vec3 p=
 const bgM = pass(`uniform vec3 c0,c1; uniform vec2 ctr; uniform float gain; ${NOISE} void main(){ vec2 d=(q-ctr)*vec2(1.,1.35); float r=length(d); vec3 c=mix(c1,c0,smoothstep(.05,.85,r)); o=vec4(c*gain,1.); }`, { c0: { value: new T.Vector3() }, c1: { value: new T.Vector3() }, ctr: { value: new T.Vector2(.5, .58) }, gain: { value: 1 } });
 const cpM = pass(`uniform sampler2D t; uniform float w; void main(){o=vec4(min(texture(t,q).rgb,vec3(2.6))*w,1.);}`, { t: { value: null }, w: { value: 1 } }, { transparent: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor });
 const blM = pass(`uniform sampler2D t; uniform vec2 d; uniform float th; void main(){vec3 s=vec3(0.);float w=0.;for(int i=-6;i<=6;i++){float g=exp(-float(i*i)/14.);vec3 c=texture(t,q+d*float(i)).rgb; if(th>0.){float l=max(c.r,max(c.g,c.b));c*=smoothstep(th,th*2.2,l);} s+=c*g;w+=g;}o=vec4(s/w,1.);}`, { t: { value: null }, d: { value: new T.Vector2() }, th: { value: 0 } });
-const outM = pass(`uniform sampler2D t,b1,b2; uniform vec2 res; uniform float expo,fade; ${NOISE}
+const outM = pass(`uniform sampler2D t,b1,b2; uniform vec2 res; uniform float expo,fade; uniform vec3 c0,c1; uniform vec2 ctr; ${NOISE}
 vec3 tm(vec3 x){ x*=expo; vec3 a=x*(1.+x/9.)/(1.+x*.72); return a; }
 void main(){ vec2 u=vec2(1.-q.x,q.y); vec3 c=texture(t,u).rgb; vec2 e=1./res; vec3 bl=(texture(t,u+vec2(e.x,0)).rgb+texture(t,u-vec2(e.x,0)).rgb+texture(t,u+vec2(0,e.y)).rgb+texture(t,u-vec2(0,e.y)).rgb)*.25; c=max(c+(c-bl)*.35,0.);
- c+=texture(b1,u).rgb*.10+texture(b2,u).rgb*.12; vec2 v=(q-vec2(.5,.57))*vec2(.9,1.); c*=1.-.55*smoothstep(.3,.85,length(v)); c=tm(c); c=clamp(c,0.,1.); c=mix(c,c*c*(3.-2.*c),.22);
- c=mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c)); c+=(h21(gl_FragCoord.xy)-.5)/255.*1.4; o=vec4(c,1.); }`, { t: { value: null }, b1: { value: null }, b2: { value: null }, res: { value: new T.Vector2() }, expo: { value: 1 }, fade: { value: 1 } });
+ c+=texture(b1,u).rgb*.10+texture(b2,u).rgb*.12; float ypx=(1.-q.y)*1920.; float mk=fade*(1.-smoothstep(430.,560.,ypx))*(1.-.45*smoothstep(.30,.47,abs(q.x-.5))); vec2 bd=(q-ctr)*vec2(1.,1.35); c=mix(c,mix(c1,c0,smoothstep(.05,.85,length(bd)))*.8,mk); vec2 v=(q-vec2(.5,.57))*vec2(.9,1.); c*=1.-.55*smoothstep(.3,.85,length(v)); c=tm(c); c=clamp(c,0.,1.); c=mix(c,c*c*(3.-2.*c),.22);
+ c=mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c)); c+=(h21(gl_FragCoord.xy)-.5)/255.*1.4; o=vec4(c,1.); }`, { t: { value: null }, b1: { value: null }, b2: { value: null }, res: { value: new T.Vector2() }, expo: { value: 1 }, fade: { value: 0 }, c0: bgM.uniforms.c0, c1: bgM.uniforms.c1, ctr: bgM.uniforms.ctr });
 const quad = (m, rt) => { fsq.material = m; R.setRenderTarget(rt); R.render(fsS, fsC); };
 
 function size(w, h, sm) {
@@ -216,7 +217,7 @@ function apply(ps) { // one sub-frame pose
     if (d.inst) { const a = dec(d.inst), n = a.length / 16, mm = new T.Matrix4(); for (let i = 0; i < n; i++) { mm.fromArray(a, i * 16).transpose(); o.mesh.setMatrixAt(i, mm); } o.mesh.count = n; o.mesh.instanceMatrix.needsUpdate = true; }
     if (d.bend) { const g = o.mesh.geometry, p = g.attributes.position; if (!o.p0) o.p0 = p.array.slice(); const b = d.bend, n = b.length - 1; for (let i = 0; i < p.count; i++) { const z = Math.min(Math.max(o.p0[3 * i + 2] / 30, 0), 1) * n, j = Math.min(Math.floor(z), n - 1); p.array[3 * i] = o.p0[3 * i] + b[j] + (b[j + 1] - b[j]) * (z - j); } p.needsUpdate = true; o.bent = true; } else if (o.bent) { o.mesh.geometry.attributes.position.array.set(o.p0); o.mesh.geometry.attributes.position.needsUpdate = true; o.bent = false; }
   }
-  for (const key in ps.tubes) { const d = ps.tubes[key], o = tubeObj(key), P = dec(d.p), r = dec(d.r); setTube(o, P, r, d.seg || 10); const u = o.mat.uniforms; u.base.value.set(...MATS[d.c][0]); u.yarn.value = d.yarn || 1; u.dim.value = d.dim ?? 1; u.glow.value = 0; if (d.xray && o.mesh.visible) { o.x.visible = true; o.x.renderOrder = 3; o.xm.uniforms.alpha.value = d.xray; } }
+  for (const key in ps.tubes) { const d = ps.tubes[key], o = tubeObj(key), P = dec(d.p), r = dec(d.r); setTube(o, P, r, d.seg || 10); o.mesh.userData.nosh = d.nosh; const u = o.mat.uniforms; u.base.value.set(...MATS[d.c][0]); u.yarn.value = d.yarn || 1; u.dim.value = d.dim ?? 1; u.glow.value = 0; if (d.xray && o.mesh.visible) { o.x.visible = true; o.x.renderOrder = 3; o.xm.uniforms.alpha.value = d.xray; } }
   for (const key in ps.cloth) { const d = ps.cloth[key], o = clothObj(key, d.side); o.mesh.visible = true; setCloth(o, d); o.mat.uniforms.dim.value = d.dim ?? 1; const a = d.a ?? 1; o.mat.uniforms.alpha.value = a; if ((a < .995) != !!o.tr) { o.tr = a < .995; if (o.tr) { o.mat.userData.blend(); } else { o.mat.transparent = false; o.mat.depthWrite = true; o.mat.blending = T.NormalBlending; } o.mat.needsUpdate = true; } o.mesh.renderOrder = o.tr ? 6 : 1; }
   U0.cloth.value.y = ps.weave || .55;
 }
@@ -224,11 +225,11 @@ function drawDepth(rt, vp) { const keep = []; const old = U0.VP.value; U0.VP.val
 
 window.renderFrame = async (job) => {
   const { w, h, sm, look, poses, url, reuse = 1 } = job; size(w, h, sm || 1536); const n = poses.length; R.setClearColor(0, 1); R.setRenderTarget(RT.acc); R.clear();
-  U0.keyC.value.set(...look.keyC); U0.rimC.value.set(...look.rimC); U0.fillC.value.set(...look.fill); U0.skyC.value.set(...look.sky); U0.gndC.value.set(...look.gnd); U0.envR.value.set(...look.env); U0.rimD.value.set(...look.rim).normalize(); U0.shadeS.value = look.shade ?? 1;
+  U0.keyC.value.set(...look.keyC); U0.rimC.value.set(...look.rimC); U0.fillC.value.set(...look.fill); U0.skyC.value.set(...look.sky); U0.gndC.value.set(...look.gnd); U0.envR.value.set(...look.env); U0.rimD.value.set(...look.rim).normalize(); U0.shadeS.value = look.shade ?? 1; U0.shR.value = look.shR ?? 1.6;
   look.boxes.forEach((d, i) => U0['B' + i].value.copy(fr3(d))); U0.B4.value.set(...look.front); if (look.xbox) { U0.xbox0.value.set(...look.xbox[0], 0); U0.xbox1.value.set(...look.xbox[1], 0); }
   bgM.uniforms.c0.value.set(...look.bg0); bgM.uniforms.c1.value.set(...look.bg1); bgM.uniforms.ctr.value.set(...look.bgc);
   for (let i = 0; i < n; i++) {
-    const ps = poses[i]; apply(ps); const c = ps.cam; cam.position.set(...c.eye); cam.lookAt(...c.at); cam.fov = c.fov; cam.aspect = w / h; cam.near = c.near || 1; cam.far = c.far || 3000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    const ps = poses[i]; U0.passI.value = i; apply(ps); const c = ps.cam; cam.position.set(...c.eye); cam.lookAt(...c.at); cam.fov = c.fov; cam.aspect = w / h; cam.near = c.near || 1; cam.far = c.far || 3000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     const jx = (hal(i + 1, 2) - .5) * 1.3, jy = (hal(i + 1, 3) - .5) * 1.3, e = cam.projectionMatrix.elements; e[8] += jx * 2 / w + ((c.cx ?? 540) - 540) / 540; e[9] += jy * 2 / h - (1 - 2 * (c.cy ?? 805) / 1920); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); U0.VP.value = new T.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); U0.eye.value.copy(cam.position);
     const kd = V3(look.key).normalize(), kf = fr3(kd.toArray()), a = 6.2832 * hal(i + 1, 2), rr = look.soft * Math.sqrt((i + .5) / n); const ju = new T.Vector3(rr * Math.cos(a), rr * Math.sin(a), 1).applyMatrix3(kf).normalize(); U0.keyD.value.copy(ju);
     U0.foc.value.set(...look.focus, look.fr); const F = V3(look.focus), fr = look.fr; lcam.left = -fr; lcam.right = fr; lcam.top = fr; lcam.bottom = -fr; lcam.near = 1; lcam.far = fr * 6 + 200; lcam.position.copy(F).addScaledVector(ju, fr * 3 + 100); lcam.lookAt(F); lcam.updateProjectionMatrix(); lcam.updateMatrixWorld(); const LP = new T.Matrix4().multiplyMatrices(lcam.projectionMatrix, lcam.matrixWorldInverse); U0.shBias.value = fr / (fr * 6 + 200) * (3.2 / RT.sm) * 1.2;
@@ -239,7 +240,7 @@ window.renderFrame = async (job) => {
   }
   const b = RT.b, bw = b[0].width, bh = b[0].height, bl = (s, t, x, y, th) => { blM.uniforms.t.value = s.texture; blM.uniforms.d.value.set(x / bw, y / bh); blM.uniforms.th.value = th; quad(blM, t); };
   bl(RT.acc, b[0], .8, 0, 1.35); bl(b[0], b[1], 0, .8, 0); bl(b[1], b[2], 3, 0, 0); bl(b[2], b[3], 0, 3, 0);
-  const u = outM.uniforms; u.t.value = RT.acc.texture; u.b1.value = b[1].texture; u.b2.value = b[3].texture; u.res.value.set(w, h); u.expo.value = look.expo ?? 1; quad(outM, null);
+  const u = outM.uniforms; u.t.value = RT.acc.texture; u.b1.value = b[1].texture; u.b2.value = b[3].texture; u.res.value.set(w, h); u.expo.value = look.expo ?? 1; u.fade.value = look.fade ?? 0; quad(outM, null);
   const px = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); if (url) await fetch(url, { method: 'POST', body: px }); return n;
 };
 await load(); window.ready = true;

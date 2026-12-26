@@ -16,3 +16,5 @@ If the words change: run the kit, copy beats.json, then run both steps again.
 No audio is in the repo (`*.wav` and `*.mp3` are ignored). The kit (narrator settings, music, effects) is private and must be supplied as `KIT`; without it only the stitch sound can be rebuilt.
 The top speed heard and shown is about 13 stitches a second; the spoken 5,000 a minute is about 83, so the payoff is slowed about 6 times.
 Checked by computer only. Nobody has listened to it.
+
+story-jam.json: words of the second cut (Jamaican voice), same timeline; sound made with the private kit (jamkit.py).

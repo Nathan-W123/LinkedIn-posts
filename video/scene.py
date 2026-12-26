@@ -406,6 +406,10 @@ def case():
         d = np.maximum(d, -box(p, (-4.6, -1, 8.5), (-1.4, 2.7, 12.6), .3))       # notch for the finger
         return ss(d, cyl(p, "y", (0, 0), 2.6, -1, 3), .3)
     sdf("case", shell, (-11.9, .8, -11.9), (11.9, 9.5, 11.9), .2, 30000, "glass", .08)
+    def notch(p):                       # bright steel edging of the notch the stop finger stands in
+        d = U(box(p, (-4.95, .85, 8.1), (-1.55, 2.68, 8.5), .14), box(p, (-4.98, .85, 8.1), (-4.6, 2.68, 11.0), .14))
+        return np.maximum(d, np.hypot(p[..., 0], p[..., 2]) - 11.72)
+    sdf("case_notch", notch, (-5, .8, 8), (-1.5, 2.8, 11.1), .06, 5000, "steel", .03)
     def ring(p):                                                         # bright steel lip round the front so the still case reads
         r = np.hypot(p[..., 0], p[..., 2])
         return np.hypot(r - 11.35, p[..., 1] - 1.25) - .28
@@ -424,7 +428,7 @@ def case():
     X = m.GEO["bobbin_exit"]
     def eyelet(p):
         q = p - np.array([X[0], .55, X[2] - zc])
-        return U(np.hypot(np.hypot(q[..., 0], q[..., 2]) - .62, q[..., 1]) - .2, box(q, (-2.4, .0, -1.1), (.2, .28, -.55), .1))
+        return np.hypot(np.hypot(q[..., 0], q[..., 2]) - .62, q[..., 1]) - .2
     sdf("case_eyelet", eyelet, (X[0] - 2.6, .2, X[2] - zc - 1.4), (X[0] + 1, 1, X[2] - zc + 1), .06, 5000, "brass", .03)
     fx, fz = m.GEO["finger"]["at"]
     a = np.radians(m.GEO["finger"]["slant_deg"])

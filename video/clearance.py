@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import shots
 BUILD = os.environ.get("SEWING_BUILD", os.path.join(HERE, "..", "build"))
 IDX = json.load(open(f"{BUILD}/parts/parts.json")); RAW = open(f"{BUILD}/parts/parts.bin", "rb").read()
-SOLID = {"needle": .035, "needle_tail": .035, "hand_needle": .05, "hook": .1, "case": .1, "case_eyelet": .05, "bobbin_core": .1, "finger": .05, "plate_back": .07, "dog_front": .1, "dog_back": .1, "dog_link": .15,
+SOLID = {"case_notch": .05, "needle": .035, "needle_tail": .035, "hand_needle": .05, "hook": .1, "case": .1, "case_eyelet": .05, "bobbin_core": .1, "finger": .05, "plate_back": .07, "dog_front": .1, "dog_back": .1, "dog_link": .15,
          "bar": .15, "bar_tail": .15, "bar_guide": .05, "bushing": .2, "guide_face": .1, "guide_top": .1, "lever": .12, "crank": .25, "conrod": .25, "rocker": .15, "foot": .2, "disc_a": .2, "disc_b": .2}
 TOUCH = {"case_eyelet", "bar_guide", "guide_face", "guide_top", "lever", "disc_a", "disc_b"}      # thread is meant to rest on these
 _c = {}

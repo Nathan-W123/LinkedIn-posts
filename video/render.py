@@ -9,7 +9,6 @@ from PIL import Image
 
 BUILD = os.environ.get("SEWING_BUILD", os.path.join(HERE, "..", "build"))
 LAST = {}
-REUSE = int(os.environ.get("SHADOW_REUSE", 2))      # shadow map and depth are redrawn every 2nd pass (4 light positions per frame); 1 = every pass
 
 
 def three_dir():
@@ -50,14 +49,15 @@ class Renderer:
         self.pw = sync_playwright().start()
         self.b = self.pw.chromium.launch(args=["--use-angle=swiftshader", "--use-gl=angle", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--js-flags=--max-old-space-size=3000"])
         self.pg = self.b.new_page(); self.err = []
-        self.pg.on("console", lambda c: (self.err.append(c.text), print("JS:", c.text[:1500], flush=True)) if c.type == "error" and len(self.err) < 3 else None)
+        self.pg.on("console", lambda c: (self.err.append(c.text), print("JS:", c.text[:6000], flush=True)) if c.type == "error" and len(self.err) < 3 else None)
         self.pg.on("pageerror", lambda e: print("JS!", e, flush=True))
         self.pg.goto(f"http://127.0.0.1:{port}/video/page.html"); self.pg.wait_for_function("window.ready", timeout=120000)
 
     def frame(self, f, scale=1.0, passes=8, sm=1536):
         w, h = int(round(1080 * scale / 4)) * 4, int(round(1920 * scale / 4)) * 4
-        j = shots.job(f, passes); j.update(w=w, h=h, sm=sm, url="/px", reuse=REUSE)
+        j = shots.job(f, passes); j.update(w=w, h=h, sm=sm, url="/px")
         self.pg.evaluate("j=>renderFrame(j)", j)
+        if self.err: raise SystemExit("renderer reported an error, stopping: " + self.err[0][:200])
         return Image.frombytes("RGBA", (w, h), LAST["px"]).transpose(Image.FLIP_TOP_BOTTOM).convert("RGB")
 
     def close(self):
