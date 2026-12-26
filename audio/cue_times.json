@@ -1,0 +1,70 @@
+{
+ "hook_strike": {
+  "frame": 101,
+  "time": 3.367
+ },
+ "hook_die": {
+  "frame": 156,
+  "time": 5.2
+ },
+ "tap_string": {
+  "frame": 214,
+  "time": 7.133
+ },
+ "tap_board": {
+  "frame": 376,
+  "time": 12.533
+ },
+ "choke": {
+  "frame": 656,
+  "time": 21.867
+ },
+ "ring": {
+  "frame": 974,
+  "time": 32.467
+ },
+ "repeat_ok": {
+  "frame": 1245,
+  "time": 41.5
+ },
+ "second_hit": {
+  "frame": 1325,
+  "time": 44.167
+ },
+ "catch_strike": {
+  "frame": 1386,
+  "time": 46.2
+ },
+ "damper": {
+  "frame": 1540,
+  "time": 51.333
+ },
+ "payoff_1": {
+  "frame": 1656,
+  "time": 55.2
+ },
+ "payoff_2": {
+  "frame": 1666,
+  "time": 55.533
+ },
+ "payoff_3": {
+  "frame": 1675,
+  "time": 55.833
+ },
+ "payoff_4": {
+  "frame": 1685,
+  "time": 56.167
+ },
+ "payoff_5": {
+  "frame": 1694,
+  "time": 56.467
+ },
+ "payoff_6": {
+  "frame": 1704,
+  "time": 56.8
+ },
+ "payoff_7": {
+  "frame": 1714,
+  "time": 57.133
+ }
+}

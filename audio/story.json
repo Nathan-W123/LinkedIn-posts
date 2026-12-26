@@ -25,7 +25,7 @@
    "pause": 0.45
   },
   {
-   "say": "But your finger's too slow. All you get is a thud.",
+   "say": "But your finger's slow and soft. You only get a thud.",
    "visual": "",
    "pause": 0.35
   },
@@ -102,12 +102,12 @@
    "offset": -0.0169,
    "sound": "cues/hook.wav",
    "gain": -11,
-   "len": 2.4
+   "len": 2.383
   },
   {
    "line": 2,
    "at": "start",
-   "offset": 1.0002,
+   "offset": 1.0132,
    "sound": "cues/tap_string.wav",
    "gain": -25,
    "len": 0.9
@@ -115,7 +115,7 @@
   {
    "line": 3,
    "at": "end",
-   "offset": -0.0082,
+   "offset": 0.0108,
    "sound": "cues/tap_board.wav",
    "gain": -10,
    "len": 1.05
@@ -123,7 +123,7 @@
   {
    "line": 6,
    "at": "start",
-   "offset": 1.034,
+   "offset": 1.057,
    "sound": "cues/choked.wav",
    "gain": -10,
    "len": 0.9
@@ -131,34 +131,34 @@
   {
    "line": 9,
    "at": "end",
-   "offset": -1.1436,
+   "offset": -1.1339,
    "sound": "cues/ring.wav",
    "gain": -9,
    "len": 1.95
   },
   {
-   "line": 12,
+   "line": 11,
    "at": "end",
-   "offset": -0.0386,
-   "sound": "cues/double.wav",
-   "gain": -10,
-   "len": 0.95
+   "offset": 0.2584,
+   "sound": "cues/repeat_then_double.wav",
+   "gain": -9,
+   "len": 3.617
   },
   {
    "line": 13,
    "at": "end",
-   "offset": -0.0359,
+   "offset": -1.2346,
    "sound": "cues/ring_damped.wav",
-   "gain": -11,
-   "len": 4.53325
+   "gain": -15.2,
+   "len": 5.733
   },
   {
    "line": 16,
    "at": "end",
-   "offset": 0.0889,
+   "offset": 0.0759,
    "sound": "cues/payoff.wav",
    "gain": -7,
-   "len": 2.95
+   "len": 2.955
   }
  ]
 }

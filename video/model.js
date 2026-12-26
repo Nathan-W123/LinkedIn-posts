@@ -24,7 +24,7 @@ export const MATS={
   maple:()=>S(0xe6c99c,.42,0,{map:tex.maple}),beech:()=>S(0xd9b487,.45,0,{map:tex.maple}),pear:()=>S(0x94664a,.4,0,{map:tex.maple}),
   spruce:()=>S(0xd9b67e,.72,0,{map:tex.spruce}),felt:()=>S(0xf1ece0,.96,0,{bumpMap:tex.felt,bumpScale:1.6}),red:()=>S(0x9c2f2a,.95,0,{bumpMap:tex.felt,bumpScale:1.2}),green:()=>S(0x3f6b4c,.95,0,{bumpMap:tex.felt,bumpScale:1.2}),
   leather:()=>S(0xb98d62,.85,0,{bumpMap:tex.felt,bumpScale:.6}),brass:()=>S(0xe3b556,.24,1),steel:()=>S(0xe6eaee,.3,1),rail:()=>S(0x3b332d,.5,0,{map:tex.maple}),
-  lacquer:()=>S(0x0d0b0b,.22,0),ivory:()=>S(0xdcd6c9,.4,0),ebony:()=>S(0x121112,.28,0),gold:()=>S(0xa57c38,.52,.85),pad:()=>S(0x7f93a6,.7,0),floor:()=>S(0x1b1613,.55,0)};
+  lacquer:()=>S(0x0d0b0b,.22,0),ivory:()=>S(0xdcd6c9,.4,0),ebony:()=>S(0x121112,.28,0),gold:()=>S(0xa57c38,.52,.85),pad:()=>S(0x9fb2c2,.62,0),joint:()=>S(0x6d8093,.5,0),floor:()=>S(0x1b1613,.55,0)};
 // ---------- geometry helpers ----------
 const uvPlanar=(g,ax,sc)=>{ // texture u along part axis ax (radians in xy), v across or depth
   const p=g.attributes.position,n=g.attributes.normal,u=new Float32Array(p.count*2),c=Math.cos(ax),s=Math.sin(ax);
@@ -63,6 +63,7 @@ export const GROUPS={key:['key','key_top','front_rail','front_rail_felt','balanc
   capstan:['capstan'],whippen:['whippen','whippen_flange','whippen_rail'],post:['post'],jack:['jack','jack_stop'],button:['letoff_button','letoff_rail','letoff_screw'],
   lever:['repetition_lever','lever_near','repetition_button','drop_screw'],hammer:['hammer_shank','hammer_knuckle','hammer_head','hammer_felt','hammer_under','hammer_core'],hflange:['hammer_flange','hammer_rail','hammer_rest'],
   check:['back_check','back_check_leather','back_check_wire'],damper:['damper_wire','damper_foot','damper_felt','damper_head']};
+const WOOD=new Set(['maple','beech','pear','leather','ivory']),GREY=new T.Color();
 export class Hero{
   constructor(M){this.M=M;this.g=new T.Group();this.p={};const p=M.parts;for(const q of p.hammer_shank.outline)if(q[0]>400&&!q.long){q[0]+=4.7;q[1]-=1.63;q.long=1} // shank runs on into the head
     const mk=(k,g,m,b)=>{const o=new T.Mesh(g,MATS[m]());o.castShadow=o.receiveShadow=true;o.matrixAutoUpdate=false;o.userData={body:b,base:o.material.color.clone(),mat:m};this.p[k]=o;this.g.add(o)};
@@ -84,10 +85,10 @@ export class Hero{
     this.sp=new T.Mesh(new T.BufferGeometry(),MATS.steel());this.sp.castShadow=true;this.sp.userData={base:this.sp.material.color.clone()};this.g.add(this.sp);
     this.grp={};for(const[k,l]of Object.entries(GROUPS))for(const n of l)this.grp[n]=k}
   // st: {part or group: {show, off:[x,y,z], or:0..1 orange, glow, dim}}, q: channel values, dim: default brightness
-  set(q,st,hamX=0){const B=bodies(this.M,q,hamX);this.B=B;const all=st.all||{};
+  set(q,st,hamX=0){const mute=Math.max(0,...Object.values(st).map(s=>s?.or||0));const B=bodies(this.M,q,hamX);this.B=B;const all=st.all||{};
     for(const[k,o]of Object.entries(this.p)){const s={show:1,or:0,glow:0,dim:1,...all,...(st[this.grp[k]]||{}),...(st[k]||{})};o.visible=s.show>0;if(!o.visible)continue;
       o.matrix.copy(B[o.userData.body]);if(s.off){const m=new T.Matrix4().makeTranslation(...s.off);if(s.rot)m.multiply(new T.Matrix4().makeRotationZ(s.rot));o.matrix.premultiply(m)}
-      o.matrixWorldNeedsUpdate=true;tint(o,s);const g=(s.ghost||0)>0;if(o.material.transparent!==g){o.material.transparent=g;o.material.needsUpdate=true}o.material.opacity=1-(s.ghost||0);o.material.depthWrite=!g;o.castShadow=(s.ghost||0)<.5}
+      o.matrixWorldNeedsUpdate=true;tint(o,s);if(mute&&WOOD.has(o.userData.mat)){const k=mute*(1-s.or),c=o.material.color,l=.3*c.r+.59*c.g+.11*c.b;c.lerp(GREY.setRGB(l,l*.97,l*.93),.72*k).multiplyScalar(1-.45*k)}const g=(s.ghost||0)>0;if(o.material.transparent!==g){o.material.transparent=g;o.material.needsUpdate=true}o.material.opacity=1-(s.ghost||0);o.material.depthWrite=!g;o.castShadow=(s.ghost||0)<.5}
     const s={show:1,or:0,glow:0,dim:1,...all,...(st.lever||{}),...(st.spring||{})};this.sp.visible=s.show>0;if(s.show>0){this.spring(B,s.off);tint(this.sp,s)}}
   spring(B,off){const a=V(330,63,0),b=V(295.3,82.4,0),W=B.whippen,R=B.repetition_lever,pts=[];const c=V(324.8,62,7.2);
     for(let i=0;i<=40;i++){const t=i/40*Math.PI*2*3.6;pts.push(c.clone().add(V(Math.cos(t)*4.6,Math.sin(t)*4.6,-1.6+i/40*3.2)).applyMatrix4(W))}
@@ -115,7 +116,7 @@ export class Row{ // 88 simple actions, hero slot left empty
     for(let i=0;i<88;i++){const v=i===HERO?null:vis(i);cache[i]=v&&v.show?{B:bodies(this.M,pose(i)),k:keyInfo(i),v}:null}
     for(const o of this.im){for(let i=0;i<88;i++){const c=cache[i];if(!c||(o.userData.pcs&&!o.userData.pcs.includes(c.k.pc))||(o.userData.body==='damper'&&i>66)){o.setMatrixAt(i,Z);continue}
         m.makeTranslation(c.v.off?.[0]||0,c.v.off?.[1]||0,c.k.z+(c.v.off?.[2]||0)).multiply(c.B[o.userData.body]);o.setMatrixAt(i,m)}o.instanceMatrix.needsUpdate=true;o.material.color.copy(o.userData.base).multiplyScalar(dim)}
-    for(let i=0;i<88;i++){const c=cache[i];if(!c){this.str.setMatrixAt(i,Z);continue}const r=sr*(i<20?1.7:1);m.makeScale(strLen(i),r,r).setPosition(XA+(c.v.off?.[0]||0),YS+(c.v.off?.[1]||0),c.k.z);this.str.setMatrixAt(i,m)}
+    for(let i=0;i<88;i++){const c=cache[i];if(!c){this.str.setMatrixAt(i,Z);continue}const r=sr*(i<20?1.7:1);m.makeScale(strLen(i),r,r).setPosition(XA+(c.v.off?.[0]||0),YS+(c.v.off?.[1]||0),c.k.z+(c.v.off?.[2]||0));this.str.setMatrixAt(i,m)}
     this.str.instanceMatrix.needsUpdate=true;this.str.material.color.copy(this.str.userData.base).multiplyScalar(dim)}}
 // ---------- soundboard, bridge, case ----------
 const cr=(pts,n)=>new T.CatmullRomCurve3(pts.map(q=>V(q[0],0,q[1])),false,'centripetal').getPoints(n).map(v=>[v.x,v.z]);

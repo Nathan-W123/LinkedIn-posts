@@ -1,5 +1,5 @@
-"""Rebuilds audio/cues/*.wav from the mechanism model, then writes the cues into story.json and cue_times.md.
-  python3 audio/make_cues.py            (about a minute; needs numba)
+"""Rebuilds audio/cues/*.wav from the mechanism model, then writes the cues into story.json and the strike times into cue_times.json / .md.
+  python3 audio/make_cues.py            (about half a minute; needs numba and a current audio/out/beats.json)
 Every sound is the simulated hammer hitting the simulated string (src/action.py), heard through the
 soundboard of src/string_note.py. Only the string is retuned: the music track sits 48.5 cents under
 concert pitch in B minor / D major, so the C4 string of the model (261.6 Hz) is tightened to the track's
@@ -22,56 +22,67 @@ A.BINH0=A.BINH
 def pressed(length,blow=.064,**k): return A.simulate(B.press(.04,blow)+[(length,10.6)],length,**k)
 def sound(r,bare=False):
     x=S.notes(r)[1 if bare else 0]; t=B.strikes(r); return x,t
-def two_blows(r,keep):
-    """same modes, driven by the simulated hammer force up to the end of blow number `keep`, then left to ring"""
-    F=r['FH'][:,0].copy(); st=B.strikes(r)[keep-1]; F[int((st['t']+st['contact_ms']/1e3+.002)/A.DT):]=0; y=0; d=A.DT
+def one_blow(r,k,length):
+    """the same string modes at rest, driven only by the simulated hammer force of blow k (0 = first), left to ring"""
+    q=B.strikes(r)[k]; d=A.DT; F=np.zeros(int(length/d)); i=int(q['t']/d)-50; n=int(q['contact_ms']/1e3/d)+150
+    w=r['FH'][i:i+n,0]; i0=int(.01/d); F[i0:i0+n]=w; y=0
     for m in range(A.NM):   # av+=d*(F*phi/M-w2*a-R*av); a+=d*av, as in action.run
         w2=A.WN[m]**2; b=[d*d*A.PHI[m]/A.MN]; a=[1,-(2-d*A.RN[m]-d*d*w2),1-d*A.RN[m]]; y=y+A.CB[m]*lfilter(b,a,F)
-    return y
+    x=S.notes(dict(FH=np.stack([F,y,0*F],1)))[0]; return cut(x,.01+50*d),q['v']
 def cut(x,t0): return x[max(0,int(round((t0-.005)*SR))):].copy()            # blow 5 ms into the file
 def env(n,pts):
     t=np.arange(n)/SR; return db(np.interp(t,[p[0] for p in pts],[p[1] for p in pts]))
 def save(n,x):
     x=x/abs(x).max()*.8; wavfile.write(f'{H}/cues/{n}.wav',SR,np.stack([x,x],1).astype(np.float32))
     return .005-np.argmax(abs(x)>.01)/SR                                       # reelkit trims to the first sample over 0.01
+GRID0,GRID=55.2,.32                       # the music's eighth notes near the end of the video
 def main():
-    os.makedirs(f'{H}/cues',exist_ok=True); off={}; D4=hz(62); string(D4); cues=[]; rows=[]
-    st=json.load(open(f'{H}/story.json')); bp=f'{H}/out/beats.json'; beats=json.load(open(bp))['beats'] if os.path.exists(bp) else None
-    def cue(n,x,line,frame,gain,ln,what,extra=()):
-        o=save(n,x)
-        if beats is None: return                   # fresh checkout: wavs only, story.json already holds the cues
-        t=frame/FPS; at=t-o; b=beats[line-1]; e='end' if abs(at-b['end'])<abs(at-b['start']) else 'start'
-        cues.append(dict(line=line-1,at=e,offset=round(at-b[e],4),sound=f'cues/{n}.wav',gain=gain,len=ln))
-        rows.append((line,n,what,t)); rows.extend((line,n,w,t+d) for w,d in extra)
+    os.makedirs(f'{H}/cues',exist_ok=True); D4=hz(62); string(D4); cues=[]; hits=[]
+    st=json.load(open(f'{H}/story.json')); bp=f'{H}/out/beats.json'
+    if not os.path.exists(bp): sys.exit('run the kit first: python3 audio/kit/reelkit.py audio/story.json audio/out (cues that are missing: empty the cues list, make_cues.py fills it)')
+    beats=json.load(open(bp))['beats']; at=lambda line,e,o:round((beats[line-1][e]+o)*FPS)       # nearest video frame
+    def cue(n,x,line,e,gain,ln,ids):
+        """ids: (id, frame, what must be seen); the first one is the blow at 5 ms into x"""
+        o=save(n,x); t=ids[0][1]/FPS-o; cues.append(dict(line=line-1,at=e,offset=round(t-beats[line-1][e],4),sound=f'cues/{n}.wav',gain=gain,len=round(ln,3))); hits.extend(ids)
     P=pressed
     def damped(land):    # key let up so that the damper lands `land` seconds after the blow
         up=land-.02
-        for _ in range(2):
+        for _ in range(3):
             up=round(up/2.5e-4)*2.5e-4               # whole output steps, or action.run writes past its arrays
             r=A.simulate(B.press(.04)+[(up,10.6),(up+.12,-.3),(up+1.,-.3)],up+1.); s0=B.strikes(r)[0]['t']; d=B.events('full',r)['damper_down']-s0; up+=land-d
-        return r,s0,d
-    r,s0,d=damped(1.834); x=cut(S.notes(r)[0],s0)
-    cue('hook',x*env(len(x),[(0,0),(.4,0),(1.7,10.5),(9,10.5)]),1,101,-11,2.4,'hammer hits the string',[('string stops dead (felt lands)',d)])
+        print('damper lands',round(d,4),'wanted',round(land,4)); return cut(S.notes(r)[0],s0)
+    # line 1: the hit in the gap after the line; the string dies on the word "die"
+    a,b=at(1,'end',-.018),at(2,'start',1.32); x=damped((b-a)/FPS)
+    cue('hook',x*env(len(x),[(0,0),(.4,0),(1.7,10.5),(9,10.5)]),1,'end',-11,(b-a)/FPS+.55,[('hook_strike',a,'hammer hits the string'),('hook_die',b,'string stops dead (felt lands)')])
     held=P(4.); s0=B.strikes(held)[0]['t']; b,w=(cut(x,s0) for x in S.notes(held))
     k=slice(0,SR); print('board minus bare string, dB:',round(20*np.log10(S.rms(b[k])/S.rms(w[k])),1))
-    cue('tap_string',w,3,214,-25,.9,'tap on the bare string')
-    cue('tap_board',b,4,376,-10,1.05,'same tap, now with the soundboard')
-    r=P(1.2,force=8.,letoff=False); s=B.strikes(r); cue('choked',cut(S.notes(r)[0],s[0]['t']),7,653,-10,.9,'hammer hits and stays on the string')
-    cue('ring',b*env(len(b),[(0,0),(.25,0),(1.05,0),(1.25,8),(9,10)]),10,972,-9,1.95,'hammer hits, free flight')
-    r=P(1.5,check=False); s=B.strikes(r); print('uncaught hammer hits at',[round(q['t']-s[0]['t'],3) for q in s])
-    r['FH'][:,1]=two_blows(r,2); cue('double',cut(S.notes(r)[0],s[0]['t']),13,1338,-10,.95,'first hit',[('second hit',s[1]['t']-s[0]['t'])])
-    r,s0,d=damped(118/FPS); x=cut(S.notes(r)[0],s0)
-    # gain ramps in hook, ring and here hold the ringing note up against the voice: levels are mixed, not measured
-    e=env(len(x),[(0,0),(.4,0),(3.9,24),(9,24)])*env(len(x),[(0,0),(.5,0),(.7,-3),(2.25,-3),(2.4,0),(9,0)])
-    cue('ring_damped',x*e,14,1421,-11,d+.6,'one clean hit, hammer caught',[('felt damper lands, note cut',d)])
-    F=[0,10,19,29,38,48,58]; M=[50,54,59,62,66,71,74]; N='D3 F#3 B3 D4 F#4 B4 D5'.split(); V=[1,1,1,0,0,0,-1]; y=np.zeros(4*SR); ex=[]
-    for f,m,nm,g in zip(F,M,N,V):
+    cue('tap_string',w,3,'start',-25,.9,[('tap_string',at(3,'start',1.),'tap on the bare string')])
+    cue('tap_board',b,4,'end',-10,1.05,[('tap_board',at(4,'end',0),'same tap, now with the soundboard')])
+    r=P(1.2,force=8.,letoff=False); q=B.strikes(r); cue('choked',cut(S.notes(r)[0],q[0]['t']),7,'start',-10,.9,[('choke',at(7,'start',1.045),'hammer hits and stays on the string')])
+    # gain ramps in hook, ring and ring_damped hold the ringing note up against the voice: levels are mixed, not measured
+    cue('ring',b*env(len(b),[(0,0),(.25,0),(1.05,0),(1.25,8),(9,10)]),10,'end',-9,1.95,[('ring',at(10,'end',-1.145),'hammer hits, free flight')])
+    # one file, two blows: the wanted repeat after line 12, the unwanted hit on the word "twice"
+    a,c=at(12,'end',.25),at(13,'end',-.5); gap=(c-a)/FPS
+    x,v1=one_blow(A.simulate(**B.scen()['repeat_nocheck']),1,5.); y,v2=one_blow(A.simulate(**B.scen()['letoff']),1,2.)
+    e=lambda z:S.rms(z[:SR//10]); print('repeat',round(v1,2),'m/s; unwanted hit',round(v2,2),'m/s, model level dB:',round(20*np.log10(e(y)/e(x)),1))
+    x=x*env(len(x),[(0,0),(.3,0),(.5,-3),(9,-3)]); i=int(round(gap*SR)); y=y[:len(x)-i]; x[i:i+len(y)]+=y*db(BOOST2)
+    cue('repeat_then_double',x,12,'end',-9,gap+.95,[('repeat_ok',a,'the second, wanted note: hammer hits'),('second_hit',c,'the unwanted extra hit')])
+    # one clean hit on "catches", at least 2 s after the unwanted one; the damper lands on the word "drops"
+    a,b=max(at(14,'end',-1.24),c+2*FPS),at(16,'start',.99); d=(b-a)/FPS; x=damped(d)
+    g=beats[14]['end']-a/FPS; g0=beats[14]['start']-a/FPS          # dipped a little under line 15
+    x=x*env(len(x),[(0,0),(.4,0),(1.2,5),(2.0,13),(2.6,20),(3.4,24),(3.9,22),(5.1,29),(9,29)])*env(len(x),[(0,0),(g0-.1,0),(g0+.1,-3),(g-.12,-3),(g+.03,0),(9,0)])
+    cue('ring_damped',x,14,'end',-15.2,d+.6,[('catch_strike',a,'one clean hit, hammer caught'),('damper',b,'felt damper lands, note cut')])
+    # payoff: starts on the first eighth note of the music at least 0.05 s after line 17
+    t0=GRID0+GRID*np.ceil((beats[16]['end']+.05-GRID0)/GRID-1e-6); fr=[round((t0+GRID*i)*FPS) for i in range(7)]
+    M=[50,54,59,62,66,71,74]; N='D3 F#3 B3 D4 F#4 B4 D5'.split(); V=[1,1,1,0,0,0,-1]; y=np.zeros(4*SR)
+    for f,m,nm,g in zip(fr,M,N,V):
         string(hz(m),False); r=P(3.,.075); q=B.strikes(r); x=cut(S.notes(r)[0],q[0]['t']); x=x/S.rms(x[:SR//4])*db(g); print(nm,round(hz(m),1),'Hz, hammer',round(q[0]['v'],2),'m/s, blows',len(q))
-        x[-4800:]*=np.linspace(1,0,4800); i=int(f/FPS*SR); x=x[:len(y)-i]; y[i:i+len(x)]+=x; ex.append((f'note {nm}',f/FPS))
-    cue('payoff',y,17,1656,-7,2.95,'note D3',ex[1:])
-    if beats is None: return
+        x[-4800:]*=np.linspace(1,0,4800); i=int((f-fr[0])/FPS*SR); x=x[:len(y)-i]; y[i:i+len(x)]+=x
+    cue('payoff',y,17,'end',-7,beats[17]['start']+.04-fr[0]/FPS,[(f'payoff_{i+1}',f,f'note {nm}') for i,(f,nm) in enumerate(zip(fr,N))])
     st['cues']=cues; json.dump(st,open(f'{H}/story.json','w'),indent=1,ensure_ascii=False)
+    json.dump({i:dict(frame=f,time=round(f/FPS,3)) for i,f,_ in hits},open(f'{H}/cue_times.json','w'),indent=1)
     with open(f'{H}/cue_times.md','w') as g:
-        g.write('# Strike times (video time; frame = time x 30, frame 0 is the first)\n\nPut the visible contact on the frame given. Written by make_cues.py.\n\n| Line | Sound | What must be seen | Time (s) | Frame |\n|---|---|---|---|---|\n')
-        for l,n,w,t in rows: g.write(f'| {l} | {n} | {w} | {t:.3f} | {round(t*FPS)} |\n')
+        g.write('# Strike times (video time; frame = time x 30, frame 0 is the first)\n\nPut the visible contact on the frame given. Written by make_cues.py together with cue_times.json (same numbers, for the graphics).\n\n| Id | What must be seen | Time (s) | Frame |\n|---|---|---|---|\n')
+        for i,f,w in hits: g.write(f'| {i} | {w} | {f/FPS:.3f} | {f} |\n')
+BOOST2=-1.6                                   # dB on the unwanted hit relative to the model's level (it sits under the word "twice")
 if __name__=='__main__': main()

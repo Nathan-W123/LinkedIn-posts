@@ -8,6 +8,6 @@ const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.
 srv.listen(0,'127.0.0.1',async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});let p,done=0,bad=0;
   const open=async()=>{if(p)await p.close();p=await b.newPage({viewport:{width:200,height:200}});p.on('console',m=>{if(/ReadPixels/.test(m.text()))return;if(m.type()==='error'||m.type()==='log'||/GL_|THREE/.test(m.text()))console.log('[page]',m.text().slice(0,600))});p.on('pageerror',e=>{console.log('[error]',e.stack||e);process.exit(1)});await p.goto(`http://127.0.0.1:${srv.address().port}/video/index.html?scale=${scale}`);await p.waitForFunction('window.ready',null,{timeout:120000})};
   try{await open();const t0=Date.now();for(const n of list){if(fs.existsSync(file(n))&&!a.force)continue;const r=await p.evaluate(([n,N,x])=>renderFrame(n,N,x),[n,N,!!a.notext]);fs.writeFileSync(file(n)+'.tmp',Buffer.from(r.url.split(',')[1],'base64'));fs.renameSync(file(n)+'.tmp',file(n));done++;
-    if(a.verbose||done%25===0)console.log(n,Math.round(r.ms)+'ms','avg',((Date.now()-t0)/done/1000).toFixed(2)+'s');if(done%400===0)await open()}
+    if(a.verbose||done%50===0)console.log(n,Math.round(r.ms)+'ms','avg',((Date.now()-t0)/done/1000).toFixed(2)+'s');if(done%400===0)await open()}
     console.log('done',done,'frames',((Date.now()-t0)/1000).toFixed(0)+'s')}catch(e){console.log('FAILED',e.message);bad=1}
   await b.close();srv.close();process.exit(bad)});

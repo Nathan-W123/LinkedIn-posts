@@ -1,14 +1,15 @@
 # Sound: what is where
 
-- `story.json` script, pauses (fixed) and 8 `cues`. `cue_times.md`: exact video time and frame of every hit, for the graphics.
+- `story.json` script, pauses (fixed) and 8 `cues`. `cue_times.md`: exact video time and frame of every hit; `cue_times.json` is the same for the graphics to read at run time.
 - `make_cues.py` rebuilds `cues/*.wav` (not in git) from the mechanism model, and rewrites the cues in `story.json` and `cue_times.md`. Change gains, frames and lengths there, not in `story.json`.
-- Rebuild from a fresh checkout: `python3 audio/make_cues.py`, then `HF_HUB_OFFLINE=1 python3 audio/kit/reelkit.py audio/story.json audio/out`. After script changes run the kit, then make_cues, then the kit again.
+- Rebuild everything: `bash audio/build.sh` (needs `audio/kit`, numba, and the kit's packages). It runs the kit without cues, `make_cues.py`, the kit with cues, then copies `out/beats.json` to the committed `beats.json`. Words or pauses changed: run it again, all strike times move with the lines.
 
 ## Choices
 - Music (`kit/music.mp3`): B minor / D major, 48.5 cents under concert pitch, eighth notes about 0.32 s apart. D and F# are in almost every chord.
-- The single note is therefore D4 at 285.6 Hz, not the model's C4 at 261.6 Hz. The string was tightened and the blow simulated again, not pitch shifted, so hammer times are the model's (second hit 0.136 s after the first).
+- The single note is therefore D4 at 285.6 Hz, not the model's C4 at 261.6 Hz. The string was tightened and the blow simulated again, not pitch shifted.
 - `tap_string` is the bare string. In the model it is 43 dB under the soundboard version (39 dB for C4). In the video it is only about 14 dB under it, or nobody would hear it. Do not quote the video's difference as the real one.
-- `double`: the model hits a third time at 0.314 s. The words say twice, so the hammer force after the second blow is removed and the string rings on.
+- `repeat_then_double` is one file with two blows, each the string at rest driven by the simulated hammer force of that blow: the wanted repeat (`repeat_nocheck`, 1.20 m/s) and the unwanted bounce hit (`letoff`, 0.51 m/s, 4.0 dB weaker in the model, 5.6 dB here because it lands on the word "twice"). The model's gap between a hit and its bounce is 0.14 s; the video shows 2.7 s because the picture is in slow motion.
+- `ring_damped`: the blow lands on "catches" (line 14), 2 s after the unwanted hit, and rings until the damper on "drops" (line 16).
 - `hook`, `ring` and `ring_damped` have slow gain ramps that hold the ringing note up against voice and music. The real note fades faster. Where the felt damper lands and how the note dies comes from the model.
 - Payoff: D3 F#3 B3 D4 F#4 B4 D5, same model, softer blow, string length scaled to pitch (same wire, tension and hammer), on the music's eighth notes. Each note's level is set by hand.
 - No stock effects or meme sounds are used.
