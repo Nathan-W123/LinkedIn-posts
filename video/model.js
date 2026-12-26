@@ -70,11 +70,11 @@ export class Hero{
     const e=(k,m,o={})=>{const q=p[k];mk(k,ext(o.o||q.outline,o.th||q.thick,o.b??.9,o.s??3,o.z??0,o.ax||0,o.sc||90),m,q.body)};
     const kg=keyGeos(M,0,false);mk('key',kg.wood,'maple','key');mk('key_top',kg.top,'ivory','key');
     mk('capstan',lathe(p.capstan.outline,316),'brass','key');
-    e('back_check','beech',{ax:1.2});e('back_check_leather','green',{b:1.2,th:13.4});const w=p.back_check_wire.outline;const mid=(a,b)=>V((a[0]+b[0])/2,(a[1]+b[1])/2);
+    e('back_check','beech',{ax:1.2});e('back_check_leather','green',{b:.5,th:12.5});this.p.back_check_leather.geometry.translate(-.4,.13,0);const w=p.back_check_wire.outline;const mid=(a,b)=>V((a[0]+b[0])/2,(a[1]+b[1])/2);
     {const c=w.map(q=>V(...q)),lo=c.filter(v=>v.y<20),hi=c.filter(v=>v.y>=20);mk('back_check_wire',rod(lo[0].clone().add(lo[1]).multiplyScalar(.5),hi[0].clone().add(hi[1]).multiplyScalar(.5),1.25),'steel','key')}
     e('whippen','beech',{b:1});e('jack','pear',{b:.7,ax:1.3});e('jack_stop','red',{b:.6});
     mk('post',ext([[272.5,40],[281.7,40],[295.9,90.6],[295.5,91.7],[291,93.2],[290.1,92.6]],6,.7,3,0,1.3),'pear','whippen'); // straight pusher used before the jack is invented
-    {const o=p.repetition_lever.outline,s=p.repetition_lever.slot;mk('repetition_lever',mergeGeometries([ext(o,2.6,.6,2,-4.7,-.34),ext(clipX(o,s[0][0],true),7.4,.3,1,0,-.34),ext(clipX(o,s[1][0],false),7.4,.3,1,0,-.34)]),'beech','repetition_lever');mk('lever_near',ext(o,2.6,.6,2,4.7,-.34),'beech','repetition_lever')}
+    {const o=p.repetition_lever.outline,s=p.repetition_lever.slot;mk('repetition_lever',mergeGeometries([ext(o,2.6,.6,2,-4.7,-.34),ext(clipX(o,s[0][0],true),7.4,.3,1,0,-.34),ext(clipX(o,s[1][0],false),7.4,.3,1,0,-.34)]),'beech','repetition_lever');mk('lever_near',mergeGeometries([ext(clipX(o,s[0][0]-1.5,true),2.6,.35,2,4.7,-.34),ext(clipX(o,s[1][0]+1.5,false),2.6,.35,2,4.7,-.34)]),'beech','repetition_lever') /* near cheek cut away at the slot, so the jack tip is seen */}
     e('repetition_button','red',{b:.8});
     e('hammer_shank','maple',{b:2.2,s:4,ax:-.33});e('hammer_knuckle','leather',{b:.8});e('hammer_head','maple',{b:1.2,ax:1.2});mk('hammer_felt',ext(FELT(M),11.2,2,5),'felt','hammer');
     {const q=(w,l,t)=>[[411.8-.92*w,82+.391*w],[411.8+.92*w,82-.391*w],[411.8+.391*l+.92*t,82+.92*l-.391*t],[411.8+.391*(l+t*.8),82+.92*(l+t*.8)],[411.8+.391*l-.92*t,82+.92*l+.391*t]];mk('hammer_under',ext(q(6.6,20,2.2),11.5,.15,1),'red','hammer');mk('hammer_core',ext(q(5.2,16.5,1.4),11.9,.2,1,0,1.2),'maple','hammer')}
@@ -107,7 +107,7 @@ export class Row{ // 88 simple actions, hero slot left empty
     {const g=keyGeos(M,1,true);add(g.wood,'maple','key',[1,3,6,8,10]);add(g.top,'ebony','key',[1,3,6,8,10])}
     add(mergeGeometries([x('whippen',9),x('whippen_flange',11)]),'beech','whippen');add(x('jack',6,.5,1.3),'pear','jack');add(x('repetition_lever',11,.6,-.34),'beech','repetition_lever');
     add(mergeGeometries([x('hammer_shank',6,1.4,-.33),x('hammer_head',9.6,.9,1.2)]),'maple','hammer');add(ext(simp(FELT(M),.12),10.4,1.6,2),'felt','hammer');add(x('hammer_knuckle',9),'leather','hammer');
-    add(x('back_check',10,.8,1.2),'beech','key');add(x('back_check_leather',10.4),'green','key');add(rod(V(404,-2),V(420,51),1.2,6),'steel','key');add(lathe(L('capstan',.3),316,10),'brass','key');
+    add(x('back_check',10,.8,1.2),'beech','key');add(x('back_check_leather',10.4,.4).translate(-.4,.13,0),'green','key');add(rod(V(404,-2),V(420,51),1.2,6),'steel','key');add(lathe(L('capstan',.3),316,10),'brass','key');
     this.dmp=[add(rod(V(455,4,3.4),V(455,170,3.4),1,6),'steel','damper'),add(x('damper_felt',9.4,.8),'felt','damper'),add(ext(L('damper_head',.2),9.4,1.4,2),'lacquer','damper')];
     this.flange=add(mergeGeometries([x('hammer_flange',9.4),ext(L('letoff_button'),8.6,.7,1)]),'beech','fixed');
     this.str=new T.InstancedMesh(new T.CylinderGeometry(1,1,1,6).rotateZ(Math.PI/2).translate(.5,0,0),MATS.steel(),88);this.str.frustumCulled=false;this.str.userData={base:this.str.material.color.clone()};this.g.add(this.str)}
@@ -136,7 +136,7 @@ export class Board{ // spruce sheet with ribs and a curved bridge; field(x,z) be
     const add=(k,geo,mat,ds)=>{const m=MATS[mat]();if(ds)m.side=T.DoubleSide;const o=new T.Mesh(geo,m);o.castShadow=o.receiveShadow=true;o.frustumCulled=false;o.userData={base:m.color.clone(),p0:geo.attributes.position.array.slice()};this.m[k]=o;this.g.add(o)};
     add('sheet',g,'spruce',true);add('edge',eg,'spruce',true);
     const rb=[];for(let k=0;k<11;k++){const x=600+k*165;let a=zminTail(x)+25,b=zmax(x)-25;if(b-a<60)continue;for(let s=0;s<14;s++)rb.push(box(x-11,x+11,Y-TH-22,Y-TH+1,lerp(a,b,s/14),lerp(a,b,(s+1)/14),0,1.57,200))}add('ribs',mergeGeometries(rb),'maple');
-    const br=[],S=(i,o)=>[XA+strLen(i)+o,(i-HERO)*P],L=[],R=[];for(let i=20;i<=88;i+=2){L.push(S(i,-13));R.push(S(i,13))}add('bridge',slabXZ([...L,...R.reverse()],[],Y,YS-.8,2.5),'maple');
+    const br=[],S=(i,o)=>[XA+strLen(i)+o,(i-HERO)*P],L=[],R=[];for(let i=20;i<=60;i+=2){L.push(S(i,-13));R.push(S(i,13))}add('bridge',slabXZ([...L,...R.reverse()],[],Y,YS-.8,2.5),'maple');
     this.Y=Y}
   set(field,off,st){for(const o of Object.values(this.m)){const a=o.geometry.attributes.position,p=o.userData.p0;if(field||o.userData.bent){for(let i=0;i<a.count;i++)a.array[3*i+1]=p[3*i+1]+(field?field(p[3*i],p[3*i+2]):0);a.needsUpdate=true;o.userData.bent=!!field;if(o===this.m.sheet)o.geometry.computeVertexNormals()}
       o.position.set(...(off||[0,0,0]));tint(o,{or:0,dim:1,glow:0,...st})}}}

@@ -80,7 +80,7 @@ function setLights(c,L,i,N){const s=(L.size||c.w*1.5),t=new T.Vector3(...(L.at||
 // ---------- frame ----------
 const shots=makeShots(M,BE,CUE),octx=document.getElementById('out');octx.width=w;octx.height=h;const C2=octx.getContext('2d');
 function apply(T0,i,N){const s=shots(T0),c=s.cam,first=i===0;
-  hero.g.visible=!!s.hero;if(s.hero)hero.set(s.q,s.hero,s.hamX||0);
+  hero.g.visible=!!s.hero&&(s.heroFade===undefined||s.heroFade>((i*.61803+.5)%1));if(s.hero)hero.set(s.q,s.hero,s.hamX||0);
   row.g.visible=!!s.row;if(s.row)row.set(s.row.pose,s.row.vis,s.row.sr||.5,s.row.dim??1);
   const lvl=((i*.61803+.5)%1),on=u=>u===undefined||u>lvl;board.g.visible=!!s.board&&on(s.board.fade);if(s.board&&first)board.set(s.board.field,s.board.off,s.board.st||{});
   kase.set(s.case||{show:0});if(s.case?.fade){const f=s.case.fade;kase.low.visible=on(f.low);kase.plate.visible=on(f.plate);kase.top.visible=on(f.top);kase.lid.visible=on(f.lid);kase.prop.visible=on(f.lid)}curW=c.w>12&&c.w<900?c.w:0;
