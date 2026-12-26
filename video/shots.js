@@ -135,7 +135,7 @@ export function makeShots(M,BE,CUE){
       return{shutter:.16,cam:cm(T),q,hero:{all:{show:1},...(wide>.5?Object.fromEntries(['front_rail','front_rail_felt','balance_rail','balance_felt','back_rail','back_rail_felt','whippen_rail','hammer_rail','letoff_rail','hammer_rest'].map(k=>[k,{show:0}])):{}),post:{show:0},hammer:{glow:.8*g(th,lt,T)},jack:{glow:g(lt,ca-.05,T)},check:{glow:g(ca,rs-.05,T)},lever:{glow:g(rs,hu-.02,T)},damper:{glow:g(hu,hu+.2,T)}},
         str:{amp:T<r?3*ss(lt+.14,lt+.2,T)*(1-ss(hu,hu+.3,T)):0,r:.6,y:T<r?bend(q):null},pins:{a:wide>.5?0:1},
         row:T>r?{pose:i=>play(i,T)||rest,vis,sr:lerp(.5,1.3,op(.75,.6))}:null,
-        board:{fade:op(1.0,.35),st:{}},case:{fade:{plate:op(1.05,.35),low:op(1.12,.38),top:op(1.18,.34),lid:op(1.22,.38)},lid:.70},
-        dots:T>pay[0]?ringsBoard(0,{ages:em,v:900,rad:1500,s:12,a:.85*op(1.1,.3),c:[1100,170,-100],gap:78}):null,floor:wide>.3?[950,-658,40,2700,op(1.12,.38)]:null,
+        board:{fade:op(.80,.35),st:{}},case:{fade:{plate:op(.86,.35),low:op(.88,.38),top:op(.96,.36),lid:op(1.08,.42)},lid:.70},
+        dots:T>pay[0]?ringsBoard(0,{ages:em,v:900,rad:1500,s:12,a:.85*op(1.1,.3),c:[1100,170,-100],gap:78}):null,floor:op(.98,.45)>0?[950,-658,40,2700,op(.98,.45)]:null,
         bg:[.5,.62,lerp(.45,.58,wide),lerp(.6,1.25,wide)],L:{r:lerp(1,2,wide),size:lerp(300,2100,op(.7,.5)),at:T>r?[lerp(358,930,op(.4,.8)),100,lerp(0,40,op(.8,.4))]:undefined}}} }
   return T=>{let n=1;while(n<18&&T>=cut(n+1))n++;return S[n](T)}}

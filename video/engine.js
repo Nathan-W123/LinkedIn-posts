@@ -96,12 +96,15 @@ const fit=(t,px,max)=>{C2.font=`800 ${px*scale}px IX`;const m=C2.measureText(t).
 const TC=new OffscreenCanvas(w,Math.ceil(170*scale)),X=TC.getContext('2d'); // drawn solid, then faded as one piece
 function label(t,x,y,px,col,a,max,sw=.2,hot=null){if(a<=.004)return;px=fit(t,px,max);X.clearRect(0,0,w,TC.height);X.font=`800 ${px*scale}px IX`;X.textAlign='center';X.textBaseline='middle';X.lineJoin='round';X.shadowColor='rgba(0,0,0,.55)';X.shadowBlur=18*scale;X.lineWidth=px*sw*scale;X.strokeStyle='#0c0a09';X.strokeText(t,x*scale,85*scale);X.shadowBlur=0;X.fillStyle=col;if(!hot)X.fillText(t,x*scale,85*scale);else{X.textAlign='left';let q=x*scale-X.measureText(t).width/2;for(const wd of t.split(/(?<= )/)){const k=wd.toLowerCase().replace(/[^a-z']/g,'').replace(/'s$/,'');X.fillStyle=hot.includes(k)?'#FFBA6E':col;X.fillText(wd,q,85*scale);q+=X.measureText(wd).width}}
   C2.globalAlpha=a;C2.drawImage(TC,0,Math.round((y-85)*scale));C2.globalAlpha=1}
+function words(s,T0,J){const hd=1-ss(3.0,3.45,T0);if(J.headline&&hd>0){const wd=J.headline.split(' '),k=Math.ceil(wd.length/2);label(wd.slice(0,k).join(' '),540,322,96,'#fff',hd,920,.16);label(wd.slice(k).join(' '),540,428,96,'#fff',hd,920,.16)}
+    if(s.name)label(s.name[0],540,s.name[2]||1292,s.name[2]?84:70,'#FFBA6E',s.name[1],780);const cp=J.captions.find(c=>T0>=c.start&&T0<c.end);if(cp)label(cp.text,540,1385,82,'#fff',1,780,.2,s.hot)}
+// lays headline and captions from any beats file over a finished clean picture
+window.renderText=async(n,url,J)=>{const t0=performance.now(),im=new Image();im.src=url;await im.decode();C2.drawImage(im,0,0);words(shots(n/BE.fps),n/BE.fps,J);return{ms:performance.now()-t0,url:octx.toDataURL('image/jpeg',.95)}};
 window.renderFrame=async(n,N0=14,notext)=>{const t0=performance.now(),T0=n/BE.fps,s0=shots(T0),N=s0.row?Math.max(4,Math.round(N0*.72)):N0,sh=s0.shutter||.4; // rows of 88 cost more, so fewer passes
   R.setRenderTarget(acc);R.setClearColor(0,1);R.clear();addQ.u.k.value=1/N;let s;
   for(let i=0;i<N;i++){s=apply(Math.min(BE.duration,T0+(i+.5)/N*sh/BE.fps),i,N);R.shadowMap.needsUpdate=true;R.setRenderTarget(one);R.clear();R.render(S,cam);draw(addQ,acc)}
   const u=blr.u;u.t.value=acc.texture;u.th.value=1.3;u.d.value.set(1./bw,0);draw(blr,b2);u.t.value=b2.texture;u.th.value=0;u.d.value.set(0,1./bh);draw(blr,b1);
   fin.u.ex.value=s.ex??1;draw(fin,null);C2.drawImage(gl,0,0);
-  if(!notext){const hd=1-ss(3.0,3.45,T0);if(BE.headline&&hd>0){const wd=BE.headline.split(' '),k=Math.ceil(wd.length/2);label(wd.slice(0,k).join(' '),540,322,96,'#fff',hd,920,.16);label(wd.slice(k).join(' '),540,428,96,'#fff',hd,920,.16)}
-    if(s.name)label(s.name[0],540,s.name[2]||1292,s.name[2]?84:70,'#FFBA6E',s.name[1],780);const cp=BE.captions.find(c=>T0>=c.start&&T0<c.end);if(cp)label(cp.text,540,1385,82,'#fff',1,780,.2,s.hot)}
-  const px=performance.now()-t0;return{ms:px,url:octx.toDataURL('image/jpeg',.95)}};
+  if(!notext)words(s,T0,BE);
+  const px=performance.now()-t0;return{ms:px,url:octx.toDataURL('image/jpeg',notext?.97:.95)}};
 window.ready=1;

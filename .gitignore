@@ -11,3 +11,4 @@ node_modules/
 __pycache__/
 src/out/preview_*.png
 post/page/
+audio/out-jam/

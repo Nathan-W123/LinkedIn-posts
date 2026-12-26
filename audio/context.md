@@ -17,3 +17,6 @@
 
 ## Checks
 Measured by computer and by spectrogram only. Nobody has listened to it.
+
+## Second cut (Jamaican voice)
+`story-jam.json` has one line for each main line. `python3 kit/jamkit.py story-jam.json out/ out-jam/` (run in audio/ after build.sh) keeps the main timeline and effects; copy `out-jam/beats.json` to the committed `beats-jam.json`. No Patois speaker has checked the script.
