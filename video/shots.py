@@ -54,7 +54,7 @@ def _air(which, x1=4.2, **k):
     st, sw = model.stations(which, x1=x1); return Annulus(st, swirl=sw, **k)
 
 
-def whole(t0, t1, clock, cam, up=lambda u: 1., slow=lambda u: 1., extra=(), S=(RAD(125), RAD(395)), river=1., bypass=None, x1=4.2, front=.62, light=1., more=lambda ph: [], blue=1., core=.5, hot=.55, cutaway=True, **over):
+def whole(t0, t1, clock, cam, up=lambda u: 1., slow=lambda u: 1., extra=(), S=(RAD(125), RAD(395)), river=1., bypass=None, x1=4.2, front=.62, light=1., rear=1., ringlamp=0., more=lambda ph: [], blue=1., core=.5, hot=.55, cutaway=True, **over):
     """the running turbofan on clock u = clock(t); up(u) = speed 0..1, slow(u) = slow motion of everything that moves"""
     u0, u1 = clock(t0)-.2, clock(t1)+.2; c = lambda f: (lambda t: f(clock(t)))
     ph = lambda rate: c(phase(lambda u: rate*up(u)*slow(u), u0, u1)); fr = front if callable(front) else (lambda t: front); li = light if callable(light) else (lambda t: light)
@@ -65,7 +65,8 @@ def whole(t0, t1, clock, cam, up=lambda u: 1., slow=lambda u: 1., extra=(), S=(R
              _air('core', x1=x1, count=620, n=300, samples=240, alpha=c(lambda u: hot*up(u)*slow(u)), width=.0050, length=.055, travel=ph(.46), seed=11, clip=(1.76, 99))]
     fire = Fire(model.can_fire(), source=1.5, travel=ph(.95), clock=clock, scale=4.2, density=c(lambda u: 6+12*up(u)), bright=lambda t: (.55+.75*up(clock(t)))*li(t), sector=lambda t: SEC(fr(t), .4, 108), cells=(*model.CELLS, .35, .12), steps=16)
     glow = [(*CAN[0], .42, HOT), (*CAN[1], .42, HOT), (1.60, .1, .30, .42, HOT), (1.90, .1, .42, .40, (1., .40, .12)), (2.25, .1, .66, .36, (1., .36, .10)), (2.7, .0, .5, .22, (1., .34, .10))]
-    lights = lambda t: [((x, y, z), w*(.35+.65*up(clock(t)))*flick(clock(t)), q) for x, y, z, w, q in glow]
+    aft = lambda t, x: val(rear, t) if x > 1.8 else 1.                 # rear, ringlamp: near the first wheel the light comes from the can only
+    lights = lambda t: [((x, y, z), w*aft(t, x)*(.35+.65*up(clock(t)))*flick(clock(t)), q) for x, y, z, w, q in glow[:5]]+([((1.70, .215, .194), val(ringlamp, t)*flick(clock(t)), HOT)] if val(ringlamp, t) > 0 else [((x, y, z), w*aft(t, x)*(.35+.65*up(clock(t)))*flick(clock(t)), q) for x, y, z, w, q in glow[5:]])
     parts = [('liner', dict(ghost=.75)), ('combustor.inner', dict(ghost=.8)), ('hpt.s1', dict(glow=c(lambda u: .22*up(u)))), *extra]
     return Scene(model.build(cutaway), parts=parts, spin=dict(lp=ph(1.9), hp=ph(3.1)), flows=flows, fires=[fire]+more(ph), lights=lights, tilt=ROLL0,
                  **{**dict(light_reach=.55, env=1.05, key=2.5, shadow_center=(1.2, 0, 0), shadow_radius=2.3, ao=.15, bloom=.085, shutter=.16), **over}, **cam)
@@ -81,24 +82,24 @@ def on_ring(p, a=RING_A):
 
 UP9 = np.array([0, math.cos(RING_A), math.sin(RING_A)])
 polar = lambda x, r, q: (x, r*math.cos(q), r*math.sin(q))
-HOOK = dict(eye=(-2.35, 9.55, 3.9), target=(.05, 7.93, .16), roll=-7., fov=46.)          # three or four whole blades upright
+HOOK = dict(eye=(3.05, 11.35, 4.25), target=(-.08, 7.82, .22), roll=3., fov=43.)          # from behind the wheel, looking forward to the can: whole blades upright against its fire
 
 
-def ring_gas(travel, amount):
-    """small bright flame streaming between the first turbine's blades (only for close views)"""
-    st = [(1.77, .302, .336, 0, 1.), (1.82, .300, .338, .14, 1.05), (1.87, .296, .344, 1., 1.08), (1.97, .292, .347, 1., 1.02), (2.09, .29, .35, 0, .7)]
-    return Fire(st, source=1.4, travel=travel, scale=11., stretch=.4, density=lambda t: 20.*val(amount, t), erode=.5, bright=.60, steps=26)
+def ring_gas(travel, amount, **k):
+    """the can's fire seen close up: bright gas between the can and the first turbine wheel (x = 1.826), nothing behind the wheel"""
+    st = [(1.56, .225, .310, 0, 1.), (1.62, .245, .320, .9, 1.05), (1.70, .280, .332, 1., 1.08), (1.77, .302, .338, 1., 1.05), (1.798, .303, .338, .35, 1.), (1.815, .304, .338, 0, .9)]
+    return Fire(st, source=1.4, travel=travel, scale=11., stretch=.4, density=lambda t: 13.*val(amount, t), erode=.8, bright=.52, **{**dict(steps=26), **k})
 
 
 def shot1():
     """hook: the running engine, then down to the first turbine ring: dark blades in streaming orange gas"""
-    b = cut(3); f = b/4.45; k = K((2.62*f, 0.), (3.0*f, 1.)); k9 = K((1.6*f, 0.), (3.0*f, 1.))
+    b = cut(3); f = b/4.45; k = K((2.0*f, 0.), (2.9*f, 1.)); k9 = K((1.6*f, 0.), (3.0*f, 1.))
     cam = dict(roll=K((0, ROLL0), (1.6*f, 60.), (3.0*f, HOOK['roll'])), fov=K((0, FOV0), (3.0*f, HOOK['fov'])), up=lambda t: tuple(np.array([0, 1., 0])*(1-k9(t))+UP9*k9(t)))
     tk, dr = 3.0*f, np.array([.30, -.18, -.12])/25; p1 = path((0, EYE0), (1.3*f, (-2.3, 1.45, 4.9)), (2.1*f, (.55, .80, 2.1)), (tk, on_ring(HOOK['eye'])), v0=VEL0, v1=dr); p2 = path((0, TGT0), (1.3*f, (1.25, .06, 0)), (2.1*f, (1.74, .11, .12)), (tk, on_ring(HOOK['target'])), v0=VTG0, v1=(0, 0, 0))
     cam['eye'] = lambda t: p1(min(t, tk))+dr*max(t-tk, 0); cam['target'] = lambda t: p2(min(t, tk))
     dark = [(q, dict(firelit=K((1.6*f, 1.), (2.8*f, .10)))) for q in ('hpt.r1.disc', 'hpt.hubwall', 'lpt.duct', 'shaft', 'lpt')]
-    return whole(0, b, lambda t: t, cam, slow=K((1.2*f, 1.), (2.9*f, .035)), extra=[*[(q, dict(visible=K((1.6*f, 1.), (2.6*f, 0.)))) for q in ('liner', 'combustor.inner')], *dark, ('hpt.r1', dict(firelit=K((1.6*f, 1.), (3.*f, .18)), glow=0.))],
-                 front=K((1.6*f, .62), (3.*f, .05)), more=lambda ph: [ring_gas(phase(.42, 0, b), k)], near=.004, key=K((1.6*f, 2.5), (3.2*f, .25)), env=K((1.6*f, 1.05), (3.2*f, .16)), ao=K((1.6*f, .15), (3.2*f, .03)))
+    return whole(0, b, lambda t: t, cam, slow=K((1.2*f, 1.), (2.9*f, .035)), extra=[*[(q, dict(visible=K((1.6*f, 1.), (2.6*f, 0.)))) for q in ('liner', 'combustor.inner')], *dark, ('hpt.r1', dict(firelit=1., glow=0.))], rear=K((1.6*f, 1.), (2.2*f, 0.)), ringlamp=lambda t: .13*k(t),
+                 front=K((1.6*f, .62), (2.6*f, 1.)), more=lambda ph: [ring_gas(phase(.42, 0, b), k)], near=.004, key=K((1.6*f, 2.5), (3.2*f, .25)), env=K((1.6*f, 1.05), (3.2*f, .16)), ao=K((1.6*f, .15), (3.2*f, .03)))
 
 
 P16B = round((e0(18)+.06)*30)/30                  # the wordless gap starts
@@ -227,16 +228,17 @@ CANAIR = model.can_paths()
 def shot8():
     """fast straight air in a narrow ring; the walls open and it slows and spreads; the can closes in, some air curls back, the flame relights"""
     a, b = cut(10), cut(11); w0, w1 = event('walls start to open', a+.72), event('walls open', cap('the air', 10)+.05); c0 = w1+.15; e = event('can closed', c0+.75); lit = event('flame relit', cap('flame in', 10)+.02); am = K((lit+.3, 1.), (lit+.95, 0.)); F = K((lit, 0.), (lit+.45, 1.))
-    see = lambda x: K((x, 0.), (x+.4, 1.)); W = K((w0, 0.), (w1, 1.)); C = K((c0+.1, 0.), (e+.1, 1.)); cold = CANAIR.copy(); cold[..., 3] = np.minimum(cold[..., 3], 1.0); P0, P1 = model.straight_paths(), model.straight_paths(wide=True)
-    pos = lambda t: (P0*(1-W(t))+P1*W(t))*(1-C(t))+(cold*(1-F(t))+CANAIR*F(t))*C(t)
-    air = Lines(pos, count=900, alpha=K((a, .85), (w1, .8)), width=.0019, length=K((a, .30), (w0, .28), (w1, .10), (e, .075)), travel=phase(K((a, 1.5), (w0, 1.4), (w1, .30), (e, .24)), a, b), segs=20)
+    see = lambda x: K((x, 0.), (x+.4, 1.)); W = K((w0, 0.), (w1, 1.)); cold = CANAIR.copy(); cold[..., 3] = np.minimum(cold[..., 3], 1.0); P0, P1 = model.straight_paths(), model.straight_paths(wide=True)
+    go_ = dict(count=900, width=.0019, segs=20, travel=phase(K((a, 1.5), (w0, 1.4), (w1, .30), (e, .24)), a, b))                 # the open passage's air fades out before the can's own air fades in: no path is ever squashed
+    air = Lines(lambda t: P0*(1-W(t))+P1*W(t), alpha=K((a, .85), (w1, .8), (c0, .8), (c0+.35, 0.)), length=K((a, .30), (w0, .28), (w1, .10)), **go_)
+    inside = Lines(lambda t: cold*(1-F(t))+CANAIR*F(t), alpha=K((c0+.18, 0.), (e+.05, .8)), length=.075, **go_)
     st = [(1.503, .225, .29, 0, 1.), (1.515, .212, .306, 1, 1.08), (1.57, .204, .318, 1, 1.05), (1.63, .213, .321, .9, .88), (1.70, .27, .331, .55, .7), (1.80, .306, .334, .25, .55), (1.95, .30, .35, 0, .4)]
     flash = lambda t: max(0, 1-(t-lit)/.7) if t > lit else 0
     fire = Fire(st, source=1.5, travel=phase(.30, a, b), scale=5.5, stretch=.45, density=lambda t: 26*F(t), bright=lambda t: .42+.5*F(t)*flash(t), erode=1.8, steps=24, sector=SEC(0., .06, 101), cells=(*model.CELLS, .9, .13))
     wa = K((w0-.15, 0.), (w0+.1, 1.)); gone = K((c0, 1.), (c0+.35, 0.)); can = dict(visible=see(c0), accent=am, grow=K((c0, 1.10), (e, 1.)))
     return Scene(model.build(), parts=[('duct.outer', dict(visible=gone, accent=wa, edge=1., flare=lambda t: (.068*W(t), 1.42, 1.60))), ('duct.inner', dict(visible=gone, accent=wa, edge=1., flare=lambda t: (-.052*W(t), 1.42, 1.60))), ('diffuser', dict(visible=see(c0))), ('combustor.inner', dict(visible=see(c0))),
                                        ('liner.outer', dict(can, grow=K((c0, .94), (e, 1.)))), ('liner.inner', can), ('liner.dome', dict(can, grow=1., visible=see(c0+.2))), ('injector', dict(visible=see(c0+.35), accent=am))]+only('e'),
-                 spin=dict(hp=phase(2.6, a, b)), flows=[air], fires=[fire], dim=K((w0-.1, 0.), (w0+.2, .55), (lit+.3, .55), (lit+.95, 0)), lights=lamp([(1.57, .25, -.05, .06), (1.62, .22, -.02, .05), (1.75, .28, .0, .03)], F), key=K((a, 1.5), (lit, 1.8), (b, 2.2)), env=K((a, .60), (lit+.6, .85)),
+                 spin=dict(hp=phase(2.6, a, b)), flows=[air, inside], fires=[fire], dim=K((w0-.1, 0.), (w0+.2, .55), (lit+.3, .55), (lit+.95, 0)), lights=lamp([(1.57, .25, -.05, .06), (1.62, .22, -.02, .05), (1.75, .28, .0, .03)], F), key=K((a, 1.5), (lit, 1.8), (b, 2.2)), env=K((a, .60), (lit+.6, .85)),
                  **tube_cam(path((a, (1.60, .50, 1.78)), (c0-.1, (1.57, .47, 1.70)), (e+.25, (1.12, .90, 1.36)), (b, (1.02, .95, 1.22)), v0=(-.02, -.02, -.05), v1=(-.05, 0, -.08)), path((a, (1.60, .185, 0)), (c0-.1, (1.60, .19, 0)), (e+.25, (1.575, .228, 0)), (b, (1.585, .232, 0))), K((a, 24.), (c0-.05, 26.), (e+.25, 40.)), K((a, 27.), (c0-.05, 26.), (e+.25, 20.)), light_reach=.2, shadow_radius=.7, ao=.05, shadow_center=(1.6, .1, 0)))
 
 
@@ -265,11 +267,12 @@ BIG9 = dict(eye=(-1.62, 8.17, 1.72), target=(.0, 8.03, .10), roll=9., fov=37.)
 
 def shot9a():
     """from the turbine ring in the engine straight in to one of its blades; ends on exactly the pose shot 9 starts with"""
-    a, b = cut(11), P9; fi = Fire([(1.77, .302, .336, 0, 1.), (1.82, .300, .338, .14, 1.05), (1.87, .296, .344, 1., 1.08), (1.97, .292, .347, 1., 1.02), (2.09, .29, .35, 0, .7)], source=1.4, travel=phase(.42, a, b), scale=11., stretch=.4, density=18., erode=.5, bright=.58, steps=24)
+    a, b = cut(11), P9; fi = ring_gas(phase(.42, a, b), K((a, 1.), (b-.42, 1.), (b-.05, .10))); can_ = Fire(model.can_fire(), source=1.5, travel=phase(.95, a, b), scale=4.2, density=K((a, 14.), (b-.42, 14.), (b-.05, 2.)), bright=.9, sector=SEC(1., .4, 108), steps=16)          # it thins as the camera dips into it
     k = K((a+.12, 0.), (b, 1.)); e0_, e1_, g0, g1 = [np.array(q, float) for q in (HOOK['eye'], BIG9['eye'], HOOK['target'], BIG9['target'])]; d0, d1 = e0_-g0, e1_-g1; n0, n1 = np.linalg.norm(d0), np.linalg.norm(d1)
     tgt = lambda t: g0*(1-k(t))+g1*k(t); aim = lambda t: (lambda d: d/np.linalg.norm(d))(d0/n0*(1-k(t))+d1/n1*k(t))*n0**(1-k(t))*n1**k(t)            # even zoom: the distance shrinks by the same factor each frame
-    near = [(q, dict(firelit=.25)) for q in ('hpt.r1.disc', 'shaft', 'hpt.hubwall')]
-    return Scene(model.build(), parts=near+[('hpt.r1', dict(turn=RING_A, glow=.08))]+only('e'), flows=[], fires=[fi], lights=lamp([(1.76, .2, .36, .05), (1.92, .05, .36, .05), (1.62, .25, .1, .12)]), light_reach=.25, tilt=50, key=.8, env=.40, near=.004, ao=.03, shadow_center=(1.8, .1, .3), shadow_radius=.3, shutter=.25,
+    near = [(q, dict(firelit=.10)) for q in ('hpt.r1.disc', 'shaft', 'hpt.hubwall')]; cold, warm_ = [np.array(q) for q in (PLAIN, HOTBG)]
+    hot = Annulus(model.tube_air(1.52, 2.9, turbine=True, r1=.345), count=900, n=360, samples=240, alpha=K((a, .10), (b, .45)), width=.0008, length=.030, travel=phase(.20, a, b), seed=11, clip=(1.835, 2.3), wobble=0.)
+    return Scene(model.build(), parts=near+[('hpt.r1', dict(turn=RING_A, glow=K((a, 0.), (b, .10))))]+only('e'), flows=[hot], fires=[fi, can_], bg=lambda t: cold*(1-k(t))+1.6*warm_*k(t), lights=lamp([(1.70, .215, .194, .13)]), light_reach=.25, tilt=50, key=.8, env=.40, near=.004, ao=.03, shadow_center=(1.8, .1, .3), shadow_radius=.3, shutter=.25,
                  eye=lambda t: on_ring(tgt(t)+aim(t)), target=lambda t: on_ring(tgt(t)), up=tuple(UP9), roll=K((a, HOOK['roll']), (b, BIG9['roll'])), fov=K((a, HOOK['fov']), (b, BIG9['fov'])))
 
 
@@ -369,7 +372,7 @@ P9 = round((s0(11)+.80)*30)/30                     # ring -> single blade
 P11 = round((s0(13)+.55)*30)/30                    # compressor air -> glass blade
 SHOTS = [(0., shot1), (cut(3), shot2), (cut(4), shot3), (cut(5), shot4), (cut(6), shot5), (cut(7), shot6), (cut(8), shot6b), (cut(9), shot7), (cut(10), shot8), (cut(11), shot9a), (P9, shot9), (cut(12), shot10), (cut(13), shot11a), (P11, shot11),
          (cut(14), shot12), (cut(15), shot13), (cut(16), shot14), (cut(17), shot15), (cut(18), shot16a), (P16B, shot16b), (cut(19), shot17)]
-NAMES = [(cap('flame in', 10)-.45, e0(10), 'combustor'), (cap('thin film', 14)-.25, e0(14)+.05, 'film cooling')]
+NAMES = [(cap('flame in', 10), e0(10), 'combustor'), (cap('thin film', 14)-.25, e0(14)+.05, 'film cooling')]
 AMBER = [(s0(4), e0(4)+.2, 'compressor'), (s0(7), e0(7), 'turbine'), (s0(17), e0(17), 'turbine'), (s0(17), e0(17)+.2, 'fan')]           # part names said while the part is new
 EQS = [(cut(16), cut(17), 1278, 'energy = (1/2) × air × speed^2')]
 TL = Timeline(SHOTS, captions=[(c['start'], c['end'], c['text']) for c in D['captions']], names=NAMES, headlines=[(0., 3.0, D['headline'])], equations=EQS, amber=AMBER)
