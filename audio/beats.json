@@ -609,15 +609,15 @@
   },
   {
    "sound": "tick_run.wav",
-   "at": 53.787
+   "at": 53.187
   },
   {
    "sound": "dial_land.wav",
-   "at": 55.788
+   "at": 55.188
   },
   {
    "sound": "tick_five.wav",
-   "at": 57.788
+   "at": 57.188
   }
  ],
  "voice": "Kokoro am_adam, pitched up 14%",

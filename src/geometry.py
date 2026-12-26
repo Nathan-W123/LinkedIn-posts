@@ -278,9 +278,12 @@ def free_spring(u, n=1600):
     u = float(np.clip(u, 0, 1)); r1 = R_ARBOR+MS_T/2
     Nw = (-2*r1+np.sqrt(4*r1*r1+4*MS_T*1.05*MS_LEN/np.pi))/(2*MS_T*1.05)      # packed turns
     N = 6.0+(Nw-6.0)*u; ri = 3.0+(r1-3.0)*u
-    ro = MS_LEN/(np.pi*N)-ri
-    x = np.linspace(0, 1, 4000); r = ri+(ro-ri)*x; s = np.cumsum(r); s = (s-s[0])/(s[-1]-s[0])
-    r = np.interp(np.linspace(0, 1, n), s, r); a = -2*np.pi*N*(r-ri)/(ro-ri)
+    x = np.linspace(0, 1, 6000); lo, hi = ri, 40.
+    for _ in range(50):                        # outer radius that gives the ribbon its length; the innermost coil always starts on the arbor
+        ro = (lo+hi)/2; r = ri+(ro-ri)*x-(ri-r1)*np.exp(-x*N/.45); ds = np.hypot(np.diff(r), 2*np.pi*N*np.diff(x)*(r[1:]+r[:-1])/2)
+        if ds.sum() > MS_LEN: hi = ro
+        else: lo = ro
+    q = np.concatenate([[0], np.cumsum(ds)]); x2 = np.interp(np.linspace(0, q[-1], n), q, x); r = np.interp(x2, x, r); a = -2*np.pi*N*x2
     return np.stack([r*np.cos(a), r*np.sin(a)], -1)
 
 HS_RI, HS_RO, HS_TURNS = 0.62, 3.15, 10.0

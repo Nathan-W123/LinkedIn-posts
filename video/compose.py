@@ -8,11 +8,11 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); B = json.load(open(os.environ.get('BEATS') or os.path.join(HERE, '..', 'audio', 'beats.json')))      # BEATS=other.json lays the second cut's text on the same frames
 F = '/usr/share/fonts/opentype/inter/'; BOLD, HEAVY = F+'Inter-ExtraBold.otf', F+'InterDisplay-ExtraBold.otf'
 WHITE, ORANGE, DARK = (255, 255, 255), (255, 186, 110), (8, 9, 12)
-CAP_Y, NAME_Y, HEAD_Y = 1385, 1290, 318
+CAP_Y, NAME_Y, HEAD_Y = 1385, 1290, 300
 # While a part is named, its words are orange inside the caption: line number -> words.
 NAMED = {2: {'mainspring'}, 6: {'pallet', 'fork'}, 10: {'balance', 'wheel'}, 13: {'jewels'}}
 SECOND = {10: 'balance'}                                  # "wheel" is also an ordinary word earlier in line 10: colour it only from this word on
-EQUATION = (B['beats'][18]['start'], B['beats'][18]['end']+.57, '5 ticks = 1 second')
+EQUATION = (B['beats'][18]['start'], B['beats'][19]['start']-.52, '5 ticks = 1 second')
 bare = lambda w: re.sub(r"[^a-z]", '', w.lower())
 def orange_words(c):
     n = next((b['n'] for b in B['beats'] if b['start']-.05 <= c['start'] <= b['end']+.05), 0); W = NAMED.get(n, set())

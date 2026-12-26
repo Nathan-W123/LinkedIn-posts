@@ -5,10 +5,10 @@ Times from audio/beats.json. Neighbouring shots differ in size and angle.
 | # | Time | Line | Picture | Camera |
 |---|---|---|---|---|
 | 1 | 0.00 to 2.05 | How can a spring know what a second is? | HOOK. Finished watch, close three-quarter view, dial open over the balance; balance swings, seconds hand steps. Headline. | Three-quarter, close, slow push |
-| 2 | 2.05 to 4.71 | Wind it up, and it pushes. That's the mainspring. | Everything else gone. One coil tightens round its arbor. Orange, settling to blued steel. | Low macro, side light |
+| 2 | 2.05 to 4.71 | Wind it up, and it pushes. That's the mainspring. | Everything else gone. A loose coil is wound tight round its arbor. Orange, settling to blued steel. | Low macro, side light |
 | 3 | 4.71 to 7.49 | But let go, and it's empty in a blink. | FAIL. The coil bursts open (slowed down) and lies slack. | Top-down, wider |
 | 4 | 7.49 to 9.80 | So make it drag a row of gears. | The coil sits in its barrel; wheels drop in one after another, each orange as it lands, each meshing. | High three-quarter, sweeping from barrel to last gear |
-| 5 | 9.80 to 13.16 | But the gears race, and it's empty in seconds. | FAIL. Low angle along the train: far wheel a blur, coil loosening, all coasting to a stop. | Very low, looking along the train |
+| 5 | 9.80 to 13.16 | But the gears race, and it's empty in seconds. | FAIL. Low angle along the train: far wheel a blur, coil loosening, all coasting to a stop; then the arbor winds it up again. | Very low, looking along the train |
 | 6 | 13.16 to 16.71 | So catch the last gear with a tiny lever, the pallet fork. | Macro from above on the escape wheel. Orange fork drops in; one stone catches a tooth, dead stop. | Straight down macro |
 | 7 | 16.71 to 18.98 | But now nothing moves at all. | FAIL. Wide on the whole train, wound tight and frozen. Only camera and light move. | Wide, whole train, slow orbit |
 | 8 | 18.98 to 21.55 | So something must free it, at a steady beat. | Push in to the empty slot of the fork, where the missing part will go. | Push in on the fork slot |
@@ -21,9 +21,9 @@ Times from audio/beats.json. Neighbouring shots differ in size and angle.
 | 15 | 43.71 to 46.41 | So five times a second, the gears push back. | No cut: fork and last gear are back in orange, the first kick catches the dying swing, and the white arcs grow with every push. | Three-quarter from the fork side, pull out as swing grows |
 | 16 | 46.41 to 49.77 | A tooth shoves the fork, and the fork kicks the wheel. | Extreme slow motion, one move: tooth slides along the ruby face, fork turns, pin is thrown. | Extreme macro on tooth and ruby, slides to pin |
 | 17 | 49.77 to 51.97 | The swing tells the gears when to move. | Same machine, wider: a warm glow runs balance to pin to fork to escape wheel to gears. | Medium, from above, tilted |
-| 18 | 51.97 to 55.95 | And the gears keep the swing alive. | The glow runs back, gears to fork to balance, and keeps circling; then dial and case slide over the running works and drop on. | Same shot orbits, wider |
-| 19 | 55.95 to 58.65 | Five ticks, and the hand moves one second. | Orange seconds hand is pressed on exactly at a mark, waits, then makes five visible steps to the next. | Tight on small seconds hand, raking |
-| 20 | 58.65 to 61.73 | The spring doesn't know what a second is. The loop does. | Pull back to the whole watch; balance beating in the open dial. | Pull back from hand to whole watch |
+| 18 | 51.97 to 55.55 | And the gears keep the swing alive. | The glow runs back, gears to fork to balance, and keeps circling; then dial and case slide over the running works and drop on. | Same shot orbits, wider |
+| 19 | 55.55 to 58.25 | Five ticks, and the hand moves one second. | Orange seconds hand is pressed on exactly at a mark, waits, then makes five visible steps to the next. | Tight on small seconds hand, raking |
+| 20 | 58.25 to 61.73 | The spring doesn't know what a second is. The loop does. | Pull back to the whole watch; balance beating in the open dial. | Pull back from hand to whole watch |
 | 21 | 61.73 to 64.30 | Which part would you never have thought of? | Settles into the exact framing of line 1. | Exact framing of shot 1 |
 
 ## Must line up with the sound (video seconds)
@@ -35,7 +35,8 @@ Times from audio/beats.json. Neighbouring shots differ in size and angle.
 | Fork catches the tooth, dead stop | 16.23 |
 | Slow tick, 200 times slower: pin hits fork / push / lock | 30.42 / 31.43 / 32.94 |
 | Push revives the swing | 43.74 |
-| Real-speed ticks: motion time = video time - 53.693 from 53.69 to the end; locks every 0.2 s | 53.8 on |
-| Dial lands | 55.79 |
+| Real-speed ticks: motion time = video time - 53.693 from 53.09 to the end; locks every 0.2 s | 53.2 on |
+| Dial lands | 55.19 |
+| Five steps of the hand | 57.2 to 58.0 |
 
 Loop: in shot 1 motion time = video time + 10.607, so frame 1929 would equal frame 0.

@@ -149,21 +149,21 @@
   {
    "line": 17,
    "at": "end",
-   "offset": 0.034,
+   "offset": -0.566,
    "sound": "tick_run.wav",
    "gain": -15
   },
   {
    "line": 17,
    "at": "end",
-   "offset": 2.035,
+   "offset": 1.435,
    "sound": "dial_land.wav",
    "gain": -12
   },
   {
    "line": 18,
    "at": "end",
-   "offset": -0.265,
+   "offset": -0.865,
    "sound": "tick_five.wav",
    "gain": -14
   }

@@ -26,9 +26,9 @@ inv = lambda t: S.HIT11+(t-.0942)*S.SLOW11
 for kd, want in (('fork_hit', 30.42), ('impulse', 31.43), ('lock', 32.94)): t = [x for (q, _), x in ev.items() if q == kd][0]; ok('slow tick '+kd, abs(inv(t)-want) < .03, f'{inv(t):.3f}')
 e = lambda v: S.pose(v)['ang']['escape']
 ok('fork stops the wheel at 16.234', abs(e(16.235)-e(16.6)) < 1e-9 and e(16.22) != e(16.6))
-ok('last wheel lands 9.37', S.pose(9.36)['off']['escape'][2] < .05 and S.pose(9.30)['off']['escape'][2] > .1); ok('dial lands 55.79', S.pose(55.8)['off']['dial'][2] < 1e-6 and S.pose(55.7)['off']['dial'][2] > .05)
-L = [t+53.693 for t, k, _ in M.events(4.05, 5.0) if k == 'lock']; ok('five ticks', True, str(np.round(L, 3)))
-s = lambda v: np.degrees(S.pose(v)['ang']['seconds_hand']); ok('hand on a mark, then on the next', abs(s(57.7)/6-round(s(57.7)/6)) < .02 and abs(s(58.64)-s(57.7)+6) < .1, f'{s(57.7):.3f} {s(58.64):.3f}')
+ok('last wheel lands 9.37', S.pose(9.36)['off']['escape'][2] < .05 and S.pose(9.30)['off']['escape'][2] > .1); ok('dial lands 55.19', S.pose(55.2)['off']['dial'][2] < 1e-6 and S.pose(55.1)['off']['dial'][2] > .05)
+L = [t+53.693 for t, k, _ in M.events(3.45, 4.4) if k == 'lock']; ok('five ticks', True, str(np.round(L, 3)))
+s = lambda v: np.degrees(S.pose(v)['ang']['seconds_hand']); ok('hand on a mark, then on the next', abs(s(57.1)/6-round(s(57.1)/6)) < .02 and abs(s(58.1)-s(57.1)+6) < .1, f'{s(57.1):.3f} {s(58.1):.3f}')
 A, B = S.pose(0.), S.pose(S.END); d = max(abs(np.degrees(A['ang'][k]-B['ang'][k])) for k in A['ang']); c = max(np.abs(np.array(A['cam'][k])-np.array(B['cam'][k])).max() for k in A['cam'])
 ok('loop: angles and camera', d < 1e-6 and c < 1e-9, f'{d:.1e} {c:.1e}')
 h = 1/30; v0 = {k: (np.array(S.pose(h)['cam'][k])-np.array(A['cam'][k])) for k in ('w', 'az', 'el')}; v1 = {k: (np.array(B['cam'][k])-np.array(S.pose(S.END-h)['cam'][k])) for k in v0}; ok('loop: camera speed', all(abs(v0[k]-v1[k]) < 2e-3 for k in v0), str({k: (round(float(v0[k]), 4), round(float(v1[k]), 4)) for k in v0}))
@@ -38,8 +38,8 @@ print('shot 12 swing', [round(float(np.degrees(S.free_amp((v-33.4)*S.SQUEEZE, .3
 ph = S.phase15(S.REV)/np.pi; ok('revival: balance passes the middle at 43.74', abs(ph-.5-round(ph-.5)) < .01)
 ok('12 and 14 share the framing', all(np.allclose(S.pose(33.4+x)['cam'][k], S.pose(40.7+x)['cam'][k]) for x in (0., 1.5, 2.9) for k in A['cam']))
 Q = {q['sound'].split('.')[0]: q['at'] for q in S.BEATS['sfx']}         # the picture's events against the sound's own times
-for n, pic, off in (('whoosh', S.BURST, .10), ('pop', 9.37, .01), ('fork_catch', S.CATCH, 0.), ('tick_slow', S.HIT11, 0.), ('swoosh', S.REV, .26), ('tick_run', 53.693+.0942, 0.), ('dial_land', S.DIAL+S.LATE, 0.)): ok(f'sound {n} matches the picture', abs(pic-Q[n]-off) < .04, f'picture {pic:.3f}, sound {Q[n]:.3f}')
-ok('length matches the sound', abs(S.END*30-S.BEATS['frames']) < .5); print('cuts', S.CUTS)
+for n, pic, off in (('whoosh', S.BURST, .10), ('pop', 9.37, .01), ('fork_catch', S.CATCH, 0.), ('tick_slow', S.HIT11, 0.), ('swoosh', S.REV, .26), ('tick_run', 53.093+.0942, 0.), ('dial_land', S.DIAL+S.LATE, 0.)): ok(f'sound {n} matches the picture', abs(pic-Q[n]-off) < .04, f'picture {pic:.3f}, sound {Q[n]:.3f}')
+ok('sound tick_five matches the picture', abs(Q['tick_five']-57.187) < .01, f"{Q['tick_five']:.3f}"); ok('length matches the sound', abs(S.END*30-S.BEATS['frames']) < .5); print('cuts', S.CUTS)
 import compose
 print('orange words', [(c['start'], c['text']) for c in compose.B['captions'] if compose.orange_words(c) & set(map(compose.bare, c['text'].split()))])
 raise SystemExit(bad)
