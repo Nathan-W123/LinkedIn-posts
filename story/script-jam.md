@@ -20,7 +20,7 @@ Headline: **A wah hol di stitch?** (What is it that holds the stitch?)
 | 12 | 2.7 s | So di take up lever fling up an pull it tight. | So the take-up lever flings itself up and pulls it tight. |
 | 13 | 2.3 s | But di next stitch lick di same hole, man! | But the next stitch hits the same hole, man! |
 | 14 | 3.3 s | So some metal teeth push di cloth along: di feed dogs. | So some metal teeth push the cloth along: the feed dogs. |
-| 15 | 2.6 s | Push wid di needle down? BOMBOCLAAT! It bend! | Push with the needle down? (strong curse) It bends! |
+| 15 | 2.6 s | Needle down? BOMBOCLAAT! It bend! | Needle down? (strong curse) It bends! |
 | 16 | 4.4 s | So one shaft time di whole ting. Here, di cloth only move when di needle up. | So one shaft times the whole thing. Here, the cloth only moves when the needle is up. |
 | 17 | 3.2 s | A factory machine can do dis five thousand time a minute! | A factory machine can do this five thousand times a minute! |
 | 18 | 2.1 s | Which machine wi ago open next? | Which machine are we going to open next? |
