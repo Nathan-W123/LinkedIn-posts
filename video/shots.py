@@ -8,7 +8,7 @@ from flow import Annulus, Fire, Lines
 from look import RAD, only
 from scene import Scene, Timeline
 
-D = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'audio', 'beats.json')))
+D = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'audio', 'lock.json')))          # the timing the frames were rendered to
 T, BEATS = D['duration'], {b['n']: (b['start'], b['end']) for b in D['beats']}
 s0 = lambda n: BEATS[n][0]                         # beat start
 e0 = lambda n: BEATS[n][1]                         # beat end

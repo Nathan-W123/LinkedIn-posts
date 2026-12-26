@@ -20,4 +20,4 @@ Script: audio/story.json. Times come from audio/beats.json (65.0 s, 1949 frames)
 | 14 | 48.9 | 15 | FAILURE: rear three-quarter, thin jet tears up still air | one equation: energy = 1/2 x air x speed^2 |
 | 15 | 51.9 | 16 | Second turbine, thin shaft inside the fat one, fan, casing; they start turning in that order | fan |
 | 16 | 57.0 | 17 | PAYOFF: into the fan, along the outside; then from behind, wide blue ring round a thin faint-orange core | |
-| 17 | 62.9 | 18 | Push into exactly frame 0 | |
+| 17 | 62.9 | 18 | "You made a jet engine" over the whole engine, pushing into exactly frame 0 | |

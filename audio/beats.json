@@ -16,7 +16,7 @@
   {
    "n": 2,
    "start": 3.084,
-   "end": 4.023,
+   "end": 4.022,
    "line": "So why doesn't it?",
    "visual": "hero push",
    "equation": ""
@@ -80,7 +80,7 @@
   {
    "n": 10,
    "start": 28.53,
-   "end": 32.506,
+   "end": 32.505,
    "line": "So widen the path to slow the air, and shelter the flame in a can full of holes.",
    "visual": "combustor arrives",
    "equation": ""
@@ -88,7 +88,7 @@
   {
    "n": 11,
    "start": 32.956,
-   "end": 36.289,
+   "end": 36.29,
    "line": "But now the gas is hotter than the melting point of the turbine blades.",
    "visual": "blade glows, sags",
    "equation": ""
@@ -112,7 +112,7 @@
   {
    "n": 14,
    "start": 42.782,
-   "end": 45.834,
+   "end": 45.835,
    "line": "It wraps each blade in a thin film that helps hold back the heat.",
    "visual": "film forms, blade cools",
    "equation": ""
@@ -120,7 +120,7 @@
   {
    "n": 15,
    "start": 46.184,
-   "end": 48.465,
+   "end": 48.464,
    "line": "And that cooler air? Still hotter than your oven.",
    "visual": "blade holds",
    "equation": ""
@@ -152,9 +152,9 @@
   {
    "n": 19,
    "start": 62.967,
-   "end": 64.614,
-   "line": "Would you still sit next to the engine?",
-   "visual": "push back to frame 0",
+   "end": 64.682,
+   "line": "And that's it. You made a jet engine.",
+   "visual": "push in to frame 0",
    "equation": ""
   }
  ],
@@ -171,11 +171,11 @@
   },
   {
    "start": 1.1,
-   "end": 1.84,
+   "end": 1.82,
    "text": "could melt the"
   },
   {
-   "start": 1.84,
+   "start": 1.82,
    "end": 2.4,
    "text": "engine's own"
   },
@@ -206,16 +206,16 @@
   },
   {
    "start": 5.38,
-   "end": 6.04,
+   "end": 6.02,
    "text": "tube."
   },
   {
-   "start": 6.04,
-   "end": 6.54,
+   "start": 6.02,
+   "end": 6.56,
    "text": "It blows out"
   },
   {
-   "start": 6.54,
+   "start": 6.56,
    "end": 7.08,
    "text": "both ends,"
   },
@@ -236,21 +236,21 @@
   },
   {
    "start": 9.02,
-   "end": 9.58,
+   "end": 9.56,
    "text": "blades at the"
   },
   {
-   "start": 9.58,
+   "start": 9.56,
    "end": 10.42,
    "text": "front, to cram air"
   },
   {
    "start": 10.42,
-   "end": 11.02,
+   "end": 11.04,
    "text": "in."
   },
   {
-   "start": 11.02,
+   "start": 11.04,
    "end": 11.4,
    "text": "That's the"
   },
@@ -306,11 +306,11 @@
   },
   {
    "start": 18.77,
-   "end": 19.12,
+   "end": 19.1,
    "text": "So put a"
   },
   {
-   "start": 19.12,
+   "start": 19.1,
    "end": 19.68,
    "text": "turbine in the"
   },
@@ -496,7 +496,7 @@
   },
   {
    "start": 45.38,
-   "end": 45.93,
+   "end": 45.94,
    "text": "the heat."
   },
   {
@@ -516,7 +516,7 @@
   },
   {
    "start": 47.74,
-   "end": 48.57,
+   "end": 48.56,
    "text": "than your oven."
   },
   {
@@ -581,11 +581,11 @@
   },
   {
    "start": 56.96,
-   "end": 57.86,
+   "end": 57.94,
    "text": "On an airliner,"
   },
   {
-   "start": 57.86,
+   "start": 57.94,
    "end": 58.32,
    "text": "most of the"
   },
@@ -611,18 +611,18 @@
   },
   {
    "start": 62.97,
-   "end": 63.4,
-   "text": "Would you still"
+   "end": 63.74,
+   "text": "And that's it."
   },
   {
-   "start": 63.4,
-   "end": 64.06,
-   "text": "sit next to"
+   "start": 63.74,
+   "end": 64.02,
+   "text": "You made a"
   },
   {
-   "start": 64.06,
-   "end": 64.71,
-   "text": "the engine?"
+   "start": 64.02,
+   "end": 64.78,
+   "text": "jet engine."
   }
  ],
  "sfx": [

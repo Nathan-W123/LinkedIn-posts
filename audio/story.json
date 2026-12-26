@@ -95,8 +95,8 @@
    "pause": 2.2
   },
   {
-   "say": "Would you still sit next to the engine?",
-   "visual": "push back to frame 0",
+   "say": "And that's it. You made a jet engine.",
+   "visual": "push in to frame 0",
    "pause": 0.35
   }
  ],
@@ -165,5 +165,6 @@
    "gain": -7,
    "len": 7.1
   }
- ]
+ ],
+ "lock": "lock.json"
 }

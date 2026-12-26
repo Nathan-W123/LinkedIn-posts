@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lay headline, captions and part names over the clean picture, and add the sound. Once per cut, no 3D rendering.
   python3 video/words.py CLEAN.mp4 audio/beats.json     OUT.mp4 --audio mix.mp3
-  python3 video/words.py CLEAN.mp4 audio/beats-jam.json OUT.mp4 --audio mix-jam.mp3
+  python3 video/words.py CLEAN.mp4 jam/beats.json        OUT.mp4 --audio jam/mix.mp3
 --size 360x640 --rate 330k makes a small preview; --crop makes the 4:5 version (1080x1350). A part name is orange inside the
 caption when it is spoken; "combustor" and "film cooling" get their own line above, unless this cut says them."""
 import argparse, json, os, re, subprocess as sp, sys

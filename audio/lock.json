@@ -1,0 +1,664 @@
+{
+ "video": "jet-engine",
+ "headline": "Why don't jet engines melt?",
+ "duration": 64.967,
+ "frames": 1949,
+ "fps": 30,
+ "beats": [
+  {
+   "n": 1,
+   "start": 0.12,
+   "end": 2.964,
+   "line": "The fire in this engine could melt the engine's own blades.",
+   "visual": "hero",
+   "equation": ""
+  },
+  {
+   "n": 2,
+   "start": 3.084,
+   "end": 4.023,
+   "line": "So why doesn't it?",
+   "visual": "hero push",
+   "equation": ""
+  },
+  {
+   "n": 3,
+   "start": 4.473,
+   "end": 8.032,
+   "line": "Start with a fire in a tube. It blows out both ends, so you go nowhere.",
+   "visual": "tube, fire both ways",
+   "equation": ""
+  },
+  {
+   "n": 4,
+   "start": 8.432,
+   "end": 11.948,
+   "line": "So put spinning blades at the front, to cram air in. That's the compressor.",
+   "visual": "compressor arrives",
+   "equation": ""
+  },
+  {
+   "n": 5,
+   "start": 12.198,
+   "end": 13.817,
+   "line": "Now the easy way out is the back.",
+   "visual": "flame swept rearward",
+   "equation": ""
+  },
+  {
+   "n": 6,
+   "start": 14.217,
+   "end": 17.974,
+   "line": "But nothing is turning those blades. They slow down, and the fire creeps forward.",
+   "visual": "coast down",
+   "equation": ""
+  },
+  {
+   "n": 7,
+   "start": 18.774,
+   "end": 21.857,
+   "line": "So put a turbine in the exhaust, and join the two with a shaft.",
+   "visual": "turbine and shaft arrive",
+   "equation": ""
+  },
+  {
+   "n": 8,
+   "start": 22.107,
+   "end": 24.047,
+   "line": "Now the fire drives its own compressor.",
+   "visual": "all turn together",
+   "equation": ""
+  },
+  {
+   "n": 9,
+   "start": 24.447,
+   "end": 27.58,
+   "line": "But now the air rushes in so fast, it blows the fire out.",
+   "visual": "flame out",
+   "equation": ""
+  },
+  {
+   "n": 10,
+   "start": 28.53,
+   "end": 32.506,
+   "line": "So widen the path to slow the air, and shelter the flame in a can full of holes.",
+   "visual": "combustor arrives",
+   "equation": ""
+  },
+  {
+   "n": 11,
+   "start": 32.956,
+   "end": 36.289,
+   "line": "But now the gas is hotter than the melting point of the turbine blades.",
+   "visual": "blade glows, sags",
+   "equation": ""
+  },
+  {
+   "n": 12,
+   "start": 37.189,
+   "end": 38.284,
+   "line": "So make them hollow.",
+   "visual": "blade opens",
+   "equation": ""
+  },
+  {
+   "n": 13,
+   "start": 38.584,
+   "end": 42.532,
+   "line": "Cooler air from the compressor runs inside, and leaks out through tiny holes.",
+   "visual": "air up the blade, out of the holes",
+   "equation": ""
+  },
+  {
+   "n": 14,
+   "start": 42.782,
+   "end": 45.834,
+   "line": "It wraps each blade in a thin film that helps hold back the heat.",
+   "visual": "film forms, blade cools",
+   "equation": ""
+  },
+  {
+   "n": 15,
+   "start": 46.184,
+   "end": 48.465,
+   "line": "And that cooler air? Still hotter than your oven.",
+   "visual": "blade holds",
+   "equation": ""
+  },
+  {
+   "n": 16,
+   "start": 48.965,
+   "end": 51.536,
+   "line": "But a thin, fast jet is loud, and it wastes fuel.",
+   "visual": "needle jet",
+   "equation": ""
+  },
+  {
+   "n": 17,
+   "start": 51.936,
+   "end": 56.458,
+   "line": "So put a second turbine behind the first, on its own shaft. That one spins a huge fan.",
+   "visual": "LP turbine, shaft, fan",
+   "equation": ""
+  },
+  {
+   "n": 18,
+   "start": 56.958,
+   "end": 60.767,
+   "line": "On an airliner, most of the push comes from air that never goes near the fire.",
+   "visual": "payoff",
+   "equation": ""
+  },
+  {
+   "n": 19,
+   "start": 62.967,
+   "end": 64.614,
+   "line": "Would you still sit next to the engine?",
+   "visual": "push back to frame 0",
+   "equation": ""
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.12,
+   "end": 0.64,
+   "text": "The fire in"
+  },
+  {
+   "start": 0.64,
+   "end": 1.1,
+   "text": "this engine"
+  },
+  {
+   "start": 1.1,
+   "end": 1.84,
+   "text": "could melt the"
+  },
+  {
+   "start": 1.84,
+   "end": 2.4,
+   "text": "engine's own"
+  },
+  {
+   "start": 2.4,
+   "end": 3.06,
+   "text": "blades."
+  },
+  {
+   "start": 3.08,
+   "end": 3.74,
+   "text": "So why doesn't"
+  },
+  {
+   "start": 3.74,
+   "end": 4.12,
+   "text": "it?"
+  },
+  {
+   "start": 4.47,
+   "end": 4.9,
+   "text": "Start with a"
+  },
+  {
+   "start": 4.9,
+   "end": 5.38,
+   "text": "fire in a"
+  },
+  {
+   "start": 5.38,
+   "end": 6.04,
+   "text": "tube."
+  },
+  {
+   "start": 6.04,
+   "end": 6.54,
+   "text": "It blows out"
+  },
+  {
+   "start": 6.54,
+   "end": 7.08,
+   "text": "both ends,"
+  },
+  {
+   "start": 7.08,
+   "end": 7.52,
+   "text": "so you go"
+  },
+  {
+   "start": 7.52,
+   "end": 8.13,
+   "text": "nowhere."
+  },
+  {
+   "start": 8.43,
+   "end": 9.02,
+   "text": "So put spinning"
+  },
+  {
+   "start": 9.02,
+   "end": 9.58,
+   "text": "blades at the"
+  },
+  {
+   "start": 9.58,
+   "end": 10.42,
+   "text": "front, to cram air"
+  },
+  {
+   "start": 10.42,
+   "end": 11.02,
+   "text": "in."
+  },
+  {
+   "start": 11.02,
+   "end": 11.4,
+   "text": "That's the"
+  },
+  {
+   "start": 11.4,
+   "end": 12.05,
+   "text": "compressor."
+  },
+  {
+   "start": 12.2,
+   "end": 12.76,
+   "text": "Now the easy"
+  },
+  {
+   "start": 12.76,
+   "end": 13.34,
+   "text": "way out is"
+  },
+  {
+   "start": 13.34,
+   "end": 13.92,
+   "text": "the back."
+  },
+  {
+   "start": 14.22,
+   "end": 14.76,
+   "text": "But nothing is"
+  },
+  {
+   "start": 14.76,
+   "end": 15.26,
+   "text": "turning those"
+  },
+  {
+   "start": 15.26,
+   "end": 16.0,
+   "text": "blades."
+  },
+  {
+   "start": 16.0,
+   "end": 16.66,
+   "text": "They slow down,"
+  },
+  {
+   "start": 16.66,
+   "end": 17.2,
+   "text": "and the fire"
+  },
+  {
+   "start": 17.2,
+   "end": 18.07,
+   "text": "creeps forward."
+  },
+  {
+   "start": 18.77,
+   "end": 19.12,
+   "text": "So put a"
+  },
+  {
+   "start": 19.12,
+   "end": 19.68,
+   "text": "turbine in the"
+  },
+  {
+   "start": 19.68,
+   "end": 20.04,
+   "text": "exhaust,"
+  },
+  {
+   "start": 20.04,
+   "end": 20.96,
+   "text": "and join the"
+  },
+  {
+   "start": 20.96,
+   "end": 21.4,
+   "text": "two with a"
+  },
+  {
+   "start": 21.4,
+   "end": 21.96,
+   "text": "shaft."
+  },
+  {
+   "start": 22.11,
+   "end": 22.7,
+   "text": "Now the fire"
+  },
+  {
+   "start": 22.7,
+   "end": 23.4,
+   "text": "drives its own"
+  },
+  {
+   "start": 23.4,
+   "end": 24.15,
+   "text": "compressor."
+  },
+  {
+   "start": 24.45,
+   "end": 24.8,
+   "text": "But now the"
+  },
+  {
+   "start": 24.8,
+   "end": 25.52,
+   "text": "air rushes in"
+  },
+  {
+   "start": 25.52,
+   "end": 26.4,
+   "text": "so fast,"
+  },
+  {
+   "start": 26.4,
+   "end": 26.94,
+   "text": "it blows the"
+  },
+  {
+   "start": 26.94,
+   "end": 27.68,
+   "text": "fire out."
+  },
+  {
+   "start": 28.53,
+   "end": 29.12,
+   "text": "So widen the"
+  },
+  {
+   "start": 29.12,
+   "end": 29.76,
+   "text": "path to slow"
+  },
+  {
+   "start": 29.76,
+   "end": 30.2,
+   "text": "the air,"
+  },
+  {
+   "start": 30.2,
+   "end": 31.12,
+   "text": "and shelter the"
+  },
+  {
+   "start": 31.12,
+   "end": 31.6,
+   "text": "flame in a"
+  },
+  {
+   "start": 31.6,
+   "end": 32.02,
+   "text": "can full of"
+  },
+  {
+   "start": 32.02,
+   "end": 32.61,
+   "text": "holes."
+  },
+  {
+   "start": 32.96,
+   "end": 33.44,
+   "text": "But now the"
+  },
+  {
+   "start": 33.44,
+   "end": 34.18,
+   "text": "gas is hotter"
+  },
+  {
+   "start": 34.18,
+   "end": 34.78,
+   "text": "than the melting"
+  },
+  {
+   "start": 34.78,
+   "end": 35.34,
+   "text": "point of the"
+  },
+  {
+   "start": 35.34,
+   "end": 36.39,
+   "text": "turbine blades."
+  },
+  {
+   "start": 37.19,
+   "end": 37.78,
+   "text": "So make them"
+  },
+  {
+   "start": 37.78,
+   "end": 38.38,
+   "text": "hollow."
+  },
+  {
+   "start": 38.58,
+   "end": 39.26,
+   "text": "Cooler air from"
+  },
+  {
+   "start": 39.26,
+   "end": 39.74,
+   "text": "the compressor"
+  },
+  {
+   "start": 39.74,
+   "end": 40.6,
+   "text": "runs inside,"
+  },
+  {
+   "start": 40.6,
+   "end": 41.5,
+   "text": "and leaks out"
+  },
+  {
+   "start": 41.5,
+   "end": 41.98,
+   "text": "through tiny"
+  },
+  {
+   "start": 41.98,
+   "end": 42.63,
+   "text": "holes."
+  },
+  {
+   "start": 42.78,
+   "end": 43.32,
+   "text": "It wraps each"
+  },
+  {
+   "start": 43.32,
+   "end": 43.88,
+   "text": "blade in a"
+  },
+  {
+   "start": 43.88,
+   "end": 44.64,
+   "text": "thin film that"
+  },
+  {
+   "start": 44.64,
+   "end": 45.38,
+   "text": "helps hold back"
+  },
+  {
+   "start": 45.38,
+   "end": 45.93,
+   "text": "the heat."
+  },
+  {
+   "start": 46.18,
+   "end": 46.72,
+   "text": "And that cooler"
+  },
+  {
+   "start": 46.72,
+   "end": 47.2,
+   "text": "air?"
+  },
+  {
+   "start": 47.2,
+   "end": 47.74,
+   "text": "Still hotter"
+  },
+  {
+   "start": 47.74,
+   "end": 48.57,
+   "text": "than your oven."
+  },
+  {
+   "start": 48.97,
+   "end": 49.42,
+   "text": "But a thin,"
+  },
+  {
+   "start": 49.42,
+   "end": 50.14,
+   "text": "fast jet is"
+  },
+  {
+   "start": 50.14,
+   "end": 50.44,
+   "text": "loud,"
+  },
+  {
+   "start": 50.44,
+   "end": 51.04,
+   "text": "and it wastes"
+  },
+  {
+   "start": 51.04,
+   "end": 51.64,
+   "text": "fuel."
+  },
+  {
+   "start": 51.94,
+   "end": 52.28,
+   "text": "So put a"
+  },
+  {
+   "start": 52.28,
+   "end": 52.9,
+   "text": "second turbine"
+  },
+  {
+   "start": 52.9,
+   "end": 53.3,
+   "text": "behind the"
+  },
+  {
+   "start": 53.3,
+   "end": 54.06,
+   "text": "first, on its own"
+  },
+  {
+   "start": 54.06,
+   "end": 54.88,
+   "text": "shaft."
+  },
+  {
+   "start": 54.88,
+   "end": 55.52,
+   "text": "That one spins"
+  },
+  {
+   "start": 55.52,
+   "end": 56.56,
+   "text": "a huge fan."
+  },
+  {
+   "start": 56.96,
+   "end": 57.86,
+   "text": "On an airliner,"
+  },
+  {
+   "start": 57.86,
+   "end": 58.32,
+   "text": "most of the"
+  },
+  {
+   "start": 58.32,
+   "end": 59.0,
+   "text": "push comes from"
+  },
+  {
+   "start": 59.0,
+   "end": 59.72,
+   "text": "air that never"
+  },
+  {
+   "start": 59.72,
+   "end": 60.34,
+   "text": "goes near the"
+  },
+  {
+   "start": 60.34,
+   "end": 60.87,
+   "text": "fire."
+  },
+  {
+   "start": 62.97,
+   "end": 63.4,
+   "text": "Would you still"
+  },
+  {
+   "start": 63.4,
+   "end": 64.06,
+   "text": "sit next to"
+  },
+  {
+   "start": 64.06,
+   "end": 64.71,
+   "text": "the engine?"
+  }
+ ],
+ "sfx": [
+  {
+   "sound": "whoosh-cinematic",
+   "at": 4.473
+  },
+  {
+   "sound": "thud",
+   "at": 9.552
+  },
+  {
+   "sound": "gen/coastdown.wav",
+   "at": 14.917
+  },
+  {
+   "sound": "pop",
+   "at": 19.974
+  },
+  {
+   "sound": "gen/flameout.wav",
+   "at": 25.317
+  },
+  {
+   "sound": "suspense-sting",
+   "at": 32.546
+  },
+  {
+   "sound": "ding",
+   "at": 48.454
+  },
+  {
+   "sound": "gen/spoolup.wav",
+   "at": 55.596
+  }
+ ],
+ "voice": "Kokoro am_adam, pitched up 14%",
+ "music": "music.mp3 (the track from the last Shorts studio video)"
+}
