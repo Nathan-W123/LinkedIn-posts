@@ -1,0 +1,6 @@
+fast_simplification==0.2.0
+numpy==2.5.3
+pillow==13.0.0.post1
+playwright==1.63.0
+scikit-image==0.26.0
+scipy==1.18.1

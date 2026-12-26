@@ -1,7 +1,7 @@
 {
  "video": "sewing-machine",
- "headline": "WHAT HOLDS A STITCH?",
- "min_length": 62,
+ "headline": "What holds a stitch?",
+ "min_length": 65,
  "speak": {},
  "lines": [
   {
@@ -50,9 +50,9 @@
    "pause": 0.25
   },
   {
-   "say": "The hook pulls the loop right around it, and now the threads are locked.",
+   "say": "The hook pulls the loop right around it. The bobbin isn't bolted down, so the loop slips past, and the threads are linked.",
    "visual": "hero: loop goes around the bobbin",
-   "pause": 1.0
+   "pause": 0.8
   },
   {
    "say": "But a loop that big leaves slack everywhere.",
@@ -80,7 +80,7 @@
    "pause": 0.35
   },
   {
-   "say": "So one shaft times it all. The cloth moves only when the needle is out.",
+   "say": "So one shaft times it all. Here, the cloth only moves while the needle is up.",
    "visual": "one shaft drives all",
    "pause": 0.25
   },
@@ -90,10 +90,67 @@
    "pause": 2.2
   },
   {
-   "say": "Did you know there was a second thread down there?",
+   "say": "Which machine should we open up next?",
    "visual": "back to the opening shot",
    "pause": 0.35
   }
  ],
- "cues": []
+ "cues": [
+  {
+   "line": 3,
+   "at": "end",
+   "offset": 0.02,
+   "sound": "pop",
+   "gain": -12,
+   "len": 0.6
+  },
+  {
+   "line": 4,
+   "at": "end",
+   "offset": -0.02,
+   "sound": "record-scratch",
+   "gain": -13,
+   "len": 0.65
+  },
+  {
+   "line": 6,
+   "at": "end",
+   "offset": -0.03,
+   "sound": "swoosh",
+   "gain": -13,
+   "len": 0.6
+  },
+  {
+   "line": 8,
+   "at": "end",
+   "offset": 0.02,
+   "sound": "ding",
+   "gain": -14,
+   "len": 1.0
+  },
+  {
+   "line": 11,
+   "at": "start",
+   "offset": 0.94,
+   "sound": "whoosh",
+   "gain": -15,
+   "len": 0.55
+  },
+  {
+   "line": 14,
+   "at": "end",
+   "offset": 0,
+   "sound": "vine-boom",
+   "gain": -9,
+   "len": 0.7
+  },
+  {
+   "line": 16,
+   "at": "start",
+   "offset": -0.011,
+   "sound": "stitch.wav",
+   "gain": -11,
+   "len": 9
+  }
+ ]
 }

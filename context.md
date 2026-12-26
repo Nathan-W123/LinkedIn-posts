@@ -9,3 +9,7 @@ Invents a lockstitch sewing machine one problem at a time (65 s vertical video).
 - post/: caption and sources
 
 Audio files, frames and the final video are not in the repo.
+
+Rebuild everything (from the repo root; MIX is the private soundtrack, see audio/context.md):
+
+    pip install -r video/requirements.txt && playwright install chromium && python3 video/render.py --out build/frames && python3 video/assemble.py build/frames MIX build/out
