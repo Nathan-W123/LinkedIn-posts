@@ -38,7 +38,7 @@ in vec3 vP; in vec3 vN; in vec3 vT; in vec3 vO; flat in float vI;
 layout(location=0) out vec4 gA; layout(location=1) out vec4 gN; layout(location=2) out vec4 gE;
 uniform vec3 eye; uniform mat3 V3; uniform float subk,subf;
 uniform vec4 mat;  uniform float rough,brush,brushf,smudge; uniform vec4 cmat; uniform float crough;
-uniform float firelit,drill; uniform vec4 frow[8]; uniform float accent,glow,fade,ghost; uniform vec3 gdir; uniform int feat; uniform float film,ftime;
+uniform float firelit,drill,edge; uniform vec4 frow[8]; uniform float accent,glow,fade,ghost; uniform vec3 gdir; uniform int feat; uniform float film,ftime;
 uniform sampler3D nz;
 ''' + PERF + '''
 float h1(float x){return fract(sin(x*127.1)*43758.5453);}
@@ -79,10 +79,11 @@ void main(){
  } else if(glow>0.){ T*=(.72+.5*dot(gdir,vec3(vT.y,1.-vT.x,tx.z)))*(.86+.28*tx.y); }
  if(cut) T*=.45;
  if(T>0.) e+=heat(T)*(.55+.45*max(dot(N,V),0.));
- if(accent>0.){ float a=accent; alb=mix(alb,vec3(1.,.47,.13)*(cut?.8:1.),a); met=mix(met,.25,a); r=mix(r,.40,a); e=mix(e,vec3(1.,.42,.10)*.045,a); }
+ float acc=(edge>.5&&!cut)?0.:accent; // edge: only the cut faces take the accent
+ if(acc>0.){ float a=acc; alb=mix(alb,vec3(1.,.47,.13)*(cut?.8:1.),a); met=mix(met,.25,a); r=mix(r,.40,a); e=mix(e,vec3(1.,.42,.10)*.045,a); }
  if(feat==4&&!cut){ // timing marks, so a smooth shaft is seen to turn
    float w=fract(atan(vO.z,vO.y)/(2.*PI)*3.+vO.x*1.1); float k=smoothstep(0.,.02,w)*smoothstep(.26,.24,w); alb*=1.-.80*k; r=mix(r,.5,k); e*=1.-.8*k; }
- gA=vec4(clamp(alb,0.,1.),met); gN=vec4(V3*N,clamp(r,.06,1.)); gE=vec4(e,accent*.98+2.*floor(lit*10.+.5));
+ gA=vec4(clamp(alb,0.,1.),met); gN=vec4(V3*N,clamp(r,.06,1.)); gE=vec4(e,acc*.98+2.*floor(lit*10.+.5));
 }'''
 
 ENV = '''

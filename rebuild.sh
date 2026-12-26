@@ -6,14 +6,10 @@ python3 src/engine.py; python3 src/check.py
 if [ -n "${KIT:-}" ]; then
   python3 audio/engine_sound.py; python3 "$KIT/reelkit.py" audio/story.json "$OUT/audio"; python3 audio/check_mix.py "$OUT/audio"; cp "$OUT/audio/beats.json" audio/beats.json
 fi
-N=$(python3 -c "import json;print(json.load(open('audio/beats.json'))['frames'])")
-M=${SPLIT:-$((N*52/100))}
-LP_NUM_THREADS=1 python3 video/render.py --frames 0:$M --scale $SCALE --sub $SUB --out "$OUT/a.mp4" & A=$!
-LP_NUM_THREADS=1 python3 video/render.py --frames $M:$N --scale $SCALE --sub $SUB --out "$OUT/b.mp4"; wait $A
-printf "file 'a.mp4'\nfile 'b.mp4'\n" > "$OUT/list.txt"
+python3 video/farm.py "$OUT" --scale $SCALE --sub $SUB                    # restartable chunks -> $OUT/video.mp4; run again to resume
 if [ -n "${KIT:-}" ]; then
-  ffmpeg -y -v error -f concat -safe 0 -i "$OUT/list.txt" -i "$OUT/audio/mix.mp3" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart "$OUT/reel.mp4"
+  ffmpeg -y -v error -i "$OUT/video.mp4" -i "$OUT/audio/mix.mp3" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart "$OUT/reel.mp4"
 else
-  ffmpeg -y -v error -f concat -safe 0 -i "$OUT/list.txt" -c copy -movflags +faststart "$OUT/reel.mp4"
+  cp "$OUT/video.mp4" "$OUT/reel.mp4"
 fi
 echo "$OUT/reel.mp4"

@@ -189,7 +189,7 @@ class Renderer:
         if gb:
             c = M.get('cut', CUT)
             s.set(prog, mat=(*M['color'], M['metal']), rough=M['rough'], brush=M.get('brush', 0.), brushf=M.get('brushf', 500.), smudge=M.get('smudge', .4), cmat=(*c['color'], c['metal']), crough=c['rough'],
-                  accent=p['accent'], glow=p['glow'], fade=p['fade'], ghost=p['ghost'], gdir=p['glow_dir'], drill=p['drill'], feat=M.get('feat', 0), film=p['film'], firelit=M.get('firelit', 1.)*p['firelit'], cools=M.get('cools', 1.), coolr=M.get('coolr', .01))
+                  accent=p['accent'], glow=p['glow'], fade=p['fade'], ghost=p['ghost'], gdir=p['glow_dir'], drill=p['drill'], edge=p['edge'], feat=M.get('feat', 0), film=p['film'], firelit=M.get('firelit', 1.)*p['firelit'], cools=M.get('cools', 1.), coolr=M.get('coolr', .01))
             if 'film_rows' in M: prog['frow'].value = [tuple(map(float, q)) for q in M['film_rows']]
         elif which == 'h':
             if 'film_rows' in M: prog['frow'].value = [tuple(map(float, q)) for q in M['film_rows']]

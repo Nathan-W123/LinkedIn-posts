@@ -160,9 +160,9 @@ def tube_fire(front, back, r=.33, d=1., src=1.56, inner=0.):
 
 def shot3():
     """the compressor slides in through the open front end, locks, spins up and draws air"""
-    a, b = cut(4), cut(5); lock = event('compressor locks', s0(4)+1.12); go = lock+.25; dx = arrive(a+.25, lock, -1.45); amb = K((lock+.9, 1.), (lock+1.7, 0.)); up = K((event('compressor spins up', go), .0), (go+1.3, 1.))
-    fire = Fire(tube_fire(K((a, .10), (lock-.5, 1.30), (lock, 1.38)), 2.75), source=1.56, travel=phase(1.4, a, b), both=True, scale=2.4, stretch=.62, density=6.5, bright=.42, steps=20, wall=TW)
-    air = Annulus(model.tube_air(None, 1.42, r1=.33), n=300, count=700, alpha=lambda t: .75*up(t), width=.0062, length=.17, travel=phase(lambda t: .62*up(t), a, b), seed=5, clip=(-9, 1.40), reveal=K((go, .05), (go+1.0, 1.05)))
+    a, b = cut(4), cut(5); lock = event('compressor locks', s0(4)+1.12); go = lock+.10; lip = a+.25+(lock-a-.25)*.42; dx = arrive(a+.25, lock, -1.45); amb = K((lock+.9, 1.), (lock+1.7, 0.)); up = K((event('compressor spins up', go), .0), (go+1.3, 1.))
+    fire = Fire(tube_fire(K((lip, .05), (lip+.20, .74), (lock+.25, 1.38)), 2.75), source=1.56, travel=phase(1.4, a, b), both=True, scale=2.4, stretch=.62, density=6.5, bright=.42, steps=20, wall=TW)
+    air = Annulus(model.tube_air(None, 1.42, r1=.33), n=300, count=700, alpha=lambda t: .75*up(t), width=.0062, length=.17, travel=phase(lambda t: .62*up(t), a, b), seed=5, clip=(-9, 1.40), reveal=K((go-.05, .05), (go+.8, 1.05)))
     return Scene(model.build(), parts=[('step_b', dict(offset=dx, accent=amb)), ('step_c', dict(offset=dx)), ('hpc.r?', dict(accent=amb)), ('disc', dict(accent=amb))]+only('c'),
                  spin=dict(hp=phase(lambda t: 4.2*up(t), a, b)), flows=[air], fires=[fire], dim=K((a, 0), (a+.4, .85), (lock+.9, .85), (lock+1.7, 0)), lights=lamp([(1.6, 0, .1, .55), (1.9, 0, .1, .4)]),
                  **tube_cam(path((a, (.6, .8, 4.3)), (a+1.2, (-1.45, .95, 3.35)), (b, (-1.15, .75, 2.55))), path((a, (1.2, 0, 0)), (a+1.2, (1.00, .02, 0)), (b, (.98, .02, 0))), 56., 30.))
@@ -233,10 +233,10 @@ def shot8():
     flash = lambda t: max(0, 1-(t-lit)/.7) if t > lit else 0
     fire = Fire(st, source=1.5, travel=phase(.30, a, b), scale=5.5, stretch=.45, density=lambda t: 26*F(t), bright=lambda t: .42+.5*F(t)*flash(t), erode=1.8, steps=24, sector=SEC(0., .06, 101), cells=(*model.CELLS, .9, .13))
     wa = K((w0-.15, 0.), (w0+.1, 1.)); gone = K((c0, 1.), (c0+.35, 0.)); can = dict(visible=see(c0), accent=am, grow=K((c0, 1.10), (e, 1.)))
-    return Scene(model.build(), parts=[('duct.outer', dict(visible=gone, accent=wa, flare=lambda t: (.072*W(t), 1.40, 1.50))), ('duct.inner', dict(visible=gone, accent=wa, flare=lambda t: (-.060*W(t), 1.40, 1.50))), ('diffuser', dict(visible=see(w1), accent=am)), ('combustor.inner', dict(visible=see(w1), accent=am)),
+    return Scene(model.build(), parts=[('duct.outer', dict(visible=gone, accent=wa, edge=1., flare=lambda t: (.068*W(t), 1.42, 1.60))), ('duct.inner', dict(visible=gone, accent=wa, edge=1., flare=lambda t: (-.052*W(t), 1.42, 1.60))), ('diffuser', dict(visible=see(c0))), ('combustor.inner', dict(visible=see(c0))),
                                        ('liner.outer', dict(can, grow=K((c0, .94), (e, 1.)))), ('liner.inner', can), ('liner.dome', dict(can, grow=1., visible=see(c0+.2))), ('injector', dict(visible=see(c0+.35), accent=am))]+only('e'),
                  spin=dict(hp=phase(2.6, a, b)), flows=[air], fires=[fire], dim=K((w0-.1, 0.), (w0+.2, .55), (lit+.3, .55), (lit+.95, 0)), lights=lamp([(1.57, .25, -.05, .06), (1.62, .22, -.02, .05), (1.75, .28, .0, .03)], F), key=K((a, 1.5), (lit, 1.8), (b, 2.2)), env=K((a, .60), (lit+.6, .85)),
-                 **tube_cam(path((a, (1.36, .58, 1.92)), (a+.45, (1.34, .62, 1.85)), (w1, (1.14, .90, 1.45)), (b, (1.02, .95, 1.22)), v1=(-.05, 0, -.08)), path((a, (1.58, .07, 0)), (a+.45, (1.58, .08, 0)), (w1, (1.56, .20, 0)), (b, (1.585, .232, 0))), K((a, 49.), (w1, 40.)), K((a+.3, 29.), (w1+.1, 21.), (b, 20.)), light_reach=.2, shadow_radius=.7, ao=.05, shadow_center=(1.6, .1, 0)))
+                 **tube_cam(path((a, (1.60, .50, 1.78)), (c0-.1, (1.57, .47, 1.70)), (e+.25, (1.12, .90, 1.36)), (b, (1.02, .95, 1.22)), v0=(-.02, -.02, -.05), v1=(-.05, 0, -.08)), path((a, (1.60, .185, 0)), (c0-.1, (1.60, .19, 0)), (e+.25, (1.575, .228, 0)), (b, (1.585, .232, 0))), K((a, 24.), (c0-.05, 26.), (e+.25, 40.)), K((a, 27.), (c0-.05, 26.), (e+.25, 20.)), light_reach=.2, shadow_radius=.7, ao=.05, shadow_center=(1.6, .1, 0)))
 
 
 # ---------------------------------------------------------------- shots 9 to 13: one blade, 25 times life size
@@ -249,10 +249,10 @@ NOGLOW = [('passages', dict(glow=0.))]
 def gas(t0, t1, amount=1., rate=.5, light=1., paths=None):
     """hot gas in the ring between hub and casing: thickest behind the blades, so they stand against the glow -> (fires, flows)"""
     A = amount if callable(amount) else (lambda t: amount)
-    f = Fire([(-3.2, 7.66, 8.50, 0, .8), (-1.6, 7.66, 8.50, .04, .85), (-.5, 7.66, 8.50, .07, .9), (.6, 7.66, 8.50, .75, .98), (2.2, 7.66, 8.50, 1., 1.), (3.5, 7.66, 8.50, .8, .95)], source=-3., travel=phase(3.*rate, t0, t1), scale=1.1, stretch=.35,
-             density=lambda t: 2.4*A(t), bright=.46*light, steps=26); P1, P2 = paths or (HOTP, HAZEP)
-    h = Lines(P1, count=420, alpha=lambda t: .30*A(t), width=.008, length=.22, travel=phase(rate, t0, t1), segs=20)
-    w = Lines(P2, count=220, alpha=lambda t: .10*A(t), width=.045, length=.40, travel=phase(rate*.9, t0, t1), segs=20)
+    f = Fire([(-3.2, 7.66, 8.50, 0, .8), (-1.6, 7.66, 8.50, .04, .85), (-.5, 7.66, 8.50, .07, .9), (.6, 7.66, 8.50, .75, .98), (2.2, 7.66, 8.50, 1., 1.), (3.5, 7.66, 8.50, .8, .95)], source=-3., travel=phase(lambda t: 3.*val(rate, t), t0, t1), scale=1.1, stretch=.35,
+             density=lambda t: 2.4*A(t), bright=lambda t: .46*val(light, t), steps=26); P1, P2 = paths or (HOTP, HAZEP)
+    h = Lines(P1, count=420, alpha=lambda t: .30*A(t), width=.008, length=.22, travel=phase(lambda t: val(rate, t), t0, t1), segs=20)
+    w = Lines(P2, count=220, alpha=lambda t: .10*A(t), width=.045, length=.40, travel=phase(lambda t: .9*val(rate, t), t0, t1), segs=20)
     return [f], [w, h]
 
 
@@ -292,10 +292,10 @@ FEED = model.feed_paths()
 
 def shot11a():
     """where the cooler air comes from: out of the last compressor row, along the shaft, up the disc to the blade roots"""
-    a, b = cut(13), P11; f = K((a-.1, 0.), (a+.62, 1.05), ease='linear')
+    a, b = cut(13), P11; f = K((a-.1, .62), (a+.42, 1.05), ease='linear')
     air = Lines(FEED, count=700, alpha=.8, width=.0028, length=.16, travel=phase(.9, a, b), segs=18, reveal=f)
-    return Scene(model.build(), parts=only('e')+[('combustor', dict(ghost=1.)), ('shaft.hp.cone', dict(ghost=1.)), ('hpt.r1.disc', dict(ghost=1.))], spin=dict(hp=phase(1.6, a, b)), flows=[air], dim=.35, tilt=46, key=2.2, env=.9,
-                 **tube_cam(path((a, (1.15, .42, 2.05)), (b, (1.55, .42, 1.55)), v0=(.4, 0, -.5), v1=(.6, 0, -.9)), path((a, (1.52, .11, .0)), (b, (1.70, .17, .05))), 46., 26., light_reach=.2, shadow_radius=.8, ao=.05, shadow_center=(1.6, .1, 0)))
+    return Scene(model.build(), parts=only('e')+[('combustor', dict(ghost=1.)), ('shaft.hp.cone', dict(ghost=1.)), ('hpt.r1.disc', dict(ghost=1.)), ('hpt.r1', dict(ghost=1.))], spin=dict(hp=0.), flows=[air], dim=.35, tilt=46, key=2.2, env=.9,
+                 **tube_cam(path((a, (1.30, .50, 1.75)), (b, (1.62, .50, 1.10)), v0=(.4, 0, -.7), v1=(.5, 0, -1.)), path((a, (1.62, .15, .0)), (b, (1.77, .22, .08))), 46., 25., light_reach=.2, shadow_radius=.8, ao=.05, shadow_center=(1.6, .1, 0)))
 
 
 def shot11():
@@ -321,10 +321,10 @@ def _turn(P, k):
 def shot13():
     """along the ring, low: blade after blade, each in its film, curving away in the roaring gas"""
     a, b = cut(15), cut(16); at_ = lambda x, r, q: (x, r*math.cos(q), r*math.sin(q)); hot = [model.hot_paths(n=520, x0=-2.6, x1=1.2, ks=(-9, 6), seed=q) for q in (4, 9)]
-    fi, fl = gas(a, b, 1.15, rate=.75, light=1.15, paths=hot)
+    sg = event('gas surge', cap('than your', 15)); surge = K((sg-.28, 0.), (sg+.08, 1.), (sg+.45, .75), (b, .35)); fi, fl = gas(a, b, lambda t: 1.15+1.1*surge(t), rate=lambda t: .75+.8*surge(t), light=lambda t: 1.1+.75*surge(t), paths=hot)
     cool = Lines(np.concatenate([_turn(FILM, k) for k in range(-6, 4)]), count=2800, alpha=.5, width=.0080, length=.45, travel=phase(.55, a, b), segs=14)
-    return big(dict(eye=path((a, at_(-.92, 8.13, .345)), (b, at_(-.90, 8.15, .215)), v0=(0, .05, -.4), v1=(0, .05, -.4)), target=path((a, at_(.02, 8.06, .03)), (b, at_(.02, 8.06, -.10)), v0=(0, 0, -.35), v1=(0, 0, -.35)), roll=-14., fov=48.), n=17, key=1.3, env=.62,
-               parts=[('blade', dict(glow=.5, film=1.)), ('neighbour', dict(glow=.5, film=1.)), ('lid', dict(visible=0.)), ('channel', dict(glow=.40)), ('overhead', dict(shadow=False))]+NOGLOW, flows=fl+[cool], fires=fi)
+    return big(dict(eye=path((a, at_(-1.02, 8.13, .372)), (b, at_(-.86, 8.15, .335)), v0=(.05, 0, -.1), v1=(.05, 0, -.1)), target=path((a, at_(.02, 8.06, .015)), (b, at_(.02, 8.06, .005)), v0=(0, 0, 0), v1=(0, 0, 0)), roll=-14., fov=48.), n=17, key=1.3, env=.62,
+               parts=[('blade', dict(glow=.5, film=1.)), ('neighbour', dict(glow=.5, film=1.)), ('lid', dict(visible=0.)), ('channel', dict(glow=lambda t: .40+.22*surge(t))), ('overhead', dict(shadow=False))]+NOGLOW, flows=fl+[cool], fires=fi)
 
 
 # ---------------------------------------------------------------- shots 14, 15: the thin jet, and the fan
@@ -352,19 +352,22 @@ def shot14():
 
 def shot15():
     """the thin jet dies; second turbine locks; its thin shaft runs inside the fat one, turning slower; then the whole fan; the hull closes"""
-    a, b = cut(17), cut(18); off = event('thin jet gone', a+.35); t1 = event('second turbine locks', cap('behind the', 17)+.02); m1 = t1+.45; sh = event('thin shaft in place', cap('first, on', 17)+.72); m2 = cap('That one', 17)+.12; f0 = m2-.05; f1 = event('fan locks', cap('a huge', 17)+.12); m3 = f1+.62
-    old, new = K((a, 1.), (off, 0.)), K((t1-.1, 0.), (t1+.4, 1.)); fire, air = core_run(a, b, .8, jet=old); fire.p['density'] = lambda t: 11*max(old(t), new(t)*0+.0)
-    air.p['alpha'] = lambda t: .75*old(t); inflow = Annulus(model.tube_air(None, 1.45, r1=.33), n=220, count=420, alpha=lambda t: .34*(1-old(t))*(1-K((f1-.3, 0.), (f1+.3, 1.))(t)), width=.0075, length=.15, travel=phase(.36, a, b), seed=5, clip=(-9, .72))
+    a, b = cut(17), cut(18); off = a+.25; t1 = event('second turbine locks', cap('behind the', 17)+.02); m1 = t1+.45; sh = event('thin shaft in place', cap('first, on', 17)+.72); m2 = cap('That one', 17)+.12; f0 = m2-.05; f1 = event('fan locks', cap('a huge', 17)+.12); m3 = f1+.62
+    old, new = K((t1-.04, 1.), (t1+.22, 0.)), K((t1-.05, 0.), (t1+.35, 1.)); slide = arrive(off, t1, 2.6); back = lambda t: min(3.7, 1.93+slide(t)[0])               # the exhaust runs straight aft until the arriving turbine takes it
+    can_ = [q for q in model.can_fire() if q[0] < 1.72]; jet = lambda t: can_+[(1.80, .306, .336, .9, .95)]+[(1.86+(back(t)-1.86)*u, .30*max(0, 1-u*2.2), R, d, H) for u, R, d, H in ((.12, .337, .9, .95), (.35, .335, .9, .90), (.65, .33, .75, .72), (.88, .31, .45, .52), (1., .29, 0, .4))]
+    fire = Fire(jet, source=1.5, travel=phase(2.6, a, b), scale=2.8, stretch=.40, density=lambda t: 8.*old(t), bright=.60, steps=22, sector=SEC(.7, .4, 108))
+    air = Annulus(model.tube_air(1.52, 3.9, turbine=True, r1=.34), n=300, count=620, alpha=lambda t: .6*old(t), width=.0080, length=.16, travel=phase(.62, a, b), seed=5, clip=lambda t: (-9, back(t)))
+    inflow = Annulus(model.tube_air(None, 1.45, r1=.33), n=220, count=420, alpha=lambda t: .34*(1-old(t))*(1-K((f1-.3, 0.), (f1+.3, 1.))(t)), width=.0075, length=.15, travel=phase(.36, a, b), seed=5, clip=(-9, .72))
     warm = Fire(lambda t: [(x, p, q, d if x < 1.8 else d*new(t), H) for x, p, q, d, H in model.can_fire()], source=1.5, travel=phase(.95, a, b), scale=4.2, density=lambda t: 13*(1-old(t)), bright=1.0, sector=SEC(.62, .4, 108), cells=(*model.CELLS, .35, .12), steps=16)
-    core = _air('core', count=460, n=240, samples=240, alpha=lambda t: .5*new(t), width=.0060, length=.12, travel=phase(.42, a, b), seed=5, clip=lambda t: (K((f1-.1, .74), (f1+.5, -2.))(t), 99))
-    lpt = dict(offset=arrive(off, t1, 2.6), accent=K((t1+.1, 1.), (m1, 0.)), visible=K((off, 0.), (off+.12, 1.)))
-    G = lambda hi: K((m1-.15, 0.), (m1+.25, hi), (m2+.1, hi), (m2+.55, 0.)); glass = [(q, dict(ghost=G(1.))) for q in ('tube', 'hpc', 'combustor', 'shaft.hp.cone', 'hpt.r1.disc', 'hpt.hubwall')]; fat = [('shaft.hp', dict(ghost=G(1.))), ('shaft.hp.front', dict(ghost=G(1.))), ('hpc.*', dict(visible=lambda t: 1-.82*G(1.)(t)))]
+    core = _air('core', count=460, n=240, samples=240, alpha=lambda t: .5*new(t), width=.0060, length=.12, travel=phase(.42, a, b), seed=5, clip=lambda t: (K((f1-.1, 1.45), (f1+.5, -2.))(t), 99))
+    lpt = dict(offset=slide, accent=K((t1+.1, 1.), (m1, 0.)), visible=K((off, 0.), (off+.12, 1.)))
+    G = lambda hi: K((m1-.15, 0.), (m1+.25, hi), (m2+.1, hi), (m2+.55, 0.)); glass = [(q, dict(ghost=G(1.))) for q in ('tube', 'hpc', 'combustor', 'shaft.hp.cone', 'hpt.r1.disc', 'hpt.hubwall')]; fat = [('shaft.hp', dict(ghost=G(1.))), ('shaft.hp.front', dict(ghost=G(1.))), ('hpc.*', dict(visible=lambda t: 1-.90*G(1.)(t)))]
     fan = dict(offset=arrive(f0, f1, -1.5), visible=K((f0, 0), (f0+.25, 1)), accent=K((f1+.2, 1.), (m3, .0)))
-    lp = phase(K((event('second turbine starts turning', t1+.1), 0.), (sh, 1.0), (f1, 1.2), (b, 1.5)), a, b); lag = lambda t0: (lambda t: -lp(min(t, t0)))                     # a part that joins later starts turning later
+    lp = phase(K((event('second turbine starts turning', t1+.1), 0.), (sh, .75), (m2+.1, .75), (f1, 1.2), (b, 1.5)), a, b); lag = lambda t0: (lambda t: -lp(min(t, t0)))                     # a part that joins later starts turning later
     event('shaft starts turning', sh); event('fan starts turning', f1)
     return Scene(model.build(), parts=[('step_g', dict(visible=K((f1+.35, 0.), (f1+.6, 1.)), ghost=K((f1+.55, 1.), (b-.05, 0.)))), *[(q, dict(ghost=0.)) for q in ('lpt', 'lpc', 'fan', 'exhaust', 'shaft.lp')], ('lpt', lpt), ('lpt.casing', lpt), ('lpt.duct', lpt), ('exhaust', dict(visible=K((m1, 0), (m1+.4, 1)))), ('lpc', dict(fan, turn=0.)), ('fan', dict(fan, turn=lag(f1))),
                                        ('lpc.r1', dict(turn=lag(f1))), ('lpc.drum', dict(turn=lag(f1))), ('shaft.lp', dict(offset=arrive(m1, sh, 2.9), visible=K((m1, 0), (m1+.1, 1)), accent=K((m2-.3, 1.), (m2+.05, 0.)), turn=lag(sh))), *glass, *fat],
-                 spin=dict(hp=phase(5.2, a, b), lp=lp), flows=[air, inflow, core], fires=[fire, warm], dim=K((a, .1), (off+.2, .6), (f1+.2, .6), (m3, .0)), lights=lamp([(1.57, .25, .05, .3), (1.6, .1, .3, .3), (2.0, 0, .3, .25)], lambda t: 1-.6*(G(1.)(t))), tilt=60, light_reach=.55, shutter=.2,
+                 spin=dict(hp=phase(4.4, a, b), lp=lp), flows=[air, inflow, core], fires=[fire, warm], dim=K((a, .1), (off+.2, .6), (f1+.2, .6), (m3, .0)), lights=lamp([(1.57, .25, .05, .3), (1.6, .1, .3, .3), (2.0, 0, .3, .25)], lambda t: 1-.6*(G(1.)(t))), tilt=60, light_reach=.55, shutter=.2,
                  eye=path((a, (4.7, 1.3, 5.3)), (t1, (3.9, 1.3, 5.1)), (m1+.2, (1.9, 1.0, 3.7)), (m2-.15, (1.0, .95, 3.4)), (f1-.05, (-4.6, 1.8, 7.0)), (b, (-4.4, 1.75, 6.5)), v0=(-.3, 0, 0)), target=path((a, (2.0, -.05, 0)), (t1, (1.85, -.05, 0)), (m1+.2, (1.45, -.04, 0)), (m2-.15, (1.30, -.04, 0)), (f1-.05, (.95, -.12, 0)), (b, (.98, -.10, 0))),
                  roll=60., fov=K((t1, 35.), (m1+.2, 31.), (m2-.1, 26.), (f1, 39.5)), shadow_center=(1.2, 0, 0), shadow_radius=2.3, ao=.14)
 

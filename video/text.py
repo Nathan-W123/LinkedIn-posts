@@ -23,7 +23,7 @@ def layer(s, kind, W, H, size, color, y, anchor='mm', maxw=.72, amber=()):
     sh = Image.new('L', (W, H)); ds = ImageDraw.Draw(sh)
     for i, l in enumerate(lines): ds.text((W/2, y0+i*lh), l, 255, f, 'mm', stroke_width=int(10*k))
     sh = np.asarray(sh.filter(ImageFilter.GaussianBlur(14*k)), np.float32)*.55
-    sw = max(int((7 if kind == 'cap' else 4)*k), 1); hot = [w.strip('.,?!') for w in amber]
+    sw = max(int((7 if kind == 'cap' else 9 if kind == 'name' else 4)*k), 1); hot = [w.strip('.,?!') for w in amber]
     for i, l in enumerate(lines):
         d.text((W/2, y0+i*lh), l, color+(255,), f, 'mm', stroke_width=sw, stroke_fill=(8, 10, 14, 255)); x = W/2-d.textlength(l, f)/2; done = ''
         for w in l.split(' '):
@@ -54,7 +54,7 @@ def typeset(s, size, k):
 
 
 @functools.lru_cache(64)
-def eq_layer(s, W, H, y, size=67):
+def eq_layer(s, W, H, y, size=63):
     k = W/1080; m = typeset(s, size, k); big = Image.new('L', (W, m.height+int(40*k))); big.paste(m, ((W-m.width)//2, int(20*k))); a = np.asarray(big, np.float32)/255
     e = np.asarray(big.filter(ImageFilter.MaxFilter(max(int(7*k)//2*2+1, 3))), np.float32)/255; sh = np.asarray(big.filter(ImageFilter.MaxFilter(max(int(13*k)//2*2+1, 3))).filter(ImageFilter.GaussianBlur(12*k)), np.float32)/255*.6
     al = np.maximum(a, e); c = np.array(AMBER, float)*a[..., None]+np.array([8, 10, 14.])*(al-a)[..., None]; lo = int(y*k-big.height/2); return lo, lo+big.height, (al+sh*(1-al))[..., None], c
@@ -66,7 +66,7 @@ def overlay(im, w):
         if L is None or al <= 0: return
         lo, hi, a, c = L; im[lo:hi] = np.clip(im[lo:hi]*(1-a*al)+c*al+.5, 0, 255).astype(np.uint8)
     if w.get('headline') and w['headline'][0]: put(layer(w['headline'][0], 'head', W, H, 92, (255, 255, 255), w.get('headline_y', 420)), w['headline'][1])
-    if w.get('name') and w['name'][0]: put(layer(w['name'][0], 'name', W, H, 62, AMBER, 1300), w['name'][1])
+    if w.get('name') and w['name'][0]: put(layer(w['name'][0], 'name', W, H, 76, AMBER, 1292), w['name'][1])
     for s, al, y in w.get('equations', ()): put(eq_layer(s, W, H, y), al)
     if w.get('caption'): put(layer(w['caption'], 'cap', W, H, 72, (255, 255, 255), 1385, amber=w.get('amber', ())), 1.)
     return im

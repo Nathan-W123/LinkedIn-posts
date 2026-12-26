@@ -147,7 +147,7 @@ def build(cut=True, nozzle=False):
     c = G['exhaust_cone']; add(part('exhaust.cone', lathe(np.r_[np.c_[c['x'], np.maximum(c['r'], 0)], [(c['x'][0], 0)]], bevel=0, seg=104), M['nickelcase'], tags=tag('exhaust', 'step_g')))
     # --- straight duct walls that flare open in shot 8 (hidden elsewhere: tag 'duct')
     x = np.linspace(1.385, 1.80, 40)
-    add(part('duct.outer', shell(x, np.full(40, .268), .006, bevel=.001, seg=160, **arc), M['steel'], tags=['engine', 'duct'])); add(part('duct.inner', shell(x, np.full(40, .234), .006, bevel=.001, seg=160, **arc), M['steel'], tags=['engine', 'duct']))
+    add(part('duct.outer', shell(x, np.full(40, .274), .012, bevel=.001, seg=160, **arc), M['steel'], tags=['engine', 'duct'])); add(part('duct.inner', shell(x, np.full(40, .234), .012, bevel=.001, seg=160, **arc), M['steel'], tags=['engine', 'duct']))
     if nozzle:
         x = np.linspace(1.856, 2.50, 26); u = (x-x[0])/(x[-1]-x[0]); f = u*u*(3-2*u)
         add(part('nozzle', shell(x, .356-.176*f, .010, bevel=.002, seg=160, **arc), M['nickelcase'], tags=['engine', 'nozzle'])); add(part('nozzle.lip', lathe([(2.49, .168), (2.515, .168), (2.515, .186), (2.49, .186)], bevel=.002, seg=160, **arc), M['steel'], tags=['engine', 'nozzle']))
@@ -337,11 +337,11 @@ def film_paths(m=64, seed=2):
     rng = np.random.default_rng(seed); out = []; jets = []
     for h in E['cooled_hpt_blade']['holes']:
         f = h['span']; P2 = _loop_at([q['loop_x_t'] for q in E['cooled_hpt_blade']['outer_loops']], f)*S; k = len(P2)//2+1
-        c = P2[:k] if h['side'] == 'suction' else np.r_[P2[k-1:], P2[:1]][::-1]; j = np.argmin(np.hypot(c[:, 0]-h['x']*S, c[:, 1]-h['t']*S)); c = c[j:-3]       # stop before the round tail end
+        c = P2[:k] if h['side'] == 'suction' else np.r_[P2[k-1:], P2[:1]][::-1]; j = np.argmin(np.hypot(c[:, 0]-h['x']*S, c[:, 1]-h['t']*S)); c = c[j:-5]       # stop before the round tail end
         for rep in range(2):
             e = np.gradient(c, axis=0); nn = np.c_[-e[:, 1], e[:, 0]]; nn /= np.linalg.norm(nn, axis=1)[:, None]; nn *= 1 if h['side'] == 'suction' else -1; q = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]
-            Q = c+nn*(.006+.024*rng.uniform(.3, 1.3)*np.sqrt(q/q[-1]))[:, None]; dr = Q[-1]-Q[-5]; Q = np.r_[Q, Q[-1]+dr/np.linalg.norm(dr)*np.linspace(.03, .24, 8)[:, None]]; q = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]
-            u = np.linspace(0, q[-1], m); X, T = np.interp(u, q, Q[:, 0]), np.interp(u, q, Q[:, 1]); r = 7.64+.794*f+(.03*(1-np.exp(-u*9)) if h['dir_r'] else 0)+rng.uniform(-.012, .012)*u; a = T/r
+            Q = c+nn*(.005+.012*rng.uniform(.3, 1.3)*np.sqrt(q/q[-1]))[:, None]; dr = Q[-1]-Q[-6]; Q = np.r_[Q, Q[-1]+dr/np.linalg.norm(dr)*np.linspace(.03, .24, 8)[:, None]]; q = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]
+            u = np.linspace(0, q[-1], m); X, T = np.interp(u, q, Q[:, 0]), np.interp(u, q, Q[:, 1]); r = np.hypot(*_lift(np.c_[X, T]/S, np.clip(f+rng.uniform(-.012, .012)+(.02 if h['dir_r'] else 0)*(1-np.exp(-u*9)), .02, .955))[:, 1:].T); a = T/r
             out.append(np.c_[X, r*np.cos(a), r*np.sin(a), np.full(m, .05)]); a = h['t']/h['r']; p = np.array([h['x'], h['r']*np.cos(a), h['r']*np.sin(a)])*S
             d = np.array([h['dir_x'], h['dir_r']*np.cos(a)-h['dir_t']*np.sin(a), h['dir_r']*np.sin(a)+h['dir_t']*np.cos(a)]); n3 = np.array([nn[0, 0], -nn[0, 1]*np.sin(a), nn[0, 1]*np.cos(a)]); d = d*.5+n3; d /= np.linalg.norm(d); v = np.linspace(0, .34*rng.uniform(.8, 1.15), m)[:, None]
             jets.append(np.c_[p+d*v+np.array([1., 0, 0])*v*v*1.2, np.full(m, .30)])
@@ -382,8 +382,8 @@ def feed_paths(n=260, m=110, seed=8):
     """Cooling air from the last compressor row, inward past the can along the shaft, and out along the turbine disc to the blade roots."""
     rng = np.random.default_rng(seed); out = []; r = _row(); xc = r['x_centre']
     for _ in range(n):
-        g = rng.random(); a = np.radians(rng.uniform(5, 150)); A = np.array([(1.20, .262+.010*g), (1.36, .240+.012*g), (1.42, .222), (1.455, .165+.01*g), (1.49, .135+.015*g), (1.60, .125+.025*g), (1.70, .125+.025*g), (1.765, .150), (1.785, .20), (1.795, .26), (xc-.018, .300), (xc-.012+.02*g, .318)])
-        t = np.linspace(0, len(A)-1, 90); Z = PchipInterpolator(np.arange(len(A)), A)(t); q = a+rng.normal(0, .02)*np.sin(Z[:, 0]*6); out.append(_resample(np.c_[Z[:, 0], Z[:, 1]*np.cos(q), Z[:, 1]*np.sin(q)], m, np.full(90, .9)))
+        g = rng.random(); a = 2*np.pi/44*rng.integers(1, 18); A = np.array([(1.20, .262+.010*g), (1.36, .240+.012*g), (1.42, .222), (1.455, .165+.01*g), (1.49, .135+.015*g), (1.60, .125+.025*g), (1.70, .125+.025*g), (1.765, .150), (1.785, .20), (1.795, .26), (xc-.010, .294), (xc-.008+.016*g, .312), (xc-.008+.016*g, .332)])
+        t = np.linspace(0, len(A)-1, 90); Z = PchipInterpolator(np.arange(len(A)), A)(t); q = a+rng.normal(0, .05)*np.clip((1.78-Z[:, 0])/.12, 0, 1); out.append(_resample(np.c_[Z[:, 0], Z[:, 1]*np.cos(q), Z[:, 1]*np.sin(q)], m, np.full(90, .9)))
     return np.array(out, np.float32)
 
 
@@ -391,8 +391,8 @@ def straight_paths(n=420, m=130, seed=6, wide=False):
     """air behind the compressor: straight through a narrow ring, or (wide) spreading as the walls open"""
     rng = np.random.default_rng(seed); out = []
     for _ in range(n):
-        g = rng.random(); a = np.radians(rng.choice([rng.uniform(328, 358.5), rng.uniform(159.5, 200), rng.uniform(200, 328), rng.uniform(2, 60)], p=[.45, .12, .23, .20])); r0 = .2385+.018*g; r1 = .185+.145*g if wide else .238+.026*g; e = .305+.03*g if wide else r1
-        A = np.array([(1.20, .262+.012*g, 1.6), (1.385, r0, 1.6), (1.41, r0, 1.5), (1.52, r1, .5 if wide else 1.6), (1.70, r1, .45 if wide else 1.6), (1.80, e, .9 if wide else 1.6), (1.90, e, 1.3 if wide else 1.6)])
+        g = rng.random(); a = np.radians(rng.choice([rng.uniform(328, 358.5), rng.uniform(159.5, 200), rng.uniform(200, 328), rng.uniform(2, 60)], p=[.45, .12, .23, .20])); r0 = .2385+.018*g; r1 = .190+.135*g if wide else .238+.026*g; e = .305+.03*g if wide else r1
+        A = np.array([(1.20, .262+.012*g, 1.6), (1.385, r0, 1.6), (1.42, r0, 1.5), (1.60, r1, .5 if wide else 1.6), (1.70, r1, .45 if wide else 1.6), (1.80, e, .9 if wide else 1.6), (1.90, e, 1.3 if wide else 1.6)])
         t = np.linspace(0, len(A)-1, 120); Z = PchipInterpolator(np.arange(len(A)), A)(t); out.append(_resample(np.c_[Z[:, 0], Z[:, 1]*np.cos(a), Z[:, 1]*np.sin(a)], m, np.full(120, 1.), Z[:, 2]))
     return np.array(out, np.float32)
 

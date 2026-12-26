@@ -7,7 +7,7 @@ DEFAULT = dict(eye=(0, 0, 8.), target=(0, 0, 0), roll=50., fov=34., up=(0., 1., 
                key_dir=(-.35, 1., .65), key_color=(1., .97, .92), key=3.0, key_size=.22, env=1.0, ao=.22, nao=6, nssr=7,
                shadow_center=(1.2, 0, 0), shadow_radius=2.9, dim=0., lights=[], light_reach=.55, bg=((.010, .012, .016), (.085, .100, .125)), bg_center=(.5, .53),
                exposure=1.0, bloom=.07, saturation=1.18, contrast=1.25, vignette=.55, grain=.018, clean=.85)
-STATE = dict(visible=1., offset=(0, 0, 0), accent=0., ghost=0., glow=0., glow_dir=(.3, .25, .3), film=0., grow=1., shadow=True, firelit=1., drill=1., flare=(0., 0., 1.), turn=0., bend=(0., 0., 7.64, 8.43))
+STATE = dict(visible=1., offset=(0, 0, 0), accent=0., ghost=0., glow=0., glow_dir=(.3, .25, .3), film=0., grow=1., shadow=True, firelit=1., drill=1., edge=0., flare=(0., 0., 1.), turn=0., bend=(0., 0., 7.64, 8.43))
 
 
 class Scene:
