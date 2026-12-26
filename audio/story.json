@@ -95,5 +95,70 @@
    "pause": 0.5
   }
  ],
- "cues": []
+ "cues": [
+  {
+   "line": 0,
+   "at": "end",
+   "offset": -0.0169,
+   "sound": "cues/hook.wav",
+   "gain": -11,
+   "len": 2.4
+  },
+  {
+   "line": 2,
+   "at": "start",
+   "offset": 1.0002,
+   "sound": "cues/tap_string.wav",
+   "gain": -25,
+   "len": 0.9
+  },
+  {
+   "line": 3,
+   "at": "end",
+   "offset": -0.0082,
+   "sound": "cues/tap_board.wav",
+   "gain": -10,
+   "len": 1.05
+  },
+  {
+   "line": 6,
+   "at": "start",
+   "offset": 1.034,
+   "sound": "cues/choked.wav",
+   "gain": -10,
+   "len": 0.9
+  },
+  {
+   "line": 9,
+   "at": "end",
+   "offset": -1.1436,
+   "sound": "cues/ring.wav",
+   "gain": -9,
+   "len": 1.95
+  },
+  {
+   "line": 12,
+   "at": "end",
+   "offset": -0.0386,
+   "sound": "cues/double.wav",
+   "gain": -10,
+   "len": 0.95
+  },
+  {
+   "line": 13,
+   "at": "end",
+   "offset": -0.0359,
+   "sound": "cues/ring_damped.wav",
+   "gain": -11,
+   "len": 4.53325
+  },
+  {
+   "line": 16,
+   "at": "end",
+   "offset": 0.0889,
+   "sound": "cues/payoff.wav",
+   "gain": -7,
+   "len": 2.95
+  }
+ ]
 }
