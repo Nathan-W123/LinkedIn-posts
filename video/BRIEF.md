@@ -1,0 +1,1 @@
+Renderer: three.js in headless Chromium (SwiftShader), many jittered passes per frame accumulated in a half-float target (anti-aliasing, soft area shadows, depth of field from the same passes). Benchmark: 8 passes of the plain action at 1080x1920 = 1.5 s per frame on 2 cores.

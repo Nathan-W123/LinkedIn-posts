@@ -1,0 +1,12 @@
+audio/kit/
+*.mp3
+*.wav
+*.m4a
+*.mp4
+*.blend
+audio/out/
+video/out/
+frames/
+node_modules/
+__pycache__/
+src/out/preview_*.png
