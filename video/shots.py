@@ -91,8 +91,11 @@ AMP = decay_amp(0.)
 # ---------------------------------------------------------------- shots
 C1 = cam((-7., -4.3, 4.), -38, 49, 17.5, 0, 50, .02, dx=50, dy=105); C1V = dict(az=1.6, w=-.75, el=.3)      # per second
 def cam1(v): c = dict(C1); [c.__setitem__(k, c[k]+x*v) for k, x in C1V.items()]; return c
+def whole(v):
+    """the whole watch, clear of headline and captions; v counts from the loop point, so the last frame runs into the first"""
+    return cam((.6, -.6, 3.), -90+.8*v, 66, 50.-.6*v, 0, 85, 0., dy=165)
 def shot1(v):
-    p = new(FULL); take(M.state(v+10.607), p); p['cam'] = cam1(v); p['mblur'] = True; p["light"] = dict(inner=2.6, back=.6); return p
+    p = new(FULL); take(M.state(v+10.607), p); f = s5(v, .04, 1.17); p['cam'] = mixc(whole(v), cam1(v), f); p['mblur'] = True; p['light'] = dict(inner=1.4+1.2*f, back=.6); return p
 
 def shot2(v):
     p = new(['stage', 'freespring']); u = .04+.92*(.12*cl((v-2.05)/2.6)+.88*ss(v, 2.1, 4.3)); n = turns(u)
@@ -325,8 +328,8 @@ def shot20(v):
     a = cam((c[0], c[1]+.4, 5.5), -98, 52, 8.5, 0, 85, .04); b = cam((.6, -.6, 3.), -90, 66, 45.5, 0, 85, 0.)
     x = (v-57.05)/(60.53-57.05); c = mixc(a, b, .06*x+.94*s5(v, 56.95, 59.9)); c['w'] = math.exp(math.log(a['w'])*(1-(f := s5(v, 56.95, 59.9)))+math.log(b['w'])*f)-.35*(v-60); p['cam'] = c; return p
 def shot21(v):
-    p = new(FULL); take(M.state(v-52.493), p); p['mblur'] = True; p["light"] = dict(inner=1.); f = s5(v, 60.3, 62.9); p['light'] = dict(inner=1+1.6*f, back=.6)
-    a = cam((.6, -.6, 3.), -90, 66, 45.5, 0, 85, 0.); a['w'] -= .35*(v-60); c = mixc(a, cam1(v-END0), f); p['cam'] = c; return p
+    p = new(FULL); take(M.state(v-52.493), p); p['mblur'] = True; f = s5(v, 60.3, 62.3); p['light'] = dict(inner=1+.4*f, back=.6)
+    a = cam((.6, -.6, 3.), -90, 66, 45.5, 0, 85, 0.); a['w'] -= .35*(v-60); p['cam'] = mixc(a, whole(v-END0), f); return p
 
 SHOTS = [shot1, shot2, shot3, shot4, shot5, shot6, shot7, shot8, shot9, shot10, shot11, shot12, shot13, shot14, shot15, shot16, shot17, shot18, shot19, shot20, shot21]
 def which(v): return int(np.clip(np.searchsorted(CUTS, v+1e-6, side='right')-1, 0, 20))

@@ -1,23 +1,68 @@
-{"headline": "No battery. No chip. A wah keep time?", "lines": [
-{"say": "Yow! How spring fi know wah a second is?"},
-{"say": "Wind it up, an it push. Dat a di mainspring.", "ipa": "wˈɪnd ɪt ˈʌp, an ɪt pˈʊʃ. dat a di mˈiɛnspɹɪŋ."},
-{"say": "But leggo, an it empty inna one blink!"},
-{"say": "So mek it drag one row a gear."},
-{"say": "But di gear dem a race! It empty inna seconds, man!"},
-{"say": "So ketch di last gear wid one likkle lever: di pallet fork."},
-{"say": "BOMBOCLAAT! Now nutten nah move!"},
-{"say": "So someting haffi free it, pon one steady beat."},
-{"say": "Tink bout playground swing. Big or small, each one tek nearly di same time."},
-{"say": "So add one wheel weh swing pon one hairspring: di balance wheel.", "ipa": "sˈʊo ˈad wˈɑn wˈiːl wˈɛ swˈɪŋ pˈɑn wˈɑn hˈɛɹspɹɪŋ: di bˈaləns wˈiːl."},
-{"say": "Each swing flick di fork, an di gear dem step jus once. Tick."},
-{"say": "But lef it alone, an friction nyam di swing till it stop!", "ipa": "bˌʌt lˈɛf ɪt ɐlˈʊon, an fɹˈɪkʃən njˈɑm di swˈɪŋ tˈɪl ɪt stˈɑːp!"},
-{"say": "So di axle tun inna tiny lab-made ruby dem: di jewels.", "ipa": "sˈʊo di ˈaksəl tˈʌn ˈɪna tˈaɪni lˈabmiɛd ɹˈuːbi dɛm: di dʒˈuːəlz."},
-{"say": "It last longer. But it still a fade, man!"},
-{"say": "So five time a second, di gear dem push back."},
-{"say": "One tooth shove di fork, an di fork kick di wheel."},
-{"say": "Di swing tell di gear dem when fi move."},
-{"say": "An di gear dem keep di swing alive."},
-{"say": "Five tick, an di han move one second."},
-{"say": "Di spring nuh know wah a second is. A di loop know!"},
-{"say": "Which part yuh woulda never tink bout?"}
-]}
+{
+ "headline": "No battery. No chip. A wah keep time?",
+ "lines": [
+  {
+   "say": "Yow! How watch count one second?"
+  },
+  {
+   "say": "Wind it, it push: di mainspring."
+  },
+  {
+   "say": "But leggo, an it empty inna one blink!"
+  },
+  {
+   "say": "So mek it drag some gear."
+  },
+  {
+   "say": "But di gear dem race! Empty inna seconds, man!"
+  },
+  {
+   "say": "So a lever ketch di last gear: di pallet fork."
+  },
+  {
+   "say": "BOMBOCLAAT! Now nutten nah move!"
+  },
+  {
+   "say": "So someting haffi free it, steady steady."
+  },
+  {
+   "say": "Tink bout playground swing. Big or small, nearly di same time each."
+  },
+  {
+   "say": "So add a wheel pon a hairspring: di balance wheel."
+  },
+  {
+   "say": "Each swing flick di fork, an di gear step once. Tick."
+  },
+  {
+   "say": "But lef alone, friction nyam di swing till it stop!"
+  },
+  {
+   "say": "So di axle tun inna tiny lab-made ruby: di jewels."
+  },
+  {
+   "say": "It last longer. But it still a fade!"
+  },
+  {
+   "say": "Five time a second, di gear push back."
+  },
+  {
+   "say": "One tooth shove di fork. Di fork kick di wheel."
+  },
+  {
+   "say": "Swing tell gear when fi move."
+  },
+  {
+   "say": "An di gear dem keep di swing alive, man."
+  },
+  {
+   "say": "Five tick, an di han move one second."
+  },
+  {
+   "say": "Di spring nuh know. A di loop count it!"
+  },
+  {
+   "say": "BOMBOCLAAT! Yuh mek a watch!"
+  }
+ ]
+}

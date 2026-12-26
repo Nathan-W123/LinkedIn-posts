@@ -1,8 +1,8 @@
 # Final script
 
-197 words, 64.3 s. The spoken source is audio/story.json.
+196 words, 64.3 s. The spoken source is audio/story.json.
 
-1. How can a spring know what a second is?
+1. How does a watch know what a second is?
 2. Wind it up, and it pushes. That's the mainspring.
 3. But let go, and it's empty in a blink.
 4. So make it drag a row of gears.
@@ -22,4 +22,4 @@
 18. And the gears keep the swing alive.
 19. Five ticks, and the hand moves one second.
 20. The spring doesn't know what a second is. The loop does.
-21. Which part would you never have thought of?
+21. And that's it. You made a watch.

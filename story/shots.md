@@ -4,7 +4,7 @@ Times from audio/beats.json. Neighbouring shots differ in size and angle.
 
 | # | Time | Line | Picture | Camera |
 |---|---|---|---|---|
-| 1 | 0.00 to 2.05 | How can a spring know what a second is? | HOOK. Finished watch, close three-quarter view, dial open over the balance; balance swings, seconds hand steps. Headline. | Three-quarter, close, slow push |
+| 1 | 0.00 to 2.05 | How does a watch know what a second is? | HOOK. The whole finished watch, running; the camera pushes in to the open window by 1.2 s. Headline. | Whole watch, then close three-quarter |
 | 2 | 2.05 to 4.71 | Wind it up, and it pushes. That's the mainspring. | Everything else gone. A loose coil is wound tight round its arbor. Orange, settling to blued steel. | Low macro, side light |
 | 3 | 4.71 to 7.49 | But let go, and it's empty in a blink. | FAIL. The coil bursts open (slowed down) and lies slack. | Top-down, wider |
 | 4 | 7.49 to 9.80 | So make it drag a row of gears. | The coil sits in its barrel; wheels drop in one after another, each orange as it lands, each meshing. | High three-quarter, sweeping from barrel to last gear |
@@ -24,7 +24,7 @@ Times from audio/beats.json. Neighbouring shots differ in size and angle.
 | 18 | 51.97 to 55.55 | And the gears keep the swing alive. | The glow runs back, gears to fork to balance, and keeps circling; then dial and case slide over the running works and drop on. | Same shot orbits, wider |
 | 19 | 55.55 to 58.25 | Five ticks, and the hand moves one second. | Orange seconds hand is pressed on exactly at a mark, waits, then makes five visible steps to the next. | Tight on small seconds hand, raking |
 | 20 | 58.25 to 61.73 | The spring doesn't know what a second is. The loop does. | Pull back to the whole watch; balance beating in the open dial. | Pull back from hand to whole watch |
-| 21 | 61.73 to 64.30 | Which part would you never have thought of? | Settles into the exact framing of line 1. | Exact framing of shot 1 |
+| 21 | 61.73 to 64.30 | And that's it. You made a watch. | Stays on the whole watch and settles into the first frame. | Whole watch, exact framing of frame 0 |
 
 ## Must line up with the sound (video seconds)
 

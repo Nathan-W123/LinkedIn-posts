@@ -4,8 +4,8 @@
  "min_length": 60,
  "lines": [
   {
-   "say": "How can a spring know what a second is?",
-   "visual": "HOOK. Finished watch, close three-quarter view, dial open over the balance; balance swings, seconds hand steps. Headline.",
+   "say": "How does a watch know what a second is?",
+   "visual": "The whole finished watch; the camera pushes in to the open window, balance swinging, seconds hand stepping. Headline.",
    "pause": 0.45
   },
   {
@@ -104,8 +104,8 @@
    "pause": 0.6
   },
   {
-   "say": "Which part would you never have thought of?",
-   "visual": "Settles into the exact framing of line 1.",
+   "say": "And that's it. You made a watch.",
+   "visual": "Stays on the whole watch and settles into the exact framing of the first frame.",
    "pause": 0.7
   }
  ],
@@ -167,5 +167,6 @@
    "sound": "tick_five.wav",
    "gain": -14
   }
- ]
+ ],
+ "lock": "beats-lock.json"
 }

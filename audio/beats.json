@@ -8,9 +8,9 @@
   {
    "n": 1,
    "start": 0.12,
-   "end": 1.8,
-   "line": "How can a spring know what a second is?",
-   "visual": "HOOK. Finished watch, close three-quarter view, dial open over the balance; balance swings, seconds hand steps. Headline.",
+   "end": 1.841,
+   "line": "How does a watch know what a second is?",
+   "visual": "The whole finished watch; the camera pushes in to the open window, balance swinging, seconds hand stepping. Headline.",
    "equation": ""
   },
   {
@@ -56,7 +56,7 @@
   {
    "n": 7,
    "start": 16.915,
-   "end": 18.331,
+   "end": 18.33,
    "line": "But now nothing moves at all.",
    "visual": "FAIL. Wide on the whole train, wound tight and frozen. Only camera and light move.",
    "equation": ""
@@ -88,7 +88,7 @@
   {
    "n": 11,
    "start": 29.73,
-   "end": 32.654,
+   "end": 32.655,
    "line": "Each swing flicks the fork, and the gears step once. Tick.",
    "visual": "One step in extreme slow motion from above: pin meets fork on 'flicks', escape wheel steps on 'step once', lock on 'Tick'.",
    "equation": ""
@@ -128,7 +128,7 @@
   {
    "n": 16,
    "start": 46.61,
-   "end": 49.066,
+   "end": 49.065,
    "line": "A tooth shoves the fork, and the fork kicks the wheel.",
    "visual": "Extreme slow motion, one move: tooth slides along the ruby face, fork turns, pin is thrown.",
    "equation": ""
@@ -152,7 +152,7 @@
   {
    "n": 19,
    "start": 55.953,
-   "end": 58.053,
+   "end": 58.054,
    "line": "Five ticks, and the hand moves one second.",
    "visual": "Hands and dial are landing; tight on the small seconds hand making exactly five steps to the next mark.",
    "equation": ""
@@ -168,26 +168,26 @@
   {
    "n": 21,
    "start": 61.93,
-   "end": 63.616,
-   "line": "Which part would you never have thought of?",
-   "visual": "Settles into the exact framing of line 1.",
+   "end": 63.371,
+   "line": "And that's it. You made a watch.",
+   "visual": "Stays on the whole watch and settles into the exact framing of the first frame.",
    "equation": ""
   }
  ],
  "captions": [
   {
    "start": 0.12,
-   "end": 0.52,
-   "text": "How can a"
+   "end": 0.46,
+   "text": "How does a"
   },
   {
-   "start": 0.52,
-   "end": 1.06,
-   "text": "spring know what"
+   "start": 0.46,
+   "end": 1.08,
+   "text": "watch know what"
   },
   {
-   "start": 1.06,
-   "end": 1.9,
+   "start": 1.08,
+   "end": 1.94,
    "text": "a second is?"
   },
   {
@@ -272,11 +272,11 @@
   },
   {
    "start": 14.48,
-   "end": 15.4,
+   "end": 15.38,
    "text": "a tiny lever,"
   },
   {
-   "start": 15.4,
+   "start": 15.38,
    "end": 16.3,
    "text": "the pallet fork."
   },
@@ -302,11 +302,11 @@
   },
   {
    "start": 20.3,
-   "end": 20.9,
+   "end": 20.88,
    "text": "at a steady"
   },
   {
-   "start": 20.9,
+   "start": 20.88,
    "end": 21.4,
    "text": "beat."
   },
@@ -352,11 +352,11 @@
   },
   {
    "start": 26.54,
-   "end": 26.88,
+   "end": 26.9,
    "text": "wheel that"
   },
   {
-   "start": 26.88,
+   "start": 26.9,
    "end": 27.46,
    "text": "swings on a"
   },
@@ -392,12 +392,12 @@
   },
   {
    "start": 31.34,
-   "end": 32.36,
+   "end": 32.34,
    "text": "step once."
   },
   {
-   "start": 32.36,
-   "end": 32.75,
+   "start": 32.34,
+   "end": 32.76,
    "text": "Tick."
   },
   {
@@ -412,21 +412,21 @@
   },
   {
    "start": 35.0,
-   "end": 35.46,
+   "end": 35.44,
    "text": "the swing,"
   },
   {
-   "start": 35.46,
+   "start": 35.44,
    "end": 36.39,
    "text": "until it stops."
   },
   {
    "start": 37.29,
-   "end": 37.76,
+   "end": 37.78,
    "text": "So its axle"
   },
   {
-   "start": 37.76,
+   "start": 37.78,
    "end": 38.65,
    "text": "turns in tiny"
   },
@@ -482,17 +482,17 @@
   },
   {
    "start": 47.2,
-   "end": 47.66,
+   "end": 47.68,
    "text": "the fork,"
   },
   {
-   "start": 47.66,
+   "start": 47.68,
    "end": 48.34,
    "text": "and the fork"
   },
   {
    "start": 48.34,
-   "end": 49.17,
+   "end": 49.16,
    "text": "kicks the wheel."
   },
   {
@@ -562,28 +562,28 @@
   },
   {
    "start": 60.02,
-   "end": 60.66,
+   "end": 60.64,
    "text": "is."
   },
   {
-   "start": 60.66,
+   "start": 60.64,
    "end": 61.43,
    "text": "The loop does."
   },
   {
    "start": 61.93,
-   "end": 62.5,
-   "text": "Which part would"
+   "end": 62.62,
+   "text": "And that's it."
   },
   {
-   "start": 62.5,
-   "end": 63.04,
-   "text": "you never have"
+   "start": 62.62,
+   "end": 62.92,
+   "text": "You made a"
   },
   {
-   "start": 63.04,
-   "end": 63.72,
-   "text": "thought of?"
+   "start": 62.92,
+   "end": 63.47,
+   "text": "watch."
   }
  ],
  "sfx": [

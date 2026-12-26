@@ -18,3 +18,5 @@
 - Nobody has listened to it. All checks are by computer.
 - From 52.587 to 57.4 s all ticks share one clock: `motion` time = video time - 52.493. Locks at 52.6, 52.8 ... 54.2, then 56.6 ... 57.4.
 - The slow tick is 200 times slower than real: fork hit 32.624 s, impulse 32.751, lock 32.940.
+
+`beats-lock.json` holds the timeline the picture was rendered to. `story.json` points to it with "lock", so words can change without moving a line or a frame. The second cut (`story-jam.json`) needs Nathan's own voice recording; no substitute voice is used.
