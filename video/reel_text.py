@@ -46,10 +46,19 @@ def equation_layer(tex, px):
     return halo(im, 12, 1.6)
 
 
+def band(top, bottom, dim=0.86, soft=110):
+    """How much to darken each row: a soft band behind text that bright debris crosses."""
+    y = np.arange(H, dtype="f4")
+    rise = np.clip(np.minimum(y - (top - soft), bottom + soft - y) / soft, 0, 1)
+    return (dim * rise * rise * (3 - 2 * rise))[:, None, None]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("frames"); ap.add_argument("out"); ap.add_argument("--sheet", action="store_true")
     o = ap.parse_args()
+    bands = [(b["start"], b["end"]) for e in cfg["equations"] if e.get("band") for b in [beats["beats"][e["beat"] - 1]]]
+    dark = band(1165, 1430)
     items = [(0, cfg["headline"]["end"], lines(cfg["headline"]["text"], cfg["headline"]["px"], cfg["headline"]["y"]))]
     items += [(max(c["start"], cfg["headline"]["end"]), c["end"], lines([c["text"]], cfg["caption_px"], CAPTION_Y)) for c in beats["captions"]]   # after the headline
     for e in cfg["equations"]:
@@ -62,6 +71,8 @@ def main():
         im = Image.open(path).convert("RGB")
         im = np.asarray(im if im.size == (W, H) else im.resize((W, H), Image.LANCZOS), "f4")
         s = number(path) / FPS
+        for a, b in bands:
+            im = im * (1 - dark * np.clip(min((s - a) / 0.14, (b - s) / 0.3) + 1, 0, 1))         # fades just outside the beat
         for a, b, lay in items:
             if a <= s < b:
                 al = lay[..., 3:] / 255

@@ -27,6 +27,7 @@ Gotchas
 - In the origin shot of the ring every Theia particle is drawn 1.8 times brighter (`THEIA_GAIN`).
 - After changing a camera table or colours, delete the old frames: existing ones are skipped.
 - Sizes scale with the smoothing length in the first snapshot, so keep that snapshot in the folder.
+- `"band": true` in `reel_text.json` darkens the picture behind that equation and its captions.
 - The star field is the only thing on screen that is not from the run.
 - The pressure equation leaves out the artificial viscosity. R in the orbit condition is the planet's equator.
 - Needs numpy, scipy, opencv, matplotlib, Pillow, ffmpeg and the Inter font.
