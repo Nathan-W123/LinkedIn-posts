@@ -1,0 +1,663 @@
+{
+ "video": "sewing-machine",
+ "headline": "A wah hol di stitch?",
+ "duration": 65.0,
+ "frames": 1950,
+ "fps": 30,
+ "beats": [
+  {
+   "n": 1,
+   "start": 0.12,
+   "end": 4.784,
+   "line": "Look pon dis! Di needle go down, an come straight back up. So wah mek di thread stay?",
+   "visual": "hook: finished machine, opened",
+   "equation": "",
+   "main_line": "A sewing machine needle goes down, then straight back up. So why does the thread stay?",
+   "speed": 1
+  },
+  {
+   "n": 2,
+   "start": 4.979,
+   "end": 8.172,
+   "line": "By han, di whole needle go through, an drag di thread wid it.",
+   "visual": "hand needle passes through cloth",
+   "equation": "",
+   "main_line": "By hand, the whole needle goes through, and pulls the thread with it.",
+   "speed": 1
+  },
+  {
+   "n": 3,
+   "start": 8.605,
+   "end": 12.318,
+   "line": "But di machine nah leggo di back end! So di hole cyaan get through, man.",
+   "visual": "clamp stops above the cloth",
+   "equation": "",
+   "main_line": "But a machine holds on to the back end, so the hole never gets through.",
+   "speed": 1
+  },
+  {
+   "n": 4,
+   "start": 12.507,
+   "end": 14.265,
+   "line": "So put di hole inna di tip.",
+   "visual": "eye moves to the tip",
+   "equation": "",
+   "main_line": "So put the hole at the tip.",
+   "speed": 1.02
+  },
+  {
+   "n": 5,
+   "start": 14.393,
+   "end": 17.273,
+   "line": "But di needle come back up, an di thread come right out wid it!",
+   "visual": "thread pulled out, empty hole",
+   "equation": "",
+   "main_line": "But when the needle comes up, the thread comes right back out.",
+   "speed": 1
+  },
+  {
+   "n": 6,
+   "start": 17.779,
+   "end": 23.19,
+   "line": "Look close. Di needle start fi rise, but di cloth a hol back di thread. So it bulge out inna one loop.",
+   "visual": "loop close-up",
+   "equation": "",
+   "main_line": "Look closer. As it starts to rise, the cloth holds the thread back, and it bulges into a loop.",
+   "speed": 1
+  },
+  {
+   "n": 7,
+   "start": 23.456,
+   "end": 25.366,
+   "line": "So one spinning hook grab di loop!",
+   "visual": "hook catches loop",
+   "equation": "",
+   "main_line": "So a spinning hook grabs that loop.",
+   "speed": 1
+  },
+  {
+   "n": 8,
+   "start": 25.695,
+   "end": 27.322,
+   "line": "But leggo, an it slip right out!",
+   "visual": "loop slips out",
+   "equation": "",
+   "main_line": "But let go, and it just slips out.",
+   "speed": 1
+  },
+  {
+   "n": 9,
+   "start": 27.966,
+   "end": 31.829,
+   "line": "So give it someting fi hol: a second thread, pon one spool name bobbin.",
+   "visual": "bobbin drops in",
+   "equation": "",
+   "main_line": "So give it something to hold: a second thread, on a spool called the bobbin.",
+   "speed": 1
+  },
+  {
+   "n": 10,
+   "start": 32.064,
+   "end": 37.761,
+   "line": "Di hook drag di loop right roun it. Di bobbin nuh bolt down, so di loop slip past, an di two thread link up!",
+   "visual": "hero: loop goes around the bobbin",
+   "equation": "",
+   "main_line": "The hook pulls the loop right around it. The bobbin isn't bolted down, so the loop slips past, and the threads are linked.",
+   "speed": 1
+  },
+  {
+   "n": 11,
+   "start": 38.815,
+   "end": 40.923,
+   "line": "But di big loop lef pure slack everywhere!",
+   "visual": "slack loops",
+   "equation": "",
+   "main_line": "But a loop that big leaves slack everywhere.",
+   "speed": 1
+  },
+  {
+   "n": 12,
+   "start": 41.464,
+   "end": 43.912,
+   "line": "So di take up lever fling up an pull it tight.",
+   "visual": "take-up",
+   "equation": "",
+   "main_line": "So the take-up lever snaps up and pulls it tight.",
+   "speed": 1
+  },
+  {
+   "n": 13,
+   "start": 44.3,
+   "end": 46.505,
+   "line": "But di next stitch lick di same hole, man!",
+   "visual": "knot in one hole",
+   "equation": "",
+   "main_line": "But the next stitch lands in the same hole.",
+   "speed": 1
+  },
+  {
+   "n": 14,
+   "start": 46.744,
+   "end": 49.836,
+   "line": "So some metal teeth push di cloth along: di feed dogs.",
+   "visual": "feed dogs",
+   "equation": "",
+   "main_line": "So metal teeth, called feed dogs, push the cloth along.",
+   "speed": 1
+  },
+  {
+   "n": 15,
+   "start": 50.183,
+   "end": 52.151,
+   "line": "Needle down? BOMBOCLAAT! It bend!",
+   "visual": "needle bends",
+   "equation": "",
+   "main_line": "But push while the needle is down, and it bends.",
+   "speed": 1
+  },
+  {
+   "n": 16,
+   "start": 52.903,
+   "end": 57.205,
+   "line": "So one shaft time di whole ting. Here, di cloth only move when di needle up.",
+   "visual": "one shaft drives all",
+   "equation": "",
+   "main_line": "So one shaft times it all. Here, the cloth only moves while the needle is up.",
+   "speed": 1
+  },
+  {
+   "n": 17,
+   "start": 57.444,
+   "end": 60.285,
+   "line": "A factory machine can do dis five thousand time a minute!",
+   "visual": "payoff: full speed",
+   "equation": "",
+   "main_line": "A factory machine can do this five thousand times a minute.",
+   "speed": 1
+  },
+  {
+   "n": 18,
+   "start": 62.596,
+   "end": 64.51,
+   "line": "Which machine wi ago open next?",
+   "visual": "back to the opening shot",
+   "equation": "",
+   "main_line": "Which machine should we open up next?",
+   "speed": 1
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.12,
+   "end": 0.96,
+   "text": "Look pon dis!"
+  },
+  {
+   "start": 0.96,
+   "end": 1.57,
+   "text": "Di needle go"
+  },
+  {
+   "start": 1.57,
+   "end": 1.94,
+   "text": "down,"
+  },
+  {
+   "start": 1.94,
+   "end": 2.73,
+   "text": "an come straight"
+  },
+  {
+   "start": 2.73,
+   "end": 3.34,
+   "text": "back up."
+  },
+  {
+   "start": 3.34,
+   "end": 3.85,
+   "text": "So wah mek"
+  },
+  {
+   "start": 3.85,
+   "end": 4.78,
+   "text": "di thread stay?"
+  },
+  {
+   "start": 4.98,
+   "end": 5.44,
+   "text": "By han,"
+  },
+  {
+   "start": 5.44,
+   "end": 6.16,
+   "text": "di whole needle"
+  },
+  {
+   "start": 6.16,
+   "end": 6.8,
+   "text": "go through,"
+  },
+  {
+   "start": 6.8,
+   "end": 7.31,
+   "text": "an drag di"
+  },
+  {
+   "start": 7.31,
+   "end": 8.17,
+   "text": "thread wid it."
+  },
+  {
+   "start": 8.61,
+   "end": 9.28,
+   "text": "But di machine"
+  },
+  {
+   "start": 9.28,
+   "end": 9.86,
+   "text": "nah leggo di"
+  },
+  {
+   "start": 9.86,
+   "end": 10.48,
+   "text": "back end!"
+  },
+  {
+   "start": 10.48,
+   "end": 10.98,
+   "text": "So di hole"
+  },
+  {
+   "start": 10.98,
+   "end": 11.42,
+   "text": "cyaan get"
+  },
+  {
+   "start": 11.42,
+   "end": 11.92,
+   "text": "through,"
+  },
+  {
+   "start": 11.92,
+   "end": 12.32,
+   "text": "man."
+  },
+  {
+   "start": 12.51,
+   "end": 13.06,
+   "text": "So put di"
+  },
+  {
+   "start": 13.06,
+   "end": 13.77,
+   "text": "hole inna di"
+  },
+  {
+   "start": 13.77,
+   "end": 14.27,
+   "text": "tip."
+  },
+  {
+   "start": 14.39,
+   "end": 14.97,
+   "text": "But di needle"
+  },
+  {
+   "start": 14.97,
+   "end": 15.63,
+   "text": "come back up,"
+  },
+  {
+   "start": 15.63,
+   "end": 16.16,
+   "text": "an di thread"
+  },
+  {
+   "start": 16.16,
+   "end": 16.78,
+   "text": "come right out"
+  },
+  {
+   "start": 16.78,
+   "end": 17.27,
+   "text": "wid it!"
+  },
+  {
+   "start": 17.78,
+   "end": 18.52,
+   "text": "Look close."
+  },
+  {
+   "start": 18.52,
+   "end": 19.26,
+   "text": "Di needle start"
+  },
+  {
+   "start": 19.26,
+   "end": 19.77,
+   "text": "fi rise,"
+  },
+  {
+   "start": 19.77,
+   "end": 20.37,
+   "text": "but di cloth"
+  },
+  {
+   "start": 20.37,
+   "end": 20.88,
+   "text": "a hol back"
+  },
+  {
+   "start": 20.88,
+   "end": 21.57,
+   "text": "di thread."
+  },
+  {
+   "start": 21.57,
+   "end": 22.13,
+   "text": "So it bulge"
+  },
+  {
+   "start": 22.13,
+   "end": 22.73,
+   "text": "out inna one"
+  },
+  {
+   "start": 22.73,
+   "end": 23.19,
+   "text": "loop."
+  },
+  {
+   "start": 23.46,
+   "end": 24.24,
+   "text": "So one spinning"
+  },
+  {
+   "start": 24.24,
+   "end": 24.88,
+   "text": "hook grab di"
+  },
+  {
+   "start": 24.88,
+   "end": 25.37,
+   "text": "loop!"
+  },
+  {
+   "start": 25.7,
+   "end": 26.24,
+   "text": "But leggo,"
+  },
+  {
+   "start": 26.24,
+   "end": 26.7,
+   "text": "an it slip"
+  },
+  {
+   "start": 26.7,
+   "end": 27.32,
+   "text": "right out!"
+  },
+  {
+   "start": 27.97,
+   "end": 28.51,
+   "text": "So give it"
+  },
+  {
+   "start": 28.51,
+   "end": 29.35,
+   "text": "someting fi hol:"
+  },
+  {
+   "start": 29.35,
+   "end": 30.29,
+   "text": "a second thread,"
+  },
+  {
+   "start": 30.29,
+   "end": 30.99,
+   "text": "pon one spool"
+  },
+  {
+   "start": 30.99,
+   "end": 31.83,
+   "text": "name bobbin."
+  },
+  {
+   "start": 32.06,
+   "end": 32.68,
+   "text": "Di hook drag"
+  },
+  {
+   "start": 32.68,
+   "end": 33.34,
+   "text": "di loop right"
+  },
+  {
+   "start": 33.34,
+   "end": 33.95,
+   "text": "roun it."
+  },
+  {
+   "start": 33.95,
+   "end": 34.61,
+   "text": "Di bobbin nuh"
+  },
+  {
+   "start": 34.61,
+   "end": 35.22,
+   "text": "bolt down,"
+  },
+  {
+   "start": 35.22,
+   "end": 35.74,
+   "text": "so di loop"
+  },
+  {
+   "start": 35.74,
+   "end": 36.35,
+   "text": "slip past,"
+  },
+  {
+   "start": 36.35,
+   "end": 36.82,
+   "text": "an di two"
+  },
+  {
+   "start": 36.82,
+   "end": 37.76,
+   "text": "thread link up!"
+  },
+  {
+   "start": 38.81,
+   "end": 39.31,
+   "text": "But di big"
+  },
+  {
+   "start": 39.31,
+   "end": 39.94,
+   "text": "loop lef pure"
+  },
+  {
+   "start": 39.94,
+   "end": 40.92,
+   "text": "slack everywhere!"
+  },
+  {
+   "start": 41.46,
+   "end": 42.14,
+   "text": "So di take-up"
+  },
+  {
+   "start": 42.14,
+   "end": 42.71,
+   "text": "lever fling"
+  },
+  {
+   "start": 42.71,
+   "end": 43.24,
+   "text": "up an pull"
+  },
+  {
+   "start": 43.24,
+   "end": 43.91,
+   "text": "it tight."
+  },
+  {
+   "start": 44.3,
+   "end": 44.84,
+   "text": "But di next"
+  },
+  {
+   "start": 44.84,
+   "end": 45.52,
+   "text": "stitch lick di"
+  },
+  {
+   "start": 45.52,
+   "end": 46.1,
+   "text": "same hole,"
+  },
+  {
+   "start": 46.1,
+   "end": 46.51,
+   "text": "man!"
+  },
+  {
+   "start": 46.74,
+   "end": 47.48,
+   "text": "So some metal"
+  },
+  {
+   "start": 47.48,
+   "end": 48.21,
+   "text": "teeth push di"
+  },
+  {
+   "start": 48.21,
+   "end": 48.89,
+   "text": "cloth along:"
+  },
+  {
+   "start": 48.89,
+   "end": 49.84,
+   "text": "di feed dogs."
+  },
+  {
+   "start": 50.18,
+   "end": 50.91,
+   "text": "Needle down?"
+  },
+  {
+   "start": 50.91,
+   "end": 51.59,
+   "text": "BOMBOCLAAT!"
+  },
+  {
+   "start": 51.59,
+   "end": 52.15,
+   "text": "It bend!"
+  },
+  {
+   "start": 52.9,
+   "end": 53.55,
+   "text": "So one shaft"
+  },
+  {
+   "start": 53.55,
+   "end": 54.24,
+   "text": "time di whole"
+  },
+  {
+   "start": 54.24,
+   "end": 54.73,
+   "text": "ting."
+  },
+  {
+   "start": 54.73,
+   "end": 55.13,
+   "text": "Here,"
+  },
+  {
+   "start": 55.13,
+   "end": 55.82,
+   "text": "di cloth only"
+  },
+  {
+   "start": 55.82,
+   "end": 56.46,
+   "text": "move when di"
+  },
+  {
+   "start": 56.46,
+   "end": 57.2,
+   "text": "needle up."
+  },
+  {
+   "start": 57.44,
+   "end": 57.9,
+   "text": "A factory"
+  },
+  {
+   "start": 57.9,
+   "end": 58.59,
+   "text": "machine can do"
+  },
+  {
+   "start": 58.59,
+   "end": 59.0,
+   "text": "dis five"
+  },
+  {
+   "start": 59.0,
+   "end": 59.74,
+   "text": "thousand time a"
+  },
+  {
+   "start": 59.74,
+   "end": 60.28,
+   "text": "minute!"
+  },
+  {
+   "start": 62.6,
+   "end": 63.5,
+   "text": "Which machine wi"
+  },
+  {
+   "start": 63.5,
+   "end": 64.51,
+   "text": "ago open next?"
+  }
+ ],
+ "sfx": [
+  {
+   "sound": "pop",
+   "at": 13.756
+  },
+  {
+   "sound": "record-scratch",
+   "at": 16.223
+  },
+  {
+   "sound": "swoosh",
+   "at": 25.058
+  },
+  {
+   "sound": "ding",
+   "at": 31.528
+  },
+  {
+   "sound": "whoosh",
+   "at": 42.404
+  },
+  {
+   "sound": "vine-boom",
+   "at": 52.246
+  },
+  {
+   "sound": "stitch.wav",
+   "at": 57.433
+  }
+ ],
+ "voice": "Kokoro am_onyx + bm_lewis, deepened, Jamaican sounds",
+ "music": "music.mp3 (the track from the last Shorts studio video)"
+}

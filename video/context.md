@@ -7,7 +7,7 @@ Real-time style 3D (three.js in headless Chromium, software GL), driven only by 
 - `shots.py`: the 18 shots: shaft angle against time, camera, light, what is shown. Cuts come from `beats.json`; shots 17-18 follow `rhythm.json`.
 - `render.py`: frames without text. Resumable; `--stills`, `--shots 7,10`, `--list 52,399`, `--scale .5`, `--passes 7`, `--workers 1`, `--force`.
 - `text.py`: headline, captions with part names in orange, from `beats.json`, drawn after the mirror (no re-render needed).
-- `assemble.py`: frames + mix -> reel.mp4, reel_4x5.mp4, preview.mp4.
+- `assemble.py`: frames + mix -> reel.mp4, reel_4x5.mp4, preview.mp4. Second voice: same frames, `BEATS=audio/beats-jam.json python3 video/assemble.py build/frames MIX_JAM build/out-jam`.
 - `clearance.py`: thread-to-solid distances as drawn, whole video.
 - `fonts/`: Inter Display ExtraBold (SIL Open Font Licence). `requirements.txt`: pinned Python packages.
 

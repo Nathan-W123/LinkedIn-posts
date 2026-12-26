@@ -3,7 +3,7 @@ import json, os, sys
 from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
-B = json.load(open(os.path.join(HERE, "..", "audio", "beats.json")))
+B = json.load(open(os.environ.get("BEATS") or os.path.join(HERE, "..", "audio", "beats.json")))     # BEATS=audio/beats-jam.json for the second voice
 F = lambda n, s: ImageFont.truetype(os.path.join(HERE, "fonts", f"InterDisplay-{n}.otf"), s)
 ORANGE, INK = "#FFBA6E", (8, 10, 14)
 NAMES = {7: ["hook"], 9: ["bobbin"], 12: ["take-up", "lever"], 14: ["feed", "dogs"], 16: ["one", "shaft"]}   # orange words, in the line that names the part

@@ -18,3 +18,4 @@ The top speed heard and shown is about 13 stitches a second; the spoken 5,000 a 
 Checked by computer only. Nobody has listened to it.
 
 story-jam.json: words of the second cut (Jamaican voice), same timeline; sound made with the private kit (jamkit.py).
+beats-jam.json: its captions, written by `python3 audio/jam_captions.py KIT_OUT_JAM/beats.json`.
