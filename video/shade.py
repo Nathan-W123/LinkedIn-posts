@@ -145,7 +145,7 @@ def _sky(tex, sx, sy, sz, az, out):
 
 @njit(parallel=True)
 def _shade(m, npx, tex, bb, a, mode, az, rin, rtab, ftab, wind0, wind1, seed0, mixg,
-           soften, tpk, rf0, rf1, streak, sky_gain, sheet_t, gain):
+           soften, tpk, rf0, rf1, streak, sky_gain, sheet_t, gain, veil):
     n = len(m); col = np.empty((n, 3), np.float32)
     lr0 = np.log(rtab[0]); dlr = np.log(rtab[1]) - lr0; nt = len(rtab)
     for k in prange(n):
@@ -166,7 +166,7 @@ def _shade(m, npx, tex, bb, a, mode, az, rin, rtab, ftab, wind0, wind1, seed0, m
                 p = _streaks(r, phi - w0, seed0) * (1 - mixg) + _streaks(r, phi - w1, seed0 + 1) * mixg
                 p = max(0.0, 1 + streak * 4.2 * (p - 0.5))
                 e = min(max((r - rf0) / (rf1 - rf0), 0.0), 1.0)
-                op = 1 - e * e * (3 - 2 * e)
+                op = (1 - e * e * (3 - 2 * e)) * veil   # veil < 1: see-through gas
                 L = gain * ((g * T) ** 4) ** soften * p
                 c = min(int(g * T * tpk / 40000 * 1024), 1023)
                 for ch in range(3):
@@ -202,7 +202,7 @@ def _shade(m, npx, tex, bb, a, mode, az, rin, rtab, ftab, wind0, wind1, seed0, m
         if s.status == 1 and alpha < 0.999:
             _sky(tex, s.sky[0], s.sky[1], s.sky[2], az, tmp)
             for ch in range(3):
-                out[ch] += (1 - alpha) * sky_gain * tmp[ch]
+                out[ch] += (1 - alpha) * sky_gain[ch] * tmp[ch]
         for ch in range(3):
             col[k, ch] = out[ch]
     img = np.zeros((npx, 3), np.float32)
@@ -242,7 +242,7 @@ class GasClock:
 
 
 def shade(m, W, H, tex, a, mode="gas", az=0.0, clock=None, sky_gain=1.0, sheet_t=0.0,
-          gain=1.0):
+          gain=1.0, veil=1.0):
     f = (D.flux(R_TAB, a) / F_REF).astype(np.float64)
     if clock is not None:
         w0, w1, seed, mix = clock.phases()
@@ -251,8 +251,9 @@ def shade(m, W, H, tex, a, mode="gas", az=0.0, clock=None, sky_gain=1.0, sheet_t
     gas = mode == "gas"
     rf = R_FADE if gas else (8.0, 11.5)
     rin = D.isco(a) if gas else D.horizon(a) * 1.0005
+    sky_gain = np.ones(3) * sky_gain        # one number, or one per color
     img = _shade(m, W * H, tex, BB, a, 0 if gas else 1, az, rin, R_TAB, f, w0, w1, seed, mix,
-                 SOFTEN, T_PEAK_K, rf[0], rf[1], STREAK, sky_gain, sheet_t, gain)
+                 SOFTEN, T_PEAK_K, rf[0], rf[1], STREAK, sky_gain, sheet_t, gain, veil)
     return img.reshape(H, W, 3)
 
 

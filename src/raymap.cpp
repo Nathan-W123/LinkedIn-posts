@@ -31,8 +31,10 @@ static Sample pack(const Ray& R, int pix, float wt, double r_lo, double r_keep) 
 static bool differs(const Sample& p, const Sample& q, double sky_cos, int layers) {
   if (p.status != q.status || p.nhit != q.nhit) return true;
   if (p.nhit && std::fabs(p.r[0] - q.r[0]) > 0.12f * std::min(p.r[0], q.r[0])) return true;
+  // layers = 3: gas seen up close, where the finest streaks need more than one ray per pixel
+  if (layers == 3 && p.nhit && std::fabs(p.r[0] - q.r[0]) > 0.008f * std::min(p.r[0], q.r[0])) return true;
   // see-through sheet: its second lensed image needs the same care
-  if (layers > 1 && p.nhit > 1 && std::fabs(p.r[1] - q.r[1]) > 0.02f * std::min(p.r[1], q.r[1])) return true;
+  if (layers == 2 && p.nhit > 1 && std::fabs(p.r[1] - q.r[1]) > 0.02f * std::min(p.r[1], q.r[1])) return true;
   if (!p.nhit && p.status == ESCAPED && p.sx * q.sx + p.sy * q.sy + p.sz * q.sz < sky_cos) return true;
   return false;
 }

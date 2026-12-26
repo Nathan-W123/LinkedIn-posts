@@ -30,7 +30,7 @@ BEATS = json.load(open(os.path.join(HERE, "audio", "beats.json")))
 TOTAL = BEATS["duration"]
 NF = round(TOTAL * FPS)
 SFX = [q["at"] for q in BEATS["sfx"]]
-COOL = (0.42, 0.78, 1.30)          # ARTISTIC: bluer sky for the last two shadow shots
+COOL = (0.42, 0.78, 1.30)          # ARTISTIC: bluer sky, so the shadow shots do not all look alike
 THUD, WHOOSH = SFX[3], SFX[4]
 
 
@@ -52,7 +52,7 @@ def slow_top(t, t0, t1):
 # Each shot returns: spin, inclination (deg), half-width of view (M), and options.
 def hero(t):
     q = t if t < 30 else t - TOTAL  # runs through the loop point without a jump
-    return dict(a=A, inc=82, hw=14.6 - 0.30 * q, roll=-12, az=AZ_RATE * q, gain=3.2)
+    return dict(a=A, inc=82, hw=14.6 - 0.30 * q, roll=-12, az=AZ_RATE * q, gain=3.2, ss=4)
 
 
 def still(t):
@@ -60,7 +60,9 @@ def still(t):
 
 
 def circle(t):
-    return dict(a=0.0, inc=mix(86, 12, ease(t, 10.9, 16.6)), hw=9.4, az=AZ_RATE * t)
+    # the gas stays faintly visible, so the changing view angle shows
+    return dict(a=0.0, inc=mix(86, 12, ease(t, 10.9, 16.6)), hw=11.0, az=AZ_RATE * t, gain=5.2, veil=0.5, sky="glow",
+                tint=COOL)
 
 
 def rising(t):
@@ -89,7 +91,8 @@ def inner(t):
 
 def bright(t):
     u = ease(t, 43.4, 48.0)
-    return dict(a=A, inc=84, hw=mix(13.5, 7.0, u), shift=(mix(0, 3.4, u), 0.0), roll=-8, az=AZ_RATE * t, gain=3.2)
+    return dict(a=A, inc=84, hw=mix(13.5, 7.0, u), shift=(mix(0, 3.4, u), 0.0), roll=-8, az=AZ_RATE * t,
+                gain=3.2, ss=4)
 
 
 def rays(t):
@@ -108,7 +111,7 @@ def flat(t):
 SHOTS = [("hero", hero, 0.0, 5.1, 0), ("still", still, 5.1, 10.7, 0.4), ("circle", circle, 10.7, SFX[1], 0.5),
          ("rising", rising, SFX[1], 21.5, 0), ("shift", shift, 21.5, 27.4, 0.5), ("drag", drag, 27.4, 32.2, 0.4),
          ("broken", broken, 32.2, 38.5, 0.4), ("inner", inner, 38.5, 43.6, 0.4), ("bright", bright, 43.6, WHOOSH, 0.4),
-         ("rays", rays, WHOOSH, 52.9, 0), ("flat", flat, 52.9, 56.5, 0), ("hero", hero, 56.5, TOTAL, 0.5)]
+         ("rays", rays, WHOOSH, 52.9, 0), ("flat", flat, 52.9, 56.8, 0), ("hero", hero, 56.8, TOTAL, 0.5)]
 
 
 class Reel:
@@ -138,13 +141,11 @@ class Reel:
             self.cache = (None, None)
             self.cache = (key, raymap.trace_map(
                 a, R_CAM, np.radians(v["inc"]), self.w, self.h, cx, cy, px, roll=roll, r_lo=lo, r_keep=hi,
-                ss=5 if mode == "sheet" else 3, sky_px=8.0 if mode == "bare" else 5.0,
-                layers=2 if mode == "sheet" else 1))
-        img = S.shade(self.cache[1], self.w, self.h, self.sky["glow" if mode == "bare" else "dark"], a,
+                ss=5 if mode == "sheet" else v.get("ss", 3), sky_px=8.0 if mode == "bare" else 5.0,
+                layers=2 if mode == "sheet" or "veil" in v else 3 if "ss" in v else 1))
+        img = S.shade(self.cache[1], self.w, self.h, self.sky[v.get("sky", "glow" if mode == "bare" else "dark")], a,
                       mode="sheet" if mode == "sheet" else "gas", az=v["az"], clock=clock if mode == "gas" else None,
-                      sky_gain=0.85 if mode == "bare" else 0.35, gain=v.get("gain", 1.0), sheet_t=v.get("sheet_t", 0.0))
-        if "tint" in v:
-            img = img * np.float32(v["tint"])
+                      sky_gain=(0.85 if mode == "bare" else 0.6 if "veil" in v else 0.35) * np.array(v.get("tint", (1, 1, 1))), gain=v.get("gain", 1.0), sheet_t=v.get("sheet_t", 0.0), veil=v.get("veil", 1.0))
         img = S.finish(img, scale=k)
         b = v.get("block", 1)
         if b > 1:                                                # show only every b-th traced ray

@@ -37,7 +37,8 @@ def compare_batch(a, rcam, theta, sx, sy, tol=1e-6):
 def trace_map(a, rcam, theta, W, H, cx, cy, m_per_px, roll=0.0, r_lo=0.0, r_keep=1e9,
               tol=1e-6, ss=3, sky_px=4.0, layers=1):
     """Full-frame ray map as a flat sample list (see Sample in raymap.cpp).
-    layers=2 when the disk plane is see-through and both crossings show."""
+    layers=2 when the disk plane is see-through and both crossings show,
+    layers=3 for extra rays wherever the gas is seen squeezed or up close."""
     cap = int(W * H * 1.6)
     while True:
         buf = np.empty(cap, SAMPLE)
