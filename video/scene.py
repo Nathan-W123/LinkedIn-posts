@@ -536,6 +536,7 @@ class Scene:
         self.rim = area("rim", -128, 38, 9, (3.0, 5.0), 750, (.55, .76, 1.0))
         self.fill = area("fill", -28, 8, 10, (5.0, 5.0), 170, (.72, .85, 1.0))
         self.front = area("front", 96, 22, 8, (4.0, 5.0), 800, (1.0, .97, .93), (-2, 0, 1.6))
+        self.low = area("low", 30, 4, 7, (4.0, 2.5), 0, (.95, .98, 1.0), (0, 0, -.1))
         self.fire = []
         for i in CYL:
             L = bpy.data.lights.new(f"fire{i}", "POINT")
@@ -764,6 +765,8 @@ class Scene:
         self.sc.world.node_tree.nodes["tone"].outputs[0].default_value = (*col, 1)
         self.key.data.color = (1.0, .955 - .10 * warm, .89 - .22 * warm)
         self.show(self.front, bool(st.get("front")))
+        self.show(self.low, bool(st.get("low")))
+        self.low.data.energy = 1600 * st.get("low", 0.0)
         self.key.data.energy, self.rim.data.energy, self.fill.data.energy = 900 * lv, 750 * lv, 170 * lv
         fade = st.get("floor", 1.0)
         self.show(self.floor, fade > .01)

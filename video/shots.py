@@ -97,25 +97,36 @@ FIRE_WORD = E(21) - .34                   # "fire", the last word of line 21
 STAR = 1                                  # index of the cylinder the last shot travels down
 
 
+# first frames of the last shot, fixed: crank angle and camera (target, az, el, w, lens, sy)
+OPEN_TH = [-2002.199999999998, -1995.599999999998, -1988.999999999998]
+OPEN_CAM = [(-0.6799956395269352, 0.0, 3.2599184136523447, 39.99807391029288, 12.998782170190498, 1.0599711578865827, 60.000029986015655, -0.09999838074089465),
+            (-0.6799492020720272, 0.0, 3.2591254388321067, 39.979294892882564, 12.987152496755478, 1.0597014758852104, 60.000305994245274, -0.099983476165235),
+            (-0.679842397429458, 0.0, 3.257486970199004, 39.94033663372195, 12.963676771132947, 1.0591728378861673, 60.00083497390783, -0.09995491101189263)]
+
+
 @lru_cache(maxsize=1)
 def _table():
-    """Crank angle of the last shot: speeds per frame summed up, meeting frame 0 exactly. Slow while the camera is
-    close, rising with the engine sound, back to the opening speed. Trimmed so that STAR lights on the word "fire"."""
+    """Crank angle of the last shot: speeds per frame summed up. STAR lights on the word "fire"; the engine then turns
+    slowly enough to follow that one push down to the crank, and picks up to the opening speed, meeting frame 0."""
     a, b = frames_of("finale")[0], FRAMES - 1
-    t = np.arange(a, b + 1) / FPS
-    h, z = E(21), L(22)
-    base = np.array([6.6 + 9.4 * ss(x, h, z - .7) - (16 - RATE) * ss(x, z + .2, FRAMES / FPS - .2) for x in t])
-    bump = np.array([ss(x, h, h + 1.0) * (1 - ss(x, z + .3, z + 1.6)) for x in t])
+    n0 = a + len(OPEN_TH) - 1
+    i = int(round(FIRE_WORD * FPS))
+    t = np.arange(n0, b + 1) / FPS
+    v0 = OPEN_TH[-1] - OPEN_TH[-2]
+    v = np.array([v0 + (SLOW - v0) * ss(x, 55.55, 56.55) + (RATE - SLOW) * ss(x, 58.0, FRAMES / FPS) for x in t])
+    one = np.array([ss(x, t[0], t[0] + .5) * (1 - ss(x, 55.5, 56.4)) for x in t])
+    two = np.array([ss(x, 58.0, 59.4) * (1 - ss(x, 59.6, FRAMES / FPS)) for x in t])
+    area = lambda y, p, q: ((y[1:] + y[:-1]) / 2)[p - n0:q - n0].sum()
+    near = lambda x: (x + 360) % 720 - 360
+    v = v + one * near(e.FIRE_OFFSET[STAR] - 6 - OPEN_TH[-1] - area(v, n0, i)) / area(one, n0, i)
+    v = v + two * near(TH0 - RATE - OPEN_TH[-1] - area(v, n0, b)) / area(two, n0, b)
+    th = OPEN_TH[-1] + np.concatenate([[0], np.cumsum((v[1:] + v[:-1]) / 2)])
+    th = np.where(np.arange(n0, b + 1) >= RELABEL, th + TH0 - RATE - th[-1], th)      # whole cycles only
+    return a, np.concatenate([OPEN_TH[:-1], th])
 
-    def table(k):
-        v = base + k * bump
-        th = np.concatenate([[0], np.cumsum((v[1:] + v[:-1]) / 2)])
-        return th - th[-1] + TH0 - RATE
-    i = int(round(FIRE_WORD * FPS)) - a
-    miss = (table(0)[i] - (e.FIRE_OFFSET[STAR] - 6) + 360) % 720 - 360
-    return a, table(miss / bump[i:].sum())                 # more speed later = smaller angle here
 
-
+SLOW = 3.7                                 # deg per film frame while one push is followed
+RELABEL = int(56.6 * FPS)                  # from here angles count towards frame 0 (belt and puffs are out of view)
 RATE = 12.0                                # deg per film frame at the start and the end
 TH0 = 58.0
 
@@ -785,13 +796,23 @@ def _strokes_theta(t):
     for n in (12, 13, 14, 15):
         base = 360 + 180 * (n - 12)
         hold = 154 if n == 13 else 176                     # the squeeze waits below the top: the spark belongs to "Burn."
-        k += [(L(n) - .02, base + (-22 if n == 14 else 3)), (min(E(n) + .10, L(n) + .62), base + hold)]
+        if n == 14:                                        # a long push: still burning when "Out." begins
+            k += [(L(14) - .02, base - 22), (L(15) - .04, base + 126)]
+            continue
+        if n == 15:
+            k += [(L(15) + .02, base - 46), (E(15) + .11, base + 176)]
+            continue
+        k += [(L(n) - .02, base + 3), (min(E(n) + .10, L(n) + .62), base + hold)]
     return _track(t, k + [(T1["strokes"], 1080.0)])
 
 
 def s_strokes(t, f):
     th = _strokes_theta(t)
     st = dict(theta=th, fly_x=FLY_X1, parts=on(ONE_C + ["cam0"]), gas={0: gas(th, 0, t)}, puffs=breathing(th, 0, 22, .95), shadow=ONE_SHADOW)
+    if 740 < th < 1000:                                    # bright until "Out.", brown from there
+        g, s = st["gas"][0], th - 720
+        k = ss(t, L(15) - .01, L(15) + .20)
+        g.update(fire=1 - k, front=9.0 if s > 60 else g["front"], glow=(1 - .22 * ss(s, 45, 130)) * (1 - .5 * k), light=max(g["light"], 45 * (1 - k)))
     st["cam"] = camera(t, cam((X1 + .08, 0, 2.12), 21, 9, 2.75), cam((X1 + .05, 0, 2.12), 15, 8, 2.55), T0["strokes"], T1["strokes"])
     return st
 
@@ -962,27 +983,36 @@ def _loop_theta(f):
     return float(th[f - a])
 
 
-def _finale_cam(t):
-    """One move: lobe, spark plug, fire, piston, rod, crank, then out and round to the whole engine and frame 0."""
+@lru_cache(maxsize=1)
+def _finale_path():
+    """Camera of the last shot after its fixed opening: valves, plug and fire, piston and crank, then out to frame 0."""
     from scipy.interpolate import CubicSpline
     x = e.CYL_X[STAR] * S
-    h, z = E(21), L(22)
-    a, b = T0["finale"], (FRAMES) / FPS
-    #        time            target                 az  el   w     lens  sy
-    knots = [(a, (x - .20, 0, 3.26), 40, 13, 1.06, 60, -.10),
-             (a + .72, (x - .17, 0, 3.06), 35, 11, 1.04, 60, -.10),
-             (FIRE_WORD - .48, (x - .05, 0, 2.56), 22, 8, 1.12, 60, -.11),
-             (FIRE_WORD + .10, (x + .02, 0, 2.18), 15, 6, 1.26, 60, -.12),
-             (h + .30, (x + .03, 0, 1.45), 14, 4, 1.50, 58, -.12),
-             (h + .80, (x + .12, 0, .55), 22, 2, 2.15, 54, -.10),
-             (h + 1.45, (-.08, 0, 1.05), 38, 1, 3.9, 48, -.05),
-             (h + 2.15, (-.04, 0, 1.42), 46, 2, 4.85, 46, .0),
-             (z + .65, (.01, 0, 1.42), 43, 6, 5.25, 51, .05),
-             (b, LOOP["target"], LOOP["az"], LOOP["el"], LOOP["w"], LOOP["lens"], LOOP["sy"])]
-    T = [k[0] for k in knots]
-    Y = np.array([[*k[1], k[2], k[3], np.log(k[4]), k[5], k[6]] for k in knots], float)
-    v = CubicSpline(T, Y, bc_type=((1, np.zeros(8)), (1, np.zeros(8))))(t)
-    return cam(tuple(v[:3]), float(v[3]), float(v[4]), float(np.exp(v[5])), lens=float(v[6]), sy=float(v[7]))
+    a = (frames_of("finale")[0] + len(OPEN_CAM) - 1) / FPS
+    log = lambda c: np.array([*c[:5], np.log(c[5]), *c[6:]], float)
+    #        time   target                az  el   w     lens  sy
+    knots = [(a, *OPEN_CAM[-1]),
+             (55.30, x - .10, 0, 2.80, 29, 9.5, 1.10, 60, -.10),
+             (56.25, x + .00, 0, 2.24, 17, 6, 1.24, 60, -.10),
+             (56.80, x + .02, 0, 1.98, 15, 5, 1.38, 60, -.10),
+             (57.35, x + .03, 0, 1.10, 16, 4.5, 1.86, 58, -.10),
+             (58.30, x + .06, 0, .56, 20, 5, 2.12, 57, -.09),
+             (59.30, -.14, 0, .98, 31, 8, 3.55, 57, -.01),
+             (60.30, .03, 0, 1.31, 34, 11.5, 5.15, 59, .075),
+             (FRAMES / FPS, *LOOP["target"], LOOP["az"], LOOP["el"], LOOP["w"], LOOP["lens"], LOOP["sy"])]
+    Y = np.array([log(k[1:]) for k in knots])
+    v0 = (log(OPEN_CAM[-1]) - log(OPEN_CAM[-2])) * FPS
+    return CubicSpline([k[0] for k in knots], Y, bc_type=((1, v0), (1, np.zeros(8))))
+
+
+def _finale_cam(t):
+    k = int(round(t * FPS)) - frames_of("finale")[0]
+    if k < len(OPEN_CAM):
+        v = np.array(OPEN_CAM[k])
+    else:
+        v = _finale_path()(t)
+        v[5] = np.exp(v[5])
+    return cam(tuple(v[:3]), float(v[3]), float(v[4]), float(v[5]), lens=float(v[6]), sy=float(v[7]))
 
 
 def s_finale(t, f):
@@ -992,6 +1022,12 @@ def s_finale(t, f):
     k = ss(t, E(21), E(21) + 1.2) * (1 - ss(t, L(22), FRAMES / FPS))
     for g in st["gas"].values():
         g["light"] *= 1 + .8 * k
+    if f >= frames_of("finale")[0] + len(OPEN_CAM):
+        q = 1 - ss(t, 54.85, 55.6) * (1 - ss(t, 58.2, 59.2))       # no puffs in the close part
+        st["puffs"] = [(*p[:5], p[5] * q, *p[6:]) for p in st["puffs"]]
+        low = ss(t, 56.6, 57.4) * (1 - ss(t, 59.2, FRAMES / FPS))
+        if low > 0:
+            st["low"] = low                                # extra light on crank and pan
     return st
 
 
@@ -1035,7 +1071,11 @@ def state(f):
     g = f - 1 if f and shot_of(f - 1) == name else f + 1   # teeth that move too far per frame are blurred, as on film
     o = globals()["s_" + name](g / FPS, g)
     turn = abs(st["theta"] - o["theta"])
+    if turn > 360:                                         # RELABEL: whole cycles are not motion
+        turn = abs(turn - 720 * round(turn / 720))
     cam_turn = abs(st.get("cam_theta", st["theta"]) - o.get("cam_theta", o["theta"])) / 2
+    if cam_turn > 180:
+        cam_turn = turn / 2
     soft = lambda step, pitch: ss(step / pitch, .45, .72)
     st["soft"] = dict(crank_pulley=soft(turn, 360 / e.CRANK_TEETH), cam_pulley=soft(cam_turn, 360 / e.CAM_TEETH), flywheel=soft(turn, 3.0),
                       belt=soft(cam_turn * 2, 360 / e.CRANK_TEETH))
