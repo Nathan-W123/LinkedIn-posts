@@ -12,7 +12,7 @@ FONTS = ("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", "/usr/share/font
 ORANGE = (255, 186, 110)                  # FFBA6E
 CAPTION_Y, HEAD_Y = 1385, 390
 # the spoken name of a part is orange while it arrives: line number -> words
-PART_WORDS = {5: ("piston", "crankshaft"), 7: ("flywheel",), 9: ("valves",), 11: ("camshaft",), 16: ("belt",), 20: ("water", "wata")}
+PART_WORDS = {5: ("piston", "crankshaft"), 7: ("flywheel",), 9: ("valves", "valve"), 11: ("camshaft",), 16: ("belt",), 20: ("water", "wata")}
 
 
 def use(path):
