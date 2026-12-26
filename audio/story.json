@@ -24,14 +24,14 @@
    "pause": 0.7
   },
   {
-   "say": "But the gears race, and it's empty in under a minute.",
+   "say": "But the gears race, and it's empty in seconds.",
    "visual": "FAIL. Low angle along the train: far wheel a blur, coil loosening, all coasting to a stop.",
-   "pause": 1.0
+   "pause": 1.155
   },
   {
-   "say": "So catch the last gear with a tiny hook, the pallet fork.",
+   "say": "So catch the last gear with a tiny lever, the pallet fork.",
    "visual": "Macro from above on the escape wheel. Orange fork drops in; one stone catches a tooth, dead stop.",
-   "pause": 0.75
+   "pause": 0.716
   },
   {
    "say": "But now nothing moves at all.",
@@ -59,23 +59,23 @@
    "pause": 0.95
   },
   {
-   "say": "But left alone, friction eats the swing, and the watch dies.",
-   "visual": "FAIL. Low side view: swings shrink, wheel stops, gears stand still.",
-   "pause": 0.8
+   "say": "But left alone, friction eats the swing, until it stops.",
+   "visual": "FAIL. Balance and hairspring alone, axle in a plain metal hole: swings shrink to nothing.",
+   "pause": 0.998
   },
   {
    "say": "So its axle turns in tiny lab-made rubies, the jewels.",
-   "visual": "Macro on the axle tip: an orange ring lands round it and settles to ruby red, oil cup catching light.",
+   "visual": "Macro on the axle tip: an orange ring lands round it and settles to ruby red.",
    "pause": 0.6
   },
   {
-   "say": "But it still fades.",
-   "visual": "FAIL. Swing seen face-on, lasts longer, still shrinks.",
-   "pause": 0.8
+   "say": "It lasts longer. But it still fades.",
+   "visual": "Same framing as line 12, now with the ruby: clearly more swings, but still dying.",
+   "pause": 1.076
   },
   {
    "say": "So five times a second, the gears push back.",
-   "visual": "Just before it stops the fork kicks, and the swing climbs back to full width.",
+   "visual": "The fork comes back. Its kick catches the dying swing and the swing climbs back to full width.",
    "pause": 0.6
   },
   {
@@ -110,13 +110,61 @@
   }
  ],
  "cues": [
-  {"line": 2, "at": "end", "offset": -0.013, "sound": "whoosh", "gain": -9},
-  {"line": 3, "at": "end", "offset": 0.056, "sound": "pop", "gain": -13},
-  {"line": 5, "at": "end", "offset": 0.035, "sound": "fork_catch.wav", "gain": -9},
-  {"line": 10, "at": "end", "offset": -0.031, "sound": "tick_slow.wav", "gain": -11},
-  {"line": 13, "at": "end", "offset": 0.37, "sound": "swoosh", "gain": -12},
-  {"line": 17, "at": "end", "offset": 0.034, "sound": "tick_run.wav", "gain": -15},
-  {"line": 17, "at": "end", "offset": 2.034, "sound": "dial_land.wav", "gain": -12},
-  {"line": 18, "at": "end", "offset": -0.267, "sound": "tick_five.wav", "gain": -14}
+  {
+   "line": 2,
+   "at": "end",
+   "offset": -0.013,
+   "sound": "whoosh",
+   "gain": -9
+  },
+  {
+   "line": 3,
+   "at": "end",
+   "offset": 0.056,
+   "sound": "pop",
+   "gain": -13
+  },
+  {
+   "line": 5,
+   "at": "end",
+   "offset": 0.035,
+   "sound": "fork_catch.wav",
+   "gain": -9
+  },
+  {
+   "line": 10,
+   "at": "end",
+   "offset": -0.031,
+   "sound": "tick_slow.wav",
+   "gain": -11
+  },
+  {
+   "line": 13,
+   "at": "end",
+   "offset": 0.647,
+   "sound": "swoosh",
+   "gain": -12
+  },
+  {
+   "line": 17,
+   "at": "end",
+   "offset": 0.034,
+   "sound": "tick_run.wav",
+   "gain": -15
+  },
+  {
+   "line": 17,
+   "at": "end",
+   "offset": 2.035,
+   "sound": "dial_land.wav",
+   "gain": -12
+  },
+  {
+   "line": 18,
+   "at": "end",
+   "offset": -0.265,
+   "sound": "tick_five.wav",
+   "gain": -14
+  }
  ]
 }

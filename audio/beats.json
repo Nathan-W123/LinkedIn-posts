@@ -1,8 +1,8 @@
 {
  "video": "mechanical-watch",
  "headline": "No battery. No chip. What keeps time?",
- "duration": 63.1,
- "frames": 1893,
+ "duration": 64.3,
+ "frames": 1929,
  "fps": 30,
  "beats": [
   {
@@ -40,16 +40,16 @@
   {
    "n": 5,
    "start": 10.004,
-   "end": 12.358,
-   "line": "But the gears race, and it's empty in under a minute.",
+   "end": 12.203,
+   "line": "But the gears race, and it's empty in seconds.",
    "visual": "FAIL. Low angle along the train: far wheel a blur, coil loosening, all coasting to a stop.",
    "equation": ""
   },
   {
    "n": 6,
    "start": 13.358,
-   "end": 16.165,
-   "line": "So catch the last gear with a tiny hook, the pallet fork.",
+   "end": 16.199,
+   "line": "So catch the last gear with a tiny lever, the pallet fork.",
    "visual": "Macro from above on the escape wheel. Orange fork drops in; one stone catches a tooth, dead stop.",
    "equation": ""
   },
@@ -88,87 +88,87 @@
   {
    "n": 11,
    "start": 29.73,
-   "end": 32.655,
+   "end": 32.654,
    "line": "Each swing flicks the fork, and the gears step once. Tick.",
    "visual": "Slow motion from above: ruby pin enters the slot, fork flips, escape wheel steps, lock on the word Tick.",
    "equation": ""
   },
   {
    "n": 12,
-   "start": 33.605,
-   "end": 36.493,
-   "line": "But left alone, friction eats the swing, and the watch dies.",
-   "visual": "FAIL. Low side view: swings shrink, wheel stops, gears stand still.",
+   "start": 33.604,
+   "end": 36.294,
+   "line": "But left alone, friction eats the swing, until it stops.",
+   "visual": "FAIL. Balance and hairspring alone, axle in a plain metal hole: swings shrink to nothing.",
    "equation": ""
   },
   {
    "n": 13,
-   "start": 37.293,
-   "end": 40.302,
+   "start": 37.292,
+   "end": 40.301,
    "line": "So its axle turns in tiny lab-made rubies, the jewels.",
-   "visual": "Macro on the axle tip: an orange ring lands round it and settles to ruby red, oil cup catching light.",
+   "visual": "Macro on the axle tip: an orange ring lands round it and settles to ruby red.",
    "equation": ""
   },
   {
    "n": 14,
-   "start": 40.902,
-   "end": 41.91,
-   "line": "But it still fades.",
-   "visual": "FAIL. Swing seen face-on, lasts longer, still shrinks.",
+   "start": 40.901,
+   "end": 42.833,
+   "line": "It lasts longer. But it still fades.",
+   "visual": "Same framing as line 12, now with the ruby: clearly more swings, but still dying.",
    "equation": ""
   },
   {
    "n": 15,
-   "start": 42.71,
-   "end": 44.811,
+   "start": 43.909,
+   "end": 46.01,
    "line": "So five times a second, the gears push back.",
-   "visual": "Just before it stops the fork kicks, and the swing climbs back to full width.",
+   "visual": "The fork comes back. Its kick catches the dying swing and the swing climbs back to full width.",
    "equation": ""
   },
   {
    "n": 16,
-   "start": 45.411,
-   "end": 47.866,
+   "start": 46.61,
+   "end": 49.066,
    "line": "A tooth shoves the fork, and the fork kicks the wheel.",
    "visual": "Extreme slow motion, one move: tooth slides along the ruby face, fork turns, pin is thrown.",
    "equation": ""
   },
   {
    "n": 17,
-   "start": 48.766,
-   "end": 50.57,
+   "start": 49.966,
+   "end": 51.77,
    "line": "The swing tells the gears when to move.",
    "visual": "Same machine, wider: a warm glow runs balance to pin to fork to escape wheel to gears.",
    "equation": ""
   },
   {
    "n": 18,
-   "start": 50.97,
-   "end": 52.553,
+   "start": 52.17,
+   "end": 53.753,
    "line": "And the gears keep the swing alive.",
    "visual": "The glow runs back, gears to fork to balance; the circle closes and keeps going while the machine runs.",
    "equation": ""
   },
   {
    "n": 19,
-   "start": 54.753,
-   "end": 56.854,
+   "start": 55.953,
+   "end": 58.053,
    "line": "Five ticks, and the hand moves one second.",
    "visual": "Hands and dial are landing; tight on the small seconds hand making exactly five steps to the next mark.",
    "equation": ""
   },
   {
    "n": 20,
-   "start": 57.554,
-   "end": 60.131,
+   "start": 58.753,
+   "end": 61.33,
    "line": "The spring doesn't know what a second is. The loop does.",
    "visual": "Pull back to the whole watch; balance beating in the open dial.",
    "equation": ""
   },
   {
    "n": 21,
-   "start": 60.731,
-   "end": 62.416,
+   "start": 61.93,
+   "end": 63.616,
    "line": "Which part would you never have thought of?",
    "visual": "Settles into the exact framing of line 1.",
    "equation": ""
@@ -242,28 +242,23 @@
   },
   {
    "start": 10.0,
-   "end": 10.42,
+   "end": 10.4,
    "text": "But the gears"
   },
   {
-   "start": 10.42,
-   "end": 10.76,
+   "start": 10.4,
+   "end": 10.74,
    "text": "race,"
   },
   {
-   "start": 10.76,
-   "end": 11.56,
+   "start": 10.74,
+   "end": 11.5,
    "text": "and it's empty"
   },
   {
-   "start": 11.56,
-   "end": 12.08,
-   "text": "in under a"
-  },
-  {
-   "start": 12.08,
-   "end": 12.46,
-   "text": "minute."
+   "start": 11.5,
+   "end": 12.3,
+   "text": "in seconds."
   },
   {
    "start": 13.36,
@@ -277,12 +272,12 @@
   },
   {
    "start": 14.48,
-   "end": 15.38,
-   "text": "a tiny hook,"
+   "end": 15.4,
+   "text": "a tiny lever,"
   },
   {
-   "start": 15.38,
-   "end": 16.27,
+   "start": 15.4,
+   "end": 16.3,
    "text": "the pallet fork."
   },
   {
@@ -307,11 +302,11 @@
   },
   {
    "start": 20.3,
-   "end": 20.88,
+   "end": 20.9,
    "text": "at a steady"
   },
   {
-   "start": 20.88,
+   "start": 20.9,
    "end": 21.4,
    "text": "beat."
   },
@@ -332,11 +327,11 @@
   },
   {
    "start": 23.38,
-   "end": 24.02,
+   "end": 23.94,
    "text": "Big or small,"
   },
   {
-   "start": 24.02,
+   "start": 23.94,
    "end": 24.48,
    "text": "each takes"
   },
@@ -357,11 +352,11 @@
   },
   {
    "start": 26.54,
-   "end": 26.9,
+   "end": 26.88,
    "text": "wheel that"
   },
   {
-   "start": 26.9,
+   "start": 26.88,
    "end": 27.46,
    "text": "swings on a"
   },
@@ -402,192 +397,192 @@
   },
   {
    "start": 32.36,
-   "end": 32.76,
+   "end": 32.75,
    "text": "Tick."
   },
   {
    "start": 33.6,
-   "end": 34.52,
+   "end": 34.28,
    "text": "But left alone,"
   },
   {
-   "start": 34.52,
-   "end": 34.94,
+   "start": 34.28,
+   "end": 35.0,
    "text": "friction eats"
   },
   {
-   "start": 34.94,
-   "end": 35.42,
+   "start": 35.0,
+   "end": 35.46,
    "text": "the swing,"
   },
   {
-   "start": 35.42,
-   "end": 35.94,
-   "text": "and the watch"
-  },
-  {
-   "start": 35.94,
-   "end": 36.59,
-   "text": "dies."
+   "start": 35.46,
+   "end": 36.39,
+   "text": "until it stops."
   },
   {
    "start": 37.29,
-   "end": 37.78,
+   "end": 37.76,
    "text": "So its axle"
   },
   {
-   "start": 37.78,
+   "start": 37.76,
    "end": 38.65,
    "text": "turns in tiny"
   },
   {
    "start": 38.65,
-   "end": 39.7,
+   "end": 39.72,
    "text": "lab-made rubies,"
   },
   {
-   "start": 39.7,
+   "start": 39.72,
    "end": 40.4,
    "text": "the jewels."
   },
   {
    "start": 40.9,
-   "end": 41.3,
+   "end": 41.66,
+   "text": "It lasts longer."
+  },
+  {
+   "start": 41.66,
+   "end": 42.24,
    "text": "But it still"
   },
   {
-   "start": 41.3,
-   "end": 42.01,
+   "start": 42.24,
+   "end": 42.93,
    "text": "fades."
   },
   {
-   "start": 42.71,
-   "end": 43.36,
+   "start": 43.91,
+   "end": 44.56,
    "text": "So five times"
   },
   {
-   "start": 43.36,
-   "end": 43.84,
+   "start": 44.56,
+   "end": 44.94,
    "text": "a second,"
   },
   {
-   "start": 43.84,
-   "end": 44.4,
+   "start": 44.94,
+   "end": 45.6,
    "text": "the gears push"
   },
   {
-   "start": 44.4,
-   "end": 44.91,
+   "start": 45.6,
+   "end": 46.11,
    "text": "back."
   },
   {
-   "start": 45.41,
-   "end": 46.0,
+   "start": 46.61,
+   "end": 47.2,
    "text": "A tooth shoves"
   },
   {
-   "start": 46.0,
-   "end": 46.46,
+   "start": 47.2,
+   "end": 47.66,
    "text": "the fork,"
   },
   {
-   "start": 46.46,
-   "end": 47.14,
+   "start": 47.66,
+   "end": 48.34,
    "text": "and the fork"
   },
   {
-   "start": 47.14,
-   "end": 47.97,
+   "start": 48.34,
+   "end": 49.17,
    "text": "kicks the wheel."
   },
   {
-   "start": 48.77,
-   "end": 49.34,
+   "start": 49.97,
+   "end": 50.54,
    "text": "The swing tells"
   },
   {
-   "start": 49.34,
-   "end": 50.02,
+   "start": 50.54,
+   "end": 51.22,
    "text": "the gears when"
   },
   {
-   "start": 50.02,
-   "end": 50.67,
+   "start": 51.22,
+   "end": 51.87,
    "text": "to move."
   },
   {
-   "start": 50.97,
-   "end": 51.38,
+   "start": 52.17,
+   "end": 52.56,
    "text": "And the gears"
   },
   {
-   "start": 51.38,
-   "end": 52.02,
+   "start": 52.56,
+   "end": 53.22,
    "text": "keep the swing"
   },
   {
-   "start": 52.02,
-   "end": 52.65,
+   "start": 53.22,
+   "end": 53.85,
    "text": "alive."
   },
   {
-   "start": 54.75,
-   "end": 55.24,
+   "start": 55.95,
+   "end": 56.44,
    "text": "Five ticks,"
   },
   {
-   "start": 55.24,
-   "end": 55.86,
+   "start": 56.44,
+   "end": 57.06,
    "text": "and the hand"
   },
   {
-   "start": 55.86,
-   "end": 56.4,
+   "start": 57.06,
+   "end": 57.6,
    "text": "moves one"
   },
   {
-   "start": 56.4,
-   "end": 56.95,
+   "start": 57.6,
+   "end": 58.15,
    "text": "second."
   },
   {
-   "start": 57.55,
-   "end": 57.88,
+   "start": 58.75,
+   "end": 59.08,
    "text": "The spring"
   },
   {
-   "start": 57.88,
-   "end": 58.36,
+   "start": 59.08,
+   "end": 59.56,
    "text": "doesn't know"
   },
   {
-   "start": 58.36,
-   "end": 58.82,
+   "start": 59.56,
+   "end": 60.02,
    "text": "what a second"
   },
   {
-   "start": 58.82,
-   "end": 59.46,
+   "start": 60.02,
+   "end": 60.66,
    "text": "is."
   },
   {
-   "start": 59.46,
-   "end": 60.23,
+   "start": 60.66,
+   "end": 61.43,
    "text": "The loop does."
   },
   {
-   "start": 60.73,
-   "end": 61.3,
+   "start": 61.93,
+   "end": 62.5,
    "text": "Which part would"
   },
   {
-   "start": 61.3,
-   "end": 61.84,
+   "start": 62.5,
+   "end": 63.04,
    "text": "you never have"
   },
   {
-   "start": 61.84,
-   "end": 62.52,
+   "start": 63.04,
+   "end": 63.72,
    "text": "thought of?"
   }
  ],
@@ -602,27 +597,27 @@
   },
   {
    "sound": "fork_catch.wav",
-   "at": 16.2
+   "at": 16.234
   },
   {
    "sound": "tick_slow.wav",
-   "at": 32.624
+   "at": 32.623
   },
   {
    "sound": "swoosh",
-   "at": 42.28
+   "at": 43.48
   },
   {
    "sound": "tick_run.wav",
-   "at": 52.587
+   "at": 53.787
   },
   {
    "sound": "dial_land.wav",
-   "at": 54.587
+   "at": 55.788
   },
   {
    "sound": "tick_five.wav",
-   "at": 56.587
+   "at": 57.788
   }
  ],
  "voice": "Kokoro am_adam, pitched up 14%",

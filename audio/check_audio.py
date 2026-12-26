@@ -15,7 +15,7 @@ r = sp.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f'{O}/mix.mp3', '-af', '
 L = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1]); P = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r)[-1])
 ok('loudness', abs(L+14) <= .5, f'{L} LUFS (want -14)'); ok('clipping', P < 0, f'true peak {P} dBTP, {int((np.abs(mix) >= .999).sum())} full-scale samples')
 d = max(max(abs(x['start']-y['start']), abs(x['end']-y['end'])) for x, y in zip(b, R['beats']))
-ok('length', B['frames'] == R['frames'] == 1893, f"{B['duration']} s, {B['frames']} frames")
+ok('length', B['frames'] == R['frames'] and 60 <= B['duration'] <= 70, f"{B['duration']} s, {B['frames']} frames")
 ok('voice timing', len(b) == len(R['beats']) and d <= .02, f'largest shift from audio/beats.json {d:.3f} s')
 cut = lambda a, s, e: a[int(s*SR):int(e*SR)]
 g = [(rms(cut(voice, x['start'], x['end']))-rms(cut(music, x['start'], x['end'])), x['n']) for x in b]
