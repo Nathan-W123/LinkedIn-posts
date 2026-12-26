@@ -178,12 +178,12 @@
   {
    "n": 18,
    "start": 45.043,
-   "end": 49.307,
-   "line": "So use four tube, an dem tek turn. When one push fade, di next one fire.",
+   "end": 49.305,
+   "line": "So use four tube, an mek dem tek turn. When one push fade, di next one fire.",
    "visual": "three more cylinders arrive, 1-3-4-2",
    "equation": "",
    "main_line": "So use four tubes, taking turns. As one push fades, the next one fires.",
-   "speed": 1.03
+   "speed": 1.08
   },
   {
    "n": 19,
@@ -198,12 +198,12 @@
   {
    "n": 20,
    "start": 52.361,
-   "end": 54.495,
-   "line": "So wata inna di wall carry weh di heat.",
+   "end": 54.739,
+   "line": "So wata inna di wall dem carry weh di heat.",
    "visual": "water flows through the passages, glow fades",
    "equation": "",
    "main_line": "So water in the walls carries the heat away.",
-   "speed": 1
+   "speed": 1.03
   },
   {
    "n": 21,
@@ -554,42 +554,42 @@
   },
   {
    "start": 45.04,
-   "end": 45.64,
+   "end": 45.62,
    "text": "So use four"
   },
   {
-   "start": 45.64,
-   "end": 46.05,
+   "start": 45.62,
+   "end": 46.0,
    "text": "tube,"
   },
   {
-   "start": 46.05,
-   "end": 46.6,
-   "text": "an dem tek"
+   "start": 46.0,
+   "end": 46.53,
+   "text": "an mek dem"
   },
   {
-   "start": 46.6,
-   "end": 47.1,
-   "text": "turn."
+   "start": 46.53,
+   "end": 47.2,
+   "text": "tek turn."
   },
   {
-   "start": 47.1,
-   "end": 47.8,
+   "start": 47.2,
+   "end": 47.87,
    "text": "When one push"
   },
   {
-   "start": 47.8,
-   "end": 48.2,
+   "start": 47.87,
+   "end": 48.25,
    "text": "fade,"
   },
   {
-   "start": 48.2,
-   "end": 48.81,
+   "start": 48.25,
+   "end": 48.83,
    "text": "di next one"
   },
   {
-   "start": 48.81,
-   "end": 49.31,
+   "start": 48.83,
+   "end": 49.3,
    "text": "fire."
   },
   {
@@ -614,18 +614,23 @@
   },
   {
    "start": 52.36,
-   "end": 52.99,
+   "end": 53.01,
    "text": "So wata inna"
   },
   {
-   "start": 52.99,
-   "end": 53.67,
-   "text": "di wall carry"
+   "start": 53.01,
+   "end": 53.6,
+   "text": "di wall dem"
   },
   {
-   "start": 53.67,
-   "end": 54.49,
-   "text": "weh di heat."
+   "start": 53.6,
+   "end": 54.24,
+   "text": "carry weh di"
+  },
+  {
+   "start": 54.24,
+   "end": 54.74,
+   "text": "heat."
   },
   {
    "start": 54.87,
