@@ -1,0 +1,702 @@
+{
+ "video": "car engine",
+ "headline": "Wah mek engine so complicated?",
+ "duration": 61.467,
+ "frames": 1844,
+ "fps": 30,
+ "beats": [
+  {
+   "n": 1,
+   "start": 0.12,
+   "end": 2.168,
+   "line": "Car engine? A jus fire inna tube, man.",
+   "visual": "finished engine running, cut open",
+   "equation": "",
+   "main_line": "A car engine is a fire in a tube.",
+   "speed": 1.08
+  },
+  {
+   "n": 2,
+   "start": 2.299,
+   "end": 4.422,
+   "line": "By itself, it work one time. One!",
+   "visual": "everything lifts away until one tube is left",
+   "equation": "",
+   "main_line": "On its own, that works exactly once.",
+   "speed": 1
+  },
+  {
+   "n": 3,
+   "start": 4.615,
+   "end": 7.404,
+   "line": "Look pon dis! One tube, one plug, likkle fuel. Light it.",
+   "visual": "tube aimed up like a cannon, plug slides in, fuel, fire",
+   "equation": "",
+   "main_line": "Take a tube, a plug, and some fuel. Light it.",
+   "speed": 1.08
+  },
+  {
+   "n": 4,
+   "start": 7.666,
+   "end": 9.257,
+   "line": "BOMBOCLAAT! Dat a cannon!",
+   "visual": "plug flies out",
+   "equation": "",
+   "main_line": "Congratulations. That's a cannon.",
+   "speed": 1
+  },
+  {
+   "n": 5,
+   "start": 9.905,
+   "end": 13.993,
+   "line": "So mek di plug, di piston, push one crankshaft. Like foot pon a pedal.",
+   "visual": "tube swings upright, rod and crank join, one push",
+   "equation": "",
+   "main_line": "So let the plug, called a piston, push a crankshaft. Like a leg on a bike pedal.",
+   "speed": 1
+  },
+  {
+   "n": 6,
+   "start": 14.142,
+   "end": 15.868,
+   "line": "But at di bottom, di push done!",
+   "visual": "crank swings past the bottom, falls back, stops",
+   "equation": "",
+   "main_line": "But at the bottom, the push runs out.",
+   "speed": 1
+  },
+  {
+   "n": 7,
+   "start": 16.44,
+   "end": 19.29,
+   "line": "So add one flywheel. It heavy, an it hate fi stop.",
+   "visual": "flywheel locks on, crank carries over the top",
+   "equation": "",
+   "main_line": "So add a flywheel. It's heavy, and it hates stopping.",
+   "speed": 1.0
+  },
+  {
+   "n": 8,
+   "start": 19.436,
+   "end": 22.027,
+   "line": "But spark it again. Nutten! It full a burnt gas.",
+   "visual": "spark in grey gas, no fire",
+   "equation": "",
+   "main_line": "But spark again, and nothing. It's full of burnt gas.",
+   "speed": 1
+  },
+  {
+   "n": 9,
+   "start": 22.642,
+   "end": 26.599,
+   "line": "So cut two door: di valves. Burnt gas out, fresh air an fuel come in.",
+   "visual": "valves drop in, grey leaves, blue enters",
+   "equation": "",
+   "main_line": "So cut two doors, called valves. Burnt gas out, fresh air and fuel in.",
+   "speed": 1.01
+  },
+  {
+   "n": 10,
+   "start": 26.741,
+   "end": 29.696,
+   "line": "But open one too early, an di fire jus walk out!",
+   "visual": "exhaust valve opens in the power stroke, flame leaves",
+   "equation": "",
+   "main_line": "But open one too early, and the fire walks out.",
+   "speed": 1
+  },
+  {
+   "n": 11,
+   "start": 29.848,
+   "end": 32.919,
+   "line": "So bumps pon a camshaft push each door open pon time.",
+   "visual": "camshaft joins, lobes press the valves",
+   "equation": "",
+   "main_line": "So bumps on a camshaft push each door open on time.",
+   "speed": 1.02
+  },
+  {
+   "n": 12,
+   "start": 33.039,
+   "end": 33.404,
+   "line": "In.",
+   "visual": "intake stroke",
+   "equation": "",
+   "main_line": "In.",
+   "speed": 1
+  },
+  {
+   "n": 13,
+   "start": 33.798,
+   "end": 34.322,
+   "line": "Squeeze.",
+   "visual": "compression stroke",
+   "equation": "",
+   "main_line": "Squeeze.",
+   "speed": 1
+  },
+  {
+   "n": 14,
+   "start": 34.672,
+   "end": 35.06,
+   "line": "Bun.",
+   "visual": "power stroke",
+   "equation": "",
+   "main_line": "Burn.",
+   "speed": 1
+  },
+  {
+   "n": 15,
+   "start": 35.496,
+   "end": 35.917,
+   "line": "Out.",
+   "visual": "exhaust stroke",
+   "equation": "",
+   "main_line": "Out.",
+   "speed": 1
+  },
+  {
+   "n": 16,
+   "start": 36.384,
+   "end": 39.697,
+   "line": "Dat tek two turn, so one belt run di camshaft at half speed.",
+   "visual": "belt and two wheels, one turning twice as fast",
+   "equation": "",
+   "main_line": "That takes two turns, so a belt runs the camshaft at half speed.",
+   "speed": 1
+  },
+  {
+   "n": 17,
+   "start": 40.405,
+   "end": 44.894,
+   "line": "But only one stroke outta four a push. It a jerk like mi first driving lesson, man!",
+   "visual": "single cylinder shakes",
+   "equation": "",
+   "main_line": "But only one stroke in four pushes. It lurches, like a first driving lesson.",
+   "speed": 1.08
+  },
+  {
+   "n": 18,
+   "start": 45.043,
+   "end": 49.307,
+   "line": "So use four tube, an dem tek turn. When one push fade, di next one fire.",
+   "visual": "three more cylinders arrive, 1-3-4-2",
+   "equation": "",
+   "main_line": "So use four tubes, taking turns. As one push fades, the next one fires.",
+   "speed": 1.03
+  },
+  {
+   "n": 19,
+   "start": 49.448,
+   "end": 51.93,
+   "line": "But dat fire hot enough fi melt di metal roun it!",
+   "visual": "heat spreads into the walls, metal glows",
+   "equation": "",
+   "main_line": "But that fire is hot enough to melt the metal around it.",
+   "speed": 1
+  },
+  {
+   "n": 20,
+   "start": 52.361,
+   "end": 54.495,
+   "line": "So wata inna di wall carry weh di heat.",
+   "visual": "water flows through the passages, glow fades",
+   "equation": "",
+   "main_line": "So water in the walls carries the heat away.",
+   "speed": 1
+  },
+  {
+   "n": 21,
+   "start": 54.872,
+   "end": 57.27,
+   "line": "Every part deh yah fi get yuh to di next fire.",
+   "visual": "whole engine running",
+   "equation": "",
+   "main_line": "Every part is there to get you to the next fire.",
+   "speed": 1
+  },
+  {
+   "n": 22,
+   "start": 59.423,
+   "end": 61.108,
+   "line": "Which one yuh woulda figet, man?",
+   "visual": "back to the first picture",
+   "equation": "",
+   "main_line": "Which one would you have forgotten?",
+   "speed": 1
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.12,
+   "end": 0.79,
+   "text": "Car engine?"
+  },
+  {
+   "start": 0.79,
+   "end": 1.25,
+   "text": "A jus fire"
+  },
+  {
+   "start": 1.25,
+   "end": 1.79,
+   "text": "inna tube,"
+  },
+  {
+   "start": 1.79,
+   "end": 2.17,
+   "text": "man."
+  },
+  {
+   "start": 2.3,
+   "end": 2.93,
+   "text": "By itself,"
+  },
+  {
+   "start": 2.93,
+   "end": 3.51,
+   "text": "it work one"
+  },
+  {
+   "start": 3.51,
+   "end": 3.99,
+   "text": "time."
+  },
+  {
+   "start": 3.99,
+   "end": 4.42,
+   "text": "One!"
+  },
+  {
+   "start": 4.62,
+   "end": 5.3,
+   "text": "Look pon dis!"
+  },
+  {
+   "start": 5.3,
+   "end": 5.76,
+   "text": "One tube,"
+  },
+  {
+   "start": 5.76,
+   "end": 6.22,
+   "text": "one plug,"
+  },
+  {
+   "start": 6.22,
+   "end": 6.87,
+   "text": "likkle fuel."
+  },
+  {
+   "start": 6.87,
+   "end": 7.4,
+   "text": "Light it."
+  },
+  {
+   "start": 7.67,
+   "end": 8.41,
+   "text": "BOMBOCLAAT!"
+  },
+  {
+   "start": 8.41,
+   "end": 9.26,
+   "text": "Dat a cannon!"
+  },
+  {
+   "start": 9.9,
+   "end": 10.4,
+   "text": "So mek di"
+  },
+  {
+   "start": 10.4,
+   "end": 10.79,
+   "text": "plug,"
+  },
+  {
+   "start": 10.79,
+   "end": 11.43,
+   "text": "di piston,"
+  },
+  {
+   "start": 11.43,
+   "end": 11.88,
+   "text": "push one"
+  },
+  {
+   "start": 11.88,
+   "end": 12.66,
+   "text": "crankshaft."
+  },
+  {
+   "start": 12.66,
+   "end": 13.35,
+   "text": "Like foot pon"
+  },
+  {
+   "start": 13.35,
+   "end": 13.99,
+   "text": "a pedal."
+  },
+  {
+   "start": 14.14,
+   "end": 14.6,
+   "text": "But at di"
+  },
+  {
+   "start": 14.6,
+   "end": 15.05,
+   "text": "bottom,"
+  },
+  {
+   "start": 15.05,
+   "end": 15.87,
+   "text": "di push done!"
+  },
+  {
+   "start": 16.44,
+   "end": 16.95,
+   "text": "So add one"
+  },
+  {
+   "start": 16.95,
+   "end": 17.61,
+   "text": "flywheel."
+  },
+  {
+   "start": 17.61,
+   "end": 18.17,
+   "text": "It heavy,"
+  },
+  {
+   "start": 18.17,
+   "end": 18.68,
+   "text": "an it hate"
+  },
+  {
+   "start": 18.68,
+   "end": 19.29,
+   "text": "fi stop."
+  },
+  {
+   "start": 19.44,
+   "end": 19.99,
+   "text": "But spark it"
+  },
+  {
+   "start": 19.99,
+   "end": 20.46,
+   "text": "again."
+  },
+  {
+   "start": 20.46,
+   "end": 20.97,
+   "text": "Nutten!"
+  },
+  {
+   "start": 20.97,
+   "end": 21.39,
+   "text": "It full a"
+  },
+  {
+   "start": 21.39,
+   "end": 22.03,
+   "text": "burnt gas."
+  },
+  {
+   "start": 22.64,
+   "end": 23.19,
+   "text": "So cut two"
+  },
+  {
+   "start": 23.19,
+   "end": 23.48,
+   "text": "door:"
+  },
+  {
+   "start": 23.48,
+   "end": 24.22,
+   "text": "di valves."
+  },
+  {
+   "start": 24.22,
+   "end": 25.07,
+   "text": "Burnt gas out,"
+  },
+  {
+   "start": 25.07,
+   "end": 25.71,
+   "text": "fresh air an"
+  },
+  {
+   "start": 25.71,
+   "end": 26.6,
+   "text": "fuel come in."
+  },
+  {
+   "start": 26.74,
+   "end": 27.44,
+   "text": "But open one"
+  },
+  {
+   "start": 27.44,
+   "end": 28.14,
+   "text": "too early,"
+  },
+  {
+   "start": 28.14,
+   "end": 28.73,
+   "text": "an di fire"
+  },
+  {
+   "start": 28.73,
+   "end": 29.7,
+   "text": "jus walk out!"
+  },
+  {
+   "start": 29.85,
+   "end": 30.54,
+   "text": "So bumps pon"
+  },
+  {
+   "start": 30.54,
+   "end": 31.38,
+   "text": "a camshaft push"
+  },
+  {
+   "start": 31.38,
+   "end": 32.18,
+   "text": "each door open"
+  },
+  {
+   "start": 32.18,
+   "end": 32.92,
+   "text": "pon time."
+  },
+  {
+   "start": 33.04,
+   "end": 33.4,
+   "text": "In."
+  },
+  {
+   "start": 33.8,
+   "end": 34.32,
+   "text": "Squeeze."
+  },
+  {
+   "start": 34.67,
+   "end": 35.06,
+   "text": "Bun."
+  },
+  {
+   "start": 35.5,
+   "end": 35.92,
+   "text": "Out."
+  },
+  {
+   "start": 36.38,
+   "end": 36.98,
+   "text": "Dat tek two"
+  },
+  {
+   "start": 36.98,
+   "end": 37.37,
+   "text": "turn,"
+  },
+  {
+   "start": 37.37,
+   "end": 37.97,
+   "text": "so one belt"
+  },
+  {
+   "start": 37.97,
+   "end": 38.76,
+   "text": "run di camshaft"
+  },
+  {
+   "start": 38.76,
+   "end": 39.7,
+   "text": "at half speed."
+  },
+  {
+   "start": 40.41,
+   "end": 41.03,
+   "text": "But only one"
+  },
+  {
+   "start": 41.03,
+   "end": 41.65,
+   "text": "stroke outta"
+  },
+  {
+   "start": 41.65,
+   "end": 42.46,
+   "text": "four a push."
+  },
+  {
+   "start": 42.46,
+   "end": 42.94,
+   "text": "It a jerk"
+  },
+  {
+   "start": 42.94,
+   "end": 43.6,
+   "text": "like mi first"
+  },
+  {
+   "start": 43.6,
+   "end": 44.46,
+   "text": "driving lesson,"
+  },
+  {
+   "start": 44.46,
+   "end": 44.89,
+   "text": "man!"
+  },
+  {
+   "start": 45.04,
+   "end": 45.64,
+   "text": "So use four"
+  },
+  {
+   "start": 45.64,
+   "end": 46.05,
+   "text": "tube,"
+  },
+  {
+   "start": 46.05,
+   "end": 46.6,
+   "text": "an dem tek"
+  },
+  {
+   "start": 46.6,
+   "end": 47.1,
+   "text": "turn."
+  },
+  {
+   "start": 47.1,
+   "end": 47.8,
+   "text": "When one push"
+  },
+  {
+   "start": 47.8,
+   "end": 48.2,
+   "text": "fade,"
+  },
+  {
+   "start": 48.2,
+   "end": 48.81,
+   "text": "di next one"
+  },
+  {
+   "start": 48.81,
+   "end": 49.31,
+   "text": "fire."
+  },
+  {
+   "start": 49.45,
+   "end": 50.05,
+   "text": "But dat fire"
+  },
+  {
+   "start": 50.05,
+   "end": 50.69,
+   "text": "hot enough fi"
+  },
+  {
+   "start": 50.69,
+   "end": 51.33,
+   "text": "melt di metal"
+  },
+  {
+   "start": 51.33,
+   "end": 51.93,
+   "text": "roun it!"
+  },
+  {
+   "start": 52.36,
+   "end": 52.99,
+   "text": "So wata inna"
+  },
+  {
+   "start": 52.99,
+   "end": 53.67,
+   "text": "di wall carry"
+  },
+  {
+   "start": 53.67,
+   "end": 54.49,
+   "text": "weh di heat."
+  },
+  {
+   "start": 54.87,
+   "end": 55.58,
+   "text": "Every part deh"
+  },
+  {
+   "start": 55.58,
+   "end": 56.09,
+   "text": "yah fi get"
+  },
+  {
+   "start": 56.09,
+   "end": 56.56,
+   "text": "yuh to di"
+  },
+  {
+   "start": 56.56,
+   "end": 57.27,
+   "text": "next fire."
+  },
+  {
+   "start": 59.42,
+   "end": 60.03,
+   "text": "Which one yuh"
+  },
+  {
+   "start": 60.03,
+   "end": 60.72,
+   "text": "woulda figet,"
+  },
+  {
+   "start": 60.72,
+   "end": 61.11,
+   "text": "man?"
+  }
+ ],
+ "sfx": [
+  {
+   "sound": "own/four.wav",
+   "at": 0.367
+  },
+  {
+   "sound": "own/shot.wav",
+   "at": 6.916
+  },
+  {
+   "sound": "thud",
+   "at": 17.19
+  },
+  {
+   "sound": "pop",
+   "at": 23.992
+  },
+  {
+   "sound": "whoosh",
+   "at": 27.741
+  },
+  {
+   "sound": "own/one.wav",
+   "at": 41.005
+  },
+  {
+   "sound": "swoosh",
+   "at": 52.461
+  },
+  {
+   "sound": "own/payoff.wav",
+   "at": 56.667
+  }
+ ],
+ "voice": "Kokoro am_onyx + bm_lewis, deepened, Jamaican sounds",
+ "music": "music.mp3 (the track from the last Shorts studio video)"
+}
