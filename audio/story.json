@@ -1,0 +1,151 @@
+{
+ "video": "car engine",
+ "headline": "Why is an engine so complicated?",
+ "min_length": 60,
+ "lines": [
+  {
+   "say": "A car engine is a fire in a tube.",
+   "visual": "finished engine running, cut open",
+   "pause": 0.3
+  },
+  {
+   "say": "On its own, that works exactly once.",
+   "visual": "everything lifts away until one tube is left",
+   "pause": 0.4
+  },
+  {
+   "say": "Take a tube, a plug, and some fuel. Light it.",
+   "visual": "tube aimed up like a cannon, plug slides in, fuel, fire",
+   "pause": 0.8
+  },
+  {
+   "say": "Congratulations. That's a cannon.",
+   "visual": "plug flies out",
+   "pause": 0.4
+  },
+  {
+   "say": "So the plug, a piston, turns a crankshaft. Like a leg on a bike pedal.",
+   "visual": "tube swings upright, rod and crank join, one push",
+   "pause": 0.4
+  },
+  {
+   "say": "But at the bottom, the push runs out.",
+   "visual": "crank swings past the bottom, falls back, stops",
+   "pause": 0.65
+  },
+  {
+   "say": "So add a flywheel. It's heavy, and it hates stopping.",
+   "visual": "flywheel locks on, crank carries over the top",
+   "pause": 0.4
+  },
+  {
+   "say": "But spark again, and nothing. It's full of burnt gas.",
+   "visual": "spark in grey gas, no fire",
+   "pause": 0.6
+  },
+  {
+   "say": "So cut two doors, called valves. Burnt gas out, fresh air and fuel in.",
+   "visual": "valves drop in, grey leaves, blue enters",
+   "pause": 0.4
+  },
+  {
+   "say": "But open one too early, and the fire walks out.",
+   "visual": "exhaust valve opens in the power stroke, flame leaves",
+   "pause": 0.65
+  },
+  {
+   "say": "So bumps on a camshaft push each door open on time.",
+   "visual": "camshaft joins, lobes press the valves",
+   "pause": 0.4
+  },
+  {
+   "say": "In, squeeze, burn, out. That takes two turns, so a belt runs the camshaft at half speed.",
+   "visual": "belt and two wheels, one turning twice as fast",
+   "pause": 0.75
+  },
+  {
+   "say": "But only one stroke in four pushes. It lurches, like a first driving lesson.",
+   "visual": "single cylinder shakes",
+   "pause": 0.65
+  },
+  {
+   "say": "So use four tubes, taking turns. As one push fades, the next one fires.",
+   "visual": "three more cylinders arrive, 1-3-4-2",
+   "pause": 0.4
+  },
+  {
+   "say": "But that fire is hot enough to melt the metal around it.",
+   "visual": "heat spreads into the walls, metal glows",
+   "pause": 0.4
+  },
+  {
+   "say": "So water in the walls carries the heat away.",
+   "visual": "water flows through the passages, glow fades",
+   "pause": 0.4
+  },
+  {
+   "say": "Every part is there to get you to the next fire.",
+   "visual": "whole engine running",
+   "pause": 2.4
+  },
+  {
+   "say": "Which one would you have forgotten?",
+   "visual": "back to the first picture",
+   "pause": 0.6
+  }
+ ],
+ "cues": [
+  {
+   "line": 0,
+   "at": "start",
+   "offset": 0,
+   "sound": "own/four.wav",
+   "gain": -15,
+   "len": 2.6
+  },
+  {
+   "line": 2,
+   "at": "end",
+   "offset": 0.05,
+   "sound": "own/shot.wav",
+   "gain": -9
+  },
+  {
+   "line": 6,
+   "at": "start",
+   "offset": 0.75,
+   "sound": "thud",
+   "gain": -11
+  },
+  {
+   "line": 9,
+   "at": "start",
+   "offset": 1.0,
+   "sound": "whoosh",
+   "gain": -13
+  },
+  {
+   "line": 12,
+   "at": "start",
+   "offset": 0.6,
+   "sound": "own/one.wav",
+   "gain": -14,
+   "len": 3.6
+  },
+  {
+   "line": 15,
+   "at": "start",
+   "offset": 0.1,
+   "sound": "swoosh",
+   "gain": -14
+  },
+  {
+   "line": 16,
+   "at": "end",
+   "offset": -0.1,
+   "sound": "own/payoff.wav",
+   "gain": -9,
+   "len": 3.0
+  }
+ ]
+}
