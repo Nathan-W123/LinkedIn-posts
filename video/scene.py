@@ -8,19 +8,19 @@ import bpy, numpy as np
 from mathutils import Vector, Matrix
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src'))
 import geometry as G
-from scene_const import SW
+from scene_const import SW, MARK
 from shapely.geometry import Point, Polygon, box
 from shapely import affinity
 from shapely.ops import unary_union
 
-ORANGE, GLOW = (1.0, .40, .085), (1.0, .35, .022)      # deeper than #FFBA6E because AgX pales bright colours
+AMBER, HOT = (1.0, .36, .035), (1.0, .27, .004)       # orange metal, and the light it gives off; deeper than #FFBA6E because AgX pales bright colours
 BACK = (.011, .012, .015)
 CENTRE_Y = 757/1920                # the target of every camera lands here, above the captions
 MAT = dict(                        # colour, metallic, roughness, brushing
     brass=((.86, .56, .22), 1, .24, 1), gold=((.95, .66, .30), 1, .18, 0), steel=((.72, .74, .77), 1, .20, 1),
     polished=((.80, .81, .83), 1, .10, 0), blued=((.035, .11, .52), 1, .20, 0), plate=((.105, .112, .13), 1, .36, 1),
     bridge=((.20, .21, .235), 1, .27, 2), dial=((.84, .84, .82), .70, .38, 3), roller=((.16, .165, .18), 1, .30, 1), stage=((.020, .021, .025), 0, .42, 0),
-    ruby=((.80, .008, .035), 0, .05, 0), frame=((.62, .64, .68), .3, .35, 0), ink=((.03, .035, .05), .2, .4, 0), wood=((.95, .42, .12), 0, .35, 0), arc=((.5, .5, .55), 0, .6, 0))
+    ruby=((.80, .008, .035), 0, .05, 0), frame=((.80, .44, .16), .55, .34, 0), dull=((.42, .39, .35), .9, .55, 0), ghost=((0, 0, 0), 0, 1., 0), ink=((.03, .035, .05), .2, .4, 0), wood=((.95, .42, .12), 0, .35, 0), arc=((.5, .5, .55), 0, .6, 0), trail=((.5, .5, .5), 0, .6, 0))
 
 def group_of(n):
     for k in ('barrel', 'third', 'fork', 'escape', 'balance_wheel'):
@@ -80,28 +80,34 @@ class Scene:
             rnode = math_('ADD', math_('MULTIPLY', v, {1: .13, 2: .16, 3: .12}[brush]), rough)
             base = mix(math_('MULTIPLY', math_('ADD', v, .5), .5), tuple(min(1, c*1.03) for c in col), tuple(c*{1: .91, 2: .74, 3: .90}[brush] for c in col))
         base = mix(math_('MULTIPLY', dim, .80), base, tuple(c*.10 for c in col))
-        base = mix(acc, base, ORANGE); base = mix(math_('MULTIPLY', glow, .85), base, GLOW)
+        orange = math_('MAXIMUM', acc, glow); base = mix(math_('MULTIPLY', orange, 3., True), base, (.98, .58, .10)); base = mix(math_('SUBTRACT', math_('MULTIPLY', orange, 1.5), .5, True), base, AMBER)     # through gold, so that it never turns pink
         L.new(base, b.inputs['Base Color'])
-        if metal: L.new(math_('MULTIPLY', math_('SUBTRACT', 1., math_('MULTIPLY', math_('MAXIMUM', acc, glow), .80)), metal), b.inputs['Metallic'])
-        if isinstance(rnode, float): b.inputs['Roughness'].default_value = rnode
+        if metal: L.new(math_('MULTIPLY', math_('SUBTRACT', 1., math_('MULTIPLY', orange, .30)), metal), b.inputs['Metallic'])
+        if isinstance(rnode, (int, float)): b.inputs['Roughness'].default_value = rnode
         else: L.new(rnode, b.inputs['Roughness'])
-        em = math_('ADD', math_('MULTIPLY', acc, .34), math_('MULTIPLY', glow, .70))
+        em = math_('MULTIPLY', orange, math_('ADD', math_('MULTIPLY', acc, .20), math_('MULTIPLY', glow, .33)))
         if name == 'ruby':         # cheap clear stone: bright red where you look into it, dark rim, sharp highlight
             lw = new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .45
             inner = math_('MULTIPLY', math_('SUBTRACT', 1., lw.outputs['Facing']), .15)
-            ec = mix(math_('MINIMUM', math_('ADD', acc, glow), 1.), (1., .012, .05), ORANGE)
+            ec = mix(math_('MINIMUM', math_('ADD', acc, glow), 1.), (1., .012, .05), HOT)
             em = math_('ADD', em, math_('MULTIPLY', inner, math_('SUBTRACT', 1., math_('MULTIPLY', dim, .7))))
             L.new(ec, b.inputs['Emission Color']); b.inputs['Coat Weight'].default_value = 1.; b.inputs['Coat Roughness'].default_value = .03
-        else: L.new(mix(glow, ORANGE, GLOW), b.inputs['Emission Color'])
+        else: b.inputs['Emission Color'].default_value = (*HOT, 1)
         if name == 'stage':        # the floor melts into the backdrop, no horizon line
             tc = new('ShaderNodeTexCoord'); ln = new('ShaderNodeVectorMath', operation='LENGTH'); L.new(tc.outputs['Object'], ln.inputs[0])
             mr = new('ShaderNodeMapRange', interpolation_type='SMOOTHSTEP'); L.new(ln.outputs['Value'], mr.inputs[0]); mr.inputs[1].default_value = 30; mr.inputs[2].default_value = 105
             e = new('ShaderNodeEmission'); e.inputs[0].default_value = (*BACK, 1); ms = new('ShaderNodeMixShader'); L.new(mr.outputs[0], ms.inputs[0]); L.new(b.outputs[0], ms.inputs[1]); L.new(e.outputs[0], ms.inputs[2]); L.new(ms.outputs[0], N['Material Output'].inputs[0])
         if name == 'arc':
             for l in list(b.inputs['Emission Color'].links): L.remove(l)
-        if name == 'arc': b.inputs['Emission Color'].default_value = (.55, .6, .7, 1); em = .35
+        if name == 'arc': b.inputs['Emission Color'].default_value = (1., .80, .55, 1); em = .40
+        if name == 'trail':
+            for l in list(b.inputs['Emission Color'].links): L.remove(l)
+            b.inputs['Emission Color'].default_value = (1., .93, .82, 1); em = 1.1
+        if name == 'ghost':
+            em = .9; tr = new('ShaderNodeBsdfTransparent'); ms = new('ShaderNodeMixShader'); L.new(glow, ms.inputs[0]); L.new(tr.outputs[0], ms.inputs[1]); L.new(b.outputs[0], ms.inputs[2]); L.new(ms.outputs[0], N['Material Output'].inputs[0])
         if isinstance(em, float): b.inputs['Emission Strength'].default_value = em
         else: L.new(em, b.inputs['Emission Strength'])
+        m.cycles.emission_sampling = 'NONE'                      # parts only glow a little: do not sample them as lamps
         return m
 
     # ------------------------------------------------------------ builders
@@ -160,6 +166,8 @@ class Scene:
             prof = cup+[(r-e, z1), (r-.3*e, z1-.3*e), (r, z1-e), (r, z0), (h, z0)]
             if j['cup'] < 0: prof = [(a, z0+z1-b) for a, b in prof]
             if j['cup'] < 0: s.lathe('bush_'+j['name'], prof, 'bridge', 'bushes', '', (j['x'], j['y'], 0), 72)
+            if j['name'] == 'balance_front':       # the plain metal bearing of shot 12: same place, flat, no oil cup
+                s.lathe('bush_front', [(h+.03, z1-.03), (h+.06, z1), (r-e, z1), (r, z1-e), (r, z0), (h+.03, z0)], 'dull', 'bush_balance', '', (j['x'], j['y'], 0), 72)
             g = 'jewel_balance' if j['name'] == 'balance_front' else 'jewels'
             s.lathe('jewel_'+j['name'], prof, 'ruby', g, '', (j['x'], j['y'], 0), 72)
 
@@ -200,17 +208,19 @@ class Scene:
     def _swings(s):
         L, H = s.SW_L, s.SW_H
         for k, (x, amp) in s.SW.items():
-            g = 'swings'; sp = 1.5
+            g = 'swings'; sp = 1.4
             for y in (-1.05, 1.05):
-                for d in (-1, 1): s.rod(f'leg_{k}{y}{d}', (x, y, H), (x+d*sp, y*1.35, -1.65), .14, 'frame', g)
-            s.rod('beam_'+k, (x, -1.35, H), (x, 1.35, H), .19, 'frame', g)
+                for d in (-1, 1): s.rod(f'leg_{k}{y}{d}', (x, y, H), (x+d*sp, y*1.35, -1.65), .24, 'frame', g)
+            s.rod('beam_'+k, (x, -1.35, H), (x, 1.35, H), .27, 'frame', g)
             mv = 'swing_'+k
             for y in (-.62, .62):
-                s.rod(f'chain_{k}{y}', (0, y, 0), (0, y, -L), .07, 'polished', g, mv, (x, 0, H))
-            b = s.extrude('seat_'+k, [np.array([[-.8, -.95], [.8, -.95], [.8, .95], [-.8, .95]])], -L-.16, -L+.16, 'wood', g, mv, (x, 0), .06, 2)
+                q = np.linspace(0, 1, 161); z = -L*q          # ball chain: one turned string of beads
+                c = s.lathe(f'chain_{k}{y}', [(.045+.075*abs(np.sin(np.pi*20*t)), a) for t, a in zip(q, z)], 'gold', g, mv, (x, 0, H), 12, False, 60)
+                c.data.transform(Matrix.Translation((0, y, 0)))
+            b = s.extrude('seat_'+k, [np.array([[-.95, -1.], [.95, -1.], [.95, 1.], [-.95, 1.]])], -L-.20, -L+.20, 'wood', g, mv, (x, 0), .06, 2)
             b.data.transform(Matrix.Translation((0, 0, -L))); b.location = (x, 0, H); s.home[b] = (x, 0, H)
-            A = np.linspace(-amp, amp, 40); r = L+.62
-            for i in range(39): s.rod(f'arc_{k}{i}', (x+r*np.sin(A[i]), 0, H-r*np.cos(A[i])), (x+r*np.sin(A[i+1]), 0, H-r*np.cos(A[i+1])), .05, 'arc', g, n=8)
+            A = np.linspace(-amp, amp, 40); r = L+.75
+            for i in range(39): s.rod(f'arc_{k}{i}', (x+r*np.sin(A[i]), 0, H-r*np.cos(A[i])), (x+r*np.sin(A[i+1]), 0, H-r*np.cos(A[i+1])), .065, 'arc', g, n=8)
 
     # ------------------------------------------------------------ springs: fixed topology, points rewritten
     def _springs(s):
@@ -227,12 +237,22 @@ class Scene:
             o = bpy.data.objects.new(n, me); o.location = (*piv, 0); s.sc.collection.objects.link(o); s._reg(o, g); s.spr[n] = (o, np.array(c), N)
         s.extrude('free_arbor', [G.circle(1.40, 96)], -.1, 2.45, 'steel', 'freespring', 'free', bev=.08, res=2)
         s.extrude('free_sq', [G._clean(G.soft(box(-.6, -.6, .6, .6), .08).exterior.coords)], 2.45, 3.3, 'polished', 'freespring', 'free', bev=.06, res=2)
+        n = 64; me = bpy.data.meshes.new('trail'); me.from_pydata(np.zeros((n*2, 3)).tolist(), [], [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(n-1)]); me.materials.append(s.mats['trail'])
+        s.trail = bpy.data.objects.new('trail', me); s.trail.location = (*G.PIVOTS['balance'], 2.0); s.sc.collection.objects.link(s.trail); s._reg(s.trail, 'trail')
+        a = MARK; s.extrude('mark', [G.circle(.21, 40, (4.42*math.cos(a), 4.42*math.sin(a)))], 2.09, 2.2, 'trail', 'trail', 'balance', G.PIVOTS['balance'], .04)
+        t = np.linspace(0, 2*np.pi, 161)[:-1]; ring = lambda R, e: s.lathe('ghost%.1f' % R, [(R+e*math.cos(b), 1.83+e*math.sin(b)) for b in np.linspace(0, 2*np.pi, 9)[:-1]], 'ghost', 'ghost', '', (*G.PIVOTS['balance'], 0), 160); ring(4.72, .075); ring(4.12, .045)
         s.set_spring('hairspring', G.hairspring(0.)); s.set_spring('mainspring', G.mainspring(.8)); s.set_spring('freespring', G.free_spring(.8))
 
     def set_spring(s, n, pts):
         o, c, N = s.spr[n]; t = np.gradient(pts, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]; nn = np.stack([-t[:, 1], t[:, 0]], -1)
         V = np.empty((N, 8, 3), 'f'); V[..., :2] = pts[:, None]+nn[:, None]*c[None, :, :1]; V[..., 2] = c[None, :, 1]
         o.data.vertices.foreach_set('co', V.ravel()); o.data.update()
+
+    def set_trail(s, a0, a1):
+        """tapering arc outside the rim: where the white mark has just been. Its length shrinks with the swing."""
+        n = 64; a = np.linspace(a0, a1, n); w = np.linspace(.01, .15, n); V = np.zeros((n, 2, 3), 'f')
+        for j, e in ((0, -1), (1, 1)): V[:, j, 0], V[:, j, 1] = (5.33+e*w)*np.cos(a), (5.33+e*w)*np.sin(a)
+        s.trail.data.vertices.foreach_set('co', V.ravel()); s.trail.data.update()
 
     # ------------------------------------------------------------ light: a rig that turns with the camera
     def _light(s):
@@ -280,7 +300,7 @@ class Scene:
         a, e = math.radians(c['az']), math.radians(c['el']); D = Vector((math.cos(e)*math.cos(a), math.cos(e)*math.sin(a), math.sin(e)))
         up = Vector((-math.sin(e)*math.cos(a), -math.sin(e)*math.sin(a), math.cos(e))); up = Matrix.Rotation(math.radians(c.get('roll', 0)), 3, D) @ up
         x = up.cross(D); d = c['lens']*c['w']/20.25; m = Matrix((x, up, D)).transposed().to_4x4(); m.translation = Vector(c['at'])+D*d
-        s.cam.matrix_world = m; k = s.cam.data; k.lens = c['lens']*10; k.dof.use_dof = c.get('blur', 0) > 0; k.dof.focus_distance = max(.1, d+c.get('focus', 0))
+        s.cam.matrix_world = m; k = s.cam.data; k.shift_y = -(.5-CENTRE_Y)+c.get('dy', 0)/1920; k.shift_x = -c.get('dx', 0)/1920; k.lens = c['lens']*10; k.dof.use_dof = c.get('blur', 0) > 0; k.dof.focus_distance = max(.1, d+c.get('focus', 0))
         # blur = mm of smear per mm out of focus. (Lens and sensor are 10x so that f-stops stay above Blender's 0.1 limit.)
         if c.get('blur', 0) > 0: k.dof.aperture_fstop = c['lens']*10/1000/(c['blur']*d)
         s.sc.view_layers[0].update(); return d
@@ -295,7 +315,7 @@ class Scene:
         for c in bag.fcurves:
             for k in c.keyframe_points: k.interpolation = 'LINEAR'
         s.fc[o] = {(c.data_path, c.array_index): c for c in bag.fcurves}
-    def movable(s): return ('barrel', 'center', 'third', 'fourth', 'escape', 'fork', 'balance', 'pin', 'tips', 'dial', 'jewel_balance', 'jewels', 'bridges', 'bridge_balance', 'hour_hand', 'minute_hand', 'seconds_hand', 'posts', 'motionwork')
+    def movable(s): return ('bush_balance', 'banking', 'barrel', 'center', 'third', 'fourth', 'escape', 'fork', 'balance', 'pin', 'tips', 'dial', 'jewel_balance', 'jewels', 'bridges', 'bridge_balance', 'hour_hand', 'minute_hand', 'seconds_hand', 'posts', 'motionwork')
 
     def _place(s, o, i, loc, rot, ax):
         for a in range(3):
@@ -317,13 +337,14 @@ class Scene:
                     d = q['off'].get(g, (0, 0, 0)); r = q['ang'].get(mv, 0.)
                     vals.append([h[0]+d[0], h[1]+d[1], h[2]+d[2], r])
                 SP = 2*math.pi/5; dr = vals[1][3]-vals[0][3]
-                if mv != 'balance' and abs(dr) > SP: vals[0][3], vals[1][3] = 0., math.copysign(SP, dr)
+                if mv != 'balance' and not mv.startswith('swing') and abs(dr) > SP: vals[0][3], vals[1][3] = 0., math.copysign(SP, dr)
                 if s.last.get((o, 'k')) != vals:
                     for i, x in enumerate(vals): s._place(o, i, x[:3], x[3], ax)
                     s.last[(o, 'k')] = vals
                     for c in s.fc[o].values(): c.update()
         for n, key, f in (('mainspring', 'main', lambda a: G.mainspring(*a)), ('hairspring', 'hair', lambda a: G.hairspring(a)), ('freespring', 'free', lambda a: G.rot(G.free_spring(a[0]), a[1]))):
             if key in p and s.last.get(n) != p[key]: s.set_spring(n, f(p[key])); s.last[n] = p[key]
+        if 'trail' in p: s.set_trail(*p['trail'])
         L = p['light']; s.rig.rotation_euler.z = math.radians(L.get('az', p['cam']['az'])+90); s.rig.location = p['cam']['at'][:2]+(0,)
         k = L.get('scale', 1.); s.rig.scale = (k, k, k)
         for n, (o, en) in s.lights.items(): o.data.energy = en*L.get(n, 0. if n == 'inner' else 1.)*(1 if n == 'inner' else k*k); o.hide_render = o.data.energy == 0

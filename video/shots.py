@@ -1,7 +1,7 @@
 """What every video moment looks like: pose(v) -> dict(cam, vis, ang, off, accent, dim, glow, light, main, hair, free, mblur).
 
 v = video seconds. All mechanism motion comes from src/motion.py; a shot only maps video time to motion time.
-Camera: at, az, el, roll (deg), w = mm across the frame at the target. The target sits at y 757 of 1920.
+Camera: at, az, el, roll (deg), w = mm across the frame at the target. The target sits at x 540 + dx, y 757 + dy of 1080 x 1920 (dx, dy = lens shift).
 """
 import os, sys, json, math, functools
 import numpy as np
@@ -9,7 +9,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 import geometry as G, motion as M
 BEATS = json.load(open(os.path.join(HERE, '..', 'audio', 'beats.json')))
 FPS, N, END = 30, BEATS['frames'], BEATS['duration']
-CUTS = [0, 2.05, 4.71, 7.49, 9.80, 13.16, 16.71, 18.98, 21.55, 25.90, 29.53, 33.40, 37.09, 40.70, 42.51, 45.21, 48.57, 50.77, 54.20, 57.45, 60.53, END]
+LEAD = [0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.55, 0.1, 0.2]      # each picture starts this long before its line
+CUTS = [0]+[round(b['start']-l, 2) for b, l in zip(BEATS['beats'][1:], LEAD[1:])]+[END]
+LATE = 1.2                       # shots 16 to 21 are written in the first edit's time; the new edit is this much later
+END0 = END-LATE
 P = {k: np.array(v) for k, v in G.PIVOTS.items()}; ROT = np.degrees(G.ESC_ROT); ew = G.esc_world
 
 # ---------------------------------------------------------------- small tools
@@ -17,7 +20,7 @@ def cl(x, a=0., b=1.): return min(max(x, a), b)
 def ss(v, a, b): x = cl((v-a)/(b-a)); return x*x*(3-2*x)
 def s5(v, a, b): x = cl((v-a)/(b-a)); return x**3*(x*(6*x-15)+10)
 def mixc(a, b, f): return {k: (tuple(np.array(a[k])*(1-f)+np.array(b[k])*f) if k == 'at' else a[k]*(1-f)+b[k]*f) for k in a}
-def cam(at, az, el, w, roll=0., lens=85., blur=0., focus=0.): return dict(at=tuple(float(x) for x in at), az=az, el=el, w=w, roll=roll, lens=lens, blur=blur, focus=focus)
+def cam(at, az, el, w, roll=0., lens=85., blur=0., focus=0., dx=0., dy=0.): return dict(dx=dx, dy=dy, at=tuple(float(x) for x in at), az=az, el=el, w=w, roll=roll, lens=lens, blur=blur, focus=focus)
 def move(c0, c1, v, a, b, hold=.35):
     """eased move that is never quite still: part linear, part smooth"""
     x = (v-a)/(b-a); return mixc(c0, c1, hold*x+(1-hold)*ss(x, 0, 1))
@@ -31,6 +34,20 @@ def drop(v, a, b, h):
     """height above the seat: falls in from a to b, touching down gently but firmly"""
     x = cl((v-a)/(b-a)); return h*(1-x)**2*(1+1.2*x)
 def pv(k, z=0.): return (P[k][0], P[k][1], z)
+def project(c, pts):
+    """world points -> pixels of a 1080 x 1920 frame (same camera as scene.set_cam)"""
+    a, e, q = np.radians([c['az'], c['el'], c['roll']]); D = np.array([np.cos(e)*np.cos(a), np.cos(e)*np.sin(a), np.sin(e)]); up = np.array([-np.sin(e)*np.cos(a), -np.sin(e)*np.sin(a), np.cos(e)])
+    up = up*np.cos(q)+np.cross(D, up)*np.sin(q); x = np.cross(up, D); R = np.atleast_2d(pts)-np.array(c['at'])-D*c['lens']*c['w']/20.25; z = -(R @ D); k = c['lens']/z/20.25*1080
+    return np.stack([540+c['dx']+(R @ x)*k, 757+c['dy']-(R @ up)*k], -1), x, up
+def fit(pts, az, el, rect, roll=0., lens=85., blur=0.):
+    """camera that puts all points inside rect = (x0, y0, x1, y1) px, as large as possible, centred"""
+    pts = np.asarray(pts, float); c = cam(pts.mean(0), az, el, 20., roll, lens, blur)
+    for _ in range(40):
+        q, x, up = project(c, pts); lo, hi = q.min(0), q.max(0); m = (lo+hi)/2; k = c['w']/1080
+        c['at'] = tuple(np.array(c['at'])+x*(m[0]-(rect[0]+rect[2])/2)*k-up*(m[1]-(rect[1]+rect[3])/2)*k); c['w'] *= max((hi[0]-lo[0])/(rect[2]-rect[0]), (hi[1]-lo[1])/(rect[3]-rect[1]))
+    return c
+def ringpts(k, R, z, n=24, off=(0, 0)): a = np.arange(n)*2*np.pi/n; return np.stack([P[k][0]+off[0]+R*np.cos(a), P[k][1]+off[1]+R*np.sin(a), np.full(n, z)], -1)
+def forkpts(phi): f = G.parts()['fork']; q = G.rot(f['outline'], phi)+P['fork']; return np.c_[q, np.full(len(q), 3.3)]
 
 TRAIN = ['barrel', 'center', 'third', 'fourth', 'escape']; ESC = ['fork', 'banking']; BAL = ['balance', 'pin']
 BASE = ['plate', 'stage']; JW = ['tips', 'jewel_balance', 'jewels', 'bridges', 'bridge_balance']
@@ -49,7 +66,7 @@ def new(vis): return dict(vis=set(vis), off={}, accent={}, dim={}, glow={}, ligh
 @functools.lru_cache(None)
 def _branch():
     t = np.linspace(0, .2, 4001); q = [M._run(x) for x in t]; return t, np.array([x[2] for x in q])
-AMIN = math.radians(62)
+AMIN = math.radians(40)
 class Swing:
     """amp(v), phase(v) callables; beta = amp cos(phase). kick: stays locked below AMIN if False"""
     def __init__(s, amp, phase, a, b, stop_at=None):
@@ -72,15 +89,15 @@ def decay_amp(x):
 AMP = decay_amp(0.)
 
 # ---------------------------------------------------------------- shots
-C1 = cam((-4.7, 5.2, 4.), -100, 55, 28.6, 0, 70, .012); C1V = dict(az=1.6, w=-.75, el=.35)      # per second
+C1 = cam((-7., -4.3, 4.), -38, 49, 17.5, 0, 50, .02, dx=50, dy=170); C1V = dict(az=1.6, w=-.40, el=.3)      # per second
 def cam1(v): c = dict(C1); [c.__setitem__(k, c[k]+x*v) for k, x in C1V.items()]; return c
 def shot1(v):
-    p = new(FULL); take(M.state(v+10.607), p); p['cam'] = cam1(v); p['mblur'] = True; p['light'] = dict(inner=1.); return p
+    p = new(FULL); take(M.state(v+10.607), p); p['cam'] = cam1(v); p['mblur'] = True; p["light"] = dict(inner=1.8, back=.6); return p
 
 def shot2(v):
     p = new(['stage', 'freespring']); u = .60+.36*ss(v, 2.05, 4.75); n = turns(u)
     p['free'] = (u, 2*np.pi*(n-turns(.6))); p['ang'] = dict(free=p['free'][1])
-    a = 1-ss(v, 3.3, 3.85); p['accent'] = dict(freespring=a)
+    a = 1-ss(v, 4.25, 4.65); p['accent'] = dict(freespring=a)
     p['cam'] = move(cam((0, 0, 1.0), -112, 27, 17., 0, 70, .03), cam((0, 0, 1.0), -78, 33, 11.6, 0, 70, .03), v, 2.05, 4.71); p['light'] = dict(top=.6, key=1.2); return p
 def turns(u):
     r1 = G.R_ARBOR+G.MS_T/2; Nw = (-2*r1+np.sqrt(4*r1*r1+4*G.MS_T*1.05*G.MS_LEN/np.pi))/(2*G.MS_T*1.05); return 6.0+(Nw-6.0)*u
@@ -98,9 +115,9 @@ def race_t(v): return .0 if v < 9.40 else .16*(v-9.40)**2                    # t
 def shot4(v):
     p = new(BASE+TRAIN); take(M.state(race_t(v), 'race'), p)
     for g, t in LAND.items():
-        h = drop(v, t-.42, t, 13.); p['off'][g] = (0, 0, h); p['accent'][g] = arrive(v, t, settle=.7)
-        if v < t-.42: p['vis'].discard(g)
-    p['accent']['barrel'] = 0.
+        h = drop(v, t-.46, t, 28.); p['off'][g] = (0, 0, h); p['accent'][g] = arrive(v, t, settle=.7)
+        if v < t-.46: p['vis'].discard(g)
+    p['accent']['barrel'] = 0.; p['mblur'] = True
     p['cam'] = move(cam((2.6, 6.6, 1), -62, 50, 18), cam((.9, 1.6, 1.5), -104, 54, 21.), v, 7.49, 9.9, .25); return p
 
 _TE = M.DUR['race']; _R0 = pchip([9.80, 10.3, 11.3, 12.2, 12.5], [.03, 1.2, 16., _TE-1., _TE+1.6])
@@ -113,7 +130,7 @@ def shot5(v):
     # Two shutter keys cannot hold several turns, so the scene limits the smear to exactly that pitch (Scene.apply).
     p['mblur'] = True; p['cam'] = move(cam((-1.6, -4.2, 2.2), -128, 22, 13.0, 0, 45, .012), cam((-.6, -2.6, 2.2), -112, 29, 14.6, 0, 45, .012), v, 9.8, 13.16); return p
 
-CATCH, FLAND = 16.20, 16.06
+CATCH, FLAND = 16.234, 16.094
 _st6 = M.state(0., wind0=.95); PSI6 = _st6['angles']['escape']
 def lead6(v):
     """angle still to go before the catch: runs in fast, then slowly enough to see the tooth meet the stone"""
@@ -121,76 +138,125 @@ def lead6(v):
 def escape_only(back, wind0=.95):
     """train pose with the escape wheel `back` rad before the locked pose, all wheels in mesh"""
     q = G.train_angles(PSI6-back); st = M.state(0., wind0=wind0); a = dict(st['angles']); a.update(q); a['arbor'] = st['angles']['arbor']; return dict(st, angles=a)
+PHI0 = M.state(0.)['angles']['fork']; _P6 = np.r_[forkpts(PHI0), ringpts('escape', 2.55, 3.3)]
+C6A = fit(np.r_[_P6, forkpts(PHI0)+[0, 0, 6.]], -122, 56, (60, 330, 1000, 1200), -20, 85, .012); C6B = fit(_P6, -110, 66, (60, 330, 1010, 1230), -20, 85, .012)
 def shot6(v):
     p = new(BASE+TRAIN+ESC); take(escape_only(lead6(v)), p); f = p['ang']['fork']
-    x = cl((v-14.0)/(FLAND-14.0)); h = 9.*(1-x)**1.25; p['off']['fork'] = (0, 0, h); p['accent']['fork'] = arrive(v, 16.0, settle=.9); p['accent']['banking'] = 0
+    x = cl((v-14.0)/(FLAND-14.0)); h = 9.*(1-x)**1.25; p['off']['fork'] = (0, 0, h); p['accent']['fork'] = arrive(v, 16.42, settle=.7); p['accent']['banking'] = 0
     p['dim'] = {'*': .25*(1-ss(v, 16.1, 16.7)), 'escape': 0., 'fork': 0}
-    c = (P['escape']*.55+P['fork']*.45); p['cam'] = move(cam((c[0]-.9, c[1]+.3, 3.6), -122, 58, 13.0, -38, 85, .02), cam((c[0]-.35, c[1]+.1, 3.4), -112, 66, 7.2, -38, 85, .02), v, 13.16, 16.71, .2); p['mblur'] = v < CATCH; return p
+    p['cam'] = move(C6A, C6B, v, 13.16, 16.71, .2); p['mblur'] = v < CATCH; return p
 
+_P7 = np.r_[ringpts('barrel', 7.75, 1.2), ringpts('third', 4.25, 2.3), ringpts('escape', 2.5, 3.3), forkpts(PHI0), ringpts('fourth', 3.6, 2.8)]
+C7A = fit(_P7, -70, 50, (45, 300, 1035, 1250)); C7B = fit(_P7, -92, 58, (45, 300, 1035, 1250))
 def shot7(v):
     p = new(BASE+TRAIN+ESC); take(M.state(0., wind0=1.), p); x = (v-16.71)/(18.98-16.71)
-    p['cam'] = move(cam((-.4, .6, 1.5), -74, 44, 25.5), cam((-.4, .6, 1.5), -92, 50, 25.5), v, 16.71, 18.98, .6); p['light'] = dict(az=-140+95*x, top=.75); p['dim'] = {'*': .15+.2*x}; return p
+    p['cam'] = move(C7A, C7B, v, 16.71, 18.98, .6); p['light'] = dict(az=-140+95*x, top=.75); p['dim'] = {'*': .15+.2*x}; return p
 
 SLOT_W = ew(G.rot(np.array([0., 4.45]), -G.PHI_BANK)+np.array([0, G.D_EF]))
+_BA = math.degrees(math.atan2(*(P['balance']-P['fork'])[::-1]))                 # direction from the fork out to the balance
 def shot8(v):
-    p = new(BASE+TRAIN+ESC); take(M.state(0., wind0=1.), p); m = ew(np.array([0, G.D_EF+2.2]))
-    p['cam'] = move(cam((*m, 3.3), -150, 40, 12, 0, 85, .03), cam((SLOT_W[0]+.55, SLOT_W[1]-.3, 3.3), -112, 50, 3.6, 0, 85, .05), v, 18.98, 21.55, .25)
-    beat = max(0., math.sin((v-19.62)/.4*np.pi)) if v > 19.62 else 0.; p['glow']['fork'] = .8*beat**2*ss(v, 19.5, 19.7); p['dim'] = {'*': .45*ss(v, 19.0, 19.8), 'fork': 0., 'banking': .3}
-    return p
+    p = new(BASE+TRAIN+ESC+['ghost']); take(M.state(0., wind0=1.), p)
+    beat = max(0., math.sin((v-19.62)/.4*np.pi)) if v > 19.62 else 0.; on = ss(v, 19.3, 19.8)
+    p['glow']['ghost'] = on*(.35+.65*beat**2); p['dim'] = {'*': .30*on, 'fork': 0., 'banking': 0., 'escape': .1}; p['light'] = dict(world=1.2)
+    p['cam'] = move(cam((-7.4, -4.0, 2.6), _BA+20, 30, 15.5, 0, 50, .012), cam((-8.8, -4.2, 2.6), _BA-4, 24, 12.0, 0, 50, .012), v, 18.98, 21.55, .3); return p
 
 def pend(t, amp, w0):
     from scipy.special import ellipj, ellipk
     k = math.sin(amp/2); sn = ellipj(ellipk(k*k)-w0*t, k*k)[0]; return 2*math.asin(k*sn)
+def _p9():
+    from scene_const import SW
+    q = []
+    for x, a in SW.values(): q += [(x+s*(7.35*math.sin(a)+.7), 0, 7.9-7.35*math.cos(a)) for s in (-1, 1)]+[(x+s*1.6, y, -1.65) for s in (-1, 1) for y in (-1.4, 1.4)]+[(x, 0, 8.2)]
+    return np.array(q)
+C9A = fit(_p9(), -98, 10, (60, 300, 930, 1240), 0, 70); C9B = fit(_p9(), -84, 14, (60, 300, 930, 1240), 0, 70)
 def shot9(v):
     p = new(['stage', 'swings']); w0 = 2*np.pi/1.72; t = max(0., v-21.70)
     from scene_const import SW
     p['ang'] = {'swing_'+k: -pend(t, a, w0) for k, (x, a) in SW.items()}
-    p['cam'] = move(cam((-.1, 0, 2.9), -99, 9, 14.8, 0, 70), cam((-.1, 0, 2.9), -84, 13, 14.2, 0, 70), v, 21.55, 25.9, .5); p['light'] = dict(top=1.4, world=1.6, key=1.5, fill=2.); return p
+    p['cam'] = move(C9A, C9B, v, 21.55, 25.9, .5); p['light'] = dict(top=1.1, world=1.5, key=1.5, fill=3.2, back=.8, warm=1.); return p
 
 UB = (P['balance']-P['fork'])/np.linalg.norm(P['balance']-P['fork'])          # from the fork out to the balance
 BIN = 27.75
 def shot10(v):
     p = new(BASE+TRAIN+ESC+BAL); t = 0. if v < 28.0 else .22*((v-28.0)-.35*(1-math.exp(-(v-28.0)/.35))); take(M.state(t, wind0=.9), p)
-    side = 6.6*(1-s5(v, 26.85, BIN)); lift = 11.*(1-ss(v, 25.6, 27.0))**1.3 if v < 27.0 else 0.
-    o = (UB[0]*side, UB[1]*side, lift); p['off'] = dict(balance=o, pin=o); a = arrive(v, BIN+.3, settle=.9); p['accent'] = dict(balance=a, pin=0.)
+    side = 6.6*(1-s5(v, 26.85, BIN)); lift = 5.5*(1-ss(v, 25.5, 27.0))**1.2 if v < 27.0 else 0.
+    o = (UB[0]*side, UB[1]*side, lift); p['off'] = dict(balance=o, pin=o); a = arrive(v, 28.85, settle=.6); p['accent'] = dict(balance=a, pin=0.)
     p['dim'] = {'*': .3*a, 'balance': 0., 'pin': 0.}; p['mblur'] = v > 28
-    p['cam'] = move(cam((-12.6, -1.6, 3.2), -124, 30, 21, 0, 70, .012), cam((-9.9, -3.6, 2.3), -100, 42, 13.4, 0, 70, .015), v, 25.9, 29.53, .3); return p
+    c = move(cam((-10.3, -3.5, 2.6), -122, 33, 15.6, 0, 70, .010), cam((-9.9, -3.6, 2.3), -100, 43, 12.6, 0, 70, .012), v, 25.9, 29.53, .3)
+    c['at'] = tuple(np.array(c['at'])+np.array([o[0], o[1], o[2]*.85])*.86); p['cam'] = c; return p
 
 # slow flick, swing back, then the 25 times slower tick that the sound follows
 T11 = pchip([29.53, 30.10, 30.95, 31.4, 32.30, 32.624, 32.751, 32.940, 33.45], [-.150, -.1085, -.0885, -.040, .0812, .0942, .0942+.127/25, .0942+.316/25, .0942+.826/25])
+_P11 = np.r_[forkpts(PHI0), forkpts(PHI0+2*G.PHI_BANK), ringpts('escape', 2.52, 3.3)]
+C11A = fit(_P11, -90, 88, (110, 330, 930, 1262), ROT-31, 85, .008); C11B = fit(_P11, -90, 88, (60, 285, 945, 1282), ROT-38, 85, .008)
 def shot11(v):
     p = new(BASE+TRAIN+ESC+BAL); t = T11(v) if v < 32.624 else .0942+(v-32.624)/25; take(M.state(t, wind0=.9), p)
-    m = ew(np.array([0., G.D_EF+1.75])); n = ew(np.array([0., G.D_EF+1.85]))
-    p['cam'] = move(cam((*m, 3.2), -90, 88, 9.8, ROT-4, 85, .02), cam((*n, 3.2), -90, 88, 7.9, ROT+3, 85, .02), v, 29.53, 33.4, .5); p['dim'] = dict(balance=.0, barrel=.6, center=.6, third=.6, fourth=.55, plate=.3); return p
+    p['cam'] = move(C11A, C11B, v, 29.53, 33.4, .5); p['dim'] = dict(balance=.0, barrel=.6, center=.6, third=.6, fourth=.55, plate=.3); return p
 
-F12 = 1.35                                          # shown swings a second (real 2.5)
-def _amp12(v): x = v-33.40; return decay_amp(80*cl(x/2.75)**1.15)*(1-ss(x, 2.2, 2.75)) if x > 0 else AMP
-SW12 = Swing(_amp12, lambda v: 2*np.pi*F12*max(0, v-33.40), 33.3, 37.2)
-def shot12(v):
-    p = new(BASE+TRAIN+ESC+BAL); take(SW12(v, .9), p); p['mblur'] = True; x = ss(v, 34.6, 36.3)
-    p['cam'] = move(cam((-9.9, -3.4, 2.3), -146, 13, 12.2, 0, 60, .02), cam((-10.2, -3.4, 2.2), -122, 18, 11.4, 0, 60, .02), v, 33.4, 37.09, .5); p['dim'] = {'*': .45*x}; p['light'] = dict(world=1-.25*x); return p
+# Balance and hairspring alone, no pushes. Same model as dynamics.free_decay; dry friction scales with the coefficient of the bearing:
+# steel on ruby 0.12 (the value in the model) or on brass 0.35. Both shots squeeze time by the same factor.
+MU = dict(ruby=.12, brass=.35)
+@functools.lru_cache(None)
+def _fit_decay():
+    """viscous rate g and dry term d of dA/dt = -g A - d, read back from data/decay.npz"""
+    q = M._d('decay'); t, a = q['t'], q['amp']; i = [0, len(t)//5, 2*len(t)//5]; h = float(t[i[1]]-t[0]); k = (a[i[2]]-a[i[1]])/(a[i[1]]-a[0]); g = -math.log(k)/h
+    return g, float((a[0]*k-a[i[1]])/(1-k)*g)
+def free_amp(t, mu):
+    g, d = _fit_decay(); q = d*mu/MU['ruby']/g; return max(0., (AMP+q)*math.exp(-g*t)-q)
+def stop_time(mu): g, d = _fit_decay(); q = d*mu/MU['ruby']/g; return math.log(1+AMP/q)/g
+STOP12 = 36.20; F12 = 1.35                                    # full stop with the metal hole; shown swings a second (real 2.5)
+SQUEEZE = stop_time(MU['brass'])/(STOP12-33.40)               # model seconds in one video second
+def alone(v, v0, mu):
+    b = lambda x: free_amp(max(0., x-v0)*SQUEEZE, mu)*math.cos(2*np.pi*F12*max(0., x-v0)+PH0); return b(v), [b(x) for x in np.linspace(max(v0, v-.16), v, 24)]
+REV, LAND15 = 43.74, None
+PH0 = 0.
+def face(v, v0, bearing):
+    """shots 12 and 14: the same picture, only the bearing differs"""
+    p = new(BASE+['balance', 'pin', 'tips', 'bridge_balance', 'trail', bearing]); be, hist = alone(v, v0, MU['brass' if bearing == 'bush_balance' else 'ruby'])
+    q = M.state(0.); q['angles']['balance'] = G.ESC_ROT+be; q['balance_beta'] = be; take(q, p); p['mblur'] = True; trail(p, hist)
+    x = (v-v0)/3.35; p['cam'] = move(C12A, C12B, v, v0, v0+3.35, 1.); p['light'] = dict(top=1.15, world=1.15); return p
+def trail(p, hist):
+    from scene_const import MARK
+    h = np.array(hist); now = h[-1]; far = h[np.argmax(np.abs(h-now))]; far = now+np.clip(far-now, -np.radians(300), np.radians(300)); o = G.ESC_ROT+MARK; p['trail'] = (far+o, now+o)
+_P12 = ringpts('balance', 5.5, 2.)
+C12A = fit(_P12, -96, 74, (75, 300, 1005, 1240), 0, 85); C12B = fit(_P12, -86, 78, (60, 290, 1020, 1250), 0, 85)
+def shot12(v): p = face(v, 33.40, 'bush_balance'); p['dim'] = {'*': .30*ss(v, 35.9, 36.6)}; return p
 
 JL = 39.15
 def shot13(v):
-    p = new(BASE+TRAIN+ESC+BAL+['tips', 'bridge_balance', 'jewel_balance']); s = SW13(v); take(s, p); p['mblur'] = True
-    h = 5.*(1-s5(v, 37.6, JL)); p['off']['jewel_balance'] = (0, 0, h); p['accent']['jewel_balance'] = arrive(v, JL, settle=.75); p['dim'] = dict(bridge_balance=.12*(1-ss(v, JL, 40)), balance=.2)
-    p['cam'] = move(cam(pv('balance', 4.35), -112, 42, 4.9, 0, 85, .10), cam(pv('balance', 4.10), -74, 50, 2.75, 0, 85, .10), v, 37.09, 40.70, .3); p['light'] = dict(top=1.1); return p
-SW13 = Swing(lambda v: AMP, lambda v: 2*np.pi*.5*(v-37.0), 37.0, 40.8)
+    p = new(BASE+['balance', 'pin', 'tips', 'bridge_balance', 'jewel_balance', 'bush_balance']); q = M.state(0.); be = AMP*.75*math.cos(2*np.pi*.5*(v-37.0)); q['angles']['balance'] = G.ESC_ROT+be; q['balance_beta'] = be; take(q, p); p['mblur'] = True
+    h = 5.*(1-s5(v, 37.7, JL)); p['off']['jewel_balance'] = (0, 0, h); up = 6.*ss(v, 37.15, 38.0)**2; p['off']['bush_balance'] = (-1.2*up, .5*up, up)          # the metal ring leaves, the ruby takes its place
+    if up > 5.9: p['vis'].discard('bush_balance')
+    if v < 37.75: p['vis'].discard('jewel_balance')
+    p['accent']['jewel_balance'] = arrive(v, JL, settle=.75); p['dim'] = dict(bridge_balance=.12*(1-ss(v, JL, 40)), balance=.2)
+    p['cam'] = move(cam(pv('balance', 4.35), -112, 42, 4.9, 0, 85, .08), cam(pv('balance', 4.10), -74, 50, 2.75, 0, 85, .08), v, 37.09, 40.70, .3); p['light'] = dict(top=1.1); return p
 
-REV = 42.54; F14 = 1.35
-def _amp14(v):
-    if v < REV: return AMP*(1-.72*ss(v, 40.55, 42.75)/ss(REV, 40.55, 42.75))
-    return AMP*(.28+.72*(1-math.exp(-(v-REV)/.62))/(1-math.exp(-(45.21-REV)/.62)))
-# a push happens as the balance passes the middle: put a pass exactly at the revival
-SW14 = Swing(_amp14, lambda v: np.pi/2+2*np.pi*F14*(v-REV)+np.pi*6, 40.6, 45.3)
+V14 = 40.70
+# the swing of shot 14 is timed so that the balance passes the middle, downwards, exactly at the revival
+PH14 = (np.pi/2-2*np.pi*F12*(REV-V14)) % (2*np.pi)
+A15 = free_amp((REV-V14)*SQUEEZE, MU['ruby'])
+F15 = lambda v: .55+1.0*ss(v, 44.05, 45.3)                    # the first kick is shown slowly, then the swings speed up again
+_V = np.linspace(REV-.2, 46.6, 1400); _PH = np.pi/2+np.concatenate([[0], np.cumsum([F15(x)*2*np.pi*(_V[1]-_V[0]) for x in _V[1:]])]); _PH -= np.interp(REV, _V, _PH)-np.pi/2
+def phase15(v): return 2*np.pi*F12*(v-V14)+PH14 if v < 43.71 else float(np.interp(v, _V, _PH))+(2*np.pi*F12*(REV-V14)+PH14-np.pi/2)
+def _amp15(v):
+    if v < REV: return free_amp(max(0., v-V14)*SQUEEZE, MU['ruby'])
+    return A15+(AMP-A15)*(1-math.exp(-(v-REV)/.95))/(1-math.exp(-(46.3-REV)/.95)) if v < 46.3 else AMP
+SW15 = Swing(_amp15, phase15, 40.6, 46.5)
+FORK_IN = REV-1/(4*F12)+.01                                   # the fork lands while the pin is out of its way, at the end of a swing
 def shot14(v):
-    p = new(BASE+TRAIN+ESC+BAL+JW); take(SW14(v), p); p['mblur'] = True
-    p['cam'] = move(cam((-10.5, -3.5, 2.3), -90, 76, 11.8, 0, 85), cam((-10.5, -3.5, 2.3), -86, 82, 10.9, 8, 85), v, 40.7, 42.51, .6); p['dim'] = {'*': .35*ss(v, 41., 42.4), 'balance': .1*ss(v, 41., 42.4), 'pin': 0.}; return p
+    p = face(v, V14, 'jewel_balance'); q = SW15(v); hist = [_amp15(x)*math.cos(phase15(x)) for x in np.linspace(max(V14, v-.16), v, 24)]; take(q, p); trail(p, hist)
+    if v > FORK_IN-.70+.17:                                     # help is coming: fork and last gear drop in, orange
+        p['vis'] |= {'fork', 'escape', 'banking'}; x = cl((v-FORK_IN+.70)/.70); h = 30.*(1-x)**1.35
+        back = -.22*cl((h-.31)/.16); p['off']['fork'] = (UB[0]*back, UB[1]*back, h)          # passes the bridge a hair further out, then under it
+        x = cl((v-FORK_IN+.75)/.55); p['off']['escape'] = p['off']['banking'] = (0, 0, 30.*(1-x)**1.35)
+        p['accent'].update(fork=1.)
+    return p
 def shot15(v):
-    p = new(BASE+TRAIN+ESC+BAL+JW); p['vis'] -= {'bridges', 'jewels'}; take(SW14(v), p); p['mblur'] = True
-    k = np.pi*(((v-REV)*F14*2+.5) % 1.)-np.pi/2; g = math.exp(-(k/.42)**2)*(v > REV-.1); p['glow'] = dict(fork=.85*g, escape=.3*g, pin=.6*g)
+    p = new(BASE+TRAIN+ESC+BAL+['tips', 'bridge_balance', 'jewel_balance']); take(SW15(v), p); p['mblur'] = True
+    k = (phase15(v)/np.pi+.5) % 1.; k = min(k, 1-k)*np.pi*_amp15(v); g = math.exp(-(k/.55)**2)*(v > REV-.1)          # lights up while the pin is in the slot
+    a = 1-ss(v, 44.2, 45.1); p['accent']['fork'] = a; p['glow'] = dict(fork=max(.9*g, .0), escape=.55*g*(1-.8*ss(v, 44.2, 45.2)), pin=.8*g)
     m = P['balance']*.62+P['fork']*.38
-    p['cam'] = move(cam((*(P['balance']*.35+P['fork']*.65), 3.0), -58, 40, 8.6, 0, 70, .03), cam((*m, 2.6), -76, 48, 13.2, 0, 70, .015), v, 42.51, 45.21, .2); p['dim'] = {'*': .3*(1-ss(v, 42.5, 43.6)), 'fork': 0., 'escape': 0., 'pin': 0., 'balance': 0.}; return p
+    p['cam'] = move(cam((*(P['balance']*.62+P['fork']*.38), 3.0), -62, 44, 7.6, 0, 70, .015), cam((*m, 2.6), -80, 52, 13.4, 0, 70, .010), v, 43.71, 46.41, .15); p['dim'] = {'*': .35*(1-ss(v, 44.2, 45.2)), 'fork': 0., 'escape': 0., 'pin': 0., 'balance': 0., 'jewel_balance': 0.}; return p
 
 T16 = pchip([45.21, 45.45, 46.0, 46.9, 47.5, 48.0, 48.57], [.0983, .0989, .0998, .1022, .1041, .1062, .1105])
 def shot16(v):
@@ -198,7 +264,7 @@ def shot16(v):
     phi = p['ang']['fork']; stone = P['fork']+G.rot(G.STONE_IN[:2].mean(0), phi); pin = P['balance']+G.rot(np.array([0, -G.R_PIN]), p['ang']['balance'])
     a = cam((*(stone*.93+P['escape']*.07), 3.38), ROT-90-28, 50, 2.9, 0, 85, .05); b = cam((*(pin*.8+SLOT_W*.2), 3.4), ROT-90-6, 56, 3.3, 0, 85, .04)
     a = dict(a, w=2.05-.12*(v-45.21), az=a['az']+4*(v-45.21)); b = dict(b, az=b['az']+4*(v-47))
-    f = s5(v, 46.35, 47.35); c = mixc(a, b, f); c['w'] += 1.5*math.sin(np.pi*f); p['cam'] = c
+    f = .5*s5(v, 46.15, 47.7)+.5*ss(v, 46.15, 47.7); c = mixc(a, b, f); c['w'] += 1.5*math.sin(np.pi*f); p['cam'] = c
     p['light'] = dict(scale=.6, top=.8, key=1.1); p['dim'] = dict(plate=.5, fourth=.6, balance=.15); return p
 
 T17 = pchip([48.57, 51.6, 52.493, 53.2, 54.3], [-.56, -.20, 0., .707, 1.807])
@@ -232,24 +298,23 @@ shot18 = shot17
 DIAL = 54.59
 def shot19(v):
     p = new(FULL); take(M.state(v-52.493), p); p['mblur'] = True; c = P['fourth']
-    p['off'] = dict(dial=(0, 0, drop(v, 53.9, DIAL, 12.)))
-    h = drop(v, 54.35, 54.98, 9.); p['off'].update({k: (0, 0, h) for k in HANDS}); p['accent'] = {'seconds_hand': arrive(v, 55.0, settle=.9)}
+    p['off'] = dict(dial=(0, 0, drop(v, 53.95, DIAL, 9.)))
+    p['off'].update({k: p['off']['dial'] for k in HANDS}); p['accent'] = {'seconds_hand': arrive(v, 55.0, settle=1.0)}
     p['light'] = dict(inner=.8)
-    if v < 54.4: p['vis'] -= set(HANDS)
-    p['cam'] = move(cam((c[0]-.6, c[1]+.2, 5.5), -118, 46, 12.5, 0, 85, .03), cam((c[0], c[1]+.55, 5.5), -98, 56, 6.6, 0, 85, .05), v, 54.2, 56.5, .1) if v < 56.5 else None
-    if v >= 56.5: p['cam'] = cam((c[0], c[1]+.55, 5.5), -98+1.0*(v-56.5), 56, 6.6-.12*(v-56.5), 0, 85, .05)
+    p['cam'] = move(cam((c[0]-.6, c[1]+.2, 5.5), -114, 48, 11.0, 0, 85, .0), cam((c[0], c[1]+.55, 5.5), -98, 56, 6.6, 0, 85, .03), v, 54.2, 56.5, .1) if v < 56.5 else None
+    if v >= 56.5: p['cam'] = cam((c[0], c[1]+.55, 5.5), -98+1.0*(v-56.5), 56, 6.6-.12*(v-56.5), 0, 85, .03)
     return p
 def shot20(v):
-    p = new(FULL); take(M.state(v-52.493), p); p['mblur'] = True; p['light'] = dict(inner=1.); c = P['fourth']
+    p = new(FULL); take(M.state(v-52.493), p); p['mblur'] = True; p["light"] = dict(inner=1., back=.6); c = P['fourth']
     a = cam((c[0], c[1]+.4, 5.5), -98, 52, 8.5, 0, 85, .04); b = cam((.6, -.6, 3.), -90, 66, 45.5, 0, 85, 0.)
     x = (v-57.45)/(60.53-57.45); c = mixc(a, b, .06*x+.94*s5(v, 57.35, 59.9)); c['w'] = math.exp(math.log(a['w'])*(1-(f := s5(v, 57.35, 59.9)))+math.log(b['w'])*f)-.35*(v-60); p['cam'] = c; return p
 def shot21(v):
-    p = new(FULL); take(M.state(v-52.493), p); p['mblur'] = True; p['light'] = dict(inner=1.); f = s5(v, 60.3, 62.9)
-    a = cam((.6, -.6, 3.), -90, 66, 45.5, 0, 85, 0.); a['w'] -= .35*(v-60); c = mixc(a, cam1(v-END), f); p['cam'] = c; return p
+    p = new(FULL); take(M.state(v-52.493), p); p['mblur'] = True; p["light"] = dict(inner=1.); f = s5(v, 60.3, 62.9); p['light'] = dict(inner=1+.8*f, back=.6)
+    a = cam((.6, -.6, 3.), -90, 66, 45.5, 0, 85, 0.); a['w'] -= .35*(v-60); c = mixc(a, cam1(v-END0), f); p['cam'] = c; return p
 
 SHOTS = [shot1, shot2, shot3, shot4, shot5, shot6, shot7, shot8, shot9, shot10, shot11, shot12, shot13, shot14, shot15, shot16, shot17, shot18, shot19, shot20, shot21]
 def which(v): return int(np.clip(np.searchsorted(CUTS, v+1e-6, side='right')-1, 0, 20))
 def pose(v, shot=None):
-    p = SHOTS[which(v) if shot is None else shot](v); p['v'] = v
+    k = which(v) if shot is None else shot; p = SHOTS[k](v-LATE if k >= 15 else v); p['v'] = v
     if 'plate' in p['vis'] and 'jewels' not in p['vis']: p['vis'].add('bushes')          # plain bearings until the rubies come
     return p

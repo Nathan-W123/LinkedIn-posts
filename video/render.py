@@ -3,8 +3,8 @@ Skips frames that already exist, so it can be stopped and started. One Blender p
 import argparse, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import shots
-ap = argparse.ArgumentParser(); ap.add_argument('--frames'); ap.add_argument('--times'); ap.add_argument('--res', nargs=2, type=int, default=(1080, 1920))
-ap.add_argument('--samples', type=int, default=8); ap.add_argument('--out', required=True); ap.add_argument('--force', action='store_true'); ap.add_argument('--step', type=int, default=1); ap.add_argument('--part', default='0/1', help='i/n: every n-th frame')
+ap = argparse.ArgumentParser(); ap.add_argument('--frames'); ap.add_argument('--times'); ap.add_argument('--res', nargs=2, type=int, default=(810, 1440))
+ap.add_argument('--samples', type=int, default=3); ap.add_argument('--out', required=True); ap.add_argument('--force', action='store_true'); ap.add_argument('--step', type=int, default=1); ap.add_argument('--part', default='0/1', help='i/n: every n-th frame')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 if a.times: F = [round(float(t)*shots.FPS) for t in a.times.split(',')]
 else: x, y = (a.frames.split('-')+[a.frames])[:2]; F = list(range(int(x), int(y)+1, a.step))
