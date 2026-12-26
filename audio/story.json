@@ -1,0 +1,104 @@
+{
+ "video": "jet-engine",
+ "headline": "Why don't jet engines melt?",
+ "min_length": 60,
+ "speak": {},
+ "lines": [
+  {
+   "say": "The fire in this engine could melt the engine's own blades.",
+   "visual": "hero",
+   "pause": 0.12
+  },
+  {
+   "say": "So why doesn't it?",
+   "visual": "hero push",
+   "pause": 0.45
+  },
+  {
+   "say": "Start with a fire in a tube. It blows out both ends, so you go nowhere.",
+   "visual": "tube, fire both ways",
+   "pause": 0.4
+  },
+  {
+   "say": "So put spinning blades at the front, to cram air in. That's the compressor.",
+   "visual": "compressor arrives",
+   "pause": 0.25
+  },
+  {
+   "say": "Now the easy way out is the back.",
+   "visual": "flame swept rearward",
+   "pause": 0.4
+  },
+  {
+   "say": "But nothing is turning those blades. They slow down, and the fire creeps forward.",
+   "visual": "coast down",
+   "pause": 0.4
+  },
+  {
+   "say": "So put a turbine in the exhaust, and join the two with a shaft.",
+   "visual": "turbine and shaft arrive",
+   "pause": 0.25
+  },
+  {
+   "say": "Now the fire drives its own compressor.",
+   "visual": "all turn together",
+   "pause": 0.4
+  },
+  {
+   "say": "But now the air rushes in so fast, it blows the fire out.",
+   "visual": "flame out",
+   "pause": 0.55
+  },
+  {
+   "say": "So widen the path to slow the air, and shelter the flame in a can full of holes.",
+   "visual": "combustor arrives",
+   "pause": 0.45
+  },
+  {
+   "say": "But now the gas is hotter than the melting point of the turbine blades.",
+   "visual": "blade glows, sags",
+   "pause": 0.5
+  },
+  {
+   "say": "So make them hollow.",
+   "visual": "blade opens",
+   "pause": 0.3
+  },
+  {
+   "say": "Cooler air from the compressor runs inside, and leaks out through tiny holes.",
+   "visual": "air up the blade, out of the holes",
+   "pause": 0.25
+  },
+  {
+   "say": "It wraps each blade in a thin film that helps hold back the heat.",
+   "visual": "film forms, blade cools",
+   "pause": 0.35
+  },
+  {
+   "say": "And that cooler air? Still hotter than your oven.",
+   "visual": "blade holds",
+   "pause": 0.5
+  },
+  {
+   "say": "But a thin, fast jet is loud, and it wastes fuel.",
+   "visual": "needle jet",
+   "pause": 0.4
+  },
+  {
+   "say": "So a second turbine, on its own shaft, spins a huge fan.",
+   "visual": "LP turbine, shaft, fan",
+   "pause": 0.35
+  },
+  {
+   "say": "On an airliner, most of the push comes from air that never goes near the fire.",
+   "visual": "payoff",
+   "pause": 2.2
+  },
+  {
+   "say": "Would you still sit next to the engine?",
+   "visual": "push back to frame 0",
+   "pause": 0.35
+  }
+ ],
+ "cues": []
+}
