@@ -3,7 +3,8 @@
   python3 video/farm.py OUT                       two workers, full quality; run again to resume
   python3 video/farm.py OUT --redo shot8,shot12   after a fix: render only those shots again, then join
 Each chunk is OUT/chunks/<shot>_<first>_<end>.mp4 plus .done (end frame not included). The code is copied to OUT/code first,
-so the repo may be edited while it runs. OUT/farm.log says what is done and when it should finish. Result: OUT/video.mp4 (silent)."""
+so the repo may be edited while it runs. OUT/farm.log says what is done and when it should finish. Result: OUT/video.mp4 (silent, and clean:
+equations only, no headline, captions or part names; video/words.py adds those)."""
 import argparse, json, os, queue, shutil, subprocess, sys, threading, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,7 +47,7 @@ def work():
         except queue.Empty: return
         p = path(c); t = time.time()
         with open(p+'.log', 'w') as f:
-            r = subprocess.run([sys.executable, code+'/video/render.py', '--frames', f'{c[1]}:{c[2]}', '--scale', a.scale, '--sub', a.sub, '--out', p], env=env, stdout=f, stderr=f)
+            r = subprocess.run([sys.executable, code+'/video/render.py', '--frames', f'{c[1]}:{c[2]}', '--scale', a.scale, '--sub', a.sub, '--clean', '--out', p], env=env, stdout=f, stderr=f)
         if r.returncode: failed.append(c); log(f'FAILED {os.path.basename(p)}, see {p}.log'); continue
         with open(p+'.done', 'w') as f: f.write(sig)
         left[0] -= c[2]-c[1]; eta = (time.time()-t0)/(total-left[0])*left[0]

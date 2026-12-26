@@ -10,7 +10,7 @@ ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDe
 ap.add_argument('--look'); ap.add_argument('--stills'); ap.add_argument('--frames'); ap.add_argument('--shots', default='shots')
 ap.add_argument('--scale', type=float, default=1.); ap.add_argument('--sub', type=int, default=8); ap.add_argument('--out', default='.')
 ap.add_argument('--fps', type=int, default=30); ap.add_argument('--crf', type=int, default=16); ap.add_argument('--set', action='append', default=[], help='override a scene global, e.g. --set exposure=1.2')
-ap.add_argument('--threads', type=int)
+ap.add_argument('--threads', type=int); ap.add_argument('--clean', action='store_true', help='no headline, captions or part names (equations stay); video/words.py lays the words on afterwards')
 a = ap.parse_args()
 if a.threads: os.environ['LP_NUM_THREADS'] = str(a.threads)
 import importlib
@@ -26,6 +26,7 @@ def draw(shot, t):
     scene, local, words = shot
     if ov: scene.g.update(ov)
     im = R.frame(scene, local, a.sub, a.fps)
+    if words and a.clean: words = {'equations': words.get('equations', ())}
     return text.overlay(im, words) if words else im
 
 
