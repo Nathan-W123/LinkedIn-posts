@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
-# Rebuild the Reel. Usage: [KIT=dir] [SCALE=1] [SUB=8] ./rebuild.sh OUT_DIR
+# Rebuild both cuts. Usage: [KIT=dir] [SCALE=1] [SUB=8] ./rebuild.sh OUT_DIR
+# The picture is rendered once, without words. Then words (and, with KIT, the sound) are laid on for each cut.
 set -euo pipefail
-cd "$(dirname "$0")"; OUT=${1:?give an output folder}; mkdir -p "$OUT"; SCALE=${SCALE:-1}; SUB=${SUB:-8}
+cd "$(dirname "$0")"; OUT=$(mkdir -p "${1:?give an output folder}" && cd "$1" && pwd); SCALE=${SCALE:-1}; SUB=${SUB:-8}
 python3 src/engine.py; python3 src/check.py
+M=(); J=()
 if [ -n "${KIT:-}" ]; then
-  python3 audio/engine_sound.py; python3 "$KIT/reelkit.py" audio/story.json "$OUT/audio"; python3 audio/check_mix.py "$OUT/audio"; cp "$OUT/audio/beats.json" audio/beats.json
+  python3 audio/engine_sound.py; python3 "$KIT/reelkit.py" audio/story.json "$OUT/audio"; python3 audio/check_mix.py "$OUT/audio"
+  cmp -s <(python3 -c "import json;d=json.load(open('audio/beats.json'));print(d['frames'],[b['start'] for b in d['beats']])") <(python3 -c "import json;d=json.load(open('$OUT/audio/beats.json'));print(d['frames'],[b['start'] for b in d['beats']])") || { echo "timing differs from audio/beats.json: copy the new one there first"; exit 1; }
+  python3 "$KIT/jamkit.py" audio/story-jam.json "$OUT/audio" "$OUT/audio-jam"      # keep audio/beats-jam.json: its captions were corrected
+  M=(--audio "$OUT/audio/mix.mp3"); J=(--audio "$OUT/audio-jam/mix.mp3")
 fi
-python3 video/farm.py "$OUT" --scale $SCALE --sub $SUB                    # restartable chunks -> $OUT/video.mp4; run again to resume
-if [ -n "${KIT:-}" ]; then
-  ffmpeg -y -v error -i "$OUT/video.mp4" -i "$OUT/audio/mix.mp3" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart "$OUT/reel.mp4"
-else
-  cp "$OUT/video.mp4" "$OUT/reel.mp4"
-fi
-echo "$OUT/reel.mp4"
+python3 video/farm.py "$OUT" --scale $SCALE --sub $SUB        # restartable chunks -> $OUT/video.mp4; run again to resume
+python3 video/words.py "$OUT/video.mp4" audio/beats.json "$OUT/reel.mp4" "${M[@]}"
+python3 video/words.py "$OUT/video.mp4" audio/beats-jam.json "$OUT/reel-jam.mp4" "${J[@]}"
+echo "$OUT/reel.mp4 $OUT/reel-jam.mp4"
