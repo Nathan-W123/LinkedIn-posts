@@ -17,4 +17,4 @@
 - Audio is never committed (`.gitignore`); rebuild it.
 - Nobody has listened to it. All checks are by computer.
 - From 52.587 to 57.4 s all ticks share one clock: `motion` time = video time - 52.493. Locks at 52.6, 52.8 ... 54.2, then 56.6 ... 57.4.
-- The slow tick is 25 times slower than real: fork hit 32.624 s, impulse 32.751, lock 32.940.
+- The slow tick is 200 times slower than real: fork hit 32.624 s, impulse 32.751, lock 32.940.

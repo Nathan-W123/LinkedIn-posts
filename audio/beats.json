@@ -90,7 +90,7 @@
    "start": 29.73,
    "end": 32.654,
    "line": "Each swing flicks the fork, and the gears step once. Tick.",
-   "visual": "Slow motion from above: ruby pin enters the slot, fork flips, escape wheel steps, lock on the word Tick.",
+   "visual": "One step in extreme slow motion from above: pin meets fork on 'flicks', escape wheel steps on 'step once', lock on 'Tick'.",
    "equation": ""
   },
   {
@@ -589,7 +589,7 @@
  "sfx": [
   {
    "sound": "whoosh",
-   "at": 6.68
+   "at": 5.35
   },
   {
    "sound": "pop",
@@ -601,7 +601,7 @@
   },
   {
    "sound": "tick_slow.wav",
-   "at": 32.623
+   "at": 30.42
   },
   {
    "sound": "swoosh",

@@ -14,15 +14,15 @@ Times from audio/beats.json. Neighbouring shots differ in size and angle.
 | 8 | 18.98 to 21.55 | So something must free it, at a steady beat. | Push in to the empty slot of the fork, where the missing part will go. | Push in on the fork slot |
 | 9 | 21.55 to 25.90 | Think of a playground swing. Big or small, each takes nearly the same time. | Two plain toy swings, one wide, one narrow, crossing the middle almost together. | Front view, swings on a plain dark stage |
 | 10 | 25.90 to 29.53 | So add a wheel that swings on a hairspring, the balance wheel. | The orange balance wheel comes down over the fork; hairspring breathes; swing starts. | Low three-quarter, wheel lands from above |
-| 11 | 29.53 to 33.40 | Each swing flicks the fork, and the gears step once. Tick. | Slow motion from above: ruby pin enters the slot, fork flips, escape wheel steps, lock on the word Tick. | Straight down, close on pin and fork |
+| 11 | 29.53 to 33.40 | Each swing flicks the fork, and the gears step once. Tick. | One step, 200 times slowed: ruby pin meets the fork on "flicks", escape wheel steps on "step once", lock on "Tick". | Straight down, close on pin and fork |
 | 12 | 33.40 to 37.09 | But left alone, friction eats the swing, until it stops. | FAIL. Balance and hairspring alone, axle in a plain metal hole: swings shrink to nothing. | Face-on, balance fills frame, plain metal bearing |
 | 13 | 37.09 to 40.70 | So its axle turns in tiny lab-made rubies, the jewels. | Macro on the axle tip: an orange ring lands round it and settles to ruby red. | Macro tilt on the axle tip |
 | 14 | 40.70 to 43.71 | It lasts longer. But it still fades. | Same framing as line 12, now with the ruby: clearly more swings, but still dying. | Same framing as 12, now with the ruby |
-| 15 | 43.71 to 46.41 | So five times a second, the gears push back. | The fork comes back. Its kick catches the dying swing and the swing climbs back to full width. | Three-quarter from the fork side, pull out as swing grows |
+| 15 | 43.71 to 46.41 | So five times a second, the gears push back. | No cut: fork and last gear are back in orange, the first kick catches the dying swing, and the white arcs grow with every push. | Three-quarter from the fork side, pull out as swing grows |
 | 16 | 46.41 to 49.77 | A tooth shoves the fork, and the fork kicks the wheel. | Extreme slow motion, one move: tooth slides along the ruby face, fork turns, pin is thrown. | Extreme macro on tooth and ruby, slides to pin |
 | 17 | 49.77 to 51.97 | The swing tells the gears when to move. | Same machine, wider: a warm glow runs balance to pin to fork to escape wheel to gears. | Medium, from above, tilted |
-| 18 | 51.97 to 55.40 | And the gears keep the swing alive. | The glow runs back, gears to fork to balance; the circle closes and keeps going while the machine runs. | Same shot orbits, wider |
-| 19 | 55.40 to 58.65 | Five ticks, and the hand moves one second. | Hands and dial are landing; tight on the small seconds hand making exactly five steps to the next mark. | Tight on small seconds hand, raking |
+| 18 | 51.97 to 55.95 | And the gears keep the swing alive. | The glow runs back, gears to fork to balance, and keeps circling; then dial and case slide over the running works and drop on. | Same shot orbits, wider |
+| 19 | 55.95 to 58.65 | Five ticks, and the hand moves one second. | Orange seconds hand is pressed on exactly at a mark, waits, then makes five visible steps to the next. | Tight on small seconds hand, raking |
 | 20 | 58.65 to 61.73 | The spring doesn't know what a second is. The loop does. | Pull back to the whole watch; balance beating in the open dial. | Pull back from hand to whole watch |
 | 21 | 61.73 to 64.30 | Which part would you never have thought of? | Settles into the exact framing of line 1. | Exact framing of shot 1 |
 
@@ -30,10 +30,10 @@ Times from audio/beats.json. Neighbouring shots differ in size and angle.
 
 | Event | Time |
 |---|---|
-| Coil bursts | 6.78 |
+| Coil bursts, on "let go" | 5.45 |
 | Last wheel lands and meshes | 9.37 |
 | Fork catches the tooth, dead stop | 16.23 |
-| Slow tick, 25 times slower: pin hits fork / push / lock | 32.624 / 32.751 / 32.940 |
+| Slow tick, 200 times slower: pin hits fork / push / lock | 30.42 / 31.43 / 32.94 |
 | Push revives the swing | 43.74 |
 | Real-speed ticks: motion time = video time - 53.693 from 53.69 to the end; locks every 0.2 s | 53.8 on |
 | Dial lands | 55.79 |

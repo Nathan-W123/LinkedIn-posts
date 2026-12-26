@@ -315,7 +315,7 @@ class Scene:
         for c in bag.fcurves:
             for k in c.keyframe_points: k.interpolation = 'LINEAR'
         s.fc[o] = {(c.data_path, c.array_index): c for c in bag.fcurves}
-    def movable(s): return ('bush_balance', 'banking', 'barrel', 'center', 'third', 'fourth', 'escape', 'fork', 'balance', 'pin', 'tips', 'dial', 'jewel_balance', 'jewels', 'bridges', 'bridge_balance', 'hour_hand', 'minute_hand', 'seconds_hand', 'posts', 'motionwork')
+    def movable(s): return ('bush_balance', 'banking', 'barrel', 'center', 'third', 'fourth', 'escape', 'fork', 'balance', 'pin', 'tips', 'dial', 'jewel_balance', 'jewels', 'bridges', 'bridge_balance', 'hour_hand', 'minute_hand', 'seconds_hand', 'posts', 'motionwork', 'case')
 
     def _place(s, o, i, loc, rot, ax):
         for a in range(3):

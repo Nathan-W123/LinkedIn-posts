@@ -8,7 +8,7 @@ import os, sys, numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'src'))
 import motion
 SR = 48000
-SLOW = 25                  # slow tick: the real 12.6 ms becomes 0.32 s
+SLOW = 200                 # slow tick: the real 12.6 ms becomes 2.5 s
 #        level, pitch, ring (longer = heavier hit)
 CLICK = {'fork_hit': (.40, 1.12, .8), 'impulse': (.50, .90, 1.0), 'lock': (1.0, 1.0, 1.25)}
 MODES = [(3150, 1.0, .0060), (4420, .8, .0048), (6130, .55, .0034), (8700, .35, .0022)]    # Hz, level, decay s
