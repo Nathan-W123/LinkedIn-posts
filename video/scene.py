@@ -342,8 +342,8 @@ class Scene:
         for a, b, y in s.geo.stiff: r[a:b, 1] = y + (r[a:b, 1] - y) * (1 - env_maps.smooth(130, 420, d[a:b]))
         for a, b, z in s.geo.thin: r[a:b, 2] = z + np.sign(r[a:b, 2] - z) * np.maximum(.04, .6 * px * d[a:b])
         return r
-    def pose(s, t):
-        """Deck, hangers, cables and sea at simulated time t. Call after camera(): wires keep a minimum width of ~1 pixel."""
+    def pose(s, t, sea_t=None):
+        """Deck, hangers and cables at simulated time t; sea at sea_t (the Reel runs the sea, which is scenery, in real time). Call after camera(): wires keep a minimum width of ~1 pixel."""
         eye = np.array(s.cam.location); px = 24 / s.cam.data.lens / s.height
         h, a = shape(s.deck_rest[:, 0], t); set_co(s.deck, deform(s.lod(eye, px), h, a))
         rad = lambda p, r, k: np.maximum(r, k * px * np.linalg.norm(p - eye, axis=1))
@@ -365,4 +365,4 @@ class Scene:
         if s.cables is None:
             g = Geo(); g.add(V, np.vstack(F), 0); s.cables = g.obj("cables", [s.wire_mat], True)
         else: set_co(s.cables, V)
-        s.sea_img.pixels.foreach_set(s.sea.frame(t).ravel()); s.sea_img.update()
+        s.sea_img.pixels.foreach_set(s.sea.frame(t if sea_t is None else sea_t).ravel()); s.sea_img.update(); s.sea_img.update_tag()   # without the tag Cycles keeps the first water picture of the process

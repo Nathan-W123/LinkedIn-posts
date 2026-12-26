@@ -24,30 +24,39 @@ def twist(path, t):
         RUN[path] = np.array([[float(r[0]), float(r[i])] for r in raw[1:]])
     d = RUN[path]; return np.interp(t, d[:, 0], d[:, 1])
 SECTION = {"S": ("results/story_resonance.csv", 1140.0 + 5.0 / 4, 4, 0.2), "P": ("results/span_run.csv", 108.9, 1, 0.11 * 18.8 / 2.44)}   # run, start, speed, pushes per second
+DECK = [  # solid cross-section, metres: x0, x1, y0, y1, colour. Real width and girder depth; plates are drawn thicker than they were.
+    (-HB, HB, -.62, -.30, (70, 84, 78)), (-HB, HB, -.30, .02, (196, 190, 176)), (-HB, -4.2, .02, .24, (226, 220, 204)), (4.2, HB, .02, .24, (226, 220, 204)),
+    *[(x - .13, x + .13, -.98, -.62, (52, 64, 60)) for x in (-3.8, -1.9, 0, 1.9, 3.8)],
+    *[q for s in (-1, 1) for q in ((s * HB - .19, s * HB + .19, -1.22, 1.22, (112, 134, 122)), (s * HB - .42, s * HB + .42, 1.04, 1.24, (214, 220, 196)), (s * HB - .42, s * HB + .42, -1.24, -1.04, (150, 168, 150)))]]
 def section(name, i):
     """Deck cross-section at the quarter point. Twist: straight from the run, true angle. Pushes: drawn arcs, one lands each time the
-    model's push peaks. Behind it, a blurred frame of the 3D scene."""
-    path, t0, speed, fs = SECTION[name]; t = t0 + speed * i / FPS; a = float(twist(path, t)); PX, cx, cy, gap = 46.0, 400.0, 800.0, 4.6; k = 2
-    bg = cached("bg", lambda: cv2.resize(cv2.GaussianBlur(np.asarray(Image.open(f"{HERE}/reel_frames/X1/00000.png").convert("RGB"), np.float32), (0, 0), 16), (W + 120, H)))
-    img = bg[:, int(i * .2) % 120:][:, :W] * .72; g = np.zeros((H, W), np.float32)
-    rot = lambda q: (np.asarray(q) @ np.array([[math.cos(a), math.sin(a)], [-math.sin(a), math.cos(a)]])) * PX * [1, -1] + [cx, cy]     # windward (right) edge up is positive
-    edge = rot([[HB, 0]])[0]; k0 = math.floor(t * fs - .25); th = np.linspace(-.42, .42, 40)
+    model's push peaks; it brightens on the way in and flashes on the girder. Behind it, a blurred frame of the 3D scene."""
+    path, t0, speed, fs = SECTION[name]; t = t0 + speed * i / FPS; a = float(twist(path, t)); PX, cx, cy, gap = 56.0, 372.0, 790.0, 3.6; k = 2
+    bg = cached("bg", lambda: cv2.resize(cv2.GaussianBlur(np.asarray(Image.open(f"{HERE}/reel_frames/T2/00000.png").convert("RGB"), np.float32)[:, 640:], (0, 0), 11), (W + 200, H)))
+    img = bg[:, int(i * .4) % 200:][:, :W] * .80; g = np.zeros((H, W), np.float32); hit = np.zeros((H, W), np.float32)
+    rot = lambda q: (np.asarray(q, float) @ np.array([[math.cos(a), math.sin(a)], [-math.sin(a), math.cos(a)]])) * PX * [1, -1] + [cx, cy]     # windward (right) edge up is positive
+    fix = lambda q: [np.round(q * 8).astype(np.int32)]; edge = rot([[HB, 0]])[0]; k0 = math.floor(t * fs - .25); th = np.linspace(-.46, .46, 40)
     for q in range(k0 - 1, k0 + 5):
         u = (q + .25) - t * fs                          # pushes still to come before this one lands
         if u >= 0:
-            x = edge[0] + u * gap * PX; w = min(1, max(0, (W + 60 - x) / 200)) * .9
-            pts = np.column_stack([x + 620 * (1 - np.cos(th)), cy + 620 * np.sin(th)]); cv2.polylines(g, [np.round(pts * 8).astype(np.int32)], False, w, 13, cv2.LINE_AA, 3)
+            x = edge[0] + 14 + u * gap * PX; w = min(1, max(0, (W + 80 - x) / 200)) * (.45 + .55 * math.exp(-1.6 * u))
+            for back, f in ((0, 1), (26, .45), (50, .2)):   # soft trailing edge, so it reads as a wave of air
+                pts = np.column_stack([x + back + 640 * (1 - np.cos(th)), cy + 640 * np.sin(th)]); lay = np.zeros_like(g); cv2.polylines(lay, fix(pts), False, w * f, 24, cv2.LINE_AA, 3); np.maximum(g, lay, out=g)
         else:
-            f = math.exp(-(t - (q + .25) / fs) / speed / .16)
-            if f > .03: cv2.line(g, *[tuple(int(v * 8) for v in rot([p])[0]) for p in ((HB, -PRM["D"] / 2), (HB, PRM["D"] / 2))], f, 46, cv2.LINE_AA, 3)
-    m = np.clip(.8 * cv2.GaussianBlur(g, (0, 0), 3) + .9 * cv2.GaussianBlur(g, (0, 0), 20), 0, 1)[..., None]; img = img * (1 - .85 * m) + np.array([238, 246, 255.]) * .85 * m
-    deck = np.zeros((H * k, W * k), np.uint8)
-    for x0, x1, y0, y1 in ((-HB - .15, -HB + .15, -1.22, 1.22), (HB - .15, HB + .15, -1.22, 1.22), (-HB, HB, -.14, .14)):
-        cv2.fillPoly(deck, [np.round(rot([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) * k * 8).astype(np.int32)], 255, cv2.LINE_AA, 3)
-    d = cv2.resize(deck, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255; sh = cv2.GaussianBlur(d, (0, 0), 12)[..., None]
-    img = img * (1 - .5 * sh); return (img * (1 - d) + np.array([246, 243, 234.]) * d).astype(np.float32)
+            d = (t - (q + .25) / fs) / speed; f = math.exp(-d / .22)      # video seconds since it landed
+            if f > .02:
+                cv2.line(hit, *[tuple(int(v * 8) for v in rot([p])[0]) for p in ((HB, -1.2), (HB, 1.2))], f, 60, cv2.LINE_AA, 3)
+                cv2.ellipse(hit, tuple(int(v) for v in edge), (int(60 + 420 * d), int(90 + 520 * d)), 0, -75, 75, .5 * f, 10, cv2.LINE_AA)
+    m = np.clip(.8 * cv2.GaussianBlur(g, (0, 0), 4) + .8 * cv2.GaussianBlur(g, (0, 0), 24), 0, 1)[..., None]; img = img * (1 - .85 * m) + np.array([236, 245, 255.]) * .85 * m
+    col = np.zeros((H * k, W * k, 3), np.uint8); cov = np.zeros((H * k, W * k), np.uint8)
+    for x0, x1, y0, y1, c in DECK:
+        q = fix(rot([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) * k); cv2.fillPoly(col, q, c, cv2.LINE_AA, 3); cv2.fillPoly(cov, q, 255, cv2.LINE_AA, 3)
+    d = cv2.resize(cov, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255; c = cv2.resize(col, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)
+    sh = cv2.GaussianBlur(d, (0, 0), 14)[..., None]; img = img * (1 - .6 * sh) * (1 - d) + np.minimum(c * 1.12, 255 * d)
+    m = np.clip(.9 * cv2.GaussianBlur(hit, (0, 0), 7) + 1.3 * cv2.GaussianBlur(hit, (0, 0), 34), 0, 1)[..., None]
+    return (img * (1 - .9 * m) + np.array([255, 236, 196.]) * .9 * m).astype(np.float32)
 def raw(name, i):
-    if name in SECTION: return section(name, i) if os.path.exists(f"{HERE}/reel_frames/X1/00000.png") else None
+    if name in SECTION: return section(name, i) if os.path.exists(f"{HERE}/reel_frames/T2/00000.png") else None
     p = f"{HERE}/{FRAMES[name]}/{i:05d}.png" if name in FRAMES else f"{HERE}/reel_frames/{name}/{i:05d}.png"
     if not os.path.exists(p): return None
     im = Image.open(p).convert("RGB"); im = im if im.size == (W, H) else im.resize((W, H)); return np.asarray(im, np.float32)

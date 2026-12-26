@@ -6,6 +6,7 @@ CUT = [0, 2.4, 4.5, 6.2, 10.45, 13.7, 15.8, 17.94, 20.19, 22.72, 25.78, 31.12, 3
 MAIN, MORN, QUIET, RES = (f"results/{n}.csv" for n in ("span_run", "story_morning", "story_quiet", "story_resonance"))
 P = lambda a, b=None: [a, b or a]
 A0, AV = (90, -34, 74), (7 / 73, 1 / 73, -1 / 73)
+EDIT_LEN = F(CUT[-1]) / FPS
 lead = F(60.44) - F(56.0); T0 = 119.033333
 LOCK = dict(pos=P([96, -33, 72], [98, -33, 72]), look=P([640, 6, 74]), lens=82, y0=20)      # beat 8: one view for all six clips; each starts at full tilt
 # name, run, sim time at first frame, speed, camera
@@ -35,7 +36,9 @@ for (name, run, t0, sp, c), a, b in zip(S, CUT, CUT[1:]):
     edit.append([name, F(a), F(b)])
     if run is None: continue
     q = dict(run=run, t0=t0, speed=sp, frames=F(b) - F(a) + (6 if name in ("Q1", "Q2", "G1", "G2") else 0), **c); y0 = q.pop("y0")
-    q["lens"] = P(q["lens"] * 1350 / 1920); q["shift_y"] = (y0 + 675 - 960) / 1920; shots[name] = q
+    q["lens"] = P(q["lens"] * 1350 / 1920); q["shift_y"] = (y0 + 675 - 960) / 1920
+    q["sea0"] = F(a) / FPS + (EDIT_LEN if name == "A" else 0)       # sea in real video time; the opening continues from the last frame, so it loops
+    shots[name] = q
 for n, q in shots.items():                                    # fail here, not hours into the render
     end = [float(l.split(",")[0]) for l in open(f"{HERE}/../{q['run']}") if l[0] not in "#t"][-1]; last = q["t0"] + q["speed"] * (q["frames"] - 1) / FPS
     assert q["t0"] >= 0 and last <= end, (n, last, end)
