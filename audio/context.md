@@ -22,4 +22,4 @@ Measured by computer and by spectrogram only. Nobody has listened to it.
 Lines 4 to 17 are already filmed. `lock.json` holds their start times (the kit keeps them) and `pin.py` puts their filmed ends and captions back after the speech check, so no finished frame has to change.
 
 ## Second cut (Jamaican voice)
-Waits for Nathan's recording by the ElevenLabs voice Denzel. No other voice may be used. `story-jam.json` is ready, one line for each main line. Then: `python3 kit/jamkit.py story-jam.json take.mp3 out/ out-jam/`. No Patois speaker has checked the script.
+Voice: ElevenLabs "Denzel", recorded by Nathan (private, in `takes/`, never committed). No other voice may be used. `python3 audio/jam.py` cuts the take into the 18 lines of `story-jam.json`, puts them on the main cut's timeline and writes `beats-jam.json` with captions timed from the voice. Line 17 is sped up 1.2 times and starts 0.42 s early so its words meet the parts lighting up. No Patois speaker has checked the script.

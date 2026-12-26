@@ -10,4 +10,7 @@ node render.js --notext --out out/clean --from 0 --to 899 & node render.js --not
 # words are laid over the clean picture, once per cut
 node render.js --text ../audio/beats.json --out out/frames
 ./assemble.sh
-# second cut: waits for the Denzel recording, then jamkit.py and render.js --text ../audio/beats-jam.json --out out/frames-jam
+# second cut (Jamaican voice): same clean picture, words from audio/beats-jam.json. The voice needs Nathan's private recording in audio/takes/
+if [ -f ../audio/takes/denzel2.mp3 ]; then (cd .. && python3 audio/jam.py); fi
+node render.js --text ../audio/beats-jam.json --out out/frames-jam
+./assemble.sh out/frames-jam out/piano-jam.mp4 ../audio/out-jam/mix.mp3

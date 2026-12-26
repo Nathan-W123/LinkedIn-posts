@@ -1,0 +1,577 @@
+{
+ "video": "piano",
+ "headline": "",
+ "duration": 60.0,
+ "frames": 1800,
+ "fps": 30,
+ "beats": [
+  {
+   "n": 1,
+   "start": 0.12,
+   "end": 2.9,
+   "line": "Look pon dis! Hammer lick someting: sound!",
+   "visual": "",
+   "equation": "",
+   "main_line": "Take a hammer, hit something, and it makes a sound.",
+   "speed": 1.12
+  },
+  {
+   "n": 2,
+   "start": 3.05,
+   "end": 5.656,
+   "line": "But lick one string? Cyaan hardly hear it.",
+   "visual": "",
+   "equation": "",
+   "main_line": "But hit a single string, and you barely hear it.",
+   "speed": 1
+  },
+  {
+   "n": 3,
+   "start": 6.0,
+   "end": 8.449,
+   "line": "It so thin, it jus slip tru di air.",
+   "visual": "",
+   "equation": "",
+   "main_line": "It's so thin, it slices right through the air, and hardly moves any of it.",
+   "speed": 1
+  },
+  {
+   "n": 4,
+   "start": 10.086,
+   "end": 12.689,
+   "line": "So shake one big board: di soundboard.",
+   "visual": "",
+   "equation": "",
+   "main_line": "So let it shake a big sheet of wood: the soundboard.",
+   "speed": 1
+  },
+  {
+   "n": 5,
+   "start": 13.161,
+   "end": 16.201,
+   "line": "But yuh finger slow an soft, man. Pure thud!",
+   "visual": "",
+   "equation": "",
+   "main_line": "But your finger's slow and soft. You only get a thud.",
+   "speed": 1.07
+  },
+  {
+   "n": 6,
+   "start": 16.34,
+   "end": 19.772,
+   "line": "So di key fling one hammer, five time fasta dan yuh finger.",
+   "visual": "",
+   "equation": "",
+   "main_line": "So the key's a seesaw, throwing a hammer about five times faster than your finger.",
+   "speed": 1
+  },
+  {
+   "n": 7,
+   "start": 20.811,
+   "end": 24.436,
+   "line": "But di key nah stop push! BOMBOCLAAT! String choke!",
+   "visual": "",
+   "equation": "",
+   "main_line": "But the key keeps shoving. The hammer jams on the string and chokes it.",
+   "speed": 1.15
+  },
+  {
+   "n": 8,
+   "start": 24.578,
+   "end": 26.915,
+   "line": "So use one bent piece: di jack.",
+   "visual": "",
+   "equation": "",
+   "main_line": "So push it with an L-shaped piece, the jack.",
+   "speed": 1
+  },
+  {
+   "n": 9,
+   "start": 27.183,
+   "end": 29.353,
+   "line": "Right before di string, it slip out.",
+   "visual": "",
+   "equation": "",
+   "main_line": "Just before the string, it hits a stop and slips out.",
+   "speed": 1
+  },
+  {
+   "n": 10,
+   "start": 30.169,
+   "end": 33.306,
+   "line": "Di hammer fly di last bit alone, an di note ring.",
+   "visual": "",
+   "equation": "",
+   "main_line": "The hammer flies the last millimeter or two alone, and the note rings.",
+   "speed": 1
+  },
+  {
+   "n": 11,
+   "start": 34.39,
+   "end": 37.593,
+   "line": "But press again quick. Nutten! Di jack outta place.",
+   "visual": "",
+   "equation": "",
+   "main_line": "But press again quickly, and nothing. The jack's still out of place.",
+   "speed": 1
+  },
+  {
+   "n": 12,
+   "start": 37.875,
+   "end": 41.288,
+   "line": "So one springy lever hold di hammer. Di jack slip back.",
+   "visual": "",
+   "equation": "",
+   "main_line": "So a springy lever holds the hammer up, and the jack slips back under.",
+   "speed": 1
+  },
+  {
+   "n": 13,
+   "start": 41.831,
+   "end": 44.061,
+   "line": "But dat spring mek it lick two time, man!",
+   "visual": "",
+   "equation": "",
+   "main_line": "But that spring can kick the hammer back up, so it hits twice.",
+   "speed": 1
+  },
+  {
+   "n": 14,
+   "start": 45.216,
+   "end": 47.657,
+   "line": "So one padded block ketch it: back check.",
+   "visual": "",
+   "equation": "",
+   "main_line": "So a padded block catches it: the back check.",
+   "speed": 1
+  },
+  {
+   "n": 15,
+   "start": 48.023,
+   "end": 50.001,
+   "line": "But leggo, di note nah stop.",
+   "visual": "",
+   "equation": "",
+   "main_line": "But let go, and the note won't stop.",
+   "speed": 1
+  },
+  {
+   "n": 16,
+   "start": 50.327,
+   "end": 52.196,
+   "line": "So one felt damper drop pon it.",
+   "visual": "",
+   "equation": "",
+   "main_line": "So a felt damper drops on the string.",
+   "speed": 1
+  },
+  {
+   "n": 17,
+   "start": 52.395,
+   "end": 55.325,
+   "line": "One press: fling, leggo, ketch, reset, hush.",
+   "visual": "",
+   "equation": "",
+   "main_line": "One press: throw, let go, catch, reset, hush.",
+   "speed": 1
+  },
+  {
+   "n": 18,
+   "start": 57.6,
+   "end": 59.639,
+   "line": "BOMBOCLAAT! Yuh mek a piano!",
+   "visual": "",
+   "equation": "",
+   "main_line": "And that's it. You made a piano.",
+   "speed": 1.1
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.12,
+   "end": 1.07,
+   "text": "Look pon dis!"
+  },
+  {
+   "start": 1.07,
+   "end": 1.82,
+   "text": "Hammer lick"
+  },
+  {
+   "start": 1.82,
+   "end": 2.51,
+   "text": "someting:"
+  },
+  {
+   "start": 2.51,
+   "end": 3.0,
+   "text": "sound!"
+  },
+  {
+   "start": 3.05,
+   "end": 3.83,
+   "text": "But lick one"
+  },
+  {
+   "start": 3.83,
+   "end": 4.24,
+   "text": "string?"
+  },
+  {
+   "start": 4.24,
+   "end": 5.1,
+   "text": "Cyaan hardly"
+  },
+  {
+   "start": 5.1,
+   "end": 5.76,
+   "text": "hear it."
+  },
+  {
+   "start": 6.0,
+   "end": 6.81,
+   "text": "It so thin,"
+  },
+  {
+   "start": 6.81,
+   "end": 7.66,
+   "text": "it jus slip"
+  },
+  {
+   "start": 7.66,
+   "end": 8.55,
+   "text": "tru di air."
+  },
+  {
+   "start": 10.09,
+   "end": 10.94,
+   "text": "So shake one"
+  },
+  {
+   "start": 10.94,
+   "end": 11.76,
+   "text": "big board:"
+  },
+  {
+   "start": 11.76,
+   "end": 12.79,
+   "text": "di soundboard."
+  },
+  {
+   "start": 13.16,
+   "end": 14.17,
+   "text": "But yuh finger"
+  },
+  {
+   "start": 14.17,
+   "end": 15.02,
+   "text": "slow an soft,"
+  },
+  {
+   "start": 15.02,
+   "end": 15.39,
+   "text": "man."
+  },
+  {
+   "start": 15.39,
+   "end": 16.3,
+   "text": "Pure thud!"
+  },
+  {
+   "start": 16.34,
+   "end": 16.88,
+   "text": "So di key"
+  },
+  {
+   "start": 16.88,
+   "end": 17.49,
+   "text": "fling one"
+  },
+  {
+   "start": 17.49,
+   "end": 17.84,
+   "text": "hammer,"
+  },
+  {
+   "start": 17.84,
+   "end": 18.98,
+   "text": "five time fasta"
+  },
+  {
+   "start": 18.98,
+   "end": 19.87,
+   "text": "dan yuh finger."
+  },
+  {
+   "start": 20.81,
+   "end": 21.51,
+   "text": "But di key"
+  },
+  {
+   "start": 21.51,
+   "end": 22.58,
+   "text": "nah stop push!"
+  },
+  {
+   "start": 22.58,
+   "end": 23.48,
+   "text": "BOMBOCLAAT!"
+  },
+  {
+   "start": 23.48,
+   "end": 24.54,
+   "text": "String choke!"
+  },
+  {
+   "start": 24.58,
+   "end": 25.3,
+   "text": "So use one"
+  },
+  {
+   "start": 25.3,
+   "end": 26.12,
+   "text": "bent piece:"
+  },
+  {
+   "start": 26.12,
+   "end": 27.02,
+   "text": "di jack."
+  },
+  {
+   "start": 27.18,
+   "end": 28.09,
+   "text": "Right before di"
+  },
+  {
+   "start": 28.09,
+   "end": 28.57,
+   "text": "string,"
+  },
+  {
+   "start": 28.57,
+   "end": 29.45,
+   "text": "it slip out."
+  },
+  {
+   "start": 30.17,
+   "end": 31.06,
+   "text": "Di hammer fly"
+  },
+  {
+   "start": 31.06,
+   "end": 31.8,
+   "text": "di last bit"
+  },
+  {
+   "start": 31.8,
+   "end": 32.28,
+   "text": "alone,"
+  },
+  {
+   "start": 32.28,
+   "end": 32.96,
+   "text": "an di note"
+  },
+  {
+   "start": 32.96,
+   "end": 33.41,
+   "text": "ring."
+  },
+  {
+   "start": 34.39,
+   "end": 35.34,
+   "text": "But press again"
+  },
+  {
+   "start": 35.34,
+   "end": 35.86,
+   "text": "quick."
+  },
+  {
+   "start": 35.86,
+   "end": 36.42,
+   "text": "Nutten!"
+  },
+  {
+   "start": 36.42,
+   "end": 37.21,
+   "text": "Di jack outta"
+  },
+  {
+   "start": 37.21,
+   "end": 37.69,
+   "text": "place."
+  },
+  {
+   "start": 37.88,
+   "end": 38.8,
+   "text": "So one springy"
+  },
+  {
+   "start": 38.8,
+   "end": 39.59,
+   "text": "lever hold di"
+  },
+  {
+   "start": 39.59,
+   "end": 40.12,
+   "text": "hammer."
+  },
+  {
+   "start": 40.12,
+   "end": 40.88,
+   "text": "Di jack slip"
+  },
+  {
+   "start": 40.88,
+   "end": 41.39,
+   "text": "back."
+  },
+  {
+   "start": 41.83,
+   "end": 42.67,
+   "text": "But dat spring"
+  },
+  {
+   "start": 42.67,
+   "end": 43.41,
+   "text": "mek it lick"
+  },
+  {
+   "start": 43.41,
+   "end": 43.84,
+   "text": "two time,"
+  },
+  {
+   "start": 43.84,
+   "end": 44.16,
+   "text": "man!"
+  },
+  {
+   "start": 45.22,
+   "end": 45.92,
+   "text": "So one padded"
+  },
+  {
+   "start": 45.92,
+   "end": 46.79,
+   "text": "block ketch it:"
+  },
+  {
+   "start": 46.79,
+   "end": 47.76,
+   "text": "back check."
+  },
+  {
+   "start": 48.02,
+   "end": 48.83,
+   "text": "But leggo,"
+  },
+  {
+   "start": 48.83,
+   "end": 49.61,
+   "text": "di note nah"
+  },
+  {
+   "start": 49.61,
+   "end": 50.1,
+   "text": "stop."
+  },
+  {
+   "start": 50.33,
+   "end": 50.97,
+   "text": "So one felt"
+  },
+  {
+   "start": 50.97,
+   "end": 51.91,
+   "text": "damper drop pon"
+  },
+  {
+   "start": 51.91,
+   "end": 52.3,
+   "text": "it."
+  },
+  {
+   "start": 52.4,
+   "end": 53.15,
+   "text": "One press:"
+  },
+  {
+   "start": 53.15,
+   "end": 53.59,
+   "text": "fling,"
+  },
+  {
+   "start": 53.59,
+   "end": 54.03,
+   "text": "leggo,"
+  },
+  {
+   "start": 54.03,
+   "end": 54.48,
+   "text": "ketch,"
+  },
+  {
+   "start": 54.48,
+   "end": 54.94,
+   "text": "reset,"
+  },
+  {
+   "start": 54.94,
+   "end": 55.43,
+   "text": "hush."
+  },
+  {
+   "start": 57.6,
+   "end": 58.39,
+   "text": "BOMBOCLAAT!"
+  },
+  {
+   "start": 58.39,
+   "end": 59.21,
+   "text": "Yuh mek a"
+  },
+  {
+   "start": 59.21,
+   "end": 59.74,
+   "text": "piano!"
+  }
+ ],
+ "sfx": [
+  {
+   "sound": "cues/knock.wav",
+   "at": 1.033
+  },
+  {
+   "sound": "cues/tap_string.wav",
+   "at": 3.933
+  },
+  {
+   "sound": "cues/tap_board.wav",
+   "at": 12.535
+  },
+  {
+   "sound": "cues/choked.wav",
+   "at": 21.868
+  },
+  {
+   "sound": "cues/ring.wav",
+   "at": 32.468
+  },
+  {
+   "sound": "cues/repeat_then_double.wav",
+   "at": 41.501
+  },
+  {
+   "sound": "cues/ring_damped.wav",
+   "at": 46.201
+  },
+  {
+   "sound": "cues/payoff.wav",
+   "at": 55.203
+  }
+ ],
+ "voice": "ElevenLabs Denzel (dhwafD61uVd8h85wAZSE), recorded by Nathan",
+ "music": "music.mp3 (the track from the last Shorts studio video)"
+}
