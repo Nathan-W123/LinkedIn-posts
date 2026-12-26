@@ -1,6 +1,6 @@
 A spring has no idea what a second is. So what keeps time in a mechanical watch?
 
-"Di spring nuh know wah a second is. A di loop know!"
+"Di spring nuh know. A di loop count it!"
 
 The swing tells the gears when to move. The gears keep the swing alive.
 
