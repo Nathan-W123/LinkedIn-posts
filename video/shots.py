@@ -594,20 +594,23 @@ def frame_parts(P, dim=.8, casing=True):
 
 
 def slack_above(e, grow, sway):
-    """the one loose thread above the cloth: from the needle's eye (or its hole while the eye is below) down in a slack belly, a lazy uneven S over the cloth,
-    one bight fallen over the cut edge, back to the hole. e = eye position."""
+    """the one loose thread above the cloth: from the needle's eye (or its hole while the eye is below) over in one loose round bight that stands off the cloth, back to the hole. e = eye position."""
     from scipy.interpolate import CubicSpline
     ZT = m.ZT + .14
     top = np.array([e[0], .0, max(e[2], ZT)]); h = top[2] - ZT; g = grow * (1 - .30 * min(h / 25, 1))
     P = [top]
-    P += [np.array(q) * [g, 1, 1] for q in ((-4.4, .9, ZT + .5 + .05 * h), (-8.3 - sway, 2.3, ZT), (-11.6, 3.4, ZT + .1), (-12.6 - sway, 1.6, ZT + .3), (-10.1, -.45, ZT - 1.3), (-8.0, -.75, ZT - 2.6 + .3 * sway), (-5.9, -.3, ZT + .3), (-3.4, .7, ZT + 1.7 * g), (-1.5, .35, ZT + .7))] + [np.array([-.35, -.05, ZT - .1])]
+    w = .35 * sway
+    P += [np.array(q) * [g, 1, 1] for q in ((-3.0, 1.0, ZT + 2.0 + .05 * h), (-6.6, 1.7, ZT + 4.0 + w), (-10.9 - w, 1.9, ZT + 4.5 + w), (-14.0 - w, 1.6, ZT + 2.7), (-13.2 - w, 1.2, ZT + .5), (-9.4, 1.0, ZT), (-5.4, .8, ZT), (-2.2, .4, ZT + .25))] + [np.array([-.35, -.05, ZT - .1])]
     P = np.array(P); u = np.r_[0, np.cumsum(np.sqrt(np.linalg.norm(np.diff(P, axis=0), axis=1)))]
     Q = CubicSpline(u, P)(np.linspace(0, u[-1], 200))
     q = np.sin(np.pi * np.clip(np.linspace(0, 1, 200) / .22, 0, 1)) * min(h / 8, 1); Q[:, 1] -= .9 * q; Q[:, 2] -= .10 * h * q      # belly of the hanging part
     Q[:, 2] = np.where(Q[:, 1] > .1, np.maximum(Q[:, 2], ZT), Q[:, 2])
     lie = (Q[:, 2] < ZT) & (Q[:, 1] > -.12)                                       # in front of the cut face, not in it
     Q[lie, 1] = -.12
-    return m.smooth(Q, 3)
+    R = m.smooth(Q, 45)                                                           # thread bends in curves, never in corners
+    lie = (R[:, 2] < ZT) & (R[:, 1] > -.12); R[lie, 1] = -.12
+    R[:, 2] = np.where(R[:, 1] > .1, np.maximum(R[:, 2], ZT), R[:, 2])
+    return R
 
 
 def big_loop(q, sway=0.0, n=170):
@@ -752,10 +755,10 @@ def pose(f):
 def quality(frame):
     """(how many times the normal number of sub-frame passes, shutter) : more where parts move far within one frame"""
     n, t, D = shot_of(frame)
-    if n == 17: return (4 if t > 1.7 else 3), 1.0
+    if n == 17: return (4 if t > 1.7 else 3), .4        # short shutter: the lever stays readable at 5 stitches a second
     if n == 18:
         w = payoff_theta(frame + 1) - payoff_theta(frame)
-        return (3 if w > 24 else 2 if w > 14 else 1), .5 + .5 * sm((w - 14) / 30)
+        return (3 if w > 24 else 2 if w > 14 else 1), .5 - .1 * sm((w - 14) / 30)
     if n == 8 and .1 < t < 1.7: return 3, .5
     if n == 12 and .7 < t < 1.7: return 2, .5
     return 1, .5
