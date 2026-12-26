@@ -54,14 +54,15 @@ def _air(which, x1=4.2, **k):
     st, sw = model.stations(which, x1=x1); return Annulus(st, swirl=sw, **k)
 
 
-def whole(t0, t1, clock, cam, up=lambda u: 1., slow=lambda u: 1., extra=(), S=(RAD(125), RAD(395)), river=1., bypass=None, x1=4.2, front=.62, light=1., more=lambda ph: [], blue=1., core=.5, cutaway=True, **over):
+def whole(t0, t1, clock, cam, up=lambda u: 1., slow=lambda u: 1., extra=(), S=(RAD(125), RAD(395)), river=1., bypass=None, x1=4.2, front=.62, light=1., more=lambda ph: [], blue=1., core=.5, hot=.55, cutaway=True, **over):
     """the running turbofan on clock u = clock(t); up(u) = speed 0..1, slow(u) = slow motion of everything that moves"""
     u0, u1 = clock(t0)-.2, clock(t1)+.2; c = lambda f: (lambda t: f(clock(t)))
     ph = lambda rate: c(phase(lambda u: rate*up(u)*slow(u), u0, u1)); fr = front if callable(front) else (lambda t: front); li = light if callable(light) else (lambda t: light)
     by = (lambda **k: Annulus(bypass, swirl=0., wobble=0., **k)) if bypass else (lambda **k: _air('bypass', x1=x1, **k))
     flows = [by(count=int(260*river), n=int(140*river), alpha=c(lambda u: .055*blue*up(u)*slow(u)), width=.06, length=.34, travel=ph(.40), seed=8, sector=S),
              by(count=int(480*river), n=int(260*river), alpha=c(lambda u: .62*blue*up(u)*slow(u)), width=.0125, length=.22, travel=ph(.46), sector=S),
-             _air('core', x1=x1, count=460, n=240, samples=240, alpha=c(lambda u: core*up(u)*slow(u)), width=.0055, length=.09, travel=ph(.42), seed=5)]
+             _air('core', x1=x1, count=460, n=240, samples=240, alpha=c(lambda u: core*up(u)*slow(u)), width=.0055, length=.09, travel=ph(.42), seed=5),
+             _air('core', x1=x1, count=620, n=300, samples=240, alpha=c(lambda u: hot*up(u)*slow(u)), width=.0050, length=.055, travel=ph(.46), seed=11, clip=(1.76, 99))]
     fire = Fire(model.can_fire(), source=1.5, travel=ph(.95), clock=clock, scale=4.2, density=c(lambda u: 6+12*up(u)), bright=lambda t: (.55+.75*up(clock(t)))*li(t), sector=lambda t: SEC(fr(t), .4, 108), cells=(*model.CELLS, .35, .12), steps=16)
     glow = [(*CAN[0], .42, HOT), (*CAN[1], .42, HOT), (1.60, .1, .30, .42, HOT), (1.90, .1, .42, .40, (1., .40, .12)), (2.25, .1, .66, .36, (1., .36, .10)), (2.7, .0, .5, .22, (1., .34, .10))]
     lights = lambda t: [((x, y, z), w*(.35+.65*up(clock(t)))*flick(clock(t)), q) for x, y, z, w, q in glow]
@@ -91,7 +92,7 @@ def ring_gas(travel, amount):
 
 def shot1():
     """hook: the running engine, then down to the first turbine ring: dark blades in streaming orange gas"""
-    b = cut(3); f = b/4.45; k = K((2.2*f, 0.), (3.0*f, 1.)); k9 = K((1.6*f, 0.), (3.0*f, 1.))
+    b = cut(3); f = b/4.45; k = K((2.62*f, 0.), (3.0*f, 1.)); k9 = K((1.6*f, 0.), (3.0*f, 1.))
     cam = dict(roll=K((0, ROLL0), (1.6*f, 60.), (3.0*f, HOOK['roll'])), fov=K((0, FOV0), (3.0*f, HOOK['fov'])), up=lambda t: tuple(np.array([0, 1., 0])*(1-k9(t))+UP9*k9(t)))
     tk, dr = 3.0*f, np.array([.30, -.18, -.12])/25; p1 = path((0, EYE0), (1.3*f, (-2.3, 1.45, 4.9)), (2.1*f, (.55, .80, 2.1)), (tk, on_ring(HOOK['eye'])), v0=VEL0, v1=dr); p2 = path((0, TGT0), (1.3*f, (1.25, .06, 0)), (2.1*f, (1.74, .11, .12)), (tk, on_ring(HOOK['target'])), v0=VTG0, v1=(0, 0, 0))
     cam['eye'] = lambda t: p1(min(t, tk))+dr*max(t-tk, 0); cam['target'] = lambda t: p2(min(t, tk))
@@ -116,7 +117,7 @@ def shot16b():
     a, b = P16B, cut(19); u = b-a
     cam = dict(eye=path((a, (7.3, 1.05, 2.75)), (b, (6.4, .85, 1.75)), v0=(-.2, -.05, -.3), v1=(-.6, -.15, -.6)), target=path((a, (2.75, -.35, 0)), (b, (2.55, -.32, 0)), v0=(-.1, 0, 0), v1=(-.1, 0, 0)), roll=K((a, 36.), (b, 40.)), fov=45.)
     ring = [(.30, .56, 1.0, .05, 2.), (.75, .62, 1.0, .05, 2.), (1.3, .72, 1.02, .05, 2.), (1.8, .78, 1.03, .05, 2.), (2.3, .76, 1.03, .05, 2.), (3.0, .72, 1.03, .02, 2.), (7.5, .70, 1.03, 0., 2.)]
-    return whole(a, b, lambda t: t-T, cam, S=(RAD(90+30), RAD(90+360-30)), bypass=ring, river=2.4, x1=6.5, blue=1.25, core=.32, front=1., light=.55, cutaway=False, key=1.1, env=.72, shutter=.3)
+    return whole(a, b, lambda t: t-T, cam, S=(RAD(90+30), RAD(90+360-30)), bypass=ring, river=2.4, x1=6.5, blue=1.25, core=.32, hot=0., front=1., light=.55, cutaway=False, key=1.1, env=.72, shutter=.3)
 
 
 def shot17():
@@ -328,46 +329,38 @@ def shot13():
 
 
 # ---------------------------------------------------------------- shots 14, 15: the thin jet, and the fan
-def core_run(a, b, speed=1., jet=1.):
-    """the finished core running: flame in the can and a thin hot jet out of the back -> (fire, air)"""
-    c = [q for q in model.can_fire() if q[0] < 1.72]; wob = lambda t, k: 1+.10*math.sin(t*23+k*5)+.07*math.sin(t*37+k*9); J = jet if callable(jet) else (lambda t: jet)
-    st = lambda t: c+[(1.80, .306, .336, .9, .92), (1.95, .16, .325, .95*J(t), .92), (2.3, 0, .19*wob(t, 1), J(t), .88), (2.9, 0, .11*wob(t, 2), J(t), .78), (3.6, 0, .085*wob(t, 3), .9*J(t), .62), (4.3, 0, .07*wob(t, 4), .55*J(t), .45), (5.0, 0, .08, 0, .3)]
-    fire = Fire(st, source=1.5, travel=phase(3.6*speed, a, b), scale=3.4, stretch=.32, density=11., bright=.75, steps=18, sector=SEC(.7, .4, 108))
-    s = [q for q in model.tube_air(1.52, 5.4, turbine=True, r1=.10, x0=-1.0) if q[0] <= 1.88]+[(2.2, .04, .20, 1.75, 2.6), (3.0, .006, .10, 1.6, 3.4), (5.4, .004, .075, 1.4, 3.4)]
-    return fire, Annulus(s, n=300, count=620, alpha=K((a, .75*J(a)), (b, .75*J(b))), width=.0085, length=.20, travel=phase(.80*speed, a, b), seed=5)
-
-
 def shot14():
-    """failure: the thin jet leaves its nozzle far too fast and tears the still air into ragged rolling eddies; everything shakes"""
-    a, b = cut(16), cut(17); fire, air = core_run(a, b, 1.25); J = lambda t: 1+.10*math.sin(t*29)+.07*math.sin(t*43)
-    c = [q for q in model.can_fire() if q[0] < 1.72]; fire.st = lambda t: c+[(1.80, .306, .336, .9, .92), (1.95, .27, .325, .7, .9), (2.35, .03, .20, .9, .95), (2.52, 0, .165, 1., 1.), (3.0, 0, .150*J(t), 1., .95), (3.6, 0, .135*J(t+1), .8, .80), (4.4, 0, .12, .4, .6), (5.2, 0, .1, 0, .4)]
-    # torn mixing layer: grey-brown rolls growing round the jet
-    roll = Fire(lambda t: [(2.50, .12, .20, 0, .5), (2.7, .10, .27*J(t+2), .6, .5), (3.2, .08, .46*J(t+3), .85, .45), (3.9, .05, .72*J(t+4), .9, .4), (4.7, 0, .98*J(t+5), .8, .35), (5.8, 0, 1.2, .5, .3), (6.6, 0, 1.3, 0, .3)], source=2.4, travel=phase(1.9, a, b), scale=2.1, stretch=.60, erode=.80, density=1.7, smoke=1., bright=1., steps=30)
-    s = [q for q in model.tube_air(1.52, 5.4, turbine=True, r1=.10, x0=-1.0) if q[0] <= 1.88]+[(2.2, .08, .24, 1.75, 2.4), (2.5, .01, .16, 1.7, 3.2), (3.4, .006, .13, 1.6, 3.6), (5.6, .004, .12, 1.4, 3.6)]; air = Annulus(s, n=300, count=560, alpha=.6, width=.0085, length=.16, travel=phase(1.0, a, b), seed=5)
-    E1 = model.eddy_paths(); eddy = Lines(E1, count=620, alpha=.34, width=.012, length=.42, travel=phase(.52, a, b), segs=52); curl = Lines(model.eddy_paths(seed=33, n=170), count=230, alpha=.13, width=.034, length=.50, travel=phase(.46, a, b), segs=56)
+    """failure: a thin jet of hot gas leaves its nozzle far too fast and tears the still air into big ragged curls; everything shakes"""
+    a, b = cut(16), cut(17); fire = Fire(model.can_fire(), source=1.5, travel=phase(.95, a, b), scale=4.2, density=13., bright=.95, steps=18, sector=SEC(.7, .4, 108), cells=(*model.CELLS, .35, .12))
+    s = [q for q in model.tube_air(1.52, 5.4, turbine=True, r1=.10, x0=-1.0) if q[0] <= 1.88]+[(2.2, .08, .24, 1.75, 2.6), (2.5, .01, .16, 1.7, 3.8), (3.4, .006, .145, 1.6, 4.4), (6.4, .004, .19, 1.4, 4.4)]
+    jet = lambda n, count, alpha, width, length, rate, seed: Annulus(s, n=n, samples=240, count=count, alpha=alpha, width=width, length=length, travel=phase(rate, a, b), seed=seed, clip=(1.76, 99), wobble=.010)
+    gas_ = [jet(420, 1100, .30, .0060, .20, 1.25, 5), jet(160, 260, .07, .040, .30, 1.10, 15)]; cold = Annulus(s, n=260, count=420, alpha=.5, width=.0085, length=.10, travel=phase(.80, a, b), seed=6, clip=(-9, 1.45))          # fine streaks, and a soft shimmer round them
+    torn = lambda t, k: 1+.25*math.sin(t*31+k)+.15*math.sin(t*53+2*k)
+    eddy = Lines(model.eddy_paths(), count=620, alpha=.34, width=.012, length=.42, travel=phase(.52, a, b), segs=52)
+    roll = Lines(model.eddy_paths(seed=33, n=220, big=1.9, arc=180), count=300, alpha=lambda t: .20*torn(t, 0), width=.022, length=.62, travel=phase(.42, a, b), segs=64); calm = model.eddy_paths(seed=34, n=160, big=1.7, arc=180); calm[..., 3] = .02; soft = Lines(calm, count=200, alpha=lambda t: .06*torn(t, 2), width=.085, length=.60, travel=phase(.40, a, b), segs=64)
     n = lambda t, k: math.sin(t*47+k)*.55+math.sin(t*71+2.3*k)*.35+math.sin(t*29+4*k)*.4; q = lambda p: (lambda t: np.array(val(p, t))+[.012*n(t, 1), .015*n(t, 2), .010*n(t, 3)])
     eye, tgt = path((a, (5.3, 1.5, 4.1)), (b, (4.9, 1.35, 3.8)), v0=(-.1, 0, -.1), v1=(-.1, 0, -.1)), path((a, (3.0, -.62, 0)), (b, (2.9, -.62, 0)))
-    return Scene(model.build(nozzle=True), parts=only('e'), spin=dict(hp=phase(4.4, a, b)), flows=[air, eddy, curl], fires=[roll, fire], lights=lamp([(1.57, .25, .05, .3), (1.6, .1, .3, .3), (2.9, 0, .30, .3)]), bg=((.006, .008, .011), (.045, .054, .070)), **tube_cam(q(eye), q(tgt), 26., 41., shadow_radius=1.8, key=2.4))
+    return Scene(model.build(nozzle=True), parts=only('e'), spin=dict(hp=phase(4.4, a, b)), flows=[cold, *gas_, eddy, roll, soft], fires=[fire], lights=lamp([(1.57, .25, .05, .3), (1.6, .1, .3, .3), (2.3, 0, .25, .22)]), bg=((.006, .008, .011), (.045, .054, .070)), **tube_cam(q(eye), q(tgt), 26., 41., shadow_radius=1.8, key=2.4))
 
 
 def shot15():
     """the thin jet dies; second turbine locks; its thin shaft runs inside the fat one, turning slower; then the whole fan; the hull closes"""
     a, b = cut(17), cut(18); off = a+.25; t1 = event('second turbine locks', cap('behind the', 17)+.02); m1 = t1+.45; sh = event('thin shaft in place', cap('first, on', 17)+.72); m2 = cap('That one', 17)+.12; f0 = m2-.05; f1 = event('fan locks', cap('a huge', 17)+.12); m3 = f1+.62
     old, new = K((t1-.04, 1.), (t1+.22, 0.)), K((t1-.05, 0.), (t1+.35, 1.)); slide = arrive(off, t1, 2.6); back = lambda t: min(3.7, 1.93+slide(t)[0])               # the exhaust runs straight aft until the arriving turbine takes it
-    can_ = [q for q in model.can_fire() if q[0] < 1.72]; jet = lambda t: can_+[(1.80, .306, .336, .9, .95)]+[(1.86+(back(t)-1.86)*u, .30*max(0, 1-u*2.2), R, d, H) for u, R, d, H in ((.12, .337, .9, .95), (.35, .335, .9, .90), (.65, .33, .75, .72), (.88, .31, .45, .52), (1., .29, 0, .4))]
-    fire = Fire(jet, source=1.5, travel=phase(2.6, a, b), scale=2.8, stretch=.40, density=lambda t: 8.*old(t), bright=.60, steps=22, sector=SEC(.7, .4, 108))
-    air = Annulus(model.tube_air(1.52, 3.9, turbine=True, r1=.34), n=300, count=620, alpha=lambda t: .6*old(t), width=.0080, length=.16, travel=phase(.62, a, b), seed=5, clip=lambda t: (-9, back(t)))
+    air = Annulus(model.tube_air(1.52, 3.9, turbine=True, r1=.34), n=300, count=560, alpha=lambda t: .6*old(t), width=.0080, length=.14, travel=phase(.62, a, b), seed=5, clip=(-9, 1.76))
+    jet = Annulus(model.tube_air(1.52, 3.9, turbine=True, r1=.34), n=420, samples=240, count=1000, alpha=lambda t: .42*old(t), width=.0060, length=.13, travel=phase(.95, a, b), seed=15, clip=lambda t: (1.76, back(t)))
     inflow = Annulus(model.tube_air(None, 1.45, r1=.33), n=220, count=420, alpha=lambda t: .34*(1-old(t))*(1-K((f1-.3, 0.), (f1+.3, 1.))(t)), width=.0075, length=.15, travel=phase(.36, a, b), seed=5, clip=(-9, .72))
-    warm = Fire(lambda t: [(x, p, q, d if x < 1.8 else d*new(t), H) for x, p, q, d, H in model.can_fire()], source=1.5, travel=phase(.95, a, b), scale=4.2, density=lambda t: 13*(1-old(t)), bright=1.0, sector=SEC(.62, .4, 108), cells=(*model.CELLS, .35, .12), steps=16)
+    fire = Fire(model.can_fire(), source=1.5, travel=phase(.95, a, b), scale=4.2, density=13., bright=1.0, sector=SEC(.62, .4, 108), cells=(*model.CELLS, .35, .12), steps=16)
+    hot = _air('core', count=620, n=300, samples=240, alpha=lambda t: .55*new(t), width=.0050, length=.055, travel=phase(.46, a, b), seed=11, clip=(1.76, 99))
     core = _air('core', count=460, n=240, samples=240, alpha=lambda t: .5*new(t), width=.0060, length=.12, travel=phase(.42, a, b), seed=5, clip=lambda t: (K((f1-.1, 1.45), (f1+.5, -2.))(t), 99))
     lpt = dict(offset=slide, accent=K((t1+.1, 1.), (m1, 0.)), visible=K((off, 0.), (off+.12, 1.)))
-    G = lambda hi: K((m1-.15, 0.), (m1+.25, hi), (m2+.1, hi), (m2+.55, 0.)); glass = [(q, dict(ghost=G(1.))) for q in ('tube', 'hpc', 'combustor', 'shaft.hp.cone', 'hpt.r1.disc', 'hpt.hubwall')]; fat = [('shaft.hp', dict(ghost=G(1.))), ('shaft.hp.front', dict(ghost=G(1.))), ('hpc.*', dict(visible=lambda t: 1-.90*G(1.)(t)))]
+    G = lambda hi: K((m1-.15, 0.), (m1+.25, hi), (m2+.1, hi), (m2+.55, 0.)); glass = [(q, dict(ghost=G(1.))) for q in ('tube', 'hpc', 'combustor', 'shaft.hp.cone', 'hpt.r1.disc', 'hpt.hubwall')]; fat = [('shaft.hp', dict(ghost=G(1.), visible=lambda t: 1-.72*G(1.)(t))), ('shaft.hp.front', dict(ghost=G(1.), visible=lambda t: 1-.72*G(1.)(t))), ('hpc.*', dict(visible=lambda t: 1-.90*G(1.)(t)))]
     fan = dict(offset=arrive(f0, f1, -1.5), visible=K((f0, 0), (f0+.25, 1)), accent=K((f1+.2, 1.), (m3, .0)))
     lp = phase(K((event('second turbine starts turning', t1+.1), 0.), (sh, .75), (m2+.1, .75), (f1, 1.2), (b, 1.5)), a, b); lag = lambda t0: (lambda t: -lp(min(t, t0)))                     # a part that joins later starts turning later
     event('shaft starts turning', sh); event('fan starts turning', f1)
     return Scene(model.build(), parts=[('step_g', dict(visible=K((f1+.35, 0.), (f1+.6, 1.)), ghost=K((f1+.55, 1.), (b-.05, 0.)))), *[(q, dict(ghost=0.)) for q in ('lpt', 'lpc', 'fan', 'exhaust', 'shaft.lp')], ('lpt', lpt), ('lpt.casing', lpt), ('lpt.duct', lpt), ('exhaust', dict(visible=K((m1, 0), (m1+.4, 1)))), ('lpc', dict(fan, turn=0.)), ('fan', dict(fan, turn=lag(f1))),
                                        ('lpc.r1', dict(turn=lag(f1))), ('lpc.drum', dict(turn=lag(f1))), ('shaft.lp', dict(offset=arrive(m1, sh, 2.9), visible=K((m1, 0), (m1+.1, 1)), accent=K((m2-.3, 1.), (m2+.05, 0.)), turn=lag(sh))), *glass, *fat],
-                 spin=dict(hp=phase(4.4, a, b), lp=lp), flows=[air, inflow, core], fires=[fire, warm], dim=K((a, .1), (off+.2, .6), (f1+.2, .6), (m3, .0)), lights=lamp([(1.57, .25, .05, .3), (1.6, .1, .3, .3), (2.0, 0, .3, .25)], lambda t: 1-.6*(G(1.)(t))), tilt=60, light_reach=.55, shutter=.2,
+                 spin=dict(hp=phase(4.4, a, b), lp=lp), flows=[air, jet, inflow, core, hot], fires=[fire], dim=K((a, .1), (off+.2, .6), (f1+.2, .6), (m3, .0)), lights=lamp([(1.57, .25, .05, .3), (1.6, .1, .3, .3), (2.0, 0, .3, .25)], lambda t: 1-.6*(G(1.)(t))), tilt=60, light_reach=.55, shutter=.2,
                  eye=path((a, (4.7, 1.3, 5.3)), (t1, (3.9, 1.3, 5.1)), (m1+.2, (1.9, 1.0, 3.7)), (m2-.15, (1.0, .95, 3.4)), (f1-.05, (-4.6, 1.8, 7.0)), (b, (-4.4, 1.75, 6.5)), v0=(-.3, 0, 0)), target=path((a, (2.0, -.05, 0)), (t1, (1.85, -.05, 0)), (m1+.2, (1.45, -.04, 0)), (m2-.15, (1.30, -.04, 0)), (f1-.05, (.95, -.12, 0)), (b, (.98, -.10, 0))),
                  roll=60., fov=K((t1, 35.), (m1+.2, 31.), (m2-.1, 26.), (f1, 39.5)), shadow_center=(1.2, 0, 0), shadow_radius=2.3, ao=.14)
 

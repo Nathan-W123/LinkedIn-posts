@@ -202,10 +202,9 @@ def stations(which='core', x0=-1.4, x1=4.2, x_fire=None, swirl=True):
 
 
 def can_fire(dens=1.):
-    """fire.Fire stations for the flame inside the finished can, thinning into hot gas through the turbine"""
-    C = E['combustor']; o, i = (lambda q: float(np.interp(q, C['liner_x'], C['liner_r_outer']))), (lambda q: float(np.interp(q, C['liner_x'], C['liner_r_inner']))); hub, tip = I(G['core_gas_path'], 'r_hub'), I(G['core_gas_path'], 'r_tip')
-    s = [(x, i(x)+.004, o(x)-.004, d*dens, T) for x, d, T in ((1.503, 0, 1.), (1.515, 1, 1.08), (1.57, 1, 1.05), (1.63, .95, .90), (1.70, .65, .74))]
-    return s+[(x, float(hub(x)), float(tip(x)), d*dens, T) for x, d, T in ((1.78, .75, .88), (1.86, .50, .95), (1.98, .18, .9), (2.25, .05, .6), (2.5, 0, .6))]
+    """fire.Fire stations for the flame inside the finished can. It ends before the first turbine: behind that there is only hot gas (streaks)"""
+    C = E['combustor']; o, i = (lambda q: float(np.interp(q, C['liner_x'], C['liner_r_outer']))), (lambda q: float(np.interp(q, C['liner_x'], C['liner_r_inner'])))
+    return [(x, i(x)+.004, o(x)-.004, d*dens, T) for x, d, T in ((1.503, 0, 1.), (1.515, 1, 1.08), (1.57, 1, 1.05), (1.63, .90, .90), (1.69, .45, .76), (1.745, 0, .65))]
 
 
 CELLS = (2*PI/18, 0.)                             # one flame per injector
@@ -397,12 +396,12 @@ def straight_paths(n=420, m=130, seed=6, wide=False):
     return np.array(out, np.float32)
 
 
-def eddy_paths(x0=2.52, n=300, m=260, seed=12, reach=3.2):
+def eddy_paths(x0=2.52, n=300, m=260, seed=12, reach=3.2, big=1., arc=105):
     """Still air torn along by a thin jet: drawn in from the side, then rolled over and over in growing loops."""
     rng = np.random.default_rng(seed); out = []
     for i in range(n):
-        s0 = rng.uniform(0, .72)*reach; a = np.radians(rng.uniform(-105, 105)); u = np.linspace(0, 1, m); R = lambda s: .15+.17*s; turns = rng.uniform(1.6, 3.2)
-        s = s0+(reach*rng.uniform(.35, .6))*u**1.25; k = np.clip((u-.22)/.2, 0, 1); k = k*k*(3-2*k); size = (.05+.125*(s-0)/1.)*k*rng.uniform(.55, 1.15); w = 2*np.pi*turns*u+rng.uniform(0, 6.3)
+        s0 = rng.uniform(0, .72)*reach; a = np.radians(rng.uniform(-arc, arc)); u = np.linspace(0, 1, m); R = lambda s: .15+.17*s; turns = rng.uniform(1.6, 3.2)
+        s = s0+(reach*rng.uniform(.35, .6))*u**1.25; k = np.clip((u-.22)/.2, 0, 1); k = k*k*(3-2*k); size = (.05+.125*(s-0)/1.)*k*rng.uniform(.55, 1.15)*big; w = 2*np.pi*turns*u+rng.uniform(0, 6.3)
         r = R(s)*(1+.25*rng.random())+(1-k)*rng.uniform(.5, 1.1)*(1-u)+size*np.cos(w); x = x0+s-size*np.sin(w); q = a+.25*np.sin(w*.5+i)*k; r = np.maximum(r, .03)
         out.append(np.c_[x, r*np.cos(q), r*np.sin(q), np.where(rng.random() < .22, 1.45, .02)*np.ones(m)])
     return np.array(out, np.float32)
