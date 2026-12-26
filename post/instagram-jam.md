@@ -4,7 +4,7 @@ A piano lets go of its hammer a millimeter or two before the string. If it kept 
 
 What's simplified: one string per note, though most notes have two or three. The parts' shapes and weights were chosen for this video, not measured from one real piano. The soundboard's movement and the keys' are exaggerated. It's in slow motion, opened up so you can see inside.
 
-The voice is a computer voice, speaking Jamaican Patois. Heads up: the video contains one strong word, twice.
+The narrator is a computer voice (Denzel, made with ElevenLabs), speaking Jamaican Patois. Heads up: the video contains one strong word, twice.
 
 What should we make next?
 
