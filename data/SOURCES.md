@@ -9,6 +9,9 @@
 | Official length 3.337 km | formula1.com circuit guide | fact |
 | Height range 42 m | formula1.com "Highs and lows", 2016 | fact |
 
+All raw files are in data/raw/ (list, addresses and licenses in data/raw/context.md). The OpenStreetMap extract is a
+database under ODbL: share it, or anything made from it as a database, under the same license.
+
 OpenStreetMap was chosen over the bacinger file for the line because it has denser points: the bacinger tunnel is
 drawn with a few straight chords.
 OSM has a 38 m hole in the relation near the top of Avenue d'Ostende; it is bridged with a straight segment.

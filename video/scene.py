@@ -3,7 +3,7 @@
 Geometry is from OpenStreetMap and EU-DEM. Decorative and NOT data: yachts, trees, lit windows, and the heights of
 buildings that carry no height or level tag. Buildings are cut away over the road so the tunnel is visible.
 """
-import gzip, json, math, os, struct, sys
+import json, math, os, struct, sys
 import cv2, numpy as np, mapbox_earcut as earcut
 from scipy.ndimage import gaussian_filter, map_coordinates, distance_transform_edt
 from scipy.interpolate import CubicSpline
@@ -25,7 +25,7 @@ UP = 4                                                    # finer track for smoo
 _u, _k = np.linspace(0, LEN, UP * len(S), endpoint=False), np.r_[S, LEN]
 _f = lambda a: CubicSpline(_k, np.concatenate([a, a[:1]]), bc_type="periodic")(_u)
 C, N, HW, Z, S = _f(C), _f(N), _f(HW), _f(Z), _u; N /= np.linalg.norm(N, axis=1, keepdims=True)
-OSM = json.load(gzip.open(os.path.join(ROOT, "data/raw/osm_monaco.json.gz"), "rt"))["elements"]
+OSM = json.load(open(os.path.join(ROOT, "data/raw/osm_monaco.json"), encoding="utf-8"))["elements"]
 
 
 def xy(geom):

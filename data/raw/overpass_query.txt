@@ -1,0 +1,7 @@
+[out:json][timeout:90];
+(way["building"](43.7300,7.4150,43.7445,7.4350);relation["building"](43.7300,7.4150,43.7445,7.4350);
+way["natural"="coastline"](43.7270,7.4100,43.7480,7.4400);way["man_made"~"pier|breakwater"](43.7270,7.4100,43.7480,7.4400);
+way["leisure"~"park|garden|marina|swimming_pool"](43.7300,7.4150,43.7445,7.4350);
+way["highway"](43.7300,7.4150,43.7445,7.4350);
+relation["name"~"Circuit de Monaco",i](43.72,7.40,43.75,7.45);way["highway"="raceway"](43.72,7.40,43.75,7.45););
+out geom;

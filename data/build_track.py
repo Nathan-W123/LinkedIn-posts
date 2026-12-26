@@ -2,7 +2,7 @@
 
 Columns: s,x,y,z,nx,ny,kappa,half_width   (n points to the LEFT of travel; kappa>0 turns left)
 """
-import gzip, json, os
+import json, os
 import numpy as np
 from scipy.interpolate import CubicSpline, PchipInterpolator
 from scipy.sparse import diags, identity
@@ -43,7 +43,7 @@ def local(lon, lat):
 
 
 def raw_centerline():
-    osm = json.load(gzip.open(os.path.join(HERE, "raw/osm_monaco.json.gz"), "rt"))["elements"]
+    osm = json.load(open(os.path.join(HERE, "raw/osm_monaco.json"), encoding="utf-8"))["elements"]
     rel = next(e for e in osm if e["id"] == 148194)
     geo = {m["ref"]: m["geometry"] for m in rel["members"] if m["type"] == "way"}
     pts = []
