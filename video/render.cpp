@@ -214,8 +214,8 @@ static bool trace(V o, V d, Hit &h, bool any) {
 struct Surf { V c; float depth; bool car; };
 static Surf shade(V o, V d, float cone, int depth) {
     Hit h; if (!trace(o, d, h, false)) return {sky(d), 1e9f, false};
-    for (int k = 0; k < 4 && h.part < 0 && world.m[h.tri] == 0; k++) {      // ground sheet past the coastline is not there
-        V p = o + d * h.t; if (p.z < .1f || shore(p) > .5f) break; Hit g; float t0 = h.t + .01f; if (!trace(o + d * t0, d, g, false)) return {sky(d), 1e9f, false}; g.t += t0; h = g;
+    for (int k = 0; k < 8 && h.part < 0; k++) {                            // look through: ground sheet past the coastline, lamps next to the camera
+        V p = o + d * h.t; int m = world.m[h.tri]; if (m == 8 || m == 9) { if (depth > 0 || rnd((int)(d.x * 4e6f), (int)(d.y * 4e6f), (int)(d.z * 4e6f)) < ss(13, 28, h.t)) break; } else if (m != 0 || p.z < .1f || shore(p) > .5f) break; Hit g; float t0 = h.t + .01f; if (!trace(o + d * t0, d, g, false)) return {sky(d), 1e9f, false}; g.t += t0; h = g;
     }
     V p = o + d * h.t; const Mesh &M = h.part < 0 ? world : parts[h.part].m; int a = M.f[3 * h.tri], b = M.f[3 * h.tri + 1], c = M.f[3 * h.tri + 2], mat = M.m[h.tri];
     const float *q = &M.tv[9 * h.tri]; V gn_ = norm(cross({q[3], q[4], q[5]}, {q[6], q[7], q[8]})), n = M.n[a] * (1 - h.u - h.v) + M.n[b] * h.u + M.n[c] * h.v; n = dot(n, n) > .01f ? norm(n) : gn_;

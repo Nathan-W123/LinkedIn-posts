@@ -83,8 +83,9 @@ def circuit(t):
 
 
 def circuit2(t):
-    a = np.radians(-38 - 9 * t); o = np.array([20, 40, 0.]); d = 640 - 18 * t
-    return dict(cam=o + [d * np.cos(a), d * np.sin(a), 270 - 12 * t], tgt=o + [0, 0, -60], fov=54, width=2.6, minpx=5.0, lamps=LAMP, pulse=light(t + 3.17, 11))
+    """Along the long axis of the circuit, so the whole loop fits an upright frame. Pushes in and swings."""
+    e = ease(.10 + .80 * t / 4.1); a = np.radians(-133 + 17 * e); o = np.array([120, -20, 0.]) * (1 - e) + np.array([112, 0, 0.]) * e; d = 1400 - 330 * e; el = np.radians(52 - 6 * e)
+    return dict(cam=o + [d * np.cos(a) * np.cos(el), d * np.sin(a) * np.cos(el), d * np.sin(el)], tgt=o + [(165 + 40 * e) * np.cos(a), (165 + 40 * e) * np.sin(a), 0], fov=54, width=3.0, minpx=5.0, lamps=LAMP, pulse=light(t + 3.17, 11))
 
 
 def keys(lo=1190, hi=1440, step=.04):

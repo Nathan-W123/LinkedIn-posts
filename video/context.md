@@ -15,5 +15,6 @@ Run: `make video` (short cut, about 50 minutes on 2 cores) or `make reel` (about
 Needs: numpy, scipy, shapely, mapbox_earcut, opencv, Pillow, ffmpeg, pdflatex, pdftoppm, the Inter font.
 Not data: yachts, trees, street lamps, lit windows, hill lights, untagged building heights. Buildings are cut away over the road
 (the tunnel) and lowered around the hairpin so the line stays visible.
-Gotchas: delete build/chunks after any change, finished chunks are reused. The line colors in render.cpp speedColor()
+A clean copy needs `make lap` first: results/iterations.bin is not in the public repo.
+Gotchas: street lamps closer than about 28 m to the camera fade out, so they do not flash past it. Delete build/chunks after any change, finished chunks are reused. The line colors in render.cpp speedColor()
 and the key in add_text.py must match. Frame layout in shots.py pack() must match struct Frame in render.cpp.
