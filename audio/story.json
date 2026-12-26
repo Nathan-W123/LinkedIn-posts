@@ -32,7 +32,7 @@
   {
    "say": "But nothing is turning those blades. They slow down, and the fire creeps forward.",
    "visual": "coast down",
-   "pause": 0.4
+   "pause": 0.8
   },
   {
    "say": "So put a turbine in the exhaust, and join the two with a shaft.",
@@ -47,7 +47,7 @@
   {
    "say": "But now the air rushes in so fast, it blows the fire out.",
    "visual": "flame out",
-   "pause": 0.55
+   "pause": 0.95
   },
   {
    "say": "So widen the path to slow the air, and shelter the flame in a can full of holes.",
@@ -57,7 +57,7 @@
   {
    "say": "But now the gas is hotter than the melting point of the turbine blades.",
    "visual": "blade glows, sags",
-   "pause": 0.5
+   "pause": 0.9
   },
   {
    "say": "So make them hollow.",
@@ -85,9 +85,9 @@
    "pause": 0.4
   },
   {
-   "say": "So a second turbine, on its own shaft, spins a huge fan.",
+   "say": "So put a second turbine behind the first, on its own shaft. That one spins a huge fan.",
    "visual": "LP turbine, shaft, fan",
-   "pause": 0.35
+   "pause": 0.5
   },
   {
    "say": "On an airliner, most of the push comes from air that never goes near the fire.",
@@ -100,5 +100,70 @@
    "pause": 0.35
   }
  ],
- "cues": []
+ "cues": [
+  {
+   "line": 2,
+   "at": "start",
+   "offset": 0.08,
+   "sound": "whoosh-cinematic",
+   "gain": -12,
+   "len": 2.6
+  },
+  {
+   "line": 3,
+   "at": "start",
+   "offset": 1.12,
+   "sound": "thud",
+   "gain": -13.5,
+   "len": 2.0
+  },
+  {
+   "line": 5,
+   "at": "start",
+   "offset": 0.7,
+   "sound": "gen/coastdown.wav",
+   "gain": -13,
+   "len": 2.6
+  },
+  {
+   "line": 6,
+   "at": "start",
+   "offset": 1.2,
+   "sound": "pop",
+   "gain": -14,
+   "len": 1.0
+  },
+  {
+   "line": 8,
+   "at": "start",
+   "offset": 0.88,
+   "sound": "gen/flameout.wav",
+   "gain": -13,
+   "len": 2.45
+  },
+  {
+   "line": 10,
+   "at": "start",
+   "offset": 0.0,
+   "sound": "suspense-sting",
+   "gain": -13,
+   "len": 4.85
+  },
+  {
+   "line": 14,
+   "at": "start",
+   "offset": 2.27,
+   "sound": "ding",
+   "gain": -15,
+   "len": 2.0
+  },
+  {
+   "line": 17,
+   "at": "start",
+   "offset": 0.28,
+   "sound": "gen/spoolup.wav",
+   "gain": -7,
+   "len": 5.65
+  }
+ ]
 }

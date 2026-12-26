@@ -150,7 +150,7 @@ class Renderer:
         s.fL.use(); ctx.disable(moderngl.DEPTH_TEST)
         for k, x in enumerate((s.tA, s.tN, s.tE, s.tZ, s.tP, s.env, s.tSh)): x.use(k)
         lights = g['lights'][:6]
-        s.set(s.p_l, gA=0, gN=1, gE=2, gZ=3, prev=4, env=5, sh=6, iVP=iVP, SM=SM, P=P, V2S=R3@V[:3, :3].T, Lv=V[:3, :3]@Lw, Lcol=np.asarray(g['key_color'])*g['key'], envk=g['env'], aoR=g['ao'], subk=float(i), dim=g['dim'], havePrev=float(i > 0),
+        s.set(s.p_l, gA=0, gN=1, gE=2, gZ=3, prev=4, env=5, sh=6, iVP=iVP, SM=SM, P=P, V2S=R3@V[:3, :3].T, V2W=V[:3, :3].T, nb=.0045*rad, Lv=V[:3, :3]@Lw, Lcol=np.asarray(g['key_color'])*g['key'], envk=g['env'], aoR=g['ao'], subk=float(i), dim=g['dim'], havePrev=float(i > 0),
               res=(s.w, s.h), bg0=g['bg'][0], bg1=g['bg'][1], bgc=g['bg_center'], nl=len(lights), flr=g['light_reach'], nao=g['nao'], nssr=g['nssr'])
         if lights:
             pad = lights+[((0, 0, 0), 0, (0, 0, 0))]*(6-len(lights))
@@ -167,7 +167,7 @@ class Renderer:
             A = f['paths']; key = ('flow', A.shape); tx = s.cache.get(key)
             if tx is None: tx = s.cache[key] = s.ctx.texture((A.shape[1], A.shape[0]), 4, dtype='f4'); tx.repeat_x = tx.repeat_y = False
             tx.write(A.astype('f4').tobytes()); tx.filter = (moderngl.LINEAR,)*2; tx.use(0); per = max(f['count']/A.shape[0], 1)
-            s.set(s.p_f, paths=0, VP=VP, eye=eye2, time=t, rate=f['rate'], len=f['length'], width=f['width'], npath=float(A.shape[0]), per=per, pxs=(2*math.tan(math.radians(g['fov'])/2)/s.h, 0), segs=f['segs'], alpha=f['alpha'], clipx=(*f['clip'], 0, 0), dim=g['dim']*f['dimmed'])
+            s.set(s.p_f, paths=0, VP=VP, eye=eye2, time=f['phase'], rate=1., len=f['length'], width=f['width'], npath=float(A.shape[0]), per=per, pxs=(2*math.tan(math.radians(g['fov'])/2)/s.h, 0), segs=f['segs'], alpha=f['alpha'], reveal=f['reveal'], clipx=(*f['clip'], 0, 0), dim=g['dim']*f['dimmed'])
             s.va[s.p_f].render(moderngl.TRIANGLE_STRIP, vertices=2*f['segs']+2, instances=int(f['count']))
         ctx.disable(moderngl.DEPTH_TEST)
         for f in scene.fires(t):
@@ -176,21 +176,23 @@ class Renderer:
             if tx is None or tx.width != len(A): tx = s.cache['fire'] = s.ctx.texture((len(A), 1), 4, dtype='f4'); tx.repeat_x = False
             tx.write(A.tobytes()); tx.filter = (moderngl.LINEAR,)*2
             s.fF.use(); ctx.disable(moderngl.BLEND); s.tZ.use(0); s.nz.use(1); tx.use(2)
-            s.set(s.p_fire, gZ=0, nz=1, tab=2, iVP=iVP, eye=eye2, box=(f['x0'], f['x1'], float(A[:, 1].max()*1.25), f['source']), ft=f['travel'], subk=float(i), scale=f['scale'], stretch=f['stretch'], swirl=f['swirl'], erode=f['erode'], dens=f['density'], bright=f['bright'], two=float(f['both']), steps=f['steps'], dim=g['dim']*f['dimmed'], sect=f['sector'], cells=f['cells'], jres=(s.w, s.h))
+            s.set(s.p_fire, gZ=0, nz=1, tab=2, iVP=iVP, eye=eye2, box=(f['x0'], f['x1'], float(A[:, 1].max()*1.25), f['source']), ft=f['travel'], clock=f['clock'], smoke=f['smoke'], subk=float(i), scale=f['scale'], stretch=f['stretch'], swirl=f['swirl'], erode=f['erode'], dens=f['density'], bright=f['bright'], two=float(f['both']), steps=f['steps'], dim=g['dim']*f['dimmed'], sect=f['sector'], cells=f['cells'], jres=(s.w, s.h))
             s.va[s.p_fire].render(vertices=3)
             s.fL.use(); ctx.enable(moderngl.BLEND); s.tF.use(0); s.set(s.p_b, t=0, k=1.); s.va[s.p_b].render(vertices=3)
         ctx.disable(moderngl.BLEND); s.fLz.depth_mask = True
 
     def _draw(s, prog, which, p, VP, gb=False):
         m = s.mesh(p['mesh_id'], p['mesh']); n = p['n']; M = p['mat']
-        s.set(prog, VP=VP, a0=p['angle']+p['spin'], da=p['da'], off=p['offset'], grow=p.get('grow', 1.), nholes=len(M.get('holes', ())))
-        if M.get('holes'): prog['holes'].value = [tuple(map(float, h)) for h in (list(M['holes'])+[(0, 1, 0, 0)]*8)[:8]]
+        s.set(prog, VP=VP, a0=p['angle']+p['spin'], da=p['da'], off=p['offset'], grow=p.get('grow', 1.), bend=p.get('bend', (0, 0, 7.64, 8.43)), nholes=len(M.get('holes', ())))
+        if M.get('holes') and 'holes' in prog: prog['holes'].value = [tuple(map(float, h)) for h in (list(M['holes'])+[(0, 1, 0, 0)]*8)[:8]]
         if gb:
             c = M.get('cut', CUT)
             s.set(prog, mat=(*M['color'], M['metal']), rough=M['rough'], brush=M.get('brush', 0.), brushf=M.get('brushf', 500.), smudge=M.get('smudge', .4), cmat=(*c['color'], c['metal']), crough=c['rough'],
-                  accent=p['accent'], glow=p['glow'], fade=p['fade'], ghost=p['ghost'], gdir=p['glow_dir'], feat=M.get('feat', 0), film=p['film'], firelit=M.get('firelit', 1.)*p['firelit'], cools=M.get('cools', 1.), coolr=M.get('coolr', .01))
+                  accent=p['accent'], glow=p['glow'], fade=p['fade'], ghost=p['ghost'], gdir=p['glow_dir'], drill=p['drill'], feat=M.get('feat', 0), film=p['film'], firelit=M.get('firelit', 1.)*p['firelit'], cools=M.get('cools', 1.), coolr=M.get('coolr', .01))
             if 'film_rows' in M: prog['frow'].value = [tuple(map(float, q)) for q in M['film_rows']]
-        elif which == 'h': s.set(prog, ghost=p['ghost'], fade=p['fade'], gcol=M.get('ghost_color', (.35, .55, .85)))
+        elif which == 'h':
+            if 'film_rows' in M: prog['frow'].value = [tuple(map(float, q)) for q in M['film_rows']]
+            s.set(prog, feat=M.get('feat', 0), cools=M.get('cools', 1.), coolr=M.get('coolr', .01), ghost=p['ghost'], fade=p['fade'], gcol=M.get('ghost_color', (.35, .55, .85)))
         getattr(m, which).render(instances=n)
 
 

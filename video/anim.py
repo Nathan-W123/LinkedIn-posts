@@ -28,13 +28,15 @@ def K(*keys, ease='smooth'):
     return f
 
 
-def path(*keys):
-    """Catmull-Rom (C1) through many keys: use for a camera that never stops between points."""
+def path(*keys, v0=None, v1=None):
+    """Catmull-Rom (C1) through many keys: use for a camera that never stops between points. v0, v1: velocity at the ends (default 0)."""
     ts = np.array([k[0] for k in keys], float)
     vs = np.array([np.atleast_1d(np.asarray(k[1], float)) for k in keys])
     m = np.zeros_like(vs)
     if len(ts) > 2:
         m[1:-1] = (vs[2:] - vs[:-2]) / (ts[2:] - ts[:-2])[:, None]
+    if v0 is not None: m[0] = v0
+    if v1 is not None: m[-1] = v1
 
     def f(t):
         t = min(max(t, ts[0]), ts[-1])
@@ -63,3 +65,11 @@ def spin(rate, a0=0.0):
 
 def val(x, t):
     return x(t) if callable(x) else x
+
+
+def phase(rate, t0, t1, zero=0.0):
+    """Integral of rate(t) (number or function), 0 at t = zero; t0..t1 is the range it will be asked for."""
+    if not callable(rate): return lambda t: rate*(t-zero)
+    ts = np.linspace(min(t0, zero)-.1, max(t1, zero)+.1, int((max(t1, zero)-min(t0, zero)+.2)*240)+2); r = np.array([float(rate(q)) for q in ts])
+    c = np.r_[0, np.cumsum(.5*(r[1:]+r[:-1])*np.diff(ts))]; c -= np.interp(zero, ts, c)
+    return lambda t: float(np.interp(t, ts, c))

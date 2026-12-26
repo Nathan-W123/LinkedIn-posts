@@ -7,6 +7,7 @@ shadows and depth of field in one go.
 | File | What |
 |---|---|
 | render.py | command line: `--look`, `--stills`, `--frames a:b` (b not included), `--scale`, `--sub`, `--shots module`, `--set exposure=1.2` |
+| shots.py | the Reel, one function per shot; every time comes from ../audio/beats.json (`cut`, `cap`). Shots 16a, 16b, 17 and 1 share one clock, and 17 and 1 share one camera speed, which is what makes the loop seamless; sound cues come from ../audio/story.json (`cue`) |
 | demo.py | smallest working shots file; copy its pattern into shots.py (render.py loads `shots` and calls `at(t)`) |
 | look.py | the approved looks: hero, tube, compressor, film, can, corkscrew. Start every shot from one of these |
 | scene.py | Scene (parts, camera, lights, flows, fires), its defaults, Timeline (shots + captions + names + headline) |
@@ -26,6 +27,11 @@ Any value may be a constant or a function of t (seconds in the Reel).
 - `spin=dict(lp=, hp=)` in radians. True ratio is 1 : 3.68, too fast to read; keep under half a blade spacing per frame.
 - Scene globals: eye, target, roll, fov, focus, lens, shutter, dim (everything that is not amber), key, env, exposure, bg, lights; defaults in scene.py.
 - Give fire lights, shadow_center and shadow_radius to match what is in view.
+
+- Anything whose speed changes: `travel=phase(rate, t0, t1)` for flows and fires, `spin=dict(hp=phase(...))` for shafts.
+- Big blade: `drill` (holes on/off), `bend` (tip shift x, z between two radii), `film`, `glow`; `.lid` is the top that is cut off, `.passages` the inside.
+- `Fire(smoke=1)` is grey smoke, `sector` keeps fire to one side, `reveal` on a flow shows how far the air has got.
+- Equations: `(t0, t1, y, 'energy = (1/2) × air × speed^2')`; `(1/2)` is a stacked fraction, `^2` a raised 2.
 
 ## Rules that are easy to break
 - Casings are cut from 158 to 360 degrees; the camera belongs near +z. Fire needs `sector` or it floats in front of the cut.

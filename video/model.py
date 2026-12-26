@@ -23,7 +23,7 @@ M = dict(
     frame=dict(firelit=0., cut=dict(color=(.10, .11, .125), metal=.5, rough=.5), color=(.10, .11, .125), metal=.55, rough=.45, brush=.03, smudge=.4),
     composite=dict(color=(.055, .060, .068), metal=.0, rough=.26, brush=0., smudge=.5),
     spinner=dict(color=(.035, .038, .043), metal=.1, rough=.22, brush=0., smudge=.2, feat=3),
-    ceramic=dict(color=(.37, .32, .26), metal=0., rough=.55, brush=.04, brushf=200, smudge=.5),
+    ceramic=dict(color=(.30, .235, .17), metal=.25, rough=.46, brush=.04, brushf=200, smudge=.5),
     shaft=dict(color=(.72, .72, .73), metal=1., rough=.20, brush=.035, brushf=420, smudge=.3),
     brass=dict(color=(.80, .62, .36), metal=1., rough=.26, brush=.03, smudge=.4),
 )
@@ -117,7 +117,7 @@ def build(cut=True):
     add(part('nacelle.frames', merge(*[lathe([(q-.009, fi(q)+.018), (q+.009, fi(q)+.018), (q+.009, fo(q)-.010), (q-.009, fo(q)-.010)], bevel=.002, seg=104, **arc) for q in (-.455, -.17, .115, .40, .685, .97, 1.22)]), M['frame'], tags=tag('nacelle', 'step_g')))
     # --- core: splitter lip, inner bypass wall, core cowl, frames
     bi, cc = I(G['bypass_path'], 'r_inner'), I(G['core_cowl'], 'r'); fc = lambda x: np.where(x < .196, .452+(x-.185)*.2, np.where(x < 1.8, bi(x), cc(x)))
-    x = np.linspace(.186, 2.678, 44); add(part('cowl', shell(x, fc(x), .010, bevel=.002, seg=104, **arc), M['cowl'], tags=tag('casing', 'cowl', 'step_g')))
+    x = np.linspace(.186, G['core_cowl']['x'][-1]-.002, 44); add(part('cowl', shell(x, fc(x), .010, bevel=.002, seg=104, **arc), M['cowl'], tags=tag('casing', 'cowl', 'step_g')))
     wall('core.shroud', .188, .72, lambda x: tip(x)+.010, .010, 'steel', ('casing', 'core', 'step_g'))
     add(part('cowl.frames', merge(*[lathe([(q-.006, fc(q)-.045), (q+.006, fc(q)-.045), (q+.006, fc(q)-.010), (q-.006, fc(q)-.010)], bevel=.002, seg=104, **arc) for q in np.linspace(.62, 2.3, 8)]), M['frame'], tags=tag('casing', 'cowl', 'step_g')))
     # --- the tube, its flanges, the compressor's inner shroud
@@ -139,9 +139,10 @@ def build(cut=True):
     # --- turbine walls and exhaust
     P.extend(combustor(arc))
     wall('hpt.hubwall', 1.748, 1.798, hub, .010, 'nickelcase', ('casing', 'turbine', 'step_d')); wall('hpt.shroud', 1.748, 1.856, lambda x: np.minimum(tip(x)+.008, r), .008, 'nickelcase', ('casing', 'turbine', 'step_d'))
-    wall('lpt.duct', 1.845, 2.03, hub, .010, 'nickelcase', ('casing', 'turbine', 'step_g')); wall('lpt.drum', 2.034, 2.325, lambda x: hub(x)-.001, .012, 'nickel', ('lpt', 'turbine', 'rotor', 'step_g'), 'lp')
+    xl0, xl1, xe = next(r['x_centre']-r['axial_chord']/2 for r in E['rows'] if r['name'] == 'LPT rotor 1'), G['lp_shaft']['x'][1], G['exhaust_cone']['x'][0]
+    wall('lpt.duct', 1.85, xl0-.006, hub, .010, 'nickelcase', ('casing', 'turbine', 'step_g')); wall('lpt.drum', xl0-.002, xl1, lambda x: hub(x)-.001, .012, 'nickel', ('lpt', 'turbine', 'rotor', 'step_g'), 'lp')
     c = G['lpt_casing']; add(part('lpt.casing', shell(np.array(c['x']), np.array(c['r_inner'])+.010, .010, bevel=.002, seg=104, **arc), M['nickelcase'], tags=tag('casing', 'turbine', 'lpt', 'step_g')))
-    add(part('exhaust.hub', shell(np.linspace(2.33, 2.681, 20), hub(np.linspace(2.33, 2.681, 20)), .010, bevel=0, seg=104), M['nickelcase'], tags=tag('exhaust', 'step_g'))); wall('exhaust.nozzle', 2.42, 2.676, lambda x: tip(x)+.008, .008, 'nickelcase', ('exhaust', 'casing', 'step_g'))
+    add(part('exhaust.hub', shell(np.linspace(xl1+.006, xe, 20), hub(np.linspace(xl1+.006, xe, 20)), .010, bevel=0, seg=104), M['nickelcase'], tags=tag('exhaust', 'step_g'))); wall('exhaust.nozzle', G['lpt_casing']['x'][-1], xe-.004, lambda x: tip(x)+.008, .008, 'nickelcase', ('exhaust', 'casing', 'step_g'))
     c = G['exhaust_cone']; add(part('exhaust.cone', lathe(np.r_[np.c_[c['x'], np.maximum(c['r'], 0)], [(c['x'][0], 0)]], bevel=0, seg=104), M['nickelcase'], tags=tag('exhaust', 'step_g')))
     return P
 
@@ -195,7 +196,7 @@ def can_fire(dens=1.):
     """fire.Fire stations for the flame inside the finished can, thinning into hot gas through the turbine"""
     C = E['combustor']; o, i = (lambda q: float(np.interp(q, C['liner_x'], C['liner_r_outer']))), (lambda q: float(np.interp(q, C['liner_x'], C['liner_r_inner']))); hub, tip = I(G['core_gas_path'], 'r_hub'), I(G['core_gas_path'], 'r_tip')
     s = [(x, i(x)+.004, o(x)-.004, d*dens, T) for x, d, T in ((1.503, 0, 1.), (1.515, 1, 1.08), (1.57, 1, 1.05), (1.63, .95, .90), (1.70, .65, .74))]
-    return s+[(x, float(hub(x)), float(tip(x)), d*dens, T) for x, d, T in ((1.78, .42, .62), (1.95, .30, .54), (2.3, .24, .47), (2.68, .22, .43))]+[(3.0, .02, .54, .16, .38), (3.35, .02, .50, 0, .3)]
+    return s+[(x, float(hub(x)), float(tip(x)), d*dens, T) for x, d, T in ((1.78, .75, .88), (1.86, .50, .95), (1.98, .18, .9), (2.25, .05, .6), (2.5, 0, .6))]
 
 
 CELLS = (2*PI/18, 0.)                             # one flame per injector
@@ -221,22 +222,71 @@ def cooled_blade_row(n=5):
         cv = fine(loc[:k] if sd == 'suction' else np.r_[loc[:1], loc[k-1:][::-1]]); arc_ = np.r_[0, np.cumsum(np.hypot(*np.diff(cv, axis=0).T))]; j = np.argmin(np.hypot(cv[:, 0]-h['x'], cv[:, 1]-h['t']))
         rows.append(((1 if sd == 'suction' else -1)*max(arc_[j], 2e-5)*S, g[0]['span'], g[1]['span']-g[0]['span'], float(len(g))))
     r1 = row['r_tip_le']; mat = dict(color=(.62, .575, .52), metal=1., rough=.33, brush=.02, brushf=60, smudge=.30, feat=2, film_rows=rows, cools=S*(row['r_tip']-row['r_hub']), coolr=.0007*S/2*1.25, cut=dict(color=(.60, .58, .54), metal=.9, rough=.30))
-    # tip cut face with the five passages open, plus the passage walls
-    out = np.array(B['outer_loops'][-1]['loop_x_t']); pas = [np.array(p['loops_x_t'][-1]) for p in B['passages'].values()]; ring = V[(ns-1)*M2:ns*M2, :3]
-    rt = lambda q: np.interp(q, [out[:, 0].min(), out[:, 0].max()], [row['r_tip_le'], row['r_tip_te']])+row['tip_offset']
-    def lift(Q, dr=0.): r = rt(Q[:, 0])-dr; a = Q[:, 1]/r; return np.c_[Q[:, 0], r*np.cos(a), r*np.sin(a)]*S
-    tri = _face_with_holes(out, pas); pts = tri.reshape(-1, 2); F = np.zeros((len(pts), 9), np.float32); F[:, :3] = lift(pts); F[:, 4] = 1; F[:, 8] = 1; W = []
-    for p in pas:
-        m = len(p); c = p.mean(0); e = np.roll(p, -1, 0)-np.roll(p, 1, 0); nn = np.c_[e[:, 1], -e[:, 0]]; nn /= np.linalg.norm(nn, axis=1)[:, None]+1e-12; nn *= np.sign(np.sum((c-p)*nn, 1))[:, None]
-        Z = np.zeros((2, m, 9), np.float32); Z[0, :, :3] = lift(p); Z[1, :, :3] = lift(p, .014); Z[..., 3] = nn[:, 0]; Z[..., 5] = nn[:, 1]; i = np.arange(m); j = (i+1) % m; W.append((Z.reshape(-1, 9), np.stack([i, j, j+m, i, j+m, i+m], 1).ravel()))
+    # tip cut face with the five passages open, the passage walls down to the root, and the lid that closes the top
+    out = np.array(B['outer_loops'][-1]['loop_x_t']); pas = [np.array(p['loops_x_t'][-1]) for p in B['passages'].values()]
+    tri = _face_with_holes(out, pas); pts = tri.reshape(-1, 2); F = np.zeros((len(pts), 9), np.float32); F[:, :3] = _lift(pts, 1.); F[:, 4] = 1; F[:, 8] = 1; W = []
+    for p in B['passages'].values():
+        L5 = [np.array(q) for q in p['loops_x_t']]; m = len(L5[0]); fs = np.linspace(1, -.12, 12); Z = np.zeros((12, m, 9), np.float32)
+        for k_, f in enumerate(fs):
+            q = _loop_at(L5, max(f, 0)); c = q.mean(0); e = np.roll(q, -1, 0)-np.roll(q, 1, 0); nn = np.c_[e[:, 1], -e[:, 0]]; nn /= np.linalg.norm(nn, axis=1)[:, None]+1e-12; nn *= np.sign(np.sum((c-q)*nn, 1))[:, None]
+            Z[k_, :, :3] = _lift(q, f); Z[k_, :, 3] = nn[:, 0]; Z[k_, :, 5] = nn[:, 1]; Z[k_, :, 7] = max(f, 0)
+        i = np.arange(m); j = (i+1) % m; a = (np.arange(11)[:, None]*m); W.append((Z.reshape(-1, 9), np.stack([(a+i), (a+j), (a+j+m), (a+i), (a+j+m), (a+i+m)], 2).ravel()))
+    R = V[(ns-1)*M2:ns*M2].copy(); up = R[:, :3]*[0, 1, 1]; up /= np.linalg.norm(up, axis=1)[:, None]; Ls = np.stack([R, R]); Ls[1, :, :3] += up*LID; Ls[..., 8] = R[:, 8]
+    a = np.r_[0:nc-1, nc:M2-1]; tl = _face_with_holes(out, []).reshape(-1, 2); caps = []
+    for h, sg in ((LID, 1), (0, -1)): C = np.zeros((len(tl), 9), np.float32); C[:, :3] = _lift(tl, 1.); C[:, 1] += h or .004; C[:, 4] = sg; C[:, 6] = .55; C[:, 7] = 1; C[:, 8] = R[0, 8] if h else 1; caps.append((C, np.arange(len(C))))
+    lid = merge((Ls.reshape(-1, 9), np.stack([a, a+1, a+M2+1, a, a+M2+1, a+M2], 1).ravel()), *caps)
     skin = (V[:ns*M2], side.ravel()); face = (F, np.arange(len(F))); da = 2*PI/row['count']; Pp = []
-    inner = dict(color=(.20, .27, .36), metal=.4, rough=.5)
+    inner = dict(color=(.06, .09, .15), metal=.3, rough=.55, ghost_color=(.30, .42, 1.0))
     for i in range(n):
         hero = i == n//2; nm = 'blade' if hero else f'neighbour{i}'; tg = ['blade' if hero else 'neighbour']; a = (i-n//2)*da
-        Pp.append(part(nm, merge(skin, face), mat, angle=a, tags=tg)); Pp.append(part(nm+'.passages', tidy(merge(*W)), inner, angle=a, tags=tg+['passages']))
-    hub = [(q*S, np.interp(q, [-.02, .02], [row['r_hub_le'], row['r_hub_te']])*S) for q in (-.055, .055)]
-    Pp.append(part('platform', lathe([(hub[0][0], 7.2), (hub[1][0], 7.2), hub[1], hub[0]], a0=-.42, a1=.42, seg=900, bevel=.012), dict(M['nickel'], color=(.28, .25, .22), brush=.0, rough=.42, smudge=.15), tags=['platform']))
+        Pp.append(part(nm, merge(skin, face), mat, angle=a, tags=tg)); Pp.append(part(nm+'.passages', tidy(merge(*W)), inner, angle=a, tags=tg+['passages'])); Pp.append(part(nm+'.lid', tidy(lid), mat, angle=a, tags=tg+['lid']))
+    hub = [(q*S, np.interp(q, [-.02, .02], [row['r_hub_le'], row['r_hub_te']])*S) for q in (-.12, .12)]
+    Pp.append(part('platform', lathe([(hub[0][0], 7.2), (hub[1][0], 7.2), hub[1], hub[0]], a0=-1.15, a1=1.15, seg=600, bevel=.012), dict(M['nickel'], color=(.28, .25, .22), brush=.0, rough=.42, smudge=.15), tags=['platform']))
     return Pp
+
+
+LID = .07                                         # height of the closed top that gets sliced off
+
+
+def _row(): return next(r for r in E['rows'] if r['name'] == E['cooled_hpt_blade']['row'])
+
+
+def _lift(Q, f):
+    """(x, t) in metres at span f -> 3D, 25 times life size"""
+    r = _row(); x0 = np.array(E['cooled_hpt_blade']['outer_loops'][2]['loop_x_t'])[:, 0]; u = np.clip((Q[:, 0]-x0.min())/np.ptp(x0), 0, 1); f = np.asarray(f, float)
+    rh = r['r_hub_le']+(r['r_hub_te']-r['r_hub_le'])*u+r['root_offset']; rt = r['r_tip_le']+(r['r_tip_te']-r['r_tip_le'])*u+r['tip_offset']; R = rh*(1-f)+rt*f; a = Q[:, 1]/R; return np.c_[Q[:, 0], R*np.cos(a), R*np.sin(a)]*S
+
+
+def _loop_at(L5, f):
+    lo = min(int(f*4), 3); w = f*4-lo; return np.asarray(L5[lo])*(1-w)+np.asarray(L5[lo+1])*w
+
+
+def _resample(P, m, T=None, speed=None):
+    """equal steps in time; speed: relative speed per point"""
+    d = np.linalg.norm(np.diff(P, axis=0), axis=1); v = np.ones(len(P)) if speed is None else np.asarray(speed, float); q = np.r_[0, np.cumsum(d/(.5*(v[1:]+v[:-1])))]; u = np.linspace(0, q[-1], m)
+    O = np.stack([np.interp(u, q, P[:, j]) for j in range(3)], 1); return O if T is None else np.c_[O, np.interp(u, q, T)]
+
+
+def _round(P, k=5):
+    q = np.pad(P, ((k, k), (0, 0)), 'edge'); w = np.hanning(2*k+3)[1:-1]; w /= w.sum(); return np.stack([np.convolve(q[:, j], w, 'valid') for j in range(P.shape[1])], 1)
+
+
+def passage_paths(m=200, seed=3, reps=3):
+    """Cooling air: up from the root, through the passages (pass 1 up, 2 down, 3 up), out of its own film hole or tail slot."""
+    B = E['cooled_hpt_blade']; rng = np.random.default_rng(seed); L = {k: [np.array(q) for q in p['loops_x_t']] for k, p in B['passages'].items()}; out = []
+    def leg(name, fs, k, w): return np.concatenate([_lift((lambda q: q.mean(0)*(1-w)+q[k % len(q)]*w)(_loop_at(L[name], min(max(f, 0), 1)))[None], f) for f in fs])
+    N = lambda a, b: np.linspace(a, b, max(int(abs(b-a)*24), 3))
+    H = [(h, h['row']) for h in B['holes']]+[(h, 'slot') for h in B['trailing_edge_slots']]
+    for h, nm in H:
+        for _ in range(reps):
+            f = h['span']; k = int(rng.integers(0, 18)); w = rng.uniform(.1, .62); s = -.75
+            if 'shower' in nm: P = [leg('leading edge feed', N(s, f), k, w)]
+            elif nm.endswith('film 1'): P = [leg('serpentine pass 1', N(s, f), k, w)]
+            elif nm == 'slot': P = [leg('trailing edge feed', N(s, f), k, w)]
+            else: P = [leg('serpentine pass 1', N(s, .95), k, w), leg('serpentine pass 2', N(.95, .07), k, w), leg('serpentine pass 3', N(.07, f), k, w)]
+            P = _round(np.concatenate(P), 3); a = h['t']/h['r']; p = np.array([h['x'], h['r']*np.cos(a), h['r']*np.sin(a)])*S; d = np.array([h['dir_x'], h['dir_r']*np.cos(a)-h['dir_t']*np.sin(a), h['dir_r']*np.sin(a)+h['dir_t']*np.cos(a)])
+            u = np.linspace(0, .22, 6)[:, None]; P = np.r_[P, p+d*u+np.array([1., 0, 0])*u*u*1.5]; T = np.r_[np.full(len(P)-6, .85), np.linspace(.75, .35, 6)]; out.append(_resample(P, m, T))
+    return np.array(out, np.float32)
 
 
 def _face_with_holes(out, holes):
@@ -257,11 +307,11 @@ def _mean_line(f):
     s = lambda c: (lambda o: np.interp(x, c[o, 0], c[o, 1]))(np.argsort(c[:, 0])); u, v = s(a), s(b); return x, .5*(u+v), .5*abs(u-v)
 
 
-def hot_paths(n=320, m=110, seed=4, x0=-1.5, x1=1.1, temp=(2.0, 2.9), fmax=1.12):
+def hot_paths(n=320, m=110, seed=4, x0=-1.5, x1=1.1, temp=(2.0, 2.9), fmax=.80, ks=(-3, 3)):
     """Hot gas streaming between the big blades (blades standing still in the picture)."""
     rng = np.random.default_rng(seed); x = np.linspace(x0, x1, m); P = np.zeros((n, m, 4), np.float32); da = 2*PI/44; r0, r1 = 7.64, 8.43
     for i in range(n):
-        f = rng.uniform(.03, fmax); g = rng.random(); k = rng.integers(-3, 3); X, T, h = _mean_line(min(f, 1.)); r = r0+(r1-r0)*f; s0 = (T[14]-T[2])/(X[14]-X[2]); s1 = (T[-3]-T[-15])/(X[-3]-X[-15])
+        f = rng.uniform(.03, fmax); g = rng.random(); k = rng.integers(*ks); X, T, h = _mean_line(min(f, 1.)); r = r0+(r1-r0)*f; s0 = (T[14]-T[2])/(X[14]-X[2]); s1 = (T[-3]-T[-15])/(X[-3]-X[-15])
         tt = np.where(x < X[0], T[0]+(x-X[0])*s0, np.where(x > X[-1], T[-1]+(x-X[-1])*s1, np.interp(x, X, T))); hh = np.interp(x, X, h, left=0, right=0)*(f < 1.); p = da*r
         tt = np.convolve(np.pad(tt, 5, 'reflect', reflect_type='odd'), np.ones(11)/11, 'valid'); a = (tt+hh+.03+g*(p-2*hh-.06))/r+k*da; P[i] = np.c_[x, r*np.cos(a), r*np.sin(a), np.full(m, rng.uniform(*temp))]
     ds = np.linalg.norm(np.diff(P[..., :3], axis=1), axis=2); q = np.concatenate([np.zeros((n, 1)), np.cumsum(ds, 1)], 1)              # equal steps in time at constant speed
@@ -269,16 +319,48 @@ def hot_paths(n=320, m=110, seed=4, x0=-1.5, x1=1.1, temp=(2.0, 2.9), fmax=1.12)
     return P
 
 
+@functools.lru_cache(2)
 def film_paths(m=64, seed=2):
-    """Cool air from every film hole, hugging the skin to the trailing edge."""
-    rng = np.random.default_rng(seed); out = []
+    """(film, jets): the same streaks from every hole, hugging the skin to the tail, or standing straight out of the holes."""
+    rng = np.random.default_rng(seed); out = []; jets = []
     for h in E['cooled_hpt_blade']['holes']:
-        f = h['span']; L = E['cooled_hpt_blade']['outer_loops']; lo = min(int(f*4), 3); w = f*4-lo; P2 = (np.array(L[lo]['loop_x_t'])*(1-w)+np.array(L[lo+1]['loop_x_t'])*w)*S; k = len(P2)//2+1
-        c = P2[:k] if h['side'] == 'suction' else np.r_[P2[k-1:], P2[:1]][::-1]; j = np.argmin(np.hypot(c[:, 0]-h['x']*S, c[:, 1]-h['t']*S)); c = c[j:]
-        if len(c) < 5: continue
+        f = h['span']; P2 = _loop_at([q['loop_x_t'] for q in E['cooled_hpt_blade']['outer_loops']], f)*S; k = len(P2)//2+1
+        c = P2[:k] if h['side'] == 'suction' else np.r_[P2[k-1:], P2[:1]][::-1]; j = np.argmin(np.hypot(c[:, 0]-h['x']*S, c[:, 1]-h['t']*S)); c = c[j:-3]       # stop before the round tail end
         for rep in range(2):
             e = np.gradient(c, axis=0); nn = np.c_[-e[:, 1], e[:, 0]]; nn /= np.linalg.norm(nn, axis=1)[:, None]; nn *= 1 if h['side'] == 'suction' else -1; q = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]
-            Q = c+nn*(.006+.030*rng.uniform(.3, 1.3)*np.sqrt(q/q[-1]))[:, None]; tail = Q[-1]+(Q[-1]-Q[-4])/np.linalg.norm(Q[-1]-Q[-4])*np.linspace(.03, .30, 8)[:, None]; Q = np.r_[Q, tail]; q = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]
-            u = np.linspace(0, q[-1], m); X, T = np.interp(u, q, Q[:, 0]), np.interp(u, q, Q[:, 1]); r = 7.64+.794*f+(.03*(1-np.exp(-u*9)) if h['dir_r'] else 0)+.010*np.sin(u*4+rng.random()*6)*u; a = T/r
-            out.append(np.c_[X, r*np.cos(a), r*np.sin(a), np.full(m, .05)])
+            Q = c+nn*(.006+.024*rng.uniform(.3, 1.3)*np.sqrt(q/q[-1]))[:, None]; dr = Q[-1]-Q[-5]; Q = np.r_[Q, Q[-1]+dr/np.linalg.norm(dr)*np.linspace(.03, .24, 8)[:, None]]; q = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]
+            u = np.linspace(0, q[-1], m); X, T = np.interp(u, q, Q[:, 0]), np.interp(u, q, Q[:, 1]); r = 7.64+.794*f+(.03*(1-np.exp(-u*9)) if h['dir_r'] else 0)+rng.uniform(-.012, .012)*u; a = T/r
+            out.append(np.c_[X, r*np.cos(a), r*np.sin(a), np.full(m, .05)]); a = h['t']/h['r']; p = np.array([h['x'], h['r']*np.cos(a), h['r']*np.sin(a)])*S
+            d = np.array([h['dir_x'], h['dir_r']*np.cos(a)-h['dir_t']*np.sin(a), h['dir_r']*np.sin(a)+h['dir_t']*np.cos(a)]); n3 = np.array([nn[0, 0], -nn[0, 1]*np.sin(a), nn[0, 1]*np.cos(a)]); d = d*.5+n3; d /= np.linalg.norm(d); v = np.linspace(0, .34*rng.uniform(.8, 1.15), m)[:, None]
+            jets.append(np.c_[p+d*v+np.array([1., 0, 0])*v*v*1.2, np.full(m, .30)])
+    return np.array(out, np.float32), np.array(jets, np.float32)
+
+
+# --- air through the tube before the fan exists, and round the can
+def tube_air(burn=1.52, x1=2.7, turbine=False, r1=.36, x0=-.55):
+    """flow.Annulus stations for the core on its own: free air, compressor, (fire at burn or None), open end."""
+    f = E['flow']['core']; X = np.array(f['x']); g = lambda k, q: float(np.interp(q, X, f[k])); s = [(x0, .03, .43, 0, 1.0), (.15, .05, .385, 0, 1.1), (.55, .12, .345, 0, 1.25), (.70, .215, .343, .05, 1.4)]
+    for q in np.linspace(.76, 1.39, 14): s.append((q, g('r_hub', q), g('r_tip', q), float(_heat(g('T', q), False)), 1.45))
+    hot = (lambda q: 1.02 if burn is None or q < burn else 2.6); s += [(1.45, .17, .325, 1.02, 1.3), (1.51, .13, .335, hot(1.51), 1.2), (1.56, .12, .335, hot(1.56), 1.2)]
+    s += [(1.72, .27, .335, hot(1.72), 1.4), (1.80, .306, .336, hot(1.8), 1.6), (1.87, .30, .337, 1.7 if burn else 1., 1.7), (2.1, .20, .345, 1.6 if burn else 1., 1.6)] if turbine else [(1.80, .10, .335, 2.2 if burn else 1., 1.4)]
+    return [q for q in s if q[0] < x1-.02]+([(x1, .05, r1, 1.45 if burn else .9, 1.5)] if x1 > 1.5 else [(x1, .235, .262, 1., 1.4)])
+
+
+def can_paths(n=420, m=130, seed=6):
+    """Air round and into the can: diffuser, outer or inner passage, through a hole, or through a swirler and once round the calm bubble."""
+    C = E['combustor']; rng = np.random.default_rng(seed); lx = C['liner_x']; ro, ri = (lambda q: np.interp(q, lx, C['liner_r_outer'])), (lambda q: np.interp(q, lx, C['liner_r_inner'])); ic = lambda q: np.interp(q, C['inner_casing_x'], C['inner_casing_r'])+.004; out = []
+    for i in range(n):
+        g = rng.random(); a0 = np.radians(rng.choice([rng.uniform(328, 358.5), rng.uniform(159.5, 200), rng.uniform(200, 328)], p=[.55, .15, .30])); kind = rng.choice(3, p=[.42, .28, .30]); r0 = .2385+.018*g; rd = .224+.038*(g if kind == 2 else (.72+.28*g if kind == 0 else .28*g))
+        P = [(1.20, .262+.012*g, 1.6, .85), (1.385, r0, 1.6, .95), (1.41, r0, 1.45, 1.), (1.44, .5*(r0+rd), .9, 1.), (1.472, rd, .55, 1.)]; J = C['injectors']; swirl = 0
+        if kind < 2:
+            H = [h for h in C['holes'] if h['wall'] == ('outer' if kind == 0 else 'inner')]; h = H[int(rng.choice(3, p=[.3, .3, .4]))]; w = (lambda q: .5*(ro(q)+.0038+.345)+.001) if kind == 0 else (lambda q: ri(q)-.0038-.35*(ri(q)-ic(q))*rng.uniform(.5, 1.))
+            k = np.round((a0-h['phase'])/(2*PI/h['count'])); a0 = h['phase']+k*2*PI/h['count']; sg = -1 if kind == 0 else 1
+            for q in (1.505, 1.53, *np.arange(1.56, h['x']-.012, .02)): P.append((q, w(q), .5, 1.))
+            z = h['r']; P += [(h['x']-.004, z-sg*.006, .5, 1.), (h['x'], z+sg*.004, .55, 1.), (h['x']+.006, z+sg*.022, .45, 1.3), (h['x']+.03, z+sg*.040, .4, 2.0)]; xe = h['x']+.03; re = P[-1][1]
+        else:
+            k = np.round(a0/(2*PI/18)); a0 = k*2*PI/18; c = J['r']; b = rng.choice([-1, 1]); e = .016+.010*rng.random(); swirl = .5*rng.choice([-1, 1])
+            P += [(1.488, c+b*.010, .5, 1.), (1.503, c+b*.013, .5, 1.), (1.525, c+b*e, .4, 1.6), (1.545, c+b*(e+.006), .32, 2.), (1.562, c+b*e*.9, .28, 2.3), (1.566, c+b*e*.4, .25, 2.4), (1.555, c+b*.004, .25, 2.4), (1.535, c+b*.003, .25, 2.4), (1.522, c+b*.008, .25, 2.4), (1.53, c+b*.017, .3, 2.4), (1.56, c+b*(e+.010), .38, 2.4), (1.60, c+b*.022, .42, 2.3)]; xe, re = 1.60, P[-1][1]
+        x2 = np.linspace(xe+.03, 1.745, 4); f = np.clip((re-ri(xe))/(ro(xe)-ri(xe)), .12, .88); P += [(q, ri(q)+(ro(q)-ri(q))*f, .6+.6*(q-xe), 2.3) for q in x2]; P += [(1.80, .308+.026*f, 1.5, 2.), (1.86, .308+.026*f, 1.6, 1.8)]
+        A = np.array(P); tt = np.linspace(0, len(A)-1, 160); from scipy.interpolate import PchipInterpolator as Q3; Z = np.stack([Q3(np.arange(len(A)), A[:, j])(tt) for j in range(4)], 1); an = a0+rng.normal(0, .006)+swirl*np.clip(Z[:, 0]-1.5, 0, .06)
+        out.append(_resample(np.c_[Z[:, 0], Z[:, 1]*np.cos(an), Z[:, 1]*np.sin(an)], m, Z[:, 3], Z[:, 2]))
     return np.array(out, np.float32)

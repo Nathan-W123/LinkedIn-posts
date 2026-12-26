@@ -9,7 +9,7 @@ AMBER = (255, 186, 110)
 
 
 @functools.lru_cache(256)
-def layer(s, kind, W, H, size, color, y, anchor='mm', maxw=.80):
+def layer(s, kind, W, H, size, color, y, anchor='mm', maxw=.72):
     k = W/1080; f = ImageFont.truetype(FONT[kind], int(size*k)); L = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(L)
     lines = []
     for para in s.split('\n'):
@@ -30,6 +30,31 @@ def layer(s, kind, W, H, size, color, y, anchor='mm', maxw=.80):
     return lo, hi, (a+sh*(1-a))[..., None], c*a[..., None]       # premultiplied over a soft dark halo
 
 
+def typeset(s, size, k):
+    """One line of math as a mask: words upright, (1/2) as a stacked fraction, ^2 raised."""
+    import re
+    F = lambda q: ImageFont.truetype(FONT['name'], int(q*k)); f, sm = F(size), F(size*.70); x = 0; g = size*k*.26; items = []
+    for tok in re.split(r'\s+', s):
+        if tok == '(1/2)': wd = max(sm.getlength('1'), sm.getlength('2')); items.append(('frac', x+g*.3, wd)); x += wd+g*1.6; continue
+        base, sup = (tok[:-2], '2') if tok.endswith('^2') else (tok, ''); items.append(('t', x, base)); x += f.getlength(base)
+        if sup: items.append(('sup', x+2*k, sup)); x += sm.getlength(sup)+2*k
+        x += g
+    W, H = int(x-g+40*k), int(size*k*2.0); m = Image.new('L', (W, H)); d = ImageDraw.Draw(m); y = H/2; o = 20*k
+    for kind, x, v in items:
+        if kind == 't': d.text((o+x, y), v, 255, f, 'lm')
+        elif kind == 'sup': d.text((o+x, y-size*k*.30), v, 255, sm, 'lm')
+        else:
+            d.text((o+x+v/2, y-size*k*.42), '1', 255, sm, 'mm'); d.text((o+x+v/2, y+size*k*.46), '2', 255, sm, 'mm'); d.rectangle((o+x-2*k, y-1.8*k, o+x+v+2*k, y+1.8*k), 255)
+    return m
+
+
+@functools.lru_cache(64)
+def eq_layer(s, W, H, y, size=64):
+    k = W/1080; m = typeset(s, size, k); big = Image.new('L', (W, m.height+int(40*k))); big.paste(m, ((W-m.width)//2, int(20*k))); a = np.asarray(big, np.float32)/255
+    e = np.asarray(big.filter(ImageFilter.MaxFilter(max(int(7*k)//2*2+1, 3))), np.float32)/255; sh = np.asarray(big.filter(ImageFilter.MaxFilter(max(int(13*k)//2*2+1, 3))).filter(ImageFilter.GaussianBlur(12*k)), np.float32)/255*.6
+    al = np.maximum(a, e); c = np.array(AMBER, float)*a[..., None]+np.array([8, 10, 14.])*(al-a)[..., None]; lo = int(y*k-big.height/2); return lo, lo+big.height, (al+sh*(1-al))[..., None], c
+
+
 def overlay(im, w):
     H, W = im.shape[:2]; im = im.copy()
     def put(L, al):
@@ -37,5 +62,6 @@ def overlay(im, w):
         lo, hi, a, c = L; im[lo:hi] = np.clip(im[lo:hi]*(1-a*al)+c*al+.5, 0, 255).astype(np.uint8)
     if w.get('headline') and w['headline'][0]: put(layer(w['headline'][0], 'head', W, H, 92, (255, 255, 255), w.get('headline_y', 420)), w['headline'][1])
     if w.get('name') and w['name'][0]: put(layer(w['name'][0], 'name', W, H, 62, AMBER, 1300), w['name'][1])
+    for s, al, y in w.get('equations', ()): put(eq_layer(s, W, H, y), al)
     if w.get('caption'): put(layer(w['caption'], 'cap', W, H, 72, (255, 255, 255), 1385), 1.)
     return im

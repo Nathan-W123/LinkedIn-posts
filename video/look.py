@@ -50,7 +50,7 @@ def film():
     """One hollow turbine blade in the hot gas, wrapped in cool air from its own holes."""
     haze = Lines(model.hot_paths(seed=9, fmax=.9), count=260, alpha=.09, width=.05, length=.5, rate=.4, segs=20)
     hot = Lines(model.hot_paths(), count=420, alpha=.34, width=.010, length=.26, rate=.5, segs=20)
-    cool = Lines(model.film_paths(), count=460, alpha=.5, width=.0085, length=.5, rate=.55, segs=18)
+    cool = Lines(model.film_paths()[0], count=460, alpha=.5, width=.0085, length=.5, rate=.55, segs=18)
     return Scene(model.cooled_blade_row(), parts=[('blade', dict(glow=.52, film=1.)), ('neighbour', dict(glow=.52, film=0.)), ('platform', dict(glow=.22)), ('passages', dict(glow=0.))], flows=[haze, hot, cool],
                  eye=(-2.0, 9.7, 2.9), target=(.0, 7.93, .06), roll=6, fov=30, lens=.02, shadow_center=(0, 8., 0), shadow_radius=1.3, ao=.12, tilt=6, key=2.4,
                  bg=((.016, .010, .010), (.20, .070, .032)))
