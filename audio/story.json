@@ -90,8 +90,8 @@
    "pause": 2.2
   },
   {
-   "say": "Which machine should we open up next?",
-   "visual": "back to the opening shot",
+   "say": "And that's it. You made a sewing machine.",
+   "visual": "back to the opening shot, pulling out to the whole machine",
    "pause": 0.35
   }
  ],
@@ -152,5 +152,6 @@
    "gain": -11,
    "len": 9
   }
- ]
+ ],
+ "lock": "beats-lock.json"
 }

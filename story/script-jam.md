@@ -1,31 +1,30 @@
-# Script, Jamaican cut
+# Second cut, Jamaican voice
 
-Spoken text: `audio/story-jam.json`. Same order, times and pictures as the main cut. The meaning column is for checking truth against `post/sources.md`. No Patois speaker has checked it.
+Headline: A wah hol di stitch? (What is it that holds the stitch?)
 
-Headline: **A wah hol di stitch?** (What is it that holds the stitch?)
+The coordinator's shorter version, sized for the voice Denzel (about 2.9 words a second). Nathan records it; until then there is no sound. No Patois speaker has checked it.
 
-| # | Room | Patois | Meaning |
-|---|---|---|---|
-| 1 | 4.7 s | Look pon dis! Di needle go down, an come straight back up. So wah mek di thread stay? | Look at this! The needle goes down and comes straight back up. So why does the thread stay? |
-| 2 | 3.5 s | By han, di whole needle go through, an drag di thread wid it. | By hand, the whole needle goes through and drags the thread with it. |
-| 3 | 3.8 s | But di machine nah leggo di back end! So di hole cyaan get through, man. | But the machine isn't letting go of the back end! So the hole can't get through, man. |
-| 4 | 1.8 s | So put di hole inna di tip. | So put the hole in the tip. |
-| 5 | 3.3 s | But di needle come back up, an di thread come right out wid it! | But the needle comes back up, and the thread comes right out with it! |
-| 6 | 5.4 s | Look close. Di needle start fi rise, but di cloth a hol back di thread. So it bulge out inna one loop. | Look closely. The needle starts to rise, but the cloth is holding the thread back. So the thread bulges out into a loop. |
-| 7 | 2.1 s | So one spinning hook grab di loop! | So a spinning hook grabs the loop! |
-| 8 | 2.2 s | But leggo, an it slip right out! | But let go, and it slips right out! |
-| 9 | 4.0 s | So give it someting fi hol: a second thread, pon one spool name bobbin. | So give it something to hold: a second thread, on a spool called a bobbin. |
-| 10 | 6.2 s | Di hook drag di loop right roun it. Di bobbin nuh bolt down, so di loop slip past, an di two thread link up! | The hook drags the loop right around it. The bobbin isn't bolted down, so the loop slips past, and the two threads link up! |
-| 11 | 2.5 s | But di big loop lef pure slack everywhere! | But the big loop leaves nothing but slack everywhere! |
-| 12 | 2.7 s | So di take up lever fling up an pull it tight. | So the take-up lever flings itself up and pulls it tight. |
-| 13 | 2.3 s | But di next stitch lick di same hole, man! | But the next stitch hits the same hole, man! |
-| 14 | 3.3 s | So some metal teeth push di cloth along: di feed dogs. | So some metal teeth push the cloth along: the feed dogs. |
-| 15 | 2.6 s | Needle down? BOMBOCLAAT! It bend! | Needle down? (strong curse) It bends! |
-| 16 | 4.4 s | So one shaft time di whole ting. Here, di cloth only move when di needle up. | So one shaft times the whole thing. Here, the cloth only moves when the needle is up. |
-| 17 | 3.2 s | A factory machine can do dis five thousand time a minute! | A factory machine can do this five thousand times a minute! |
-| 18 | 2.1 s | Which machine wi ago open next? | Which machine are we going to open next? |
+| # | Room | Words a second | Patois | Meaning |
+|---|---|---|---|---|
+| 1 | 4.9 s | 2.7 | Sewing machine needle go down, come back up. So how di thread stay? | The sewing machine needle goes down and comes back up. So how does the thread stay? |
+| 2 | 3.6 s | 2.8 | By han, di whole needle go through, drag di thread. | By hand, the whole needle goes through and drags the thread. |
+| 3 | 3.9 s | 2.8 | But machine nah leggo! So di hole cyaan get through, man. | But the machine isn't letting go! So the hole can't get through, man. |
+| 4 | 1.9 s | 2.7 | Put di hole inna tip. | Put the hole in the tip. |
+| 5 | 3.4 s | 3.0 | But needle come up, an di thread come out too! | But the needle comes up, and the thread comes out too! |
+| 6 | 5.7 s | 2.8 | Look close. Needle start fi rise, cloth hol back di thread, so it bulge inna loop. | Look closely. The needle starts to rise, the cloth holds back the thread, so it bulges into a loop. |
+| 7 | 2.2 s | 2.7 | So one spinning hook grab it! | So a spinning hook grabs it! |
+| 8 | 2.3 s | 2.6 | But leggo, it slip right out! | But let go, and it slips right out! |
+| 9 | 4.1 s | 2.7 | So give it a second thread fi hol, pon a bobbin. | So give it a second thread to hold, on a bobbin. |
+| 10 | 6.8 s | 3.0 | Di hook drag di loop roun it. Bobbin nuh bolt down, so di loop slip past. Di two thread link! | The hook drags the loop around it. The bobbin isn't bolted down, so the loop slips past. The two threads link! |
+| 11 | 2.6 s | 2.6 | But di big loop lef pure slack! | But the big loop leaves nothing but slack! |
+| 12 | 2.8 s | 2.8 | So di take up lever pull it tight. | So the take-up lever pulls it tight. |
+| 13 | 2.4 s | 2.9 | But next stitch lick di same hole! | But the next stitch hits the same hole! |
+| 14 | 3.4 s | 2.9 | So metal teeth push di cloth along: di feed dogs. | So metal teeth push the cloth along: the feed dogs. |
+| 15 | 2.7 s | 1.8 | Needle down? BOMBOCLAAT! It bend! | Needle down? (strong curse) It bends! |
+| 16 | 4.5 s | 2.9 | So one shaft time it all. Here, cloth move only when needle up. | So one shaft times it all. Here, the cloth moves only when the needle is up. |
+| 17 | 5.2 s | 2.3 | A factory machine can do dis five thousand time a minute, man! | A factory machine can do this five thousand times a minute, man! |
+| 18 | 2.4 s | 2.5 | BOMBOCLAAT! Yuh mek a sewing machine! | (strong curse) You made a sewing machine! |
 
 Notes
-- "BOMBOCLAAT!" is used once, on the bent needle (line 15). "Man" ends lines 3 and 13.
-- "Take up" has no hyphen on purpose: the voice kit reads a hyphen as a pause.
-- "Link up" (line 10) also means "meet up" in Jamaica: a small joke, and still true.
+- "BOMBOCLAAT!" twice: on the bent needle (15) and to open the last line (18). "Man" ends lines 3 and 17.
+- "Take up" has no hyphen on purpose: a hyphen can be read as a pause. The caption gets it back.

@@ -42,7 +42,7 @@ Web pages were read through a text extractor, so rely on the facts, not the word
 | 16 | One shaft times it all | - | [H]: one motor and linked shafts keep needle, hook and teeth in step | high for the main shaft; real machines link it to a lower shaft. Some newer machines may use separate motors (not checked) |
 | 16 | "Here, the cloth only moves while the needle is up" | - | [T] [C]: true of ordinary drop feed; true of our model by computer check | high with "Here". On some machines the tip is just entering as the teeth finish [J] |
 | 17 | A factory machine can do 5,000 stitches a minute | 5,000 maximum; shipped preset to 4,000 | [J] spec table | high ("can") |
-| 18 | A question, no claim | - | - | - |
+| 18 | "You made a sewing machine" | - | - | figure of speech, no claim |
 
 ## Caption
 

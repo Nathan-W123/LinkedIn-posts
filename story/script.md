@@ -1,4 +1,4 @@
-# Script (final wording, 216 words)
+# Script (final wording, 217 words)
 
 1. A sewing machine needle goes down, then straight back up. So why does the thread stay?
 2. By hand, the whole needle goes through, and pulls the thread with it.
@@ -17,6 +17,6 @@
 15. But push while the needle is down, and it bends.
 16. So one shaft times it all. Here, the cloth only moves while the needle is up.
 17. A factory machine can do this five thousand times a minute.
-18. Which machine should we open up next?
+18. And that's it. You made a sewing machine.
 
 Headline: What holds a stitch?  Pictures and times: shots.md. Other openings: hooks.md.

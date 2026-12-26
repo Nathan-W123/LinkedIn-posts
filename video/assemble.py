@@ -19,6 +19,6 @@ if p.wait(): sys.exit("ffmpeg failed")
 subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", R, "-vf", "crop=1080:1350:0:285"] + V + ["-c:a", "copy", os.path.join(out, "reel_4x5.mp4")])
 P = os.path.join(out, "preview.mp4")
 for kb in (400, 340, 280):
-    subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", R, "-vf", "scale=360:640:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-b:v", f"{kb}k", "-maxrate", f"{kb * 2}k", "-bufsize", f"{kb * 4}k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", P])
+    subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", R, "-vf", "scale=360:640:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-b:v", f"{kb}k", "-maxrate", f"{kb * 2}k", "-bufsize", f"{kb * 4}k", "-pix_fmt", "yuv420p", "-af", "volume=-0.7dB", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", P])
     if os.path.getsize(P) < 4e6: break
 for f in (R, os.path.join(out, "reel_4x5.mp4"), P): print(f, round(os.path.getsize(f) / 1e6, 2), "MB")

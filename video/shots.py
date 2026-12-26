@@ -421,13 +421,18 @@ def full_machine(P, th, o, r=.42, r_up=.62, seg=8):
 
 
 def opening(P, th, t):                             # t = seconds from the loop point: shot 18 is the negative side of the same camera move
+    """Whole machine at the loop point (frame 0), sewing end close from 1.2 s on; shot 18 goes the other way."""
     S = full_machine(P, 360 * N0 + th, dict(nmax=9), r=.45, r_up=.7, seg=10)
     u = t / 4.8
-    # sewing end only: bobbin about a third of the frame, needle, foot and cloth above it, arm curving away behind
-    cam_at(P, (6, 30, 45 + 7 * sm((t - 2.9) / 1.7)), 35 - 3 * u, -10 + .6 * u, 127 - 4 * u + 13 * sm((t - 2.9) / 1.7), 88, 566, 540)
-    # behind the headline the head of the machine sinks into the dark; the light comes up when the headline goes
-    fade = 1 - sm((t - 2.9) / .8) if t > -.9 else sm((t + 2.2) / 1.3)
-    return light(30, 6, (0, 20, 20), 150, ao=9, keyC=3.0, env=(2.8, 2.6, 1.6, 1.4), bg=1.25, fill=.24, shR=5, fade=.97 * fade)
+    w = 1 - sm(t / 1.2) if t >= 0 else sm((t + 2.42) / 1.25)                    # 1 = whole machine
+    # close: sewing end, bobbin over a quarter of the frame. wide: spool beside the headline, arm below it
+    near = np.array([6, 30, 45 + 7 * sm((t - 2.9) / 1.7), 35 - 3 * u, -10 + .6 * u, (127 - 4 * u + 13 * sm((t - 2.9) / 1.7)) * np.tan(np.radians(44)), 88, 566, 540])
+    far = np.array([0, 80, 72, 48 - 3 * u, 10 + .5 * u, (505 - 20 * u) * np.tan(np.radians(23)), 46, 922, 492])
+    x, y, z, az, el, size_, fov, cy, cx = near + (far - near) * w
+    cam_at(P, (x, y, z), az, el, size_ / np.tan(np.radians(fov / 2)), fov, cy, cx)
+    # only while the headline stands in front of the close view: a gentle darkening right behind it
+    fade = sm((t - .35) / .8) * (1 - sm((t - 2.85) / .6)) if t > 0 else 0.0
+    return light(lerp(30, 42, w), lerp(6, 10, w), (0, lerp(20, 70, w), lerp(20, 30, w)), lerp(150, 235, w), ao=lerp(9, 13, w), keyC=3.0, env=(2.8, 2.6, 1.6, 1.4), bg=1.25, fill=.24, shR=5, fade=.86 * fade)
 
 
 def s1(P, t, D): return opening(P, open_theta(t), t)
@@ -649,16 +654,16 @@ def s11(P, t, D):
 
 def s12(P, t, D):
     # one continuous pull: the lever snaps up (whoosh), first takes the slack above, keeps rising while the camera follows the thread down, and draws the big loop into the cloth
-    th = curve(t, (0, 306), (.78, 320), (1.12, 346), (1.55, 360), (1.85, 373), (2.25, 399), (D + .1, 412))
+    th = curve(t, (0, 306), (.86, 319), (1.2, 353), (1.66, 361), (1.96, 374), (2.33, 399), (D + .1, 412))
     o = dict(nmax=2)
     S = m.state(th, "no_feed", **o); needle(P, S); hook(P, S); bobbin(P, S, a=.13); head(P, S, glow=arrive(t, .5, .75, .9)); thread_guides(P, spool=False)
     P.o.pop("bar_lug", None)
     main_shaft(P, S, wheel=False)
-    v = sm((t - .66) / .92)
+    v = sm((t - .97) / .82)
     r = lerp(.42, .27, v)
     T, i = red(P, th, "no_feed", r=r, r_up=lerp(.8, .5, v), seg=12, draw=False, **o)
     Q, rad, L = i["Q"], i["rad"], i["live"]
-    q = curve(t, (0, 1), (1.5, 1), (1.62, .93), (2.0, .42), (2.12, .27), (2.28, .0), (D, 0))
+    q = curve(t, (0, 1), (1.7, 1), (1.8, .93), (2.1, .45), (2.2, .28), (2.35, .0), (D, 0))
     eye = S["eye"]; hang = m.with_exit(eye, S["needle_z"], big_loop(q, .5 * np.sin(2.2 * t) * q))
     Q = np.vstack([Q[:L.start], hang, T["top"][-m.NTAIL:]])
     Q = clear_needle(Q, np.r_[rad[:L.start], np.full(len(Q) - L.start, r)], S, 1.0, "no_feed")
@@ -666,8 +671,8 @@ def s12(P, t, D):
     blue(P, T, r=lerp(.36, .24, v), seg=12)
     cloth(P, S, dx=0, holes=holes_for(S, th, "no_feed", o), edge=62, depth=60); plate(P)
     for k in ("bushing", "bearing_a", "casing", "bed"): P.add(k)
-    z = sm((t - 1.6) / .75)
-    cam(P, (lerp(6, lerp(-5.0, -1.2, z), v), 0, lerp(116, lerp(-7.0, -2.6, z), v)), lerp(-26, 14, v) + 3 * t, lerp(-9, 6, v), lerp(98 - 3 * t, lerp(36, 21, z), v) - 1.6 * max(t - 2.2, 0), fov=30, cy=790)
+    z = sm((t - 1.76) / .7)
+    cam(P, (lerp(6, lerp(-5.0, -1.2, z), v), 0, lerp(116, lerp(-7.0, -2.6, z), v)), lerp(-26, 14, v) + 3 * t, lerp(-9, 6, v), lerp(98 - 3 * t, lerp(36, 21, z), v) - 1.6 * max(t - 2.3, 0), fov=30, cy=790)
     return light(lerp(-24, 14, v), lerp(-9, 5, v), (0, 4, lerp(112, -4, v)), lerp(88, 40, v), ao=lerp(6, 2.4, v), fill=.22, key=(-.8, .75, lerp(.5, .85, v)), keyC=lerp(1.7, 2.6, v), env=[lerp(a, b, v) for a, b in zip((.85, 1.3, 1.1, .7), (2.6, 2.4, 1.5, 1.2))])
 
 
@@ -737,8 +742,8 @@ def s17(P, t, D):
     th = payoff_theta(CUTS[16] + t * FPS) + 360 * 2
     full_machine(P, th, dict(nmax=int((RT[-1] - RT[0]) / 360) + 6), r=.45, r_up=.72, seg=10)
     k = sm((t - .25) / 2.55); u = t / D; e = max(t - 2.8, 0) / (D - 2.8)
-    fov = lerp(38, 104, k); dist = (lerp(192, 121.6, k) - 5 * e) / np.tan(np.radians(fov / 2))      # picture scale closes in evenly while the lens widens
-    cam_at(P, (lerp(6, 0, k), lerp(88, 0, k), lerp(62, 52, k)), lerp(62, -23, k) - 6 * e, lerp(12, -26, k) + .6 * e, dist, fov, lerp(840, 640, k), lerp(560, 540, k))
+    fov = lerp(38, 110, k); dist = (lerp(192, 152.8, k) - 3 * e) / np.tan(np.radians(fov / 2))      # picture scale closes in evenly while the lens widens
+    cam_at(P, (lerp(6, 0, k), lerp(88, 0, k), lerp(62, 56, k)), lerp(62, -23, k) - 6 * e, lerp(12, -33.2, k) + .4 * e, dist, fov, lerp(840, 727, k), lerp(560, 540, k))
     return light(lerp(40, -14, k), lerp(12, 4, k), (0, lerp(60, 20, k), 35), lerp(210, 150, k), ao=lerp(12, 9, k), keyC=lerp(3.0, 1.9, k), env=(lerp(2.8, .62, k), lerp(2.4, 2.0, k), 1.5, .8), bg=1.2, fill=.24, shR=5)
 
 
@@ -758,9 +763,10 @@ def quality(frame):
     if n == 17: return (4 if t > 1.7 else 3), .4        # short shutter: the lever stays readable at 5 stitches a second
     if n == 18:
         w = payoff_theta(frame + 1) - payoff_theta(frame)
-        return (3 if w > 24 else 2 if w > 14 else 1), .5 - .1 * sm((w - 14) / 30)
+        return (3 if w > 24 else 2 if w > 14 or t < 1.5 else 1), .5 - .1 * sm((w - 14) / 30)
     if n == 8 and .1 < t < 1.7: return 3, .5
-    if n == 12 and .7 < t < 1.7: return 2, .5
+    if n == 12 and .8 < t < 1.9: return 3, .5
+    if n == 1 and t < 1.3: return 2, .5
     return 1, .5
 
 

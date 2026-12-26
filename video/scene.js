@@ -191,7 +191,8 @@ const blM = pass(`uniform sampler2D t; uniform vec2 d; uniform float th; void ma
 const outM = pass(`uniform sampler2D t,b1,b2; uniform vec2 res; uniform float expo,fade; uniform vec3 c0,c1; uniform vec2 ctr; ${NOISE}
 vec3 tm(vec3 x){ x*=expo; vec3 a=x*(1.+x/9.)/(1.+x*.72); return a; }
 void main(){ vec2 u=vec2(1.-q.x,q.y); vec3 c=texture(t,u).rgb; vec2 e=1./res; vec3 bl=(texture(t,u+vec2(e.x,0)).rgb+texture(t,u-vec2(e.x,0)).rgb+texture(t,u+vec2(0,e.y)).rgb+texture(t,u-vec2(0,e.y)).rgb)*.25; c=max(c+(c-bl)*.35,0.);
- c+=texture(b1,u).rgb*.10+texture(b2,u).rgb*.12; float ypx=(1.-q.y)*1920.; float mk=fade*(1.-smoothstep(430.,560.,ypx))*(1.-.45*smoothstep(.30,.47,abs(q.x-.5))); vec2 bd=(q-ctr)*vec2(1.,1.35); c=mix(c,mix(c1,c0,smoothstep(.05,.85,length(bd)))*.8,mk); vec2 v=(q-vec2(.5,.57))*vec2(.9,1.); c*=1.-.55*smoothstep(.3,.85,length(v)); c=tm(c); c=clamp(c,0.,1.); c=mix(c,c*c*(3.-2.*c),.22);
+ c+=texture(b1,u).rgb*.10+texture(b2,u).rgb*.12; float ypx=(1.-q.y)*1920.; float mk=fade*(1.-smoothstep(120.,250.,abs(ypx-385.)))*(1.-smoothstep(.27,.46,abs(q.x-.5))); // soft patch behind the headline
+ vec2 bd=(q-ctr)*vec2(1.,1.35); c=mix(c,mix(c1,c0,smoothstep(.05,.85,length(bd)))*.8,mk); vec2 v=(q-vec2(.5,.57))*vec2(.9,1.); c*=1.-.55*smoothstep(.3,.85,length(v)); c=tm(c); c=clamp(c,0.,1.); c=mix(c,c*c*(3.-2.*c),.22);
  c=mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c)); c+=(h21(gl_FragCoord.xy)-.5)/255.*1.4; o=vec4(c,1.); }`, { t: { value: null }, b1: { value: null }, b2: { value: null }, res: { value: new T.Vector2() }, expo: { value: 1 }, fade: { value: 0 }, c0: bgM.uniforms.c0, c1: bgM.uniforms.c1, ctr: bgM.uniforms.ctr });
 const quad = (m, rt) => { fsq.material = m; R.setRenderTarget(rt); R.render(fsS, fsC); };
 

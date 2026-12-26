@@ -1,0 +1,622 @@
+{
+ "video": "sewing-machine",
+ "headline": "What holds a stitch?",
+ "duration": 65.0,
+ "frames": 1950,
+ "fps": 30,
+ "beats": [
+  {
+   "n": 1,
+   "start": 0.12,
+   "end": 4.372,
+   "line": "A sewing machine needle goes down, then straight back up. So why does the thread stay?",
+   "visual": "hook: finished machine, opened",
+   "equation": ""
+  },
+  {
+   "n": 2,
+   "start": 4.979,
+   "end": 8.098,
+   "line": "By hand, the whole needle goes through, and pulls the thread with it.",
+   "visual": "hand needle passes through cloth",
+   "equation": ""
+  },
+  {
+   "n": 3,
+   "start": 8.605,
+   "end": 11.951,
+   "line": "But a machine holds on to the back end, so the hole never gets through.",
+   "visual": "clamp stops above the cloth",
+   "equation": ""
+  },
+  {
+   "n": 4,
+   "start": 12.507,
+   "end": 13.736,
+   "line": "So put the hole at the tip.",
+   "visual": "eye moves to the tip",
+   "equation": ""
+  },
+  {
+   "n": 5,
+   "start": 14.393,
+   "end": 17.173,
+   "line": "But when the needle comes up, the thread comes right back out.",
+   "visual": "thread pulled out, empty hole",
+   "equation": ""
+  },
+  {
+   "n": 6,
+   "start": 17.779,
+   "end": 22.649,
+   "line": "Look closer. As it starts to rise, the cloth holds the thread back, and it bulges into a loop.",
+   "visual": "loop close-up",
+   "equation": ""
+  },
+  {
+   "n": 7,
+   "start": 23.456,
+   "end": 25.088,
+   "line": "So a spinning hook grabs that loop.",
+   "visual": "hook catches loop",
+   "equation": ""
+  },
+  {
+   "n": 8,
+   "start": 25.695,
+   "end": 27.309,
+   "line": "But let go, and it just slips out.",
+   "visual": "loop slips out",
+   "equation": ""
+  },
+  {
+   "n": 9,
+   "start": 27.966,
+   "end": 31.508,
+   "line": "So give it something to hold: a second thread, on a spool called the bobbin.",
+   "visual": "bobbin drops in",
+   "equation": ""
+  },
+  {
+   "n": 10,
+   "start": 32.064,
+   "end": 37.709,
+   "line": "The hook pulls the loop right around it. The bobbin isn't bolted down, so the loop slips past, and the threads are linked.",
+   "visual": "hero: loop goes around the bobbin",
+   "equation": ""
+  },
+  {
+   "n": 11,
+   "start": 38.815,
+   "end": 40.858,
+   "line": "But a loop that big leaves slack everywhere.",
+   "visual": "slack loops",
+   "equation": ""
+  },
+  {
+   "n": 12,
+   "start": 41.464,
+   "end": 43.694,
+   "line": "So the take-up lever snaps up and pulls it tight.",
+   "visual": "take-up",
+   "equation": ""
+  },
+  {
+   "n": 13,
+   "start": 44.3,
+   "end": 46.188,
+   "line": "But the next stitch lands in the same hole.",
+   "visual": "knot in one hole",
+   "equation": ""
+  },
+  {
+   "n": 14,
+   "start": 46.744,
+   "end": 49.577,
+   "line": "So metal teeth, called feed dogs, push the cloth along.",
+   "visual": "feed dogs",
+   "equation": ""
+  },
+  {
+   "n": 15,
+   "start": 50.183,
+   "end": 52.246,
+   "line": "But push while the needle is down, and it bends.",
+   "visual": "needle bends",
+   "equation": ""
+  },
+  {
+   "n": 16,
+   "start": 52.903,
+   "end": 56.888,
+   "line": "So one shaft times it all. Here, the cloth only moves while the needle is up.",
+   "visual": "one shaft drives all",
+   "equation": ""
+  },
+  {
+   "n": 17,
+   "start": 57.444,
+   "end": 60.09,
+   "line": "A factory machine can do this five thousand times a minute.",
+   "visual": "payoff: full speed",
+   "equation": ""
+  },
+  {
+   "n": 18,
+   "start": 62.596,
+   "end": 64.343,
+   "line": "Which machine should we open up next?",
+   "visual": "back to the opening shot",
+   "equation": ""
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.12,
+   "end": 0.78,
+   "text": "A sewing machine"
+  },
+  {
+   "start": 0.78,
+   "end": 1.3,
+   "text": "needle goes"
+  },
+  {
+   "start": 1.3,
+   "end": 1.64,
+   "text": "down,"
+  },
+  {
+   "start": 1.64,
+   "end": 2.14,
+   "text": "then straight"
+  },
+  {
+   "start": 2.14,
+   "end": 3.14,
+   "text": "back up."
+  },
+  {
+   "start": 3.14,
+   "end": 3.58,
+   "text": "So why does"
+  },
+  {
+   "start": 3.58,
+   "end": 4.47,
+   "text": "the thread stay?"
+  },
+  {
+   "start": 4.98,
+   "end": 5.4,
+   "text": "By hand,"
+  },
+  {
+   "start": 5.4,
+   "end": 6.0,
+   "text": "the whole needle"
+  },
+  {
+   "start": 6.0,
+   "end": 6.6,
+   "text": "goes through,"
+  },
+  {
+   "start": 6.6,
+   "end": 7.48,
+   "text": "and pulls the"
+  },
+  {
+   "start": 7.48,
+   "end": 8.2,
+   "text": "thread with it."
+  },
+  {
+   "start": 8.61,
+   "end": 9.04,
+   "text": "But a machine"
+  },
+  {
+   "start": 9.04,
+   "end": 9.72,
+   "text": "holds on to"
+  },
+  {
+   "start": 9.72,
+   "end": 10.54,
+   "text": "the back end,"
+  },
+  {
+   "start": 10.54,
+   "end": 11.06,
+   "text": "so the hole"
+  },
+  {
+   "start": 11.06,
+   "end": 11.52,
+   "text": "never gets"
+  },
+  {
+   "start": 11.52,
+   "end": 12.05,
+   "text": "through."
+  },
+  {
+   "start": 12.51,
+   "end": 12.9,
+   "text": "So put the"
+  },
+  {
+   "start": 12.9,
+   "end": 13.38,
+   "text": "hole at the"
+  },
+  {
+   "start": 13.38,
+   "end": 13.84,
+   "text": "tip."
+  },
+  {
+   "start": 14.39,
+   "end": 14.7,
+   "text": "But when the"
+  },
+  {
+   "start": 14.7,
+   "end": 15.64,
+   "text": "needle comes up,"
+  },
+  {
+   "start": 15.64,
+   "end": 16.28,
+   "text": "the thread comes"
+  },
+  {
+   "start": 16.28,
+   "end": 17.27,
+   "text": "right back out."
+  },
+  {
+   "start": 17.78,
+   "end": 18.8,
+   "text": "Look closer."
+  },
+  {
+   "start": 18.8,
+   "end": 19.22,
+   "text": "As it starts"
+  },
+  {
+   "start": 19.22,
+   "end": 19.9,
+   "text": "to rise,"
+  },
+  {
+   "start": 19.9,
+   "end": 20.54,
+   "text": "the cloth holds"
+  },
+  {
+   "start": 20.54,
+   "end": 21.24,
+   "text": "the thread back,"
+  },
+  {
+   "start": 21.24,
+   "end": 21.96,
+   "text": "and it bulges"
+  },
+  {
+   "start": 21.96,
+   "end": 22.75,
+   "text": "into a loop."
+  },
+  {
+   "start": 23.46,
+   "end": 23.92,
+   "text": "So a spinning"
+  },
+  {
+   "start": 23.92,
+   "end": 24.76,
+   "text": "hook grabs that"
+  },
+  {
+   "start": 24.76,
+   "end": 25.19,
+   "text": "loop."
+  },
+  {
+   "start": 25.7,
+   "end": 26.22,
+   "text": "But let go,"
+  },
+  {
+   "start": 26.22,
+   "end": 26.68,
+   "text": "and it just"
+  },
+  {
+   "start": 26.68,
+   "end": 27.41,
+   "text": "slips out."
+  },
+  {
+   "start": 27.97,
+   "end": 28.34,
+   "text": "So give it"
+  },
+  {
+   "start": 28.34,
+   "end": 28.76,
+   "text": "something to"
+  },
+  {
+   "start": 28.76,
+   "end": 29.82,
+   "text": "hold: a second"
+  },
+  {
+   "start": 29.82,
+   "end": 30.14,
+   "text": "thread,"
+  },
+  {
+   "start": 30.14,
+   "end": 30.7,
+   "text": "on a spool"
+  },
+  {
+   "start": 30.7,
+   "end": 31.08,
+   "text": "called the"
+  },
+  {
+   "start": 31.08,
+   "end": 31.61,
+   "text": "bobbin."
+  },
+  {
+   "start": 32.06,
+   "end": 32.6,
+   "text": "The hook pulls"
+  },
+  {
+   "start": 32.6,
+   "end": 33.14,
+   "text": "the loop right"
+  },
+  {
+   "start": 33.14,
+   "end": 33.98,
+   "text": "around it."
+  },
+  {
+   "start": 33.98,
+   "end": 34.72,
+   "text": "The bobbin isn't"
+  },
+  {
+   "start": 34.72,
+   "end": 35.26,
+   "text": "bolted down,"
+  },
+  {
+   "start": 35.26,
+   "end": 35.74,
+   "text": "so the loop"
+  },
+  {
+   "start": 35.74,
+   "end": 36.4,
+   "text": "slips past,"
+  },
+  {
+   "start": 36.4,
+   "end": 37.12,
+   "text": "and the threads"
+  },
+  {
+   "start": 37.12,
+   "end": 37.81,
+   "text": "are linked."
+  },
+  {
+   "start": 38.81,
+   "end": 39.12,
+   "text": "But a loop"
+  },
+  {
+   "start": 39.12,
+   "end": 39.9,
+   "text": "that big leaves"
+  },
+  {
+   "start": 39.9,
+   "end": 40.22,
+   "text": "slack"
+  },
+  {
+   "start": 40.22,
+   "end": 40.96,
+   "text": "everywhere."
+  },
+  {
+   "start": 41.46,
+   "end": 42.04,
+   "text": "So the take-up"
+  },
+  {
+   "start": 42.04,
+   "end": 42.84,
+   "text": "lever snaps up"
+  },
+  {
+   "start": 42.84,
+   "end": 43.34,
+   "text": "and pulls it"
+  },
+  {
+   "start": 43.34,
+   "end": 43.79,
+   "text": "tight."
+  },
+  {
+   "start": 44.3,
+   "end": 44.66,
+   "text": "But the next"
+  },
+  {
+   "start": 44.66,
+   "end": 45.44,
+   "text": "stitch lands in"
+  },
+  {
+   "start": 45.44,
+   "end": 46.29,
+   "text": "the same hole."
+  },
+  {
+   "start": 46.74,
+   "end": 47.46,
+   "text": "So metal teeth,"
+  },
+  {
+   "start": 47.46,
+   "end": 48.0,
+   "text": "called feed"
+  },
+  {
+   "start": 48.0,
+   "end": 48.38,
+   "text": "dogs,"
+  },
+  {
+   "start": 48.38,
+   "end": 49.14,
+   "text": "push the cloth"
+  },
+  {
+   "start": 49.14,
+   "end": 49.68,
+   "text": "along."
+  },
+  {
+   "start": 50.18,
+   "end": 50.72,
+   "text": "But push while"
+  },
+  {
+   "start": 50.72,
+   "end": 51.2,
+   "text": "the needle is"
+  },
+  {
+   "start": 51.2,
+   "end": 51.48,
+   "text": "down,"
+  },
+  {
+   "start": 51.48,
+   "end": 52.35,
+   "text": "and it bends."
+  },
+  {
+   "start": 52.9,
+   "end": 53.5,
+   "text": "So one shaft"
+  },
+  {
+   "start": 53.5,
+   "end": 54.62,
+   "text": "times it all."
+  },
+  {
+   "start": 54.62,
+   "end": 55.52,
+   "text": "Here, the cloth only"
+  },
+  {
+   "start": 55.52,
+   "end": 56.2,
+   "text": "moves while the"
+  },
+  {
+   "start": 56.2,
+   "end": 56.99,
+   "text": "needle is up."
+  },
+  {
+   "start": 57.44,
+   "end": 57.84,
+   "text": "A factory"
+  },
+  {
+   "start": 57.84,
+   "end": 58.5,
+   "text": "machine can do"
+  },
+  {
+   "start": 58.5,
+   "end": 58.85,
+   "text": "this five"
+  },
+  {
+   "start": 58.85,
+   "end": 59.9,
+   "text": "thousand times a"
+  },
+  {
+   "start": 59.9,
+   "end": 60.19,
+   "text": "minute."
+  },
+  {
+   "start": 62.6,
+   "end": 63.12,
+   "text": "Which machine"
+  },
+  {
+   "start": 63.12,
+   "end": 63.66,
+   "text": "should we open"
+  },
+  {
+   "start": 63.66,
+   "end": 64.44,
+   "text": "up next?"
+  }
+ ],
+ "sfx": [
+  {
+   "sound": "pop",
+   "at": 13.756
+  },
+  {
+   "sound": "record-scratch",
+   "at": 16.223
+  },
+  {
+   "sound": "swoosh",
+   "at": 25.058
+  },
+  {
+   "sound": "ding",
+   "at": 31.528
+  },
+  {
+   "sound": "whoosh",
+   "at": 42.404
+  },
+  {
+   "sound": "vine-boom",
+   "at": 52.246
+  },
+  {
+   "sound": "stitch.wav",
+   "at": 57.433
+  }
+ ],
+ "voice": "Kokoro am_adam, pitched up 14%",
+ "music": "music.mp3 (the track from the last Shorts studio video)"
+}

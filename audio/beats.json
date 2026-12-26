@@ -56,7 +56,7 @@
   {
    "n": 7,
    "start": 23.456,
-   "end": 25.088,
+   "end": 25.089,
    "line": "So a spinning hook grabs that loop.",
    "visual": "hook catches loop",
    "equation": ""
@@ -64,7 +64,7 @@
   {
    "n": 8,
    "start": 25.695,
-   "end": 27.309,
+   "end": 27.31,
    "line": "But let go, and it just slips out.",
    "visual": "loop slips out",
    "equation": ""
@@ -80,7 +80,7 @@
   {
    "n": 10,
    "start": 32.064,
-   "end": 37.709,
+   "end": 37.708,
    "line": "The hook pulls the loop right around it. The bobbin isn't bolted down, so the loop slips past, and the threads are linked.",
    "visual": "hero: loop goes around the bobbin",
    "equation": ""
@@ -88,7 +88,7 @@
   {
    "n": 11,
    "start": 38.815,
-   "end": 40.858,
+   "end": 40.857,
    "line": "But a loop that big leaves slack everywhere.",
    "visual": "slack loops",
    "equation": ""
@@ -104,7 +104,7 @@
   {
    "n": 13,
    "start": 44.3,
-   "end": 46.188,
+   "end": 46.187,
    "line": "But the next stitch lands in the same hole.",
    "visual": "knot in one hole",
    "equation": ""
@@ -144,9 +144,9 @@
   {
    "n": 18,
    "start": 62.596,
-   "end": 64.343,
-   "line": "Which machine should we open up next?",
-   "visual": "back to the opening shot",
+   "end": 64.378,
+   "line": "And that's it. You made a sewing machine.",
+   "visual": "back to the opening shot, pulling out to the whole machine",
    "equation": ""
   }
  ],
@@ -158,26 +158,26 @@
   },
   {
    "start": 0.78,
-   "end": 1.3,
+   "end": 1.32,
    "text": "needle goes"
   },
   {
-   "start": 1.3,
-   "end": 1.64,
+   "start": 1.32,
+   "end": 1.82,
    "text": "down,"
   },
   {
-   "start": 1.64,
+   "start": 1.82,
    "end": 2.14,
    "text": "then straight"
   },
   {
    "start": 2.14,
-   "end": 3.14,
+   "end": 2.96,
    "text": "back up."
   },
   {
-   "start": 3.14,
+   "start": 2.96,
    "end": 3.58,
    "text": "So why does"
   },
@@ -188,11 +188,11 @@
   },
   {
    "start": 4.98,
-   "end": 5.4,
+   "end": 5.52,
    "text": "By hand,"
   },
   {
-   "start": 5.4,
+   "start": 5.52,
    "end": 6.0,
    "text": "the whole needle"
   },
@@ -203,11 +203,11 @@
   },
   {
    "start": 6.6,
-   "end": 7.48,
+   "end": 7.5,
    "text": "and pulls the"
   },
   {
-   "start": 7.48,
+   "start": 7.5,
    "end": 8.2,
    "text": "thread with it."
   },
@@ -248,11 +248,11 @@
   },
   {
    "start": 12.9,
-   "end": 13.38,
+   "end": 13.4,
    "text": "hole at the"
   },
   {
-   "start": 13.38,
+   "start": 13.4,
    "end": 13.84,
    "text": "tip."
   },
@@ -278,31 +278,31 @@
   },
   {
    "start": 17.78,
-   "end": 18.8,
+   "end": 18.82,
    "text": "Look closer."
   },
   {
-   "start": 18.8,
+   "start": 18.82,
    "end": 19.22,
    "text": "As it starts"
   },
   {
    "start": 19.22,
-   "end": 19.9,
+   "end": 19.88,
    "text": "to rise,"
   },
   {
-   "start": 19.9,
+   "start": 19.88,
    "end": 20.54,
    "text": "the cloth holds"
   },
   {
    "start": 20.54,
-   "end": 21.24,
+   "end": 21.22,
    "text": "the thread back,"
   },
   {
-   "start": 21.24,
+   "start": 21.22,
    "end": 21.96,
    "text": "and it bulges"
   },
@@ -363,11 +363,11 @@
   },
   {
    "start": 30.14,
-   "end": 30.7,
+   "end": 30.72,
    "text": "on a spool"
   },
   {
-   "start": 30.7,
+   "start": 30.72,
    "end": 31.08,
    "text": "called the"
   },
@@ -393,26 +393,26 @@
   },
   {
    "start": 33.98,
-   "end": 34.72,
+   "end": 34.7,
    "text": "The bobbin isn't"
   },
   {
-   "start": 34.72,
-   "end": 35.26,
+   "start": 34.7,
+   "end": 35.28,
    "text": "bolted down,"
   },
   {
-   "start": 35.26,
-   "end": 35.74,
+   "start": 35.28,
+   "end": 35.76,
    "text": "so the loop"
   },
   {
-   "start": 35.74,
-   "end": 36.4,
+   "start": 35.76,
+   "end": 36.38,
    "text": "slips past,"
   },
   {
-   "start": 36.4,
+   "start": 36.38,
    "end": 37.12,
    "text": "and the threads"
   },
@@ -443,11 +443,11 @@
   },
   {
    "start": 41.46,
-   "end": 42.04,
+   "end": 42.02,
    "text": "So the take-up"
   },
   {
-   "start": 42.04,
+   "start": 42.02,
    "end": 42.84,
    "text": "lever snaps up"
   },
@@ -483,11 +483,11 @@
   },
   {
    "start": 47.46,
-   "end": 48.0,
+   "end": 48.02,
    "text": "called feed"
   },
   {
-   "start": 48.0,
+   "start": 48.02,
    "end": 48.38,
    "text": "dogs,"
   },
@@ -528,11 +528,11 @@
   },
   {
    "start": 53.5,
-   "end": 54.62,
+   "end": 54.6,
    "text": "times it all."
   },
   {
-   "start": 54.62,
+   "start": 54.6,
    "end": 55.52,
    "text": "Here, the cloth only"
   },
@@ -558,11 +558,11 @@
   },
   {
    "start": 58.5,
-   "end": 58.85,
+   "end": 59.01,
    "text": "this five"
   },
   {
-   "start": 58.85,
+   "start": 59.01,
    "end": 59.9,
    "text": "thousand times a"
   },
@@ -573,18 +573,18 @@
   },
   {
    "start": 62.6,
-   "end": 63.12,
-   "text": "Which machine"
+   "end": 63.34,
+   "text": "And that's it."
   },
   {
-   "start": 63.12,
-   "end": 63.66,
-   "text": "should we open"
+   "start": 63.34,
+   "end": 63.62,
+   "text": "You made a"
   },
   {
-   "start": 63.66,
-   "end": 64.44,
-   "text": "up next?"
+   "start": 63.62,
+   "end": 64.48,
+   "text": "sewing machine."
   }
  ],
  "sfx": [
