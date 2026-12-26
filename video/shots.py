@@ -44,7 +44,7 @@ HEAD_END = 2.8
 
 # ---------------------------------------------------------------------- shot table (start times, s)
 CUTS = [("hero", 0.0), ("strip", HEAD_END - .12), ("cannon", L(3) - LEAD), ("bang", BANG - .035),
-        ("piston", L(5) - LEAD), ("bottom", L(6) - LEAD), ("flywheel", E(6) + .08), ("dud", L(8) - LEAD),
+        ("piston", L(5) - LEAD), ("bottom", L(6) - LEAD), ("flywheel", E(6) - .10), ("dud", L(8) - LEAD),
         ("wind_down", W(8, "It's full of") - .02), ("doors", L(9) - LEAD), ("breathe", W(9, "Burnt gas out") - .06),
         ("early", L(10) - LEAD), ("weak", W(10, "and the fire") + .12), ("cam", L(11) - LEAD),
         ("lobe", W(11, "each door") - .05), ("strokes", L(12) - .1), ("belt", L(16) - LEAD),
@@ -104,8 +104,8 @@ def _table():
     a, b = frames_of("finale")[0], FRAMES - 1
     t = np.arange(a, b + 1) / FPS
     h, z = E(21), L(22)
-    base = np.array([6.6 + 19 * ss(x, h, z - .5) - (25.6 - RATE) * ss(x, z - .2, FRAMES / FPS - .2) for x in t])
-    bump = np.array([ss(x, h, h + 1.0) * (1 - ss(x, z, z + 1.4)) for x in t])
+    base = np.array([6.6 + 9.4 * ss(x, h, z - .7) - (16 - RATE) * ss(x, z + .2, FRAMES / FPS - .2) for x in t])
+    bump = np.array([ss(x, h, h + 1.0) * (1 - ss(x, z + .3, z + 1.6)) for x in t])
 
     def table(k):
         v = base + k * bump
@@ -430,10 +430,10 @@ def s_bang(t, f):
     mz = to_world(rig, (X1, 0, e.BORE_BOTTOM_Z * S))
     dr = np.array([np.cos(np.radians(CANNON)), 0, np.sin(np.radians(CANNON))])
     u0 = t - exit_film
-    bl = ss(t, exit_film - .02, exit_film + .05) * (1 - ss(t, exit_film + .12, exit_film + .42))
+    bl = ss(t, exit_film - .02, exit_film + .05) * (1 - ss(t, exit_film + .26, exit_film + .56))
     if bl > .01:
         P["blast"] = {}
-        st["blast"] = (1.5 * bl, t, .45 + .75 * ss(t, exit_film, exit_film + .22))
+        st["blast"] = (1.5 * bl, t, float(np.clip((out - 6) / 232, .04, 1.1)))   # its tip stays behind the plug
     for j in range(56):                                   # smoke: first a fast ball, then a lazy trail
         r = np.random.default_rng(300 + j).random(5) - .5
         late = j >= 26
@@ -445,6 +445,8 @@ def s_bang(t, f):
         if u > life:
             continue
         push = (2.3 * (.35 + r[3] + .5) if not late else .42) * (1 - np.exp(-u / .30))
+        if not late:
+            push = min(push, max(0.0, out * S - .55))
         p = mz + dr * push + r[:3] * np.array([1, .7, 1]) * ((.35 + .75 * u) if not late else (.12 + .42 * u)) + np.array([.02, 0, .34]) * u ** 1.25
         c = tuple(np.array(BURNT_C) * 1.15 + np.array([.9, .22, .01]) * np.exp(-u / .10) * (not late))
         q.append((*p, (.20 + .42 * np.sqrt(u)) if not late else (.12 + .30 * np.sqrt(u)), c, (.62 if not late else .42) * min(1, u / .08) * (1 - u / life) ** 1.3, 1))
@@ -573,10 +575,11 @@ def s_flywheel(t, f):
     th = _fly_theta(t)
     P = on(ONE_B)
     arrive(P, ["flywheel"], t, THUD, .46, (4.6, 0, 0), off=W(7, "It's heavy"))
-    open_ = ss(t, a + .04, a + .28) * (1 - ss(t, THUD - .46, THUD - .18))      # the lid is lifted by hand
+    shut = L(7) - .02                                      # all done before "So add a"
+    open_ = ss(t, a - .02, a + .17) * (1 - ss(t, shut - .22, shut))      # the lid is lifted by hand
     for n in ("cap", "plug_s"):
         P[n]["off"] = (.04 * open_, .10 * open_, .52 * open_)
-    swap = ss(t, a + .22, THUD - .40)
+    swap = ss(t, a + .16, shut - .12)
     if th < 540:
         g = gas(th + 360, 0, t)
         if t < FLY_GO:
@@ -588,8 +591,8 @@ def s_flywheel(t, f):
     for j in range(34):                                    # grey rolls out to the right, blue is drawn in from the left
         r = np.random.default_rng(500 + j).random(5)
         grey = j < 17
-        born = a + (.12 + .034 * j if grey else .34 + .030 * (j - 17))
-        life = .80 if grey else .50
+        born = a + (.08 + .016 * j if grey else .16 + .015 * (j - 17))
+        life = .55 if grey else .30
         u = (t - born) / life
         if not 0 < u < 1:
             continue
@@ -601,7 +604,7 @@ def s_flywheel(t, f):
     shake = pulse(t, THUD, .02, .07)
     st["rig"] = dict(loc=(-.035 * shake, 0, .02 * shake * np.sin(t * 90)))
     c1, c2, c3 = cam((X1 + .05, 0, 1.45), 14, 13, 3.2), cam((X1 + .36, 0, .70), 24, 17, 3.65), cam((X1 + .32, 0, .66), 34, 12, 3.3)
-    k1, k2 = ss(t, a + .3, THUD - .1), ss(t, THUD, b + .4)
+    k1, k2 = ss(t, a + .5, THUD - .1), ss(t, THUD, b + .4)
     st["cam"] = {q_: lerp(lerp(c1[q_], c2[q_], k1), c3[q_], k2) for q_ in c1}
     return st
 
@@ -717,7 +720,7 @@ def _early_common(t, th):
     P["valve_exhaust0"]["heat"] = ss(t, WHOOSH - .6, WHOOSH - .1) * (1 - .8 * ss(leak, .4, 1))      # an orange rim only
     st = dict(theta=th, fly_x=FLY_X1, parts=P, lift={(0, "exhaust"): lift, (0, "intake"): 0.0}, gas={0: g}, shadow=ONE_SHADOW)
     s = k * (1 - ss(leak, .66, 1.0))
-    st["jet"] = (1.55 * s, t, (.16 + .36 * ss(t, WHOOSH, WHOOSH + .30)) if t < T0["weak"] else 1.15 - .45 * ss(leak, .55, 1))
+    st["jet"] = (1.55 * s, t, (.14 + .19 * ss(t, WHOOSH, WHOOSH + .30)) if t < T0["weak"] else 1.15 - .45 * ss(leak, .55, 1))
     if s < .01:
         P.pop("jet")
     st["puffs"] = []
@@ -735,13 +738,11 @@ def _early_common(t, th):
 
 def s_early(t, f):
     st = _early_common(t, _early_theta(t))
-    for n in ("plug0", "lug_s"):                           # they would stand in front of the gap
-        st["parts"].pop(n)
     st["gas"][0]["thin"] = .27                             # look through the fire at the valve
     st.pop("flash", None)
     x = X1 + e.EXHAUST_DX * S
-    a, b = cam((x - .16, 0, 2.42), 16, 7, 1.35), cam((x - .02, 0, 2.36), 13, 3, .86)
-    c = cam((x + .06, -.10, 2.37), 17, 4, .98)
+    a, b = cam((x - .16, 0, 2.42), 9, 7, 1.35), cam((x - .05, 0, 2.38), 0, 4, .92)
+    c = cam((x - .03, -.10, 2.38), 1, 5, 1.02)
     k1, k2 = ss(t, T0["early"] - .1, WHOOSH - .02), ss(t, WHOOSH, T1["early"] + .15)
     st["cam"] = {q: lerp(lerp(a[q], b[q], k1), c[q], k2) for q in a}
     return st
@@ -756,7 +757,7 @@ def s_weak(t, f):
 def s_cam(t, f):
     a, b = T0["cam"], T1["cam"]
     lock = W(11, "a camshaft") + .50
-    th = 88 + 26 * ss(t, lock + .1, b + .3)
+    th = 124 + 4 * ss(t, lock + .1, b + .1)
     P = on(ONE_C)
     arrive(P, ["cam0"], t, lock, .56, (0, 0, 2.6), off=W(11, "each door") - .06)
     st = dict(theta=th, fly_x=FLY_X1, parts=P, gas={0: gas(120.0, 0, t, z0=float(e.piston_crown_z(th)) + .15, fire=0, light=0, burnt=1.0)}, puffs=[])
@@ -766,8 +767,10 @@ def s_cam(t, f):
 
 def s_lobe(t, f):
     a, b = T0["lobe"], T1["lobe"]
-    th = 118 + (392 - 118) * (t - a) / (b - a)
+    th = 128 + (392 - 128) * (t - a) / (b - a)
     st = dict(theta=th, fly_x=FLY_X1, parts=on(ONE_C + ["cam0"]), gas={0: gas(th, 0, t)}, puffs=breathing(th, 0, 12, .8))
+    if th < 340:
+        st["gas"][0].update(fire=0, light=0, burnt=1.0)       # the same burnt gas as before the cut
     x = (e.CYL_X[0] + e.EXHAUST_DX) * S
     st["cam"] = camera(t, cam((x - .06, 0, 3.02), 52, 12, 1.75), cam((x - .10, 0, 3.0), 44, 9, 1.62), a, b)
     return st
@@ -793,34 +796,27 @@ def s_strokes(t, f):
     return st
 
 
-TURN0 = W(16, "so a belt") + .42
-
-
-def _belt_theta(t):
-    """Marks at the top, then exactly two crank turns (one cam turn)."""
-    a, b = TURN0, T1["belt"] - .06
-    u = np.clip((t - a) / (b - a), 0, 1)
-    r = .10                                                # soft start and stop
-    v = (u * u / (2 * r) if u < r else u - r / 2 if u < 1 - r else 1 - r - (1 - u) ** 2 / (2 * r)) / (1 - r)
-    return 720.0 * v
+BELT_ON = W(16, "so a belt") + .20          # locked as the word "belt" is said
 
 
 def s_belt(t, f):
+    """The crank never stops. The cam wheel waits, mark up, until the belt is on; then two turns make one."""
     a, b = T0["belt"], T1["belt"]
-    th = 1080 + _belt_theta(t)                             # goes on from the four strokes
+    th = 1080 + 720 * (t - BELT_ON) / (b - .03 - BELT_ON)
+    held = max(th, 1080.0)                                 # cam and belt angle: still until the belt locks
     P = on(ONE_D)
-    name = W(16, "so a belt")
-    arrive(P, ["crank_pulley", "cam_pulley"], t, a + .62, .50, (-1.5, 0, 0), tint=0, dim=0, fade=True)
-    arrive(P, ["belt", "roller", "roller_hub"], t, name + .38, .40, (-1.5, 0, 0), off=W(16, "runs the"), dim=0, fade=True)
+    arrive(P, ["belt", "roller", "roller_hub"], t, BELT_ON, .34, (-1.5, 0, 0), off=W(16, "runs the"), dim=0, fade=True)
     for n in ("roller", "roller_hub"):
         if n in P:
             P[n]["arrive"] = 0.0
     for n in P:                                            # keep the eye on the wheels
         if n not in FRONT:
-            P[n]["dim"] = .45 * ss(t, a, a + .3)
-    st = dict(theta=th, fly_x=FLY_X1, parts=P, gas={0: gas(th, 0, t)}, puffs=breathing(th, 0, 10, .5), front=1.0)
-    st["gas"][0]["light"] *= .6
-    st["cam"] = camera(t, cam((-2.05, .05, 1.69), 70, 9, 3.4, sy=0.0), cam((-2.15, .10, 1.69), 82, 4, 3.05, sy=0.0), a, b)
+            P[n]["dim"] = .45 * ss(t, a - .2, a + .2)
+    g = gas(th if th >= 1080 else th + 360, 0, t)
+    g["light"] *= .6
+    st = dict(theta=th, cam_theta=held, belt_theta=held, belt_plain=True, fly_x=FLY_X1, parts=P, gas={0: g}, front=1.0,
+              puffs=breathing(th, 0, 10, .5) if th >= 1080 else [])
+    st["cam"] = camera(t, cam((-2.05, .46, 1.75), 63, 8, 4.3, sy=-185 / 1080), cam((-2.15, .56, 1.87), 71, 4, 4.1, sy=-185 / 1080), a, b)
     return st
 
 
@@ -830,41 +826,45 @@ LURCH_CYCLE = 1.86                          # film seconds from one fire to the 
 
 @lru_cache(maxsize=1)
 def _lurch_curve():
-    """Share of the cycle -> crank angle. Leaps on the burn, then sags: the shape of scenarios.one_cylinder_run at
-    very low speed, drawn stronger so that it reads on a phone."""
+    """Share of the cycle -> crank angle. Leaps on the burn, then sags to all but a standstill: the shape of
+    scenarios.one_cylinder_run at very low speed, drawn stronger so that it reads on a phone."""
     u = np.linspace(0, 1, 2001)
-    v = (1 - np.exp(-u / .018)) * np.exp(-u / .30) + .085 + .10 * np.exp(-((u - .62) / .16) ** 2)
-    v = v * (1 - .55 * np.clip((u - .82) / .18, 0, 1) ** 2)
-    v[0] = v[-1]
-    v[:25] = np.maximum(v[:25], v[-1])
+    v = (1 - np.exp(-u / .016)) * np.exp(-u / .36) + .02
+    v = v * (1 - .97 * np.array([ss(x, .60, .86) for x in u]))
+    v[:20] = np.maximum(v[:20], v[-1])
     c = np.concatenate([[0], np.cumsum((v[1:] + v[:-1]) / 2)])
     return u, 720 * c / c[-1]
+
+
+BASE = np.array([(x, y) for x in (-.84, 1.16) for y in (-.92, 1.04)])      # corners of the stand's foot, from X1
 
 
 def _lurch_state(t):
     q = (t - LURCH_AT) / LURCH_CYCLE
     n = np.floor(q)
-    th = 720 * n + float(np.interp(q - n, *_lurch_curve())) - 6 + 1440
-    kick = 0.0
+    th = 720 * n + float(np.interp(q - n, *_lurch_curve())) - 14 + 1440
+    kick = hop = 0.0
     for k in (n - 1, n):                                   # each fire kicks the whole stand
-        d = t - LURCH_AT - k * LURCH_CYCLE - .05
+        d = t - LURCH_AT - k * LURCH_CYCLE - .04
         if d > 0:
-            kick += np.exp(-d / .34) * np.sin(2 * np.pi * d / .46) * (1 - np.exp(-d / .03))
+            kick += np.exp(-d / .36) * np.sin(2 * np.pi * d / .50) * (1 - np.exp(-d / .02))
+            hop += max(0.0, np.sin(np.pi * d / .26)) * (d < .26) + .35 * max(0.0, np.sin(np.pi * (d - .26) / .18)) * (.26 < d < .44)
     st = dict(theta=th, fly_x=FLY_X1, parts=on(ONE_D), gas={0: gas(th, 0, t)}, puffs=breathing(th, 0, 14, .85), shadow=ONE_SHADOW)
-    ang = 8.5 * kick                                       # tips on one edge of its base, then the other
-    st["rig"] = dict(pivot=(X1, 0, -1.64), rot=(ang, -.45 * ang, 0), loc=(.10 * kick, 0, .98 * abs(np.sin(np.radians(ang))) + .03 * abs(kick)))
+    rx, ry = 6.5 * kick, 8.5 * kick                        # tips on the edge of its foot, then on the other
+    low = min(-x * np.sin(np.radians(ry)) + y * np.sin(np.radians(rx)) for x, y in BASE)
+    st["rig"] = dict(pivot=(X1, 0, -1.64), rot=(rx, ry, 0), loc=(.10 * kick, 0, -low + .17 * hop))
     return st
 
 
 def s_lurch(t, f):
     st = _lurch_state(t)
-    st["cam"] = camera(t, cam((X1 + .16, 0, 1.20), 42, 2, 3.5, sy=0.0), cam((X1 + .16, 0, 1.20), 43, 2, 3.45, sy=0.0), T0["lurch"], T1["lurch"])
+    st["cam"] = camera(t, cam((X1 + .16, 0, 1.20), 42, 2, 3.75, sy=0.0), cam((X1 + .16, 0, 1.20), 43, 2, 3.7, sy=0.0), T0["lurch"], T1["lurch"])
     return st
 
 
 def s_lurch2(t, f):
     st = _lurch_state(t)
-    st["cam"] = camera(t, cam((X1 + .16, 0, 1.30), 22, 27, 3.05, sy=-60 / 1080), cam((X1 + .16, 0, 1.30), 21, 27, 3.0, sy=-60 / 1080), T0["lurch2"], T1["lurch2"])
+    st["cam"] = camera(t, cam((X1 + .16, 0, 1.30), 24, 25, 3.25, sy=-60 / 1080), cam((X1 + .16, 0, 1.30), 23, 25, 3.2, sy=-60 / 1080), T0["lurch2"], T1["lurch2"])
     return st
 
 
@@ -932,23 +932,31 @@ def s_heat(t, f):
 def s_water(t, f):
     a, b = T0["water"], T1["water"]
     s0 = SWOOSH
-    level = lerp(1.15, 2.2, ss(t, s0 - .02, s0 + .95))
-    h = 1 - ss(t, s0 + .35, b - .45)
-    th = 700 + 11.0 * FPS * (t - a) * .62 + 70 * ss(t, s0 + .8, b) * (t - a)
-    st = dict(theta=th, parts=on(FULL, heat=h)) | running(th, t)
+    level = lerp(1.17, 2.20, 1 - (1 - np.clip((t - s0) / 1.15, 0, 1)) ** 1.35)
+    h = 1 - .9 * ss(t, s0 + .85, b - .35)
+    th = 700 + 6.5 * FPS * (t - a) + 5.5 * FPS * max(0, t - s0 - .7) ** 2 / 3.2
+    P = on(FULL, heat=h)
+    st = dict(theta=th, parts=P) | running(th, t)
     for n in MOVERS + CAMS + VALVE + FRONT + WATER:
-        st["parts"][n]["heat"] = h * .9 if n.startswith("piston") else 0.0
+        P[n]["heat"] = h * .9 if n.startswith("piston") else 0.0
+    for n in P:
+        if n.startswith(("block", "case", "head")):        # the wall cools where the water has passed
+            P[n]["cool"] = level if t > s0 else 0.0
     for g in st["gas"].values():                           # thicker, or the red wall shines through
         g["fresh"], g["burnt"] = g["fresh"] * (1 + 4 * h), g["burnt"] * (1 + 1.6 * h)
-    if t < s0 - .02:
+    if t < s0:
         for n in WATER:
-            st["parts"].pop(n)
+            P.pop(n)
     st["water_level"] = level if level < 2.19 else 9.0
-    st["cam"] = camera(t, cam((-.40, 0, 1.75), 36, 18, 4.35), cam((-.10, 0, 1.55), 28, 14, 5.1), a, b)
+    near, wide = cam((-.22, -.1, 1.72), 14, 6, 1.95), cam((-.10, 0, 1.55), 29, 13, 5.0)
+    near2 = cam((-.16, -.1, 1.74), 17, 7, 2.1)
+    k = ss(t, s0 + .85, b + .10)
+    drift = np.clip((t - a) / (b - a), 0, 1)
+    st["cam"] = {q: lerp(lerp(near[q], near2[q], drift), wide[q], k) for q in near}
     return st
 
 
-# ----------------------------------------------------------------------------- payoff
+# ----------------------------------------------------------------------------- the last shot
 def _loop_theta(f):
     a, th = _table()
     return float(th[f - a])
@@ -1024,10 +1032,13 @@ def state(f):
                                           "loc": st.get("rig", {}).get("loc", (0, 0, 0))}, a["p"])
         w = w + a["out"] * 1.06 * np.array([-np.sin(d[0]) * np.cos(d[1]), -np.cos(d[0]) * np.cos(d[1]), np.sin(d[1])])
         st["puffs"] = st["puffs"] + [(*w, .85 * a["size"], (.8, 1.3, 3.4), a["halo"], 1)]
-    if "belt" in st["parts"]:                              # fast teeth blur, as they would on film
-        g = f - 1 if f and shot_of(f - 1) == name else f + 1
-        step = abs(float(e.belt_travel(st["theta"] - globals()["s_" + name](g / FPS, g)["theta"])))
-        st["tooth"] = 1 - .5 * ss(step, 2.5, 5.5)
+    g = f - 1 if f and shot_of(f - 1) == name else f + 1   # teeth that move too far per frame are blurred, as on film
+    o = globals()["s_" + name](g / FPS, g)
+    turn = abs(st["theta"] - o["theta"])
+    cam_turn = abs(st.get("cam_theta", st["theta"]) - o.get("cam_theta", o["theta"])) / 2
+    soft = lambda step, pitch: ss(step / pitch, .45, .72)
+    st["soft"] = dict(crank_pulley=soft(turn, 360 / e.CRANK_TEETH), cam_pulley=soft(cam_turn, 360 / e.CAM_TEETH), flywheel=soft(turn, 3.0),
+                      belt=soft(cam_turn * 2, 360 / e.CRANK_TEETH))
     st.setdefault("time", t)
     st["tone"] = tone(name, t)
     return st

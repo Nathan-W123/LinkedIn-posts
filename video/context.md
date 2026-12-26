@@ -11,7 +11,7 @@ frame and puts the words and sound on top. `shots.state(frame)` holds the whole 
 - `check_parts.py`: do meshes cut through each other; `check_motion.py`: frozen frames, flashes, cuts, loop
 
 **Run** (from the repo root)
-- `python3 video/render.py --scale 0.7 --spp 4 --out DIR` (about 6 s a frame on 2 cores)
+- `python3 video/render.py --scale 0.8 --spp 3 --out DIR` (about 6 s a frame on 2 cores)
 - `python3 video/assemble.py DIR mix.mp3 OUT`
 
 **Good to know.** 1 unit = 100 mm. The camera side is -Y: block cut at y = -28 mm, head at y = 0. The first tube is a

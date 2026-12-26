@@ -132,6 +132,9 @@ def solid(name, col, metal, rough, heat=None, coat=0.0, grain=0.0, spec=0.5, fad
         wob = N.m("MULTIPLY", N.m("SUBTRACT", N.noise(co, 5.0, 0.0), .5), .12)
         fall = N.m("EXPONENT", N.m("DIVIDE", N.m("MULTIPLY", N.m("ADD", d, wob), -1.0),
                                    N.m("ADD", N.m("MULTIPLY", hot, .42), .03)))
+        if heat == "wall":                                 # 1 - alpha carries the water level / 4: cooler below it
+            wet = N.m("SUBTRACT", N.m("MULTIPLY", N.m("SUBTRACT", 1.0, info.outputs["Alpha"]), 4.0), z)
+            fall = N.m("MULTIPLY", fall, N.m("SUBTRACT", 1.0, N.m("MULTIPLY", N.smooth(wet, -.03, .42), .80)))
         h = N.m("MULTIPLY", hot, fall, clamp=True)
         glow = N.ramp(h, [(0, (0, 0, 0)), (.12, (.03, .001, 0)), (.32, (.30, .010, 0)), (.58, (.85, .075, .002)), (.82, (1.1, .30, .008)), (1, (1.3, .68, .06))])
         emis = N.mix(N.m("GREATER_THAN", h, .001), emis, glow)
@@ -148,6 +151,9 @@ def solid(name, col, metal, rough, heat=None, coat=0.0, grain=0.0, spec=0.5, fad
     N.put(b.inputs["Specular IOR Level"], N.m("MULTIPLY", spec, k))
     b.inputs["Coat Weight"].default_value = coat
     b.inputs["Coat Roughness"].default_value = .12
+    if name == "rubber":                                   # a cool edge keeps the belt off the dark background
+        edge = N.m("MULTIPLY", N.m("POWER", lw.outputs["Facing"], 2.2), .16)
+        emis = N.v("ADD", emis, N.v("SCALE", (.62, .82, 1.0), scale=N.m("ADD", edge, .004)))
     if name == "paint":
         emis = N.mix(dim, (.22, .21, .19), (0, 0, 0))      # marks stay readable in shadow
     N.put(b.inputs["Emission Color"], emis)
@@ -273,20 +279,25 @@ def water_material():
     c = N.n("ShaderNodeCombineXYZ")
     N.put(c.inputs[0], N.m("MULTIPLY", xyz.outputs[0], 2.4))
     N.put(c.inputs[1], N.m("MULTIPLY", xyz.outputs[1], 2.4))
-    N.put(c.inputs[2], N.m("MULTIPLY", N.m("SUBTRACT", xyz.outputs[2], N.m("MULTIPLY", time, 1.0)), .8))
+    N.put(c.inputs[2], N.m("MULTIPLY", N.m("SUBTRACT", xyz.outputs[2], N.m("MULTIPLY", time, 1.5)), .42))
     loc = N.v("ADD", c.outputs[0], N.v("SCALE", info.outputs["Location"], scale=3.1))
     n = N.noise(loc, 7.0, 2.0, .6)
     vo = N.n("ShaderNodeTexVoronoi")
-    cv = N.v("ADD", co, N.v("SCALE", (0, 0, -1), scale=time))
+    cv = N.v("ADD", co, N.v("SCALE", (0, 0, -1.25), scale=time))
     N.link(cv, vo.inputs["Vector"])
-    vo.inputs["Scale"].default_value = 11.0
+    vo.inputs["Scale"].default_value = 10.0
     pick = N.n("ShaderNodeSeparateColor")
     N.link(vo.outputs["Color"], pick.inputs[0])
-    size = N.m("MULTIPLY", N.smooth(pick.outputs[0], .45, 1.0), .26)   # most cells have no bubble
+    size = N.m("MULTIPLY", N.smooth(pick.outputs[0], .22, 1.0), .33)   # most cells have no bubble
     bub = N.smooth(vo.outputs["Distance"], size, N.m("MULTIPLY", size, .55))
-    col = N.mix(N.smooth(n, .36, .72), (.0, .16, .21), (.03, .62, .68))
-    col = N.mix(N.m("MULTIPLY", bub, .8), col, (.45, 1.25, 1.25))
-    surf = N.smooth(N.m("SUBTRACT", level, xyz.outputs[2]), .05, .0)
+    col = N.mix(N.smooth(n, .36, .66), (.0, .12, .17), (.05, .80, .86))
+    col = N.mix(N.m("MULTIPLY", bub, .8), col, (.70, 1.35, 1.35))
+    wave = N.n("ShaderNodeCombineXYZ")
+    N.put(wave.inputs[0], xyz.outputs[0])
+    N.put(wave.inputs[1], N.m("MULTIPLY", time, 2.6))
+    N.put(wave.inputs[2], info.outputs["Random"])
+    top = N.m("ADD", level, N.m("MULTIPLY", N.m("SUBTRACT", N.noise(wave.outputs[0], 7.0, 1.0), .5), .11))
+    surf = N.smooth(N.m("SUBTRACT", top, xyz.outputs[2]), .055, .015)
     col = N.mix(surf, col, (.8, 1.7, 1.7))
     col = N.v("SCALE", col, scale=N.m("SUBTRACT", 1.0, N.m("MULTIPLY", sep.outputs[1], .7)))
     em, tp, mx, gl, ad = (N.n(k) for k in ("ShaderNodeEmission", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader",
@@ -297,7 +308,7 @@ def water_material():
     gl.inputs["Roughness"].default_value = .12
     N.link(em.outputs[0], ad.inputs[0])
     N.link(gl.outputs[0], ad.inputs[1])
-    a = N.m("MULTIPLY", N.m("LESS_THAN", xyz.outputs[2], level), N.m("MULTIPLY", vis, .86))
+    a = N.m("MULTIPLY", N.m("LESS_THAN", xyz.outputs[2], top), N.m("MULTIPLY", vis, .86))
     N.link(a, mx.inputs[0])
     N.link(tp.outputs[0], mx.inputs[1])
     N.link(ad.outputs[0], mx.inputs[2])
@@ -325,7 +336,7 @@ def materials():
         stand=solid("stand", (.075, .088, .110), .3, .40),
         ceramic=solid("ceramic", (.85, .85, .82), 0, .20, coat=.6),
         rubber=solid("rubber", (.012, .012, .013), 0, .52, spec=.4, fade=True, tint=.92),
-        wheel=solid("wheel", (.72, .73, .76), 1, .27, grain=.06, fade=True),
+        wheel=solid("wheel", (.46, .48, .53), .88, .33, grain=.06, fade=True),
         fly=solid("fly", (.30, .32, .35), 1, .27, grain=.08),
         paint=solid("paint", (.90, .88, .82), 0, .45, fade=True),
         black=solid("black", (.02, .02, .022), 0, .5),
@@ -506,6 +517,17 @@ class Scene:
         for n in ("jet", "blast"):
             self.P[n].visible_diffuse = False
         self.gas_co = [np.array([v.co[:] for v in self.P[f"gas{i}"].data.vertices]) for i in CYL]
+        self.teeth, self.tooth_now = {}, {}
+        for n, lo, hi in (("crank_pulley", e.CRANK_PULLEY_R - 4.8, e.CRANK_PULLEY_R - .3), ("cam_pulley", e.CAM_PULLEY_R - 4.8, e.CAM_PULLEY_R - .3),
+                          ("flywheel", e.FLYWHEEL_D / 2 - .5, e.FLYWHEEL_D / 2 + 4)):
+            v = np.array([v.co[:] for v in self.P[n].data.vertices])
+            r = np.hypot(v[:, 1], v[:, 2])
+            t_ = (r > lo * S) & (r < hi * S) & (np.abs(v[:, 0]) < .135)
+            if n == "flywheel":                            # only the ring gear, not the rim
+                t_ &= v[:, 0] > .005
+            flat = v.copy()
+            flat[t_, 1:] *= ((lo * .4 + hi * .6) * S / r[t_])[:, None]
+            self.teeth[n] = (v, flat)
         self._puffs()
         world()
         self.floor = floor()
@@ -513,7 +535,7 @@ class Scene:
         self.key = area("key", 48, 48, 9, (5.0, 4.0), 900, (1.0, .955, .89))
         self.rim = area("rim", -128, 38, 9, (3.0, 5.0), 750, (.55, .76, 1.0))
         self.fill = area("fill", -28, 8, 10, (5.0, 5.0), 170, (.72, .85, 1.0))
-        self.front = area("front", 96, 22, 8, (4.0, 5.0), 1500, (1.0, .97, .93), (-2, 0, 1.6))
+        self.front = area("front", 96, 22, 8, (4.0, 5.0), 800, (1.0, .97, .93), (-2, 0, 1.6))
         self.fire = []
         for i in CYL:
             L = bpy.data.lights.new(f"fire{i}", "POINT")
@@ -595,7 +617,7 @@ class Scene:
             o.location = (x * S + f[0], y * S + f[1], z * S + f[2])
             o.rotation_euler = (np.radians(rx + t[0]), np.radians(t[1]), np.radians(t[2]))
             o.scale = (1, 1, sz)
-            self.fx(o, a.get("arrive", 0), a.get("dim", 0), a.get("heat", 0), a.get("alpha", 1))
+            self.fx(o, a.get("arrive", 0), a.get("dim", 0), a.get("heat", 0), 1 - a["cool"] / 4 if a.get("cool") else a.get("alpha", 1))
 
         cam_th = st.get("cam_theta", th)
         for i in CYL:
@@ -641,12 +663,21 @@ class Scene:
         place("cam_pulley", e.BELT_X, 0, e.CAM_Z, e.cam_angle(cam_th))
         place("belt", e.BELT_X)
         ty, tz = e.belt_geometry()["tensioner"]
-        place("roller", e.BELT_X, ty, tz, -np.degrees(e.belt_travel(th) / e.TENSIONER_R))
+        place("roller", e.BELT_X, ty, tz, -np.degrees(e.belt_travel(st.get("belt_theta", th)) / e.TENSIONER_R))
         place("roller_hub", e.BELT_X, ty, tz)
         if "belt" in on:
             me = P["belt"].data
-            me.vertices.foreach_set("co", parts.belt_vertices(th, st.get("tooth", 1.0)).ravel())
+            me.vertices.foreach_set("co", parts.belt_vertices(st.get("belt_theta", th), 1 - .85 * st.get("soft", {}).get("belt", 0.0)).ravel())
             me.update()
+            mark = self.M["rubber" if st.get("belt_plain") else "paint"]
+            if me.materials[1] != mark:
+                me.materials[1] = mark
+        for n, (rest, flat) in self.teeth.items():         # blurred teeth: slide them to their mean radius
+            k = st.get("soft", {}).get(n, 0.0)
+            if n in on and abs(k - self.tooth_now.get(n, 0)) > .01:
+                P[n].data.vertices.foreach_set("co", (rest * (1 - k) + flat * k).ravel())
+                P[n].data.update()
+                self.tooth_now[n] = k
         # whole-machine movement: rotation about a point, in scene units
         rk = st.get("rig", {})
         piv = Vector(rk.get("pivot", (0, 0, 0)))
