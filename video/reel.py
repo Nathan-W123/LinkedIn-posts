@@ -65,9 +65,10 @@ def boom(t):
 
 
 def search(t, T):
+    """Close over the hairpin. The first line stays visible, so the change from it can be seen."""
     x = t / T; k = np.interp(t, [0, .5, 2.2, RISE - CUT(8), T - .5, T], [0, 0, .22, .30, 1, 1]); it = float(np.interp(k * (len(KEYS) - 1), np.arange(len(KEYS)), KEYS))
-    gh = [(h, .20 * min(1, max(0, (it - h) / (4 + .25 * h)))) for h in GHOSTS if it > h]; h = ease(x * .9 + .05); a = np.radians(-86 - 34 * h); o = np.array([404, 459, 16.])
-    return dict(it=it, ghosts=gh, cam=o + [92 * np.cos(a), 92 * np.sin(a), 122 + 10 * h], tgt=o + [4 + 27 * np.cos(a), 27 * np.sin(a) - 4, 0], fov=54, width=.75, glow=1.5, lamps=LAMP * .6, shade=-.45)
+    gh = [(0, .95)] + [(h, .16 * min(1, max(0, (it - h) / (4 + .25 * h)))) for h in GHOSTS[1:] if it > h]; h = ease(x * .9 + .05); a = np.radians(-112 + 40 * h); o = np.array([405, 431, 18.])
+    return dict(it=it, ghosts=gh, cam=o + [36 * np.cos(a), 36 * np.sin(a), 60 - 4 * h], tgt=o + [14 * np.cos(a), 14 * np.sin(a), 0], fov=54, width=.55, glow=1.1, lamps=LAMP * .6, shade=-.45)
 
 
 def corner(t):

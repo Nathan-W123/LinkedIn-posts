@@ -168,7 +168,7 @@ static V lineEmit(const Near &n, float px) {                               // gl
     float vis = shown(n.s); if (vis <= 0) return {0, 0, 0};
     V c = {0, 0, 0}; float w = max(F.width * .5f, F.minpx * px * .5f); if (F.pulse >= 0) { float q = std::fmod(F.pulse - n.s + LEN, LEN); if (q < 260) w *= 1 + 1.1f * std::exp(-q / 70) * ss(0, 14, q); } float e = max(px * .7f, .02f);
     for (int g = 0; g < 8; g++) if (F.ghost[g][1] > 0) {
-        float d = std::fabs(n.lat - at(gn[g], n)), wg = max(.05f, px * .55f); c = c + V{.34f, .50f, .95f} * (F.ghost[g][1] * (1 - ss(wg - e * .5f, wg + e, d)));
+        float d = std::fabs(n.lat - at(gn[g], n)), wg = max(g == 0 ? .09f : .05f, px * .55f); c = c + V{.34f, .50f, .95f} * (F.ghost[g][1] * (1 - ss(wg - e * .5f, wg + e, d)));
     }
     float d = std::fabs(n.lat - at(ln, n)); V col = speedColor(at(lv, n));
     float tp = tip(n.s); w *= 1 + .8f * tp; col = mix(col, {1.8f, 1.7f, 1.5f}, .8f * tp); float core = 1 - ss(w - e, w + e, d), hot = 1 - ss(0, w * .75f, d), r = w * 2.6f + .35f;
