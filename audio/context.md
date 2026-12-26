@@ -18,7 +18,9 @@ Never commit audio. Checked by computer only: nobody has listened to it.
 ## Second cut (Jamaican voice)
 
 - `story-jam.json`: headline and one line for each main line. Meanings are in `story/jam.md`. No Patois speaker has checked it.
+- `jam.py`: puts Nathan's recording (ElevenLabs voice Denzel, not in this repo) on the main cut's timeline with the kit's `jamkit.py`, and times the captions to the pauses in his voice. Its notes say what differs from the kit.
+- `beats-jam.json`: the result, used by `video/words.py`.
 
-It waits for Nathan's recording in the voice Denzel. No other voice may be used. When it is there, with the main cut's kit output in `$OUT`:
+With the main cut's kit output in `$OUT`:
 
-    python3 $KIT/jamkit.py audio/story-jam.json take.mp3 $OUT $JAM && python3 audio/check_mix.py $JAM $OUT $KIT
+    KIT=$KIT python3 audio/jam.py take.mp3 $OUT $JAM && python3 audio/check_mix.py $JAM $JAM/ref $KIT && cp $JAM/beats.json audio/beats-jam.json

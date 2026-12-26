@@ -1,6 +1,6 @@
 # Jamaican cut
 
-**Waiting for Nathan's recording in the voice Denzel.** No other voice may be used. Script: audio/story-jam.json. No Patois speaker has checked it.
+Voice: ElevenLabs Denzel, recorded by Nathan on 26 Dec 2026. No other voice may be used. Script: audio/story-jam.json. No Patois speaker has checked it.
 
 Headline: "Why dis jet engine nah melt?" (Why is this jet engine not melting?)
 
@@ -26,6 +26,6 @@ Headline: "Why dis jet engine nah melt?" (Why is this jet engine not melting?)
 | 17 | On an airliner, most of the push comes from air that never goes near the fire. | Pon airliner, most a di push come from air weh never go near di fire, man. | On an airliner, most of the push comes from air that never goes near the fire, man. |
 | 18 | And that's it. You made a jet engine. | BOMBOCLAAT! Yuh mek a jet engine! | (Strong curse!) You made a jet engine! |
 
-176 words. Every line is within 2.9 words a second of its space except the last (3.0), which the kit can speed up slightly.
+176 words. In the video, 11 lines play at normal speed, the rest up to 1.25 times faster (line 15). The last line is longer than its space, so its BOMBOCLAAT comes early, over the wordless payoff.
 
 Doubtful: "nah melt" in the headline means this engine, right now; for engines in general it would be "nuh melt".
