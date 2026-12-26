@@ -1,0 +1,4 @@
+bpy>=5.0
+numpy
+scipy
+pillow

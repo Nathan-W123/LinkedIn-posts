@@ -11,7 +11,7 @@ from parts import S, e  # noqa: E402
 
 FLOOR_Z = -1.66
 N_PUFF = 150
-GAS_KEYS = ("fresh", "fire", "burnt", "front", "time", "glow")
+GAS_KEYS = ("fresh", "fire", "burnt", "front", "time", "glow", "thin")
 CYL = list(range(4))
 CANNON = 38.0                             # tilt of the bare tube, deg above level
 CANNON_C = (0.0, 0.0, 1.25)               # where its middle sits
@@ -101,27 +101,28 @@ def new_mat(name):
 
 
 # --------------------------------------------------------------------- materials
-def solid(name, col, metal, rough, heat=None, coat=0.0, grain=0.0, spec=0.5):
+def solid(name, col, metal, rough, heat=None, coat=0.0, grain=0.0, spec=0.5, fade=False, tint=.52):
     """Engine material. Object colour carries effects: R arriving, G dimmed, B heat."""
     m, N = new_mat(name)
     info = N.n("ShaderNodeObjectInfo")
     sep = N.n("ShaderNodeSeparateColor")
     N.link(info.outputs["Color"], sep.inputs[0])
     arrive, dim, hot = sep.outputs[0], sep.outputs[1], sep.outputs[2]
-    base = N.mix(N.m("MULTIPLY", arrive, .52), col, (1.0, .30, .04))
+    base = N.mix(N.m("MULTIPLY", arrive, tint), col, (1.0, .30, .04))
     b = N.n("ShaderNodeBsdfPrincipled")
     lw = N.n("ShaderNodeLayerWeight")
     lw.inputs[0].default_value = .5
     rim = N.m("ADD", .035, N.m("MULTIPLY", N.m("POWER", lw.outputs["Facing"], 2.6), .85))
     emis = N.v("SCALE", (1.0, .33, .05), scale=N.m("MULTIPLY", arrive, rim))
-    if heat:
+    if heat == "rim":                                      # hot edge glow, the metal itself keeps its look
+        glow = N.m("ADD", .02, N.m("MULTIPLY", N.m("POWER", lw.outputs["Facing"], 2.0), 1.25))
+        emis = N.v("ADD", emis, N.v("SCALE", (1.25, .34, .03), scale=N.m("MULTIPLY", hot, glow)))
+    elif heat:
         co = N.n("ShaderNodeTexCoord").outputs["Object"]
         xyz = N.n("ShaderNodeSeparateXYZ")
         N.link(co, xyz.inputs[0])
         x, y, z = xyz.outputs
-        if heat == "flat":
-            d = 0.0
-        elif heat == "wall":
+        if heat == "wall":
             r = N.m("SQRT", N.m("ADD", N.m("MULTIPLY", x, x), N.m("MULTIPLY", y, y)))
             d = N.m("ADD", N.m("MULTIPLY", N.m("MAXIMUM", N.m("SUBTRACT", r, .43), 0), 1.6),
                     N.m("ADD", N.m("MULTIPLY", N.m("MAXIMUM", N.m("SUBTRACT", 2.15, z), 0), .42),
@@ -151,7 +152,14 @@ def solid(name, col, metal, rough, heat=None, coat=0.0, grain=0.0, spec=0.5):
         emis = N.mix(dim, (.22, .21, .19), (0, 0, 0))      # marks stay readable in shadow
     N.put(b.inputs["Emission Color"], emis)
     b.inputs["Emission Strength"].default_value = 1.0
-    N.out(b.outputs[0])
+    if fade:                                               # object alpha: lets a part appear softly
+        tp, mx = N.n("ShaderNodeBsdfTransparent"), N.n("ShaderNodeMixShader")
+        N.link(info.outputs["Alpha"], mx.inputs[0])
+        N.link(tp.outputs[0], mx.inputs[1])
+        N.link(b.outputs[0], mx.inputs[2])
+        N.out(mx.outputs[0])
+    else:
+        N.out(b.outputs[0])
     return m
 
 
@@ -190,7 +198,7 @@ def gas_material(i):
     dens = N.m("ADD", N.m("MULTIPLY", P["fresh"], N.m("ADD", .45, N.m("MULTIPLY", n1, .75))),
                N.m("MULTIPLY", P["burnt"], N.m("ADD", 1.0, N.m("MULTIPLY", n1, 1.7))))
     k = N.m("ADD", N.m("MULTIPLY", dens, N.m("SUBTRACT", 1.0, lit)), N.m("MULTIPLY", lit, 2.6))
-    alpha = N.m("SUBTRACT", 1.0, N.m("EXPONENT", N.m("MULTIPLY", N.m("MULTIPLY", k, N.m("ADD", heart, .03)), -1.0)))
+    alpha = N.m("SUBTRACT", 1.0, N.m("EXPONENT", N.m("MULTIPLY", N.m("MULTIPLY", N.m("MULTIPLY", k, P["thin"]), N.m("ADD", heart, .03)), -1.0)))
     alpha = N.m("MULTIPLY", alpha, N.m("SUBTRACT", 1.0, geo.outputs["Backfacing"]))
     em, tp, mx = N.n("ShaderNodeEmission"), N.n("ShaderNodeBsdfTransparent"), N.n("ShaderNodeMixShader")
     N.link(col, em.inputs[0])
@@ -303,7 +311,7 @@ def materials():
         steel=solid("steel", (.62, .63, .65), 1, .20),
         crank=solid("crank", (.58, .59, .61), 1, .23, grain=.08),
         cam=solid("cam", (.55, .57, .60), 1, .17),
-        valve=solid("valve", (.70, .70, .72), 1, .16, heat="flat"),
+        valve=solid("valve", (.70, .70, .72), 1, .16, heat="rim"),
         spring=solid("spring", (.40, .46, .55), 1, .26),
         ring=solid("ring", (.16, .165, .18), 1, .30),
         alu=solid("alu", (.80, .81, .83), 1, .33, heat="piston", grain=.08),
@@ -316,9 +324,10 @@ def materials():
         bronze=solid("bronze", (.72, .40, .14), 1, .26),
         stand=solid("stand", (.075, .088, .110), .3, .40),
         ceramic=solid("ceramic", (.85, .85, .82), 0, .20, coat=.6),
-        rubber=solid("rubber", (.012, .012, .013), 0, .52, spec=.4),
+        rubber=solid("rubber", (.012, .012, .013), 0, .52, spec=.4, fade=True, tint=.92),
+        wheel=solid("wheel", (.72, .73, .76), 1, .27, grain=.06, fade=True),
         fly=solid("fly", (.30, .32, .35), 1, .27, grain=.08),
-        paint=solid("paint", (.90, .88, .82), 0, .45),
+        paint=solid("paint", (.90, .88, .82), 0, .45, fade=True),
         black=solid("black", (.02, .02, .022), 0, .5),
         band=solid("band", (.02, .10, .30), 0, .3),
         jet=flame_material("jet"), blast=flame_material("blast"),
@@ -370,7 +379,8 @@ def world():
     tex = N.n("ShaderNodeTexEnvironment", image=room_image())
     acc = tex.outputs[0]
     bgd = N.n("ShaderNodeBackground")
-    N.link(N.mix(lp.outputs["Is Camera Ray"], acc, bg), bgd.inputs[0])
+    tint = N.n("ShaderNodeRGB", name="tone").outputs[0]
+    N.link(N.mix(lp.outputs["Is Camera Ray"], acc, N.v("MULTIPLY", bg, tint)), bgd.inputs[0])
     N.out(bgd.outputs[0], "ShaderNodeOutputWorld")
     w.cycles.sampling_method = "NONE"
 
@@ -503,6 +513,7 @@ class Scene:
         self.key = area("key", 48, 48, 9, (5.0, 4.0), 900, (1.0, .955, .89))
         self.rim = area("rim", -128, 38, 9, (3.0, 5.0), 750, (.55, .76, 1.0))
         self.fill = area("fill", -28, 8, 10, (5.0, 5.0), 170, (.72, .85, 1.0))
+        self.front = area("front", 96, 22, 8, (4.0, 5.0), 1500, (1.0, .97, .93), (-2, 0, 1.6))
         self.fire = []
         for i in CYL:
             L = bpy.data.lights.new(f"fire{i}", "POINT")
@@ -558,8 +569,8 @@ class Scene:
         r.image_settings.compression = 20
 
     # ------------------------------------------------------------------ posing
-    def fx(self, o, arrive=0.0, dim=0.0, heat=0.0):
-        c = (arrive, dim, heat, 1.0)
+    def fx(self, o, arrive=0.0, dim=0.0, heat=0.0, alpha=1.0):
+        c = (arrive, dim, heat, alpha)
         if any(abs(a - b) > 1e-5 for a, b in zip(o.color, c)):
             o.color = c
 
@@ -584,7 +595,7 @@ class Scene:
             o.location = (x * S + f[0], y * S + f[1], z * S + f[2])
             o.rotation_euler = (np.radians(rx + t[0]), np.radians(t[1]), np.radians(t[2]))
             o.scale = (1, 1, sz)
-            self.fx(o, a.get("arrive", 0), a.get("dim", 0), a.get("heat", 0))
+            self.fx(o, a.get("arrive", 0), a.get("dim", 0), a.get("heat", 0), a.get("alpha", 1))
 
         cam_th = st.get("cam_theta", th)
         for i in CYL:
@@ -598,6 +609,7 @@ class Scene:
             for n in ("block", "case", "head", "stub", "trumpet"):
                 dx = {"stub": e.EXHAUST_DX, "trumpet": e.INTAKE_DX}.get(n, 0)
                 place(f"{n}{i}", x + dx)
+            place(f"lug{i}", x)
             place(f"plug{i}", x + parts.PLUG[0], parts.PLUG[1], e.ROOF_Z)
         place("plug_s", e.CYL_X[0] + parts.PLUG[0], parts.PLUG[1], e.ROOF_Z)
         for i in CYL:
@@ -613,7 +625,7 @@ class Scene:
         for k in range(5):
             place(f"water{k}", (k - 2) * e.BORE_SPACING)
         x1 = e.CYL_X[0]
-        for n in ("tube", "cap", "head_s", "stand", "shells"):
+        for n in ("tube", "cap", "head_s", "lug_s", "stand", "shells"):
             place(n, x1)
         place("jet", x1 + e.EXHAUST_DX)
         place("blast", x1)
@@ -658,7 +670,7 @@ class Scene:
                 o.location = (e.CYL_X[i] * S + f[0], f[1], f[2])
                 nodes = o.data.materials[0].node_tree.nodes
                 for k in GAS_KEYS:
-                    v = float(g.get(k, 0.0))
+                    v = float(g.get(k, 1.0 if k == "thin" else 0.0))
                     if nodes[k].outputs[0].default_value != v:
                         nodes[k].outputs[0].default_value = v
                 hot = g.get("light", 0.0)
@@ -717,7 +729,10 @@ class Scene:
         w["level"].outputs[0].default_value = st.get("water_level", 9.0)
         w["time"].outputs[0].default_value = st.get("time", 0.0)
         # studio
-        lv = st.get("light", 1.0)
+        col, lv, warm = st.get("tone", ((1, 1, 1), 1.0, 0.0))
+        self.sc.world.node_tree.nodes["tone"].outputs[0].default_value = (*col, 1)
+        self.key.data.color = (1.0, .955 - .10 * warm, .89 - .22 * warm)
+        self.show(self.front, bool(st.get("front")))
         self.key.data.energy, self.rim.data.energy, self.fill.data.energy = 900 * lv, 750 * lv, 170 * lv
         fade = st.get("floor", 1.0)
         self.show(self.floor, fade > .01)

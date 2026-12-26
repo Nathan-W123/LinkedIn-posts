@@ -403,10 +403,7 @@ def head_mesh(lo, hi, towers):
             cut[-1].transform(Matrix.Translation((x, 0, 0)))
     m = bevel(boolean(b, cut), .6, 2, 40)
     m = section(m, 1, 0.0, 1)
-    # lug that carries the spark plug in front of the cut
-    lug = extrude([(.9, 1.5), (.9, PLUG[1] + 6)] + [(PLUG[0] + 6.6 * np.cos(q), PLUG[1] + 6.6 * np.sin(q))
-                  for q in np.radians(np.linspace(110, 430, 40))] + [(4.6, PLUG[1] + 6), (4.6, 1.5)], e.ROOF_Z + 4.0, e.ROOF_Z + 19.4, "Z")
-    out = [m, bevel(boolean(lug, [cyl(4.95, 200, 300, "Z", PLUG, 32)]), .6)]
+    out = [m]
     for x in towers:
         z0, zc, r = e.HEAD_TOP_Z - .5, e.CAM_Z, 25.0
         t = np.linspace(-np.pi / 2, np.pi / 2, 24)[::-1]
@@ -415,6 +412,13 @@ def head_mesh(lo, hi, towers):
         k = bevel(boolean(k, [cyl(15.2, x - 20, x + 20, "X", (0, zc), 64)]), .7)
         out.append(section(k, 1, 0.0, 1))
     return join(out)
+
+
+def lug_mesh():
+    """Boss that carries the spark plug in front of the cut."""
+    lug = extrude([(.9, 1.5), (.9, PLUG[1] + 6)] + [(PLUG[0] + 6.6 * np.cos(q), PLUG[1] + 6.6 * np.sin(q))
+                  for q in np.radians(np.linspace(110, 430, 40))] + [(4.6, PLUG[1] + 6), (4.6, 1.5)], e.ROOF_Z + 4.0, e.ROOF_Z + 19.4, "Z")
+    return bevel(boolean(lug, [cyl(4.95, 200, 300, "Z", PLUG, 32)]), .6)
 
 
 def seat_guide(which):
@@ -631,7 +635,7 @@ def water_mesh(gap):
     return bevel(extrude(o, JZ[0] + .1, JZ[1] - .1, "Z"), .8)
 
 
-FLAME_EX = EX_PATH + [(-92, 236), (-130, 228), (-172, 228), (-216, 238)]
+FLAME_EX = [(0, 223)] + EX_PATH[1:] + [(-92, 236), (-130, 228), (-172, 228), (-216, 238)]
 FLAME_GUN = [(0, 92), (0, 70), (0, 30), (0, -20), (0, -80), (0, -140)]
 
 
@@ -663,12 +667,13 @@ def build(M):
     spring = add("spring", spring_mesh(), [M["spring"]])
     bucket = add("bucket", bucket_mesh(), [M["steel"]])
     plug = add("plug", spark_plug(), [M["steel"], M["ceramic"], M["band"]])
+    lug = add("lug", lug_mesh(), [M["head"]])
     sg = {w: seat_guide(w) for w in ("intake", "exhaust")}
     guide = {w: add(f"guide_{w}", join(list(sg[w]), [0, 1]), [M["bronze"], M["ring"]]) for w in sg}
     stub = add("stub", exhaust_stub(), [M["cast"], M["cut"]])
     trum = add("trumpet", bevel(sweep(IN_STUB, [17, 17, 18, 23], inner=[13, 13.2, 14.5, 21.5]), .5), [M["alu"]])
     gas = add("gas", bevel(cyl(R - .25, 0, 100, seg=96), 0), [M["gas0"]])
-    protos = [piston, rod, spring, bucket, plug, stub, trum, gas, *val.values(), *guide.values()]
+    protos = [lug, piston, rod, spring, bucket, plug, stub, trum, gas, *val.values(), *guide.values()]
     for i in range(4):
         P[f"piston{i}"] = copy(f"piston{i}", piston)
         P[f"rod{i}"] = copy(f"rod{i}", rod)
@@ -682,6 +687,7 @@ def build(M):
         lo, hi = (-57 if i == 0 else -48), (57 if i == 3 else 48)
         tw = [-50 if i == 0 else -48] + ([50] if i == 3 else [])
         P[f"head{i}"] = add(f"head{i}", head_mesh(lo, hi, tw), [M["head"], M["cut"]])
+        P[f"lug{i}"] = copy(f"lug{i}", lug)
         P[f"plug{i}"] = copy(f"plug{i}", plug)
         P[f"trumpet{i}"] = copy(f"trumpet{i}", trum)
         P[f"stub{i}"] = copy(f"stub{i}", stub)
@@ -700,21 +706,22 @@ def build(M):
         P[f"water{k}"] = add(f"water{k}", water_mesh(k), [M["water"]])
     P["sump"] = add("sump", sump_mesh(), [M["sump"], M["cut"]])
     P["head_s"] = add("head_s", head_mesh(-57, 57, [-50, 50]), [M["head"], M["cut"]])
+    P["lug_s"] = copy("lug_s", P["lug0"])
     P["tube"] = add("tube", tube_mesh(), [M["tube"], M["cut"]])
     P["plug_s"] = add("plug_s", spark_plug(), [M["steel"], M["ceramic"], M["band"]])
-    P["jet"] = add("jet", flame_mesh(FLAME_EX, [12.4, 11.5, 11.5, 12, 13, 20, 28, 30, 24, 10]), [M["jet"]], 180)
+    P["jet"] = add("jet", flame_mesh(FLAME_EX, [18.5, 12, 11.5, 12, 13, 20, 28, 30, 24, 10]), [M["jet"]], 180)
     P["blast"] = add("blast", flame_mesh(FLAME_GUN, [41, 42, 50, 60, 62, 48, 14]), [M["blast"]], 180)
     P["cap"] = add("cap", cap_mesh(), [M["head"], M["steel"]])
     st, sh = stand_meshes()
     P["stand"] = add("stand", st, [M["stand"]])
     P["shells"] = add("shells", sh, [M["bronze"]])
     P["flywheel"] = add("flywheel", flywheel_mesh(), [M["fly"], M["steel"], M["paint"]])
-    P["crank_pulley"] = add("crank_pulley", pulley_mesh("crank"), [M["steel"], M["steel"], M["paint"]])
-    P["cam_pulley"] = add("cam_pulley", pulley_mesh("cam"), [M["alu"], M["steel"], M["paint"]])
+    P["crank_pulley"] = add("crank_pulley", pulley_mesh("crank"), [M["wheel"], M["wheel"], M["paint"]])
+    P["cam_pulley"] = add("cam_pulley", pulley_mesh("cam"), [M["wheel"], M["wheel"], M["paint"]])
     P["belt"] = add("belt", belt_mesh_mm(), [M["rubber"], M["paint"]], 40)
     r, h = tensioner_meshes()
-    P["roller"] = add("roller", r, [M["steel"]])
-    P["roller_hub"] = add("roller_hub", h, [M["ring"]])
+    P["roller"] = add("roller", r, [M["wheel"]])
+    P["roller_hub"] = add("roller_hub", h, [M["wheel"]])
     return P
 
 

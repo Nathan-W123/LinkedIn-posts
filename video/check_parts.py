@@ -15,7 +15,7 @@ import shots  # noqa: E402
 
 JOINTS = {frozenset(x.split()) for x in (
     "rod throw", "rod piston", "throw flywheel", "throw crank_pulley", "cam cam_pulley", "throw throw", "cam cam",
-    "bucket cam", "bucket valve", "spring bucket", "spring head", "head guide", "head plug", "head stub", "head trumpet",
+    "bucket cam", "bucket valve", "spring bucket", "spring head", "head guide", "head plug", "head lug", "lug plug", "lug guide", "lug_s guide", "lug head_s", "lug_s head_s", "lug_s plug", "head stub", "head trumpet",
     "guide stub", "block block", "block head", "block case", "case case", "case sump", "head head", "sump feet", "roller roller_hub",
     "roller_hub block", "roller_hub tube", "roller_hub case", "guide valve", "stand shells", "stand tube", "cap tube", "cap plug_s", "head_s tube",
     "block plug", "tube plug", "belt crank_pulley", "belt cam_pulley", "belt roller", "case throw", "guide spring", "water block")}
@@ -23,7 +23,7 @@ JOINTS = {frozenset(x.split()) for x in (
 
 def kind(n):
     n = re.sub(r"_(intake|exhaust)", "", n)
-    return n if n in ("head_s", "plug_s") else re.sub(r"\d$", "", n)
+    return n if n in ("head_s", "plug_s", "lug_s") else re.sub(r"\d$", "", n)
 
 
 def tree(o):

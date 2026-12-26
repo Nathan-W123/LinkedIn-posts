@@ -6,7 +6,7 @@ L = [  # say, visual, pause after
  ("On its own, that works exactly once.", "everything lifts away until one tube is left", .4),
  ("Take a tube, a plug, and some fuel. Light it.", "tube aimed up like a cannon, plug slides in, fuel, fire", .8),
  ("Congratulations. That's a cannon.", "plug flies out", .4),
- ("So the plug, a piston, turns a crankshaft. Like a leg on a bike pedal.", "tube swings upright, rod and crank join, one push", .4),
+ ("So let the plug, called a piston, push a crankshaft. Like a leg on a bike pedal.", "tube swings upright, rod and crank join, one push", .4),
  ("But at the bottom, the push runs out.", "crank swings past the bottom, falls back, stops", .65),
  ("So add a flywheel. It's heavy, and it hates stopping.", "flywheel locks on, crank carries over the top", .4),
  ("But spark again, and nothing. It's full of burnt gas.", "spark in grey gas, no fire", .6),
