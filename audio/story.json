@@ -1,0 +1,122 @@
+{
+ "video": "mechanical-watch",
+ "headline": "No battery. No chip. What keeps time?",
+ "min_length": 60,
+ "lines": [
+  {
+   "say": "How can a spring know what a second is?",
+   "visual": "HOOK. Finished watch, close three-quarter view, dial open over the balance; balance swings, seconds hand steps. Headline.",
+   "pause": 0.45
+  },
+  {
+   "say": "Wind it up, and it pushes. That's the mainspring.",
+   "visual": "Everything else gone. One coil tightens round its arbor. Orange, settling to blued steel.",
+   "pause": 0.4
+  },
+  {
+   "say": "But let go, and it's empty in a blink.",
+   "visual": "FAIL. The coil bursts open (slowed down) and lies slack.",
+   "pause": 1.0
+  },
+  {
+   "say": "So make it drag a row of gears.",
+   "visual": "The coil sits in its barrel; wheels drop in one after another, each orange as it lands, each meshing.",
+   "pause": 0.7
+  },
+  {
+   "say": "But the gears race, and it's empty in under a minute.",
+   "visual": "FAIL. Low angle along the train: far wheel a blur, coil loosening, all coasting to a stop.",
+   "pause": 1.0
+  },
+  {
+   "say": "So catch the last gear with a tiny hook, the pallet fork.",
+   "visual": "Macro from above on the escape wheel. Orange fork drops in; one stone catches a tooth, dead stop.",
+   "pause": 0.75
+  },
+  {
+   "say": "But now nothing moves at all.",
+   "visual": "FAIL. Wide on the whole train, wound tight and frozen. Only camera and light move.",
+   "pause": 0.85
+  },
+  {
+   "say": "So something must free it, at a steady beat.",
+   "visual": "Push in to the empty slot of the fork, where the missing part will go.",
+   "pause": 0.45
+  },
+  {
+   "say": "Think of a playground swing. Big or small, each takes nearly the same time.",
+   "visual": "Two plain toy swings, one wide, one narrow, crossing the middle almost together.",
+   "pause": 0.45
+  },
+  {
+   "say": "So add a wheel that swings on a hairspring, the balance wheel.",
+   "visual": "The orange balance wheel comes down over the fork; hairspring breathes; swing starts.",
+   "pause": 0.7
+  },
+  {
+   "say": "Each swing flicks the fork, and the gears step once. Tick.",
+   "visual": "Slow motion from above: ruby pin enters the slot, fork flips, escape wheel steps, lock on the word Tick.",
+   "pause": 0.95
+  },
+  {
+   "say": "But left alone, friction eats the swing, and the watch dies.",
+   "visual": "FAIL. Low side view: swings shrink, wheel stops, gears stand still.",
+   "pause": 0.8
+  },
+  {
+   "say": "So its axle turns in tiny lab-made rubies, the jewels.",
+   "visual": "Macro on the axle tip: an orange ring lands round it and settles to ruby red, oil cup catching light.",
+   "pause": 0.6
+  },
+  {
+   "say": "But it still fades.",
+   "visual": "FAIL. Swing seen face-on, lasts longer, still shrinks.",
+   "pause": 0.8
+  },
+  {
+   "say": "So five times a second, the gears push back.",
+   "visual": "Just before it stops the fork kicks, and the swing climbs back to full width.",
+   "pause": 0.6
+  },
+  {
+   "say": "A tooth shoves the fork, and the fork kicks the wheel.",
+   "visual": "Extreme slow motion, one move: tooth slides along the ruby face, fork turns, pin is thrown.",
+   "pause": 0.9
+  },
+  {
+   "say": "The swing tells the gears when to move.",
+   "visual": "Same machine, wider: a warm glow runs balance to pin to fork to escape wheel to gears.",
+   "pause": 0.4
+  },
+  {
+   "say": "And the gears keep the swing alive.",
+   "visual": "The glow runs back, gears to fork to balance; the circle closes and keeps going while the machine runs.",
+   "pause": 2.2
+  },
+  {
+   "say": "Five ticks, and the hand moves one second.",
+   "visual": "Hands and dial are landing; tight on the small seconds hand making exactly five steps to the next mark.",
+   "pause": 0.7
+  },
+  {
+   "say": "The spring doesn't know what a second is. The loop does.",
+   "visual": "Pull back to the whole watch; balance beating in the open dial.",
+   "pause": 0.6
+  },
+  {
+   "say": "Which part would you never have thought of?",
+   "visual": "Settles into the exact framing of line 1.",
+   "pause": 0.7
+  }
+ ],
+ "cues": [
+  {"line": 2, "at": "end", "offset": -0.013, "sound": "whoosh", "gain": -9},
+  {"line": 3, "at": "end", "offset": 0.056, "sound": "pop", "gain": -13},
+  {"line": 5, "at": "end", "offset": 0.035, "sound": "fork_catch.wav", "gain": -9},
+  {"line": 10, "at": "end", "offset": -0.031, "sound": "tick_slow.wav", "gain": -11},
+  {"line": 13, "at": "end", "offset": 0.37, "sound": "swoosh", "gain": -12},
+  {"line": 17, "at": "end", "offset": 0.034, "sound": "tick_run.wav", "gain": -15},
+  {"line": 17, "at": "end", "offset": 2.034, "sound": "dial_land.wav", "gain": -12},
+  {"line": 18, "at": "end", "offset": -0.267, "sound": "tick_five.wav", "gain": -14}
+ ]
+}

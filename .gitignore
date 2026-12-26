@@ -1,0 +1,9 @@
+*.mp3
+*.wav
+*.mp4
+sfx/
+frames/
+__pycache__/
+*.blend
+*.blend1
+build/
