@@ -22,7 +22,7 @@ def layer(kind, text, orange=()):
     if kind == "head":
         w = text.split(); k = len(w) // 2              # two lines, centred over the dark top of the frame
         for i, ln in enumerate((" ".join(w[:k]), " ".join(w[k:]))):
-            d.text((540, 335 + i * 106), ln, font=F("ExtraBold", 108), fill="white", anchor="mm", stroke_width=7, stroke_fill=INK)
+            d.text((540, 372 + i * 104), ln, font=F("ExtraBold", 108), fill="white", anchor="mm", stroke_width=7, stroke_fill=INK)
     elif kind == "cap":
         f = F("ExtraBold", 74); W = d.textlength(text, font=f)
         if W > 860: f = F("ExtraBold", int(74 * 860 / W))
