@@ -628,7 +628,7 @@
  "sfx": [
   {
    "sound": "whoosh-cinematic",
-   "at": 4.553
+   "at": 4.473
   },
   {
    "sound": "thud",
@@ -644,11 +644,11 @@
   },
   {
    "sound": "gen/flameout.wav",
-   "at": 25.327
+   "at": 25.317
   },
   {
    "sound": "suspense-sting",
-   "at": 32.956
+   "at": 32.546
   },
   {
    "sound": "ding",
@@ -656,7 +656,7 @@
   },
   {
    "sound": "gen/spoolup.wav",
-   "at": 57.238
+   "at": 55.596
   }
  ],
  "voice": "Kokoro am_adam, pitched up 14%",

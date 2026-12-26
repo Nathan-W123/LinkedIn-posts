@@ -10,21 +10,21 @@ A0, A1 = np.radians(158), np.radians(360)          # casings cover A0..A1; the r
 cutface = dict(color=(.83, .82, .80), metal=.25, rough=.38)
 M = dict(
     vane=dict(color=(.62, .64, .67), metal=1., rough=.30, brush=.04, brushf=60, smudge=.4),
-    cowl=dict(color=(.42, .43, .45), metal=1., rough=.34, brush=.05, brushf=300, smudge=.5, firelit=0.),
-    shaft_lp=dict(color=(.80, .74, .64), metal=1., rough=.20, brush=.035, brushf=420, smudge=.3),
+    cowl=dict(color=(.42, .43, .45), metal=1., rough=.34, brush=.05, brushf=300, smudge=.1, firelit=0.),
+    shaft_lp=dict(feat=4, color=(.80, .74, .64), metal=1., rough=.20, brush=.035, brushf=420, smudge=.3),
     titanium=dict(color=(.50, .49, .475), metal=1., rough=.32, brush=.05, brushf=60, smudge=.5),
     steel=dict(color=(.66, .67, .68), metal=1., rough=.24, brush=.06, brushf=420, smudge=.4),
     dark=dict(color=(.30, .31, .33), metal=1., rough=.36, brush=.05, brushf=420, smudge=.5),
     nickel=dict(color=(.66, .56, .45), metal=1., rough=.31, brush=.05, brushf=60, smudge=.6),
     nickelcase=dict(firelit=.35, color=(.43, .385, .33), metal=1., rough=.36, brush=.08, brushf=420, smudge=.25),
     alu=dict(color=(.86, .87, .88), metal=1., rough=.16, brush=.06, brushf=420, smudge=.4),
-    paint=dict(firelit=0., color=(.78, .79, .80), metal=0., rough=.30, brush=0., smudge=.25),
+    paint=dict(firelit=0., color=(.33, .38, .46), metal=.9, rough=.17, brush=0., smudge=.05),
     liner=dict(color=(.20, .215, .235), metal=.6, rough=.42, brush=.05, brushf=300, smudge=.35),
     frame=dict(firelit=0., cut=dict(color=(.10, .11, .125), metal=.5, rough=.5), color=(.10, .11, .125), metal=.55, rough=.45, brush=.03, smudge=.4),
     composite=dict(color=(.055, .060, .068), metal=.0, rough=.26, brush=0., smudge=.5),
     spinner=dict(color=(.035, .038, .043), metal=.1, rough=.22, brush=0., smudge=.2, feat=3),
     ceramic=dict(color=(.30, .235, .17), metal=.25, rough=.46, brush=.04, brushf=200, smudge=.5),
-    shaft=dict(color=(.72, .72, .73), metal=1., rough=.20, brush=.035, brushf=420, smudge=.3),
+    shaft=dict(feat=4, ghost_color=(1.5, 1.9, 2.5), color=(.72, .72, .73), metal=1., rough=.20, brush=.035, brushf=420, smudge=.3),
     brass=dict(color=(.80, .62, .36), metal=1., rough=.26, brush=.03, smudge=.4),
 )
 
@@ -82,11 +82,12 @@ def static_arc(n, margin=.35):
 
 
 @functools.lru_cache(4)
-def build(cut=True):
+def build(cut=True, nozzle=False):
+    """nozzle=True: the simple cone nozzle the core wears before the second turbine exists (shot 14)"""
     P = []; add = P.append; arc = CUTARC if cut else {}
     tag = lambda *t: ['engine', *t]
     # --- blade rows
-    LOOK = {'fan': ('titanium', 15, 11), 'fan outlet guide vane': ('vane', 10, 5)}
+    LOOK = {'fan': ('titanium', 15, 11), 'fan outlet guide vane': ('vane', 10, 5), 'HPT rotor': ('nickel', 20, 7)}
     for r in E['rows']:
         n = r['name']; s = short(n); rot = r['spool'] != 'static'; fam = s.split('.')[0]
         hot = 'PT' in n or 'turbine' in n; mat, nc, ns = LOOK.get(n, ('nickel' if hot else ('titanium' if fam == 'lpc' or s in ('hpc.r1', 'hpc.r2', 'hpc.r3') else 'steel'), 9 if hot else 7, 3 if hot else 4))
@@ -144,6 +145,14 @@ def build(cut=True):
     c = G['lpt_casing']; add(part('lpt.casing', shell(np.array(c['x']), np.array(c['r_inner'])+.010, .010, bevel=.002, seg=104, **arc), M['nickelcase'], tags=tag('casing', 'turbine', 'lpt', 'step_g')))
     add(part('exhaust.hub', shell(np.linspace(xl1+.006, xe, 20), hub(np.linspace(xl1+.006, xe, 20)), .010, bevel=0, seg=104), M['nickelcase'], tags=tag('exhaust', 'step_g'))); wall('exhaust.nozzle', G['lpt_casing']['x'][-1], xe-.004, lambda x: tip(x)+.008, .008, 'nickelcase', ('exhaust', 'casing', 'step_g'))
     c = G['exhaust_cone']; add(part('exhaust.cone', lathe(np.r_[np.c_[c['x'], np.maximum(c['r'], 0)], [(c['x'][0], 0)]], bevel=0, seg=104), M['nickelcase'], tags=tag('exhaust', 'step_g')))
+    # --- straight duct walls that flare open in shot 8 (hidden elsewhere: tag 'duct')
+    x = np.linspace(1.385, 1.80, 40)
+    add(part('duct.outer', shell(x, np.full(40, .268), .006, bevel=.001, seg=160, **arc), M['steel'], tags=['engine', 'duct'])); add(part('duct.inner', shell(x, np.full(40, .234), .006, bevel=.001, seg=160, **arc), M['steel'], tags=['engine', 'duct']))
+    if nozzle:
+        x = np.linspace(1.856, 2.50, 26); u = (x-x[0])/(x[-1]-x[0]); f = u*u*(3-2*u)
+        add(part('nozzle', shell(x, .356-.176*f, .010, bevel=.002, seg=160, **arc), M['nickelcase'], tags=['engine', 'nozzle'])); add(part('nozzle.lip', lathe([(2.49, .168), (2.515, .168), (2.515, .186), (2.49, .186)], bevel=.002, seg=160, **arc), M['steel'], tags=['engine', 'nozzle']))
+        q = np.linspace(0, 1, 20); add(part('nozzle.cone', lathe(np.r_[np.c_[1.856+.50*q, .30*np.sqrt(np.maximum(1-q**1.6, 0))], [(1.856, 0)]], bevel=0, seg=128), M['nickelcase'], tags=['engine', 'nozzle']))
+    else: P = [p for p in P if 'nozzle' not in p['tags']]
     return P
 
 
@@ -240,8 +249,11 @@ def cooled_blade_row(n=5):
     for i in range(n):
         hero = i == n//2; nm = 'blade' if hero else f'neighbour{i}'; tg = ['blade' if hero else 'neighbour']; a = (i-n//2)*da
         Pp.append(part(nm, merge(skin, face), mat, angle=a, tags=tg)); Pp.append(part(nm+'.passages', tidy(merge(*W)), inner, angle=a, tags=tg+['passages'])); Pp.append(part(nm+'.lid', tidy(lid), mat, angle=a, tags=tg+['lid']))
-    hub = [(q*S, np.interp(q, [-.02, .02], [row['r_hub_le'], row['r_hub_te']])*S) for q in (-.12, .12)]
-    Pp.append(part('platform', lathe([(hub[0][0], 7.2), (hub[1][0], 7.2), hub[1], hub[0]], a0=-1.15, a1=1.15, seg=600, bevel=.012), dict(M['nickel'], color=(.28, .25, .22), brush=.0, rough=.42, smudge=.15), tags=['platform']))
+    hub = [(q*S, np.interp(q, [-.02, .02], [row['r_hub_le'], row['r_hub_te']])*S) for q in (-.12, -.02, .02, .12)]
+    Pp.append(part('platform', lathe([(hub[0][0], 7.0), (hub[-1][0], 7.0), *hub[::-1]], a0=-1.3, a1=1.3, seg=600, bevel=.012), dict(M['nickel'], color=(.28, .25, .22), brush=.0, rough=.42, smudge=.15), tags=['platform', 'channel']))
+    dk = dict(M['nickel'], color=(.17, .155, .14), brush=.03, brushf=22, rough=.40, smudge=.2)
+    for nm, u, v in (('up', -4.6, hub[0][0]-.02), ('down', hub[-1][0]+.02, 3.6)): Pp.append(part('hub.'+nm, lathe([(u, 7.0), (v, 7.0), (v, hub[0 if nm == 'up' else -1][1]), (u, hub[0 if nm == 'up' else -1][1])], a0=-1.3, a1=1.3, seg=600, bevel=.02), dk, tags=['channel']))
+    for nm, u, v in (('ring', -4.6, 3.6),): Pp.append(part('overhead.'+nm, lathe([(u, 8.61), (v, 8.61), (v, 8.85), (u, 8.85)], a0=-1.3, a1=1.3, seg=600, bevel=.008), dk, tags=['channel', 'overhead']))
     return Pp
 
 
@@ -363,4 +375,34 @@ def can_paths(n=420, m=130, seed=6):
         x2 = np.linspace(xe+.03, 1.745, 4); f = np.clip((re-ri(xe))/(ro(xe)-ri(xe)), .12, .88); P += [(q, ri(q)+(ro(q)-ri(q))*f, .6+.6*(q-xe), 2.3) for q in x2]; P += [(1.80, .308+.026*f, 1.5, 2.), (1.86, .308+.026*f, 1.6, 1.8)]
         A = np.array(P); tt = np.linspace(0, len(A)-1, 160); from scipy.interpolate import PchipInterpolator as Q3; Z = np.stack([Q3(np.arange(len(A)), A[:, j])(tt) for j in range(4)], 1); an = a0+rng.normal(0, .006)+swirl*np.clip(Z[:, 0]-1.5, 0, .06)
         out.append(_resample(np.c_[Z[:, 0], Z[:, 1]*np.cos(an), Z[:, 1]*np.sin(an)], m, Z[:, 3], Z[:, 2]))
+    return np.array(out, np.float32)
+
+
+def feed_paths(n=260, m=110, seed=8):
+    """Cooling air from the last compressor row, inward past the can along the shaft, and out along the turbine disc to the blade roots."""
+    rng = np.random.default_rng(seed); out = []; r = _row(); xc = r['x_centre']
+    for _ in range(n):
+        g = rng.random(); a = np.radians(rng.uniform(5, 150)); A = np.array([(1.20, .262+.010*g), (1.36, .240+.012*g), (1.42, .222), (1.455, .165+.01*g), (1.49, .135+.015*g), (1.60, .125+.025*g), (1.70, .125+.025*g), (1.765, .150), (1.785, .20), (1.795, .26), (xc-.018, .300), (xc-.012+.02*g, .318)])
+        t = np.linspace(0, len(A)-1, 90); Z = PchipInterpolator(np.arange(len(A)), A)(t); q = a+rng.normal(0, .02)*np.sin(Z[:, 0]*6); out.append(_resample(np.c_[Z[:, 0], Z[:, 1]*np.cos(q), Z[:, 1]*np.sin(q)], m, np.full(90, .9)))
+    return np.array(out, np.float32)
+
+
+def straight_paths(n=420, m=130, seed=6, wide=False):
+    """air behind the compressor: straight through a narrow ring, or (wide) spreading as the walls open"""
+    rng = np.random.default_rng(seed); out = []
+    for _ in range(n):
+        g = rng.random(); a = np.radians(rng.choice([rng.uniform(328, 358.5), rng.uniform(159.5, 200), rng.uniform(200, 328), rng.uniform(2, 60)], p=[.45, .12, .23, .20])); r0 = .2385+.018*g; r1 = .185+.145*g if wide else .238+.026*g; e = .305+.03*g if wide else r1
+        A = np.array([(1.20, .262+.012*g, 1.6), (1.385, r0, 1.6), (1.41, r0, 1.5), (1.52, r1, .5 if wide else 1.6), (1.70, r1, .45 if wide else 1.6), (1.80, e, .9 if wide else 1.6), (1.90, e, 1.3 if wide else 1.6)])
+        t = np.linspace(0, len(A)-1, 120); Z = PchipInterpolator(np.arange(len(A)), A)(t); out.append(_resample(np.c_[Z[:, 0], Z[:, 1]*np.cos(a), Z[:, 1]*np.sin(a)], m, np.full(120, 1.), Z[:, 2]))
+    return np.array(out, np.float32)
+
+
+def eddy_paths(x0=2.52, n=300, m=260, seed=12, reach=3.2):
+    """Still air torn along by a thin jet: drawn in from the side, then rolled over and over in growing loops."""
+    rng = np.random.default_rng(seed); out = []
+    for i in range(n):
+        s0 = rng.uniform(0, .72)*reach; a = np.radians(rng.uniform(-105, 105)); u = np.linspace(0, 1, m); R = lambda s: .15+.17*s; turns = rng.uniform(1.6, 3.2)
+        s = s0+(reach*rng.uniform(.35, .6))*u**1.25; k = np.clip((u-.22)/.2, 0, 1); k = k*k*(3-2*k); size = (.05+.125*(s-0)/1.)*k*rng.uniform(.55, 1.15); w = 2*np.pi*turns*u+rng.uniform(0, 6.3)
+        r = R(s)*(1+.25*rng.random())+(1-k)*rng.uniform(.5, 1.1)*(1-u)+size*np.cos(w); x = x0+s-size*np.sin(w); q = a+.25*np.sin(w*.5+i)*k; r = np.maximum(r, .03)
+        out.append(np.c_[x, r*np.cos(q), r*np.sin(q), np.where(rng.random() < .22, 1.45, .02)*np.ones(m)])
     return np.array(out, np.float32)

@@ -103,6 +103,7 @@ class Renderer:
     # ---- one finished frame, linear light accumulated over sub-frames
     def frame(s, scene, t, sub=8, fps=30):
         ctx = s.ctx; g = scene.globals(t); s.fS.use(); s.fS.clear(); asp = s.w/s.h
+        if any(.001 < q < .999 for p in scene.parts(t) for q in (p['fade'], p['ghost'] if p['ghost'] < .5 else 1)): sub *= 2      # parts dissolving: twice the samples, no visible dither
         shut = g['shutter']/fps
         for i in range(sub):
             ts = t+((i+.5)/sub-.5)*shut; s._sub(scene, ts, i, sub, asp, scene.globals(ts))
@@ -125,7 +126,7 @@ class Renderer:
     def _sub(s, scene, t, i, sub, asp, g):
         ctx = s.ctx; ph = halton(i+1, 2), halton(i+1, 3)
         # camera with pixel jitter and a small lens
-        eye, tgt = np.asarray(g['eye'], float), np.asarray(g['target'], float); V = look(eye, tgt, math.radians(g['roll'])); dist = g['focus'] or np.linalg.norm(tgt-eye)
+        eye, tgt = np.asarray(g['eye'], float), np.asarray(g['target'], float); V = look(eye, tgt, math.radians(g['roll']), g['up']); dist = g['focus'] or np.linalg.norm(tgt-eye)
         P = persp(g['fov'], asp, g['near'], g['far']); P[0, 2] += (ph[0]-.5)*2/s.w; P[1, 2] += (ph[1]-.5)*2/s.h
         la, lr = 2.39996*i+.4, math.sqrt((i+.5)/sub)*g['lens']; dx, dy = lr*math.cos(la), lr*math.sin(la)
         Sh = np.eye(4); Sh[0, 2], Sh[1, 2] = -dx/dist, -dy/dist; Sh[0, 3], Sh[1, 3] = -dx, -dy; P = P@Sh; eye2 = eye+V[0, :3]*dx+V[1, :3]*dy
@@ -143,7 +144,7 @@ class Renderer:
         parts = sorted(parts, key=lambda p: float(np.linalg.norm(eye2-np.array([.5*sum(s.mesh(p['mesh_id'], p['mesh']).x)+p['offset'][0], 0, 0]))-.8*s.mesh(p['mesh_id'], p['mesh']).rmax*(1 if p['spool'] else -1)))      # near first: hidden pixels are never shaded
         # g-buffer
         s.fG.use(); s.fG.clear(0, 0, 0, 0, depth=1.); s.nz.use(0)
-        s.set(s.p_g, nz=0, eye=eye2, V3=V[:3, :3], subk=float(i), subf=(i*.61803) % 1, ftime=t)
+        s.set(s.p_g, nz=0, eye=eye2, V3=V[:3, :3], subk=float(i), subf=(i+.5)/sub+(int(t*30+.5)*.61803) % 1, ftime=t)
         for p in parts:
             if p['fade']*(1-p['ghost']) > .001: s._draw(s.p_g, 'g', p, VP, True)
         # light
@@ -176,14 +177,14 @@ class Renderer:
             if tx is None or tx.width != len(A): tx = s.cache['fire'] = s.ctx.texture((len(A), 1), 4, dtype='f4'); tx.repeat_x = False
             tx.write(A.tobytes()); tx.filter = (moderngl.LINEAR,)*2
             s.fF.use(); ctx.disable(moderngl.BLEND); s.tZ.use(0); s.nz.use(1); tx.use(2)
-            s.set(s.p_fire, gZ=0, nz=1, tab=2, iVP=iVP, eye=eye2, box=(f['x0'], f['x1'], float(A[:, 1].max()*1.25), f['source']), ft=f['travel'], clock=f['clock'], smoke=f['smoke'], subk=float(i), scale=f['scale'], stretch=f['stretch'], swirl=f['swirl'], erode=f['erode'], dens=f['density'], bright=f['bright'], two=float(f['both']), steps=f['steps'], dim=g['dim']*f['dimmed'], sect=f['sector'], cells=f['cells'], jres=(s.w, s.h))
+            s.set(s.p_fire, gZ=0, nz=1, tab=2, iVP=iVP, eye=eye2, box=(f['x0'], f['x1'], float(A[:, 1].max()*1.25), f['source']), ft=f['travel'], clock=f['clock'], smoke=f['smoke'], subk=float(i), scale=f['scale'], stretch=f['stretch'], swirl=f['swirl'], erode=f['erode'], dens=f['density'], bright=f['bright'], two=float(f['both']), steps=f['steps'], dim=g['dim']*f['dimmed'], sect=f['sector'], cells=f['cells'], wall=f['wall'], jres=(s.w, s.h))
             s.va[s.p_fire].render(vertices=3)
             s.fL.use(); ctx.enable(moderngl.BLEND); s.tF.use(0); s.set(s.p_b, t=0, k=1.); s.va[s.p_b].render(vertices=3)
         ctx.disable(moderngl.BLEND); s.fLz.depth_mask = True
 
     def _draw(s, prog, which, p, VP, gb=False):
         m = s.mesh(p['mesh_id'], p['mesh']); n = p['n']; M = p['mat']
-        s.set(prog, VP=VP, a0=p['angle']+p['spin'], da=p['da'], off=p['offset'], grow=p.get('grow', 1.), bend=p.get('bend', (0, 0, 7.64, 8.43)), nholes=len(M.get('holes', ())))
+        s.set(prog, VP=VP, a0=p['angle']+p['spin'], da=p['da'], off=p['offset'], grow=p.get('grow', 1.), flare=p['flare'], bend=p.get('bend', (0, 0, 7.64, 8.43)), nholes=len(M.get('holes', ())))
         if M.get('holes') and 'holes' in prog: prog['holes'].value = [tuple(map(float, h)) for h in (list(M['holes'])+[(0, 1, 0, 0)]*8)[:8]]
         if gb:
             c = M.get('cut', CUT)

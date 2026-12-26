@@ -4,7 +4,7 @@
 
 coastdown.wav  compressor with nothing driving it          (line 5)
 flameout.wav   fire rumble swallowed by a rush of air, cut  (line 8)
-spoolup.wav    fan, compressor and jet up to full speed     (line 17, payoff)
+spoolup.wav    fan, compressor and jet up to full speed     (from the fan locking, line 16, to the payoff)
 Pitches are scaled (PITCH) and times stretched; blade-count ratios, shaft ratio and curve shapes are the model's.
 300-3000 Hz is held down while the narrator speaks. Seeded, so every run is identical.
 """
@@ -80,7 +80,7 @@ def flameout(T=1.98):
     finish('flameout', y, db(-7), tail=.5, fade=(.15, .06))             # torn off in 60 ms, then nothing
 
 
-def spoolup(T=5.7, gap=(3.62, 3.95), full=3.3):
+def spoolup(T=7.15, gap=(5.2, 5.55), full=3.6):
     """rises on the model's curve (its seconds 4 to 12.5) in `full` s; the voice band opens only in the wordless gap"""
     n = int(T*SR); t = np.arange(n)/SR; c = TR['spool_up']; m = 4+8.5*np.minimum(t/full, 1.17)
     vh, vl = (np.interp(m, c['t'], c[k]) for k in ('hp_speed_fraction', 'lp_speed_fraction'))
@@ -90,7 +90,7 @@ def spoolup(T=5.7, gap=(3.62, 3.95), full=3.3):
     gust = np.clip(1+.12*slow(n, 3)+.08*slow(n, 11), .5, 1.6)
     jet = (noise(n, 60, 420, .8)*1.1+noise(n, 300, 2600, 1.2)*.8+noise(n, 2600, 9000, 1.2)*.24)*gust*(.16+.84*vl**1.6)
     o = ramp(t, *gap); y = .4*whine+.5*hum+(.55*fan+.6*buzz)*vl**2+.9*jet
-    level = (.72+.28*o)*(1-.9*ramp(t, 4.75, T))                           # low under the words, full in the gap, away before the last line
+    level = (.72+.28*o)*(1-.9*ramp(t, 6.35, T))                           # low under the words, full in the gap, away before the last line
     finish('spoolup', y*level, db(-16)+(1-db(-16))*o, fade=(.25, .25))
 
 

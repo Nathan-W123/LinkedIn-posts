@@ -7,7 +7,7 @@ shadows and depth of field in one go.
 | File | What |
 |---|---|
 | render.py | command line: `--look`, `--stills`, `--frames a:b` (b not included), `--scale`, `--sub`, `--shots module`, `--set exposure=1.2` |
-| shots.py | the Reel, one function per shot; every time comes from ../audio/beats.json (`cut`, `cap`). Shots 16a, 16b, 17 and 1 share one clock, and 17 and 1 share one camera speed, which is what makes the loop seamless; sound cues come from ../audio/story.json (`cue`) |
+| shots.py | the Reel, one function per shot; every time comes from ../audio/beats.json (`cut`, `cap`). Shots 16a, 16b, 17 and 1 share one clock, and 17 and 1 share one camera speed, which is what makes the loop seamless; `python3 video/shots.py` prints the event times (locks, flame lit/out, spin-ups) for the sound |
 | demo.py | smallest working shots file; copy its pattern into shots.py (render.py loads `shots` and calls `at(t)`) |
 | look.py | the approved looks: hero, tube, compressor, film, can, corkscrew. Start every shot from one of these |
 | scene.py | Scene (parts, camera, lights, flows, fires), its defaults, Timeline (shots + captions + names + headline) |

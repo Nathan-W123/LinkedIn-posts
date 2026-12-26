@@ -11,10 +11,11 @@ out vec2 uv; void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_P
 
 MESH_VS = '''#version 450
 layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 t;
-uniform mat4 VP; uniform float a0,da; uniform vec3 off; uniform float grow; uniform vec4 bend; // tip shift along x and z, between radii z and w
+uniform mat4 VP; uniform float a0,da; uniform vec3 off; uniform float grow; uniform vec3 flare; // radius change (m) reached between x = flare.y and flare.z
+ uniform vec4 bend; // tip shift along x and z, between radii z and w
 out vec3 vP; out vec3 vN; out vec3 vT; out vec3 vO; flat out float vI;
 void main(){ float a=a0+da*float(gl_InstanceID),c=cos(a),s=sin(a);
- vec3 q=p,m=n; if(grow!=1.) q.yz*=grow;
+ vec3 q=p,m=n; if(grow!=1.) q.yz*=grow; if(flare.x!=0.) q.yz+=normalize(q.yz)*flare.x*smoothstep(flare.y,flare.z,q.x);
  if(bend.x!=0.||bend.y!=0.){ float h=bend.w-bend.z,u=max((length(p.yz)-bend.z)/h,0.),f=u*u,g=2.*u/h; vec2 b=bend.xy; q.x+=b.x*f; q.z+=b.y*f; q.y-=dot(b,b)*.667*u*u*u/h; m.y-=(b.x*n.x+b.y*n.z)*g; }
  q=vec3(q.x,q.y*c-q.z*s,q.y*s+q.z*c)+off;
  vP=q; vN=vec3(m.x,m.y*c-m.z*s,m.y*s+m.z*c); vT=t; vO=p; vI=float(gl_InstanceID);
@@ -78,7 +79,9 @@ void main(){
  } else if(glow>0.){ T*=(.72+.5*dot(gdir,vec3(vT.y,1.-vT.x,tx.z)))*(.86+.28*tx.y); }
  if(cut) T*=.45;
  if(T>0.) e+=heat(T)*(.55+.45*max(dot(N,V),0.));
- if(accent>0.){ float a=accent; alb=mix(alb,vec3(1.,.47,.13)*(cut?.8:1.),a); met=mix(met,.25,a); r=mix(r,.40,a); e=mix(e,vec3(1.,.42,.10)*.09,a); }
+ if(accent>0.){ float a=accent; alb=mix(alb,vec3(1.,.47,.13)*(cut?.8:1.),a); met=mix(met,.25,a); r=mix(r,.40,a); e=mix(e,vec3(1.,.42,.10)*.045,a); }
+ if(feat==4&&!cut){ // timing marks, so a smooth shaft is seen to turn
+   float w=fract(atan(vO.z,vO.y)/(2.*PI)*3.+vO.x*1.1); float k=smoothstep(0.,.02,w)*smoothstep(.26,.24,w); alb*=1.-.80*k; r=mix(r,.5,k); e*=1.-.8*k; }
  gA=vec4(clamp(alb,0.,1.),met); gN=vec4(V3*N,clamp(r,.06,1.)); gE=vec4(e,accent*.98+2.*floor(lit*10.+.5));
 }'''
 
@@ -146,7 +149,7 @@ void main(){
   vec3 F=F0+(1.-F0)*pow(1.-max(dot(V,H),0.),5.); c+=Lcol*s*nl_*(alb*(1.-met)/PI+min(D*G,14.)*F); }
  float lit=floor(EM.a*.5)/10., acc=clamp((EM.a-20.*lit)/.98,0.,1.);
  // light thrown by the fire
- for(int i=0;i<nl;i++){ vec3 l=fl[i].xyz-X; float l2=dot(l,l); l/=sqrt(l2); float n=max(dot(N,l)*.8+.2,0.)*exp(-l2/(flr*flr)); vec3 H=normalize(l+V); float nh=max(dot(N,H),0.); float a=max(r*r,.24),q=nh*nh*(a*a-1.)+1.;
+ for(int i=0;i<nl;i++){ vec3 l=fl[i].xyz-X; float l2=dot(l,l); l/=sqrt(l2); float n=max(dot(N,l)*.92+.08,0.)*exp(-l2/(flr*flr)); vec3 H=normalize(l+V); float nh=max(dot(N,H),0.); float a=max(r*r,.24),q=nh*nh*(a*a-1.)+1.;
   c+=lit*flc[i]*fl[i].w/(l2+.03)*n*(.25+.75*ao)*(alb*.45/PI+.18*a*a/(PI*q*q)*F0); }
   
  c+=EM.rgb;
@@ -159,6 +162,7 @@ in vec3 vP; in vec3 vN; in vec3 vT; in vec3 vO; out vec4 o; uniform vec3 eye; un
 void main(){ vec3 N=normalize(vN),V=normalize(eye-vP); float nv=abs(dot(N,V)); if(dot(N,V)<0.)N=-N; vec3 R=W2S*reflect(-V,N);
  vec3 e=texture(env,vec3(atan(R.x,R.z)/(2.*PI)+.5,acos(clamp(R.y,-1.,1.))/PI,2.2/8.)).rgb; float f=pow(1.-nv,2.6);
  float rg=0.; if(feat==2&&vT.z<.5){ float h=1e3; for(int i=0;i<8;i++){ vec4 q=frow[i]; if(q.x*vT.x<0.&&abs(q.x)>.05) continue; float n=(vT.y-q.y)/q.z,id=clamp(floor(n+.5),0.,q.w-1.); h=min(h,length(vec2(abs(vT.x)-abs(q.x),(n-id)*q.z*cools))/coolr); } rg=smoothstep(.75,1.,h)*smoothstep(1.45,1.1,h); }
+ if(feat==4){ float w=fract(atan(vO.z,vO.y)/(2.*PI)*3.+vO.x*1.1); rg=max(rg,.8*smoothstep(0.,.02,w)*smoothstep(.26,.24,w)*step(dot(vN,V),1.)); }
  float k=ghost*fade; e+=rg*vec3(1.6,2.2,3.); f=max(f,rg*.5); o=vec4((e*(.022+.22*f)+gcol*(.015+.42*f))*k*mix(1.,.45,dim),1.-k*(.04+.22*f)); }'''
 
 # flow: each path is a row of the texture (xyz, temperature), columns equally spaced in time
@@ -177,7 +181,8 @@ void main(){ float id=float(gl_InstanceID),row=mod(id,npath),k=floor(id/npath); 
  vec3 T=b.xyz-b0.xyz+1e-6; vec3 V=eye-a.xyz; vec3 S=normalize(cross(T,V)+1e-7); float D=length(V);
  float w=width*mix(.45,1.6,r3*r3)*(.35+.65*smoothstep(0.,.8,u)); float mn=D*pxs.x*.9; float kk=min(w/mn,1.); w=max(w,mn);
  float al=alpha*pow(u,1.5)*smoothstep(1.,.93,u)*kk*mix(.45,1.35,r2); al*=smoothstep(0.,.04,s)*smoothstep(1.,.95,s);
- if(a.x<clipx.x||a.x>clipx.y) al=0.; if(s<0.||s>1.) al=0.; al*=smoothstep(reveal,reveal-.04,s);
+ if(a.x<clipx.x||a.x>clipx.y) al=0.; if(s<0.||s>1.) al=0.; al*=smoothstep(reveal,reveal-.04,s); al*=smoothstep(w*8.,w*30.,D);   // no streak pops up right at the lens
+
  vC=vec4(tcol(a.w)*al,al); vU=vec2(side,u); gl_Position=VP*vec4(a.xyz+S*side*w,1); }'''
 FLOW_FS = '''#version 450
 in vec4 vC; in vec2 vU; out vec4 o; uniform float dim; void main(){ if(vC.a<=.0005||vC.a>2.||abs(vU.x)>1.) discard;   /* sliver triangles can extrapolate to huge values */ float d=1.-vU.x*vU.x; float g=d*d; o=vec4(vC.rgb*(g+.55*g*g*g*g)*mix(1.,.5,dim),1.-.25*min(vC.a*g,1.)); }'''
@@ -185,7 +190,7 @@ in vec4 vC; in vec2 vU; out vec4 o; uniform float dim; void main(){ if(vC.a<=.00
 # fire in an annulus around the x axis. table: (r_in, r_out, density, temperature) over x0..x1
 FIRE_FS = COMMON + '''
 in vec2 uv; out vec4 o; uniform sampler2D gZ; uniform sampler3D nz; uniform sampler2D tab; uniform mat4 iVP; uniform vec3 eye; uniform vec4 box; // x0,x1,rmax,xs(source)
-uniform float clock,smoke; uniform float ft,subk,scale,stretch,swirl,erode,dens,bright,two; uniform int steps; uniform float dim; uniform vec2 jres; uniform vec4 sect,cells; uniform vec2 frame; 
+uniform float clock,smoke; uniform float ft,subk,scale,stretch,swirl,erode,dens,bright,two; uniform int steps; uniform float dim; uniform vec2 jres; uniform vec4 sect,cells; uniform vec3 wall; // solid wall: inner radius between x = wall.y and wall.z uniform vec2 frame; 
 void main(){ ivec2 ip=ivec2(uv*jres); float d=texelFetch(gZ,ip,0).r; vec4 a=iVP*vec4(uv*2.-1.,d*2.-1.,1),b=iVP*vec4(uv*2.-1.,-1.,1); vec3 q=a.xyz/a.w; vec3 ro=eye; vec3 rd=q-ro; float tm=length(rd); rd/=tm;
  // cylinder and slab
  float A=dot(rd.yz,rd.yz),B=dot(ro.yz,rd.yz),C=dot(ro.yz,ro.yz)-box.z*box.z; float D=B*B-A*C; o=vec4(0,0,0,1); if(D<=0.) return; D=sqrt(D);
@@ -197,6 +202,7 @@ void main(){ ivec2 ip=ivec2(uv*jres); float d=texelFetch(gZ,ip,0).r; vec4 a=iVP*
   float an=swirl*(p.x-box.w)*sg; float cs=cos(an),sn=sin(an); vec3 y=vec3((p.x-adv)*stretch,p.y*cs-p.z*sn,p.y*sn+p.z*cs)*scale;
   vec3 n0=textureLod(nz,y*.5+vec3(0,clock*.07,0),0.).rgb; vec3 n1=textureLod(nz,y+vec3(-.35*adv*scale*stretch*.3,0,0)+(n0-.5)*.34,0.).rgb;
   float n=n0.x*.55+n1.y*.45; n=n*.72+.28*textureLod(nz,y*2.7+(n1-.5)*.3,0.).z;
+  if(p.x>wall.y&&p.x<wall.z){ if(r>=wall.x) continue; k.z*=smoothstep(wall.x,wall.x*.955,r); }
   if(sect.w<1.){ float da=abs(mod(atan(p.z,p.y)-sect.x+3.*PI,2.*PI)-PI); k.z*=mix(sect.w,1.,smoothstep(sect.y,sect.y-sect.z,da+(n0.z-.5)*.25)); if(k.z<=.003) continue; }
   float mid=.5*(k.x+k.y),hw=.5*(k.y-k.x); float e=abs(r-mid)/hw; if(k.x<.002) e=r/k.y;
   if(cells.x>0.){ float c=.5-.5*cos((atan(p.z,p.y)-cells.y)*2.*PI/cells.x); e+=c*cells.z*(1.-smoothstep(0.,cells.w,p.x-box.w)); }

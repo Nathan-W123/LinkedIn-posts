@@ -50,12 +50,12 @@ class Lines:
 
 class Fire:
     """stations: [(x, r_in, r_out, density 0..1, temperature 0..1), ...]. source: x where it burns. both=True: it blows
-    out both ways from there. sector=(centre angle, half width, soft edge, density outside) keeps it behind a cut.
+    out both ways from there. wall=(inner radius, x0, x1): nothing burns outside it. sector=(centre angle, half width, soft edge, density outside) keeps it behind a cut.
     cells=(angle step, first angle, strength, merge length): separate flames at each injector that merge downstream. speed in m/s may be a number; travel(t) (metres) overrides it for changing speed."""
 
-    def __init__(s, stations, source, speed=1.2, both=False, scale=1.5, stretch=.55, swirl=0., erode=1., density=9., bright=1., steps=14, travel=None, dimmed=1., sector=None, cells=None, smoke=0., clock=None):
+    def __init__(s, stations, source, speed=1.2, both=False, scale=1.5, stretch=.55, swirl=0., erode=1., density=9., bright=1., steps=14, travel=None, dimmed=1., sector=None, cells=None, smoke=0., clock=None, wall=(9., 0., 0.)):
         s.st = stations; s.source = source; s.speed = speed; s.travel = travel
-        s.p = dict(both=both, scale=scale, stretch=stretch, swirl=swirl, erode=erode, density=density, bright=bright, steps=steps, dimmed=dimmed, sector=sector or (0, 9, 1, 1), cells=cells or (0, 0, 0, 1), smoke=smoke); s.clock = clock
+        s.p = dict(both=both, scale=scale, stretch=stretch, swirl=swirl, erode=erode, density=density, bright=bright, steps=steps, dimmed=dimmed, sector=sector or (0, 9, 1, 1), cells=cells or (0, 0, 0, 1), smoke=smoke, wall=wall); s.clock = clock
 
     def __call__(s, t):
         st = val(s.st, t); x0, x1 = st[0][0], st[-1][0]; T = table(st, np.linspace(x0, x1, 128)); T[:, 2:] = np.clip(T[:, 2:], 0, 1.2)

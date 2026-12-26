@@ -9,7 +9,8 @@ def smooth(u):
 
 
 EASE = {'smooth': smooth, 'linear': lambda u: min(max(u, 0.), 1.),
-        'out': lambda u: 1 - (1 - min(max(u, 0.), 1.)) ** 3, 'in': lambda u: min(max(u, 0.), 1.) ** 3}
+        'out': lambda u: 1 - (1 - min(max(u, 0.), 1.)) ** 3, 'in': lambda u: min(max(u, 0.), 1.) ** 3,
+        'lock': lambda u: 1 - (1 - min(max(u, 0.), 1.)) ** 1.35}     # lock: arrives with speed left and stops dead, so the contact has one clear moment
 
 
 def K(*keys, ease='smooth'):
