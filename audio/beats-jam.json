@@ -18,12 +18,12 @@
   {
    "n": 2,
    "start": 3.872,
-   "end": 5.773,
-   "line": "If someting did push it, di note dead.",
+   "end": 5.962,
+   "line": "If someting did a push it, di note woulda dead.",
    "visual": "",
    "equation": "",
    "main_line": "If anything was, the note would die.",
-   "speed": 1
+   "speed": 1.05
   },
   {
    "n": 3,
@@ -219,18 +219,23 @@
   },
   {
    "start": 3.87,
-   "end": 4.55,
+   "end": 4.49,
    "text": "If someting did"
   },
   {
-   "start": 4.55,
-   "end": 5.01,
-   "text": "push it,"
+   "start": 4.49,
+   "end": 4.99,
+   "text": "a push it,"
   },
   {
-   "start": 5.01,
-   "end": 5.77,
-   "text": "di note dead."
+   "start": 4.99,
+   "end": 5.57,
+   "text": "di note woulda"
+  },
+  {
+   "start": 5.57,
+   "end": 5.96,
+   "text": "dead."
   },
   {
    "start": 6.12,
