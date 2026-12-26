@@ -24,7 +24,7 @@ export const MATS={
   maple:()=>S(0xe6c99c,.42,0,{map:tex.maple}),beech:()=>S(0xd9b487,.45,0,{map:tex.maple}),pear:()=>S(0x94664a,.4,0,{map:tex.maple}),
   spruce:()=>S(0xd9b67e,.72,0,{map:tex.spruce}),felt:()=>S(0xf1ece0,.96,0,{bumpMap:tex.felt,bumpScale:1.6}),red:()=>S(0x9c2f2a,.95,0,{bumpMap:tex.felt,bumpScale:1.2}),green:()=>S(0x3f6b4c,.95,0,{bumpMap:tex.felt,bumpScale:1.2}),
   leather:()=>S(0xb98d62,.85,0,{bumpMap:tex.felt,bumpScale:.6}),brass:()=>S(0xe3b556,.24,1),steel:()=>S(0xe6eaee,.3,1),rail:()=>S(0x3b332d,.5,0,{map:tex.maple}),
-  lacquer:()=>S(0x0d0b0b,.22,0),ivory:()=>S(0xdcd6c9,.4,0),ebony:()=>S(0x121112,.28,0),gold:()=>S(0xa57c38,.52,.85),pad:()=>S(0x9fb2c2,.62,0),joint:()=>S(0x6d8093,.5,0),floor:()=>S(0x1b1613,.55,0)};
+  lacquer:()=>S(0x0d0b0b,.22,0),satin:()=>S(0x0c0a0a,.62,0),ivory:()=>S(0xdcd6c9,.4,0),ebony:()=>S(0x121112,.28,0),gold:()=>S(0xa57c38,.52,.85),pad:()=>S(0x9fb2c2,.62,0),joint:()=>S(0x6d8093,.5,0),floor:()=>S(0x1b1613,.55,0)};
 // ---------- geometry helpers ----------
 const uvPlanar=(g,ax,sc)=>{ // texture u along part axis ax (radians in xy), v across or depth
   const p=g.attributes.position,n=g.attributes.normal,u=new Float32Array(p.count*2),c=Math.cos(ax),s=Math.sin(ax);
@@ -86,11 +86,11 @@ export class Hero{
     this.grp={};for(const[k,l]of Object.entries(GROUPS))for(const n of l)this.grp[n]=k}
   // st: {part or group: {show, off:[x,y,z], or:0..1 orange, glow, dim}}, q: channel values, dim: default brightness
   set(q,st,hamX=0){const mute=Math.max(0,...Object.values(st).map(s=>s?.or||0));const B=bodies(this.M,q,hamX);this.B=B;const all=st.all||{};
-    for(const[k,o]of Object.entries(this.p)){const s={show:1,or:0,glow:0,dim:1,...all,...(st[this.grp[k]]||{}),...(st[k]||{})};o.visible=s.show>0;if(!o.visible)continue;
+    for(const[k,o]of Object.entries(this.p)){const s={show:1,or:0,glow:0,dim:1,...all,...(st[this.grp[k]]||{}),...(st[k]||{})};o.visible=s.show>0&&(s.fade===undefined||s.fade>this.lvl);if(!o.visible)continue;
       o.matrix.copy(B[o.userData.body]);if(s.off){const m=new T.Matrix4().makeTranslation(...s.off);if(s.rot)m.multiply(new T.Matrix4().makeRotationZ(s.rot));o.matrix.premultiply(m)}
       o.matrixWorldNeedsUpdate=true;tint(o,s);if(mute&&WOOD.has(o.userData.mat)){const k=mute*(1-s.or),c=o.material.color,l=.3*c.r+.59*c.g+.11*c.b;c.lerp(GREY.setRGB(l,l*.97,l*.93),.72*k).multiplyScalar(1-.45*k)}const g=(s.ghost||0)>0;if(o.material.transparent!==g){o.material.transparent=g;o.material.needsUpdate=true}o.material.opacity=1-(s.ghost||0);o.material.depthWrite=!g;o.castShadow=(s.ghost||0)<.5}
     const s={show:1,or:0,glow:0,dim:1,...all,...(st.lever||{}),...(st.spring||{})};this.sp.visible=s.show>0;if(s.show>0){this.spring(B,s.off);tint(this.sp,s)}}
-  spring(B,off){const a=V(330,63,0),b=V(295.3,82.4,0),W=B.whippen,R=B.repetition_lever,pts=[];const c=V(324.8,62,7.2);
+  spring(B,off){const a=V(330,63,0),b=V(304.5,79.2,0),W=B.whippen,R=B.repetition_lever,pts=[];const c=V(324.8,62,7.2);
     for(let i=0;i<=40;i++){const t=i/40*Math.PI*2*3.6;pts.push(c.clone().add(V(Math.cos(t)*4.6,Math.sin(t)*4.6,-1.6+i/40*3.2)).applyMatrix4(W))}
     const e=b.clone().setZ(7.4).applyMatrix4(R),s=pts[pts.length-1];for(let i=1;i<=14;i++){const t=i/14,p=s.clone().lerp(e,t);p.y-=Math.sin(t*Math.PI)*5;pts.push(p)}
     if(off)pts.forEach(p=>p.add(V(...off)));this.sp.geometry.dispose();this.sp.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(pts),110,.75,7)}}
@@ -112,8 +112,8 @@ export class Row{ // 88 simple actions, hero slot left empty
     this.flange=add(mergeGeometries([x('hammer_flange',9.4),ext(L('letoff_button'),8.6,.7,1)]),'beech','fixed');
     this.str=new T.InstancedMesh(new T.CylinderGeometry(1,1,1,6).rotateZ(Math.PI/2).translate(.5,0,0),MATS.steel(),88);this.str.frustumCulled=false;this.str.userData={base:this.str.material.color.clone()};this.g.add(this.str)}
   // pose(i)->channels, vis(i)->{show,off:[x,y,z]}, sr = drawn string radius
-  set(pose,vis,sr=.5,dim=1,amp){const m=new T.Matrix4(),Z=new T.Matrix4().makeScale(0,0,0),cache=[];
-    for(let i=0;i<88;i++){const v=i===HERO?null:vis(i);cache[i]=v&&v.show?{B:bodies(this.M,pose(i)),k:keyInfo(i),v}:null}
+  set(pose,vis,sr=.5,dim=1,lvl=0){const m=new T.Matrix4(),Z=new T.Matrix4().makeScale(0,0,0),cache=[];
+    for(let i=0;i<88;i++){const v=i===HERO?null:vis(i);cache[i]=v&&v.show&&(v.fade===undefined||v.fade>lvl)?{B:bodies(this.M,pose(i)),k:keyInfo(i),v}:null}
     for(const o of this.im){for(let i=0;i<88;i++){const c=cache[i];if(!c||(o.userData.pcs&&!o.userData.pcs.includes(c.k.pc))||(o.userData.body==='damper'&&i>66)){o.setMatrixAt(i,Z);continue}
         m.makeTranslation(c.v.off?.[0]||0,c.v.off?.[1]||0,c.k.z+(c.v.off?.[2]||0)).multiply(c.B[o.userData.body]);o.setMatrixAt(i,m)}o.instanceMatrix.needsUpdate=true;o.material.color.copy(o.userData.base).multiplyScalar(dim)}
     for(let i=0;i<88;i++){const c=cache[i];if(!c){this.str.setMatrixAt(i,Z);continue}const r=sr*(i<20?1.7:1);m.makeScale(strLen(i),r,r).setPosition(XA+(c.v.off?.[0]||0),YS+(c.v.off?.[1]||0),c.k.z+(c.v.off?.[2]||0));this.str.setMatrixAt(i,m)}
@@ -146,10 +146,10 @@ export class Case{ // rim, plate, lid, legs, keyboard surround
     const inC=curve(4),outC=curve(48),oL=[[168,Z1+48],...outC,[168,Z0-48]],iL=[[168,Z1+4],...inC,[168,Z0-4]];
     add(this.low,slabXZ([...oL,...iL.slice().reverse()],[],-125,205,4,500),'lacquer');
     // arms, keybed, slip, legs, lyre
-    for(const[a,b]of[[Z1-44,Z1+48],[Z0-48,Z0+47]])add(this.low,box(XF,172,-125,62,a,b,8),'lacquer');
-    add(this.low,box(XF,500,-125,-58,Z0-46,Z1+46,4),'lacquer');add(this.low,box(XF,-20,-60,-8,Z0+44,Z1-42,4),'lacquer');
+    for(const[a,b]of[[Z1-44,Z1+48],[Z0-48,Z0+47]]){add(this.low,box(XF,172,-125,62,a,b,8),'satin');add(this.low,box(158,184,-22,204.6,a-4,b+2,3),'satin')};
+    add(this.low,box(XF,500,-125,-58,Z0-46,Z1+46,4),'satin');add(this.low,box(XF,-20,-60,-8,Z0+44,Z1-42,4),'satin');
     const leg=(x,z)=>{const g=new T.CylinderGeometry(62,38,480,28);g.translate(x,-365,z);add(this.low,g,'lacquer');const c=new T.SphereGeometry(30,20,14);c.translate(x,-628,z);add(this.low,c,'brass')};leg(60,Z1-40);leg(60,Z0+40);leg(2080,-330);
-    for(const z of[25,95])add(this.low,rod(V(420,-120,z),V(330,-560,z),13,16),'lacquer');add(this.low,box(270,430,-600,-555,-25,145,8),'lacquer');for(const z of[20,60,100])add(this.low,box(215,290,-585,-574,z-11,z+11,4),'brass');
+    for(const z of[25,95])add(this.low,rod(V(420,-120,z),V(330,-560,z),13,16),'lacquer');add(this.low,box(270,430,-600,-555,-25,145,8),'satin');for(const z of[20,60,100])add(this.low,box(215,290,-585,-574,z-11,z+11,4),'brass');
     // iron frame: perimeter with openings, struts above the strings, pin block
     const hole=(z0,z1)=>{const x0=500,A=[],B=[];for(let k=0;k<=12;k++){const z=lerp(z0,z1,k/12);let x=2360;while(x>x0&&zmax(x)<z+42)x-=8;B.push([Math.min(x-70,2330),z])}return[[x0,z0],...B,[x0,z1]]};
     const zs=[-575,-355,-150,40,215,390,560],hs=[];for(let k=0;k<zs.length-1;k++){const h=hole(zs[k]+14,zs[k+1]-14);if(h[6][0]>560)hs.push(h.slice().reverse())}
@@ -157,7 +157,7 @@ export class Case{ // rim, plate, lid, legs, keyboard surround
     for(const z of zs.slice(1,6)){let x=2330;while(zmax(x)<z+20)x-=8;add(this.top,box(330,x-20,176,196,z-7,z+7,3),'gold')}
     add(this.top,box(196,346,163,172,Z0+8,Z1-8,2),'gold');add(this.top,box(327,342,150,164,Z0+8,Z1-8,1),'brass');
     const pin=new T.InstancedMesh(new T.CylinderGeometry(3,3,24,8),MATS.steel(),176),m=new T.Matrix4();for(let i=0;i<176;i++){const k=i>>1;pin.setMatrixAt(i,m.makeTranslation(222+(i%2)*46+(k%3)*13,184,(k-HERO)*P+(i%2)*4))}pin.frustumCulled=false;pin.castShadow=true;pin.userData={base:pin.material.color.clone()};this.top.add(pin);
-    add(this.top,box(152,166,14,150,Z0-2,Z1+2,3),'lacquer');add(this.top,box(149,154,6,12,Z0+48,Z1-46,1),'red');
+    add(this.top,box(152,180,-20,164,Z0-30,Z1+30,3),'satin');add(this.top,box(149,154,6,12,Z0+48,Z1-46,1),'red');
     // lid, hinged on the bass side
     const piv=V(0,208,Z0-46);const l=slabXZ([[172,Z1+52],...curve(52),[172,Z0-46]],[],0,20,5,700);l.translate(0,0,-piv.z);add(this.lid,l,'lacquer');const f=slabXZ([[180,Z1+30],[600,Z1+30],[600,Z0-30],[180,Z0-30]],[],21,38,4,700);f.translate(0,0,-piv.z);add(this.lid,f,'lacquer');this.lid.position.copy(piv);
     this.prop=add(this.g,new T.CylinderGeometry(9,9,1,14).translate(0,.5,0),'lacquer')}

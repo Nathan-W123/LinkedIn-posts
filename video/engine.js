@@ -80,8 +80,8 @@ function setLights(c,L,i,N){const s=(L.size||c.w*1.5),t=new T.Vector3(...(L.at||
 // ---------- frame ----------
 const shots=makeShots(M,BE,CUE),octx=document.getElementById('out');octx.width=w;octx.height=h;const C2=octx.getContext('2d');
 function apply(T0,i,N){const s=shots(T0),c=s.cam,first=i===0;
-  hero.g.visible=!!s.hero&&(s.heroFade===undefined||s.heroFade>((i*.61803+.5)%1));if(s.hero)hero.set(s.q,s.hero,s.hamX||0);
-  row.g.visible=!!s.row;if(s.row)row.set(s.row.pose,s.row.vis,s.row.sr||.5,s.row.dim??1);
+  hero.g.visible=!!s.hero&&(s.heroFade===undefined||s.heroFade>((i*.61803+.5)%1));hero.lvl=(i*.61803+.5)%1;if(s.hero)hero.set(s.q,s.hero,s.hamX||0);
+  row.g.visible=!!s.row;if(s.row)row.set(s.row.pose,s.row.vis,s.row.sr||.5,s.row.dim??1,(i*.61803+.5)%1);
   const lvl=((i*.61803+.5)%1),on=u=>u===undefined||u>lvl;board.g.visible=!!s.board&&on(s.board.fade);if(s.board&&first)board.set(s.board.field,s.board.off,s.board.st||{});
   kase.set(s.case||{show:0});if(s.case?.fade){const f=s.case.fade;kase.low.visible=on(f.low);kase.plate.visible=on(f.plate);kase.top.visible=on(f.top);kase.lid.visible=on(f.lid);kase.prop.visible=on(f.lid)}curW=c.w>12&&c.w<900?c.w:0;
   setString(s.str,Math.sin(2*Math.PI*((i+.5)/N*1.0)+.4));
@@ -102,6 +102,6 @@ window.renderFrame=async(n,N0=14,notext)=>{const t0=performance.now(),T0=n/BE.fp
   const u=blr.u;u.t.value=acc.texture;u.th.value=1.3;u.d.value.set(1./bw,0);draw(blr,b2);u.t.value=b2.texture;u.th.value=0;u.d.value.set(0,1./bh);draw(blr,b1);
   fin.u.ex.value=s.ex??1;draw(fin,null);C2.drawImage(gl,0,0);
   if(!notext){const hd=1-ss(3.0,3.45,T0);if(BE.headline&&hd>0){const wd=BE.headline.split(' '),k=Math.ceil(wd.length/2);label(wd.slice(0,k).join(' '),540,322,96,'#fff',hd,920,.16);label(wd.slice(k).join(' '),540,428,96,'#fff',hd,920,.16)}
-    if(s.name)label(s.name[0],540,1292,70,'#FFBA6E',s.name[1],780);const cp=BE.captions.find(c=>T0>=c.start&&T0<c.end);if(cp)label(cp.text,540,1385,82,'#fff',1,780,.2,s.hot)}
+    if(s.name)label(s.name[0],540,s.name[2]||1292,s.name[2]?84:70,'#FFBA6E',s.name[1],780);const cp=BE.captions.find(c=>T0>=c.start&&T0<c.end);if(cp)label(cp.text,540,1385,82,'#fff',1,780,.2,s.hot)}
   const px=performance.now()-t0;return{ms:px,url:octx.toDataURL('image/jpeg',.95)}};
 window.ready=1;
