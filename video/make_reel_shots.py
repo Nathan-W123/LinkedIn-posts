@@ -22,7 +22,7 @@ S = [
  ("S", None, 0, 4, {}), ("P", None, 0, 1, {}),                 # cross-section views drawn in reel.py
  ("flow", None, 0, 4, {}),
  ("Q1", QUIET, 0, 4, LOCK), ("Q2", QUIET, 150, 4, LOCK), ("Q3", QUIET, 350, 4, LOCK),
- ("G1", MAIN, 60.77, 4, LOCK), ("G2", MAIN, 91.17, 4, LOCK), ("G3", MAIN, 111.43, 4, LOCK),
+ ("G1", MAIN, 75.97, 4, LOCK), ("G2", MAIN, 91.17, 4, LOCK), ("G3", MAIN, 111.43, 4, LOCK),
  ("H1", MAIN, 106, 4, dict(pos=P([110, 0, 88], [114, 0, 87.5]), look=P([640, 0, 62]), lens=80, y0=40)),
  ("H2", MAIN, 112, 4, dict(pos=P([-6, -52, 35], [2, -52, 36]), look=P([560, 0, 82]), lens=66, y0=40)),
  ("Z", MAIN, 120.2, 4, dict(pos=P([112, -27, 71], [120, -26, 70.5]), look=P([640, 5, 72]), lens=88, y0=60)),

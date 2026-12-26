@@ -549,7 +549,7 @@
   },
   "G1": {
    "run": "results/span_run.csv",
-   "t0": 60.77,
+   "t0": 75.97,
    "speed": 4,
    "frames": 48,
    "pos": [
