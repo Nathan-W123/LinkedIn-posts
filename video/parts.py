@@ -30,6 +30,7 @@ IN_STUB = [(62, 280), (78, 288), (94, 297), (104, 304)]
 EX_PATH = [(0, 229.5), (0, 240), (-5, 250), (-17, 257.5), (-34, 259), (-52, 254), (-68, 246)]
 CAP_TOP = e.ROOF_Z + 15.0
 TOWER_W = 12.0
+PLUG = (1.5, -17.0)                       # spark plug from the cylinder axis: on the open side, between the valves
 FLY_HUB = e.FLYWHEEL_X - (e.CYL_X[3] + 62.0)      # flywheel centre to the end of the crank
 FLY_X1 = e.CYL_X[0] + 62.0 + FLY_HUB              # flywheel behind cylinder 1 alone
 
@@ -384,8 +385,7 @@ def sump_mesh():
 
 def head_mesh(lo, hi, towers):
     b = box((lo, hi), (0, e.BLOCK_HALF_Y), (e.ROOF_Z, e.HEAD_TOP_Z))
-    cut = [cyl(9.0, 300, 400, "Z", (e.SPARK_PLUG_X, e.SPARK_PLUG_Y), 40),
-           cyl(5.2, 200, 310, "Z", (e.SPARK_PLUG_X, e.SPARK_PLUG_Y), 32)]
+    cut = []
     for w, path in (("intake", IN_PATH), ("exhaust", None)):
         x = e.VALVES[w]["dx"]
         rv = e.VALVES[w]["d"] / 2
@@ -403,7 +403,10 @@ def head_mesh(lo, hi, towers):
             cut[-1].transform(Matrix.Translation((x, 0, 0)))
     m = bevel(boolean(b, cut), .6, 2, 40)
     m = section(m, 1, 0.0, 1)
-    out, slots = [m], None
+    # lug that carries the spark plug in front of the cut
+    lug = extrude([(.9, 1.5), (.9, PLUG[1] + 6)] + [(PLUG[0] + 6.6 * np.cos(q), PLUG[1] + 6.6 * np.sin(q))
+                  for q in np.radians(np.linspace(110, 430, 40))] + [(4.6, PLUG[1] + 6), (4.6, 1.5)], e.ROOF_Z + 4.0, e.ROOF_Z + 19.4, "Z")
+    out = [m, bevel(boolean(lug, [cyl(4.95, 200, 300, "Z", PLUG, 32)]), .6)]
     for x in towers:
         z0, zc, r = e.HEAD_TOP_Z - .5, e.CAM_Z, 25.0
         t = np.linspace(-np.pi / 2, np.pi / 2, 24)[::-1]
@@ -437,28 +440,25 @@ def exhaust_stub():
     return section(m, 0, 0.0, 1)
 
 
-def spark_plug(short=False):
-    """Origin at the roof, electrode just below it. short: the plug of the plain lid, without the long body."""
-    thread = lathe([(0, .5), (5, .5), (5, 12)] + [(5 - .7 * (k % 2), 12 + k) for k in range(1, 12)] + [(5, 24), (0, 24)], 32)
-    shell = bevel(cyl(5.0, 20, 80, seg=32), .3)
+def spark_plug():
+    """Origin at the roof, electrode just below it."""
+    thread = lathe([(0, .5), (4.6, .5), (4.6, 5)] + [(4.8 - .7 * (k % 2), 5 + k) for k in range(1, 14)] + [(4.6, 21), (0, 21)], 32)
     t = np.arange(6) * np.pi / 3
-    hexa = bevel(extrude(np.stack([8.4 * np.cos(t), 8.4 * np.sin(t)], 1), 92, 103, "Z"), .8)
-    body = bevel(cyl(6.5, 78, 94, seg=32), .3)
-    cer = lathe([(0, 100), (5.6, 100), (5.4, 112), (4.6, 113), (5.0, 116), (4.2, 117), (4.6, 120), (3.8, 121), (3.6, 128), (0, 128)], 32)
-    term = lathe([(0, 126), (2, 126), (2, 130), (3.2, 130.5), (3.2, 134), (2.2, 135), (0, 135)], 24)
+    seat = bevel(cyl(7.4, 19.5, 22.5, seg=40), .4)
+    hexa = bevel(extrude(np.stack([8.3 * np.cos(t), 8.3 * np.sin(t)], 1), 22, 31, "Z"), .7)
+    cer = lathe([(0, 30), (5.8, 30), (5.7, 38), (4.7, 39.5), (5.3, 42), (4.4, 43.5), (4.9, 46), (4.0, 47.5), (4.5, 50), (3.7, 51.5), (3.5, 60),
+                 (0, 60)], 32)
+    band = lathe([(5.0, 33.5), (5.95, 33.5), (5.95, 35.5), (5.0, 35.5)], 32)
+    term = lathe([(0, 58), (2, 58), (2, 62), (3.2, 62.5), (3.2, 67), (2.2, 68), (0, 68)], 24)
     el = lathe([(0, 1), (0, -2.4), (1.1, -2.4), (1.1, 1)], 16)
     gnd = join([box((3, 4.6), (-1.2, 1.2), (-4.6, 1)), box((-1, 4.6), (-1.2, 1.2), (-5.6, -4.4))])
-    if short:
-        for m in (hexa, cer, term):
-            m.transform(Matrix.Translation((0, 0, -70)))
-        return join([thread, hexa, cer, term, el, gnd], [0, 0, 1, 0, 0, 0])
-    return join([thread, shell, hexa, body, cer, term, el, gnd], [0, 0, 0, 0, 1, 0, 0, 0])
+    return join([thread, seat, hexa, cer, band, term, el, gnd], [0, 0, 0, 1, 2, 0, 0, 0])
 
 
 def cap_mesh():
     """Plain lid of the bare tube."""
     d = bevel(cyl(60, e.ROOF_Z, CAP_TOP, seg=128), 2.0, 3)
-    d = boolean(d, [cyl(5.2, 200, 300, "Z", (e.SPARK_PLUG_X, e.SPARK_PLUG_Y), 32)])
+    d = boolean(d, [cyl(5.0, 200, 300, "Z", PLUG, 32)])
     b = [hexbolt(4.6, 6, "Z", (50.5 * np.cos(a), 50.5 * np.sin(a), CAP_TOP)) for a in np.radians(np.arange(0, 360, 60) + 30)]
     return join([d] + b, [0] + [1] * 6)
 
@@ -539,7 +539,7 @@ def pulley_mesh(which):
     if which == "cam":
         holes = [cyl(10.5, -30, 30, "X", (31 * np.cos(a), 31 * np.sin(a)), 40) for a in np.radians(np.arange(0, 360, 60) + 30)]
         body = boolean(body, holes + [boolean(cyl(45, -h - 1, -h + 5, "X"), [cyl(18, -30, 30, "X")])])
-        mark = bevel(box((-h - .6, -h + .5), (-4, 4), (43, 54.5)), .3)
+        mark = bevel(box((-h - .6, -h + .5), (-4, 4), (-54.5, -43)), .3)
         lip = bevel(cyl(17.5, -h - 3, -h + 1, "X", seg=48), .6)
         bolt = hexbolt(9, 8, "X")
     else:
@@ -631,6 +631,29 @@ def water_mesh(gap):
     return bevel(extrude(o, JZ[0] + .1, JZ[1] - .1, "Z"), .8)
 
 
+FLAME_EX = EX_PATH + [(-92, 236), (-130, 228), (-172, 228), (-216, 238)]
+FLAME_GUN = [(0, 92), (0, 70), (0, 30), (0, -20), (0, -80), (0, -140)]
+
+
+def flame_mesh(path, radius, seg=40):
+    """Tapered tube along a flow path; attribute "flow" = (share of the way, cos, sin) for the shader."""
+    me = sweep(path, radius, seg)
+    n = 40
+    c = np.array([v.co[:] for v in me.vertices])
+    # nearest path sample gives the share of the way
+    P = np.array(path, float)
+    q = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
+    from scipy.interpolate import CubicSpline
+    u = np.linspace(0, 1, 400)
+    line = CubicSpline(q, P)(u * q[-1])
+    d = ((c[:, None, 1:] - line[None]) ** 2).sum(-1)
+    k = d.argmin(1)
+    ang = np.arctan2(c[:, 0], (c[:, 1] - line[k, 0]) + (c[:, 2] - line[k, 1]))
+    at = me.attributes.new("flow", "FLOAT_VECTOR", "POINT")
+    at.data.foreach_set("vector", np.stack([u[k], np.cos(ang), np.sin(ang)], 1).astype(np.float32).ravel())
+    return me
+
+
 def build(M):
     """Make every part. M: dict of materials. Returns dict name -> object."""
     P = {}
@@ -639,7 +662,7 @@ def build(M):
     val = {w: add(f"valve_{w}", valve_mesh(e.VALVES[w]["d"]), [M["valve"]]) for w in ("intake", "exhaust")}
     spring = add("spring", spring_mesh(), [M["spring"]])
     bucket = add("bucket", bucket_mesh(), [M["steel"]])
-    plug = add("plug", spark_plug(), [M["steel"], M["ceramic"]])
+    plug = add("plug", spark_plug(), [M["steel"], M["ceramic"], M["band"]])
     sg = {w: seat_guide(w) for w in ("intake", "exhaust")}
     guide = {w: add(f"guide_{w}", join(list(sg[w]), [0, 1]), [M["bronze"], M["ring"]]) for w in sg}
     stub = add("stub", exhaust_stub(), [M["cast"], M["cut"]])
@@ -678,7 +701,9 @@ def build(M):
     P["sump"] = add("sump", sump_mesh(), [M["sump"], M["cut"]])
     P["head_s"] = add("head_s", head_mesh(-57, 57, [-50, 50]), [M["head"], M["cut"]])
     P["tube"] = add("tube", tube_mesh(), [M["tube"], M["cut"]])
-    P["plug_s"] = add("plug_s", spark_plug(True), [M["steel"], M["ceramic"]])
+    P["plug_s"] = add("plug_s", spark_plug(), [M["steel"], M["ceramic"], M["band"]])
+    P["jet"] = add("jet", flame_mesh(FLAME_EX, [12.4, 11.5, 11.5, 12, 13, 20, 28, 30, 24, 10]), [M["jet"]], 180)
+    P["blast"] = add("blast", flame_mesh(FLAME_GUN, [41, 42, 50, 60, 62, 48, 14]), [M["blast"]], 180)
     P["cap"] = add("cap", cap_mesh(), [M["head"], M["steel"]])
     st, sh = stand_meshes()
     P["stand"] = add("stand", st, [M["stand"]])

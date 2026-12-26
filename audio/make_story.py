@@ -13,7 +13,8 @@ L = [  # say, visual, pause after
  ("So cut two doors, called valves. Burnt gas out, fresh air and fuel in.", "valves drop in, grey leaves, blue enters", .4),
  ("But open one too early, and the fire walks out.", "exhaust valve opens in the power stroke, flame leaves", .65),
  ("So bumps on a camshaft push each door open on time.", "camshaft joins, lobes press the valves", .4),
- ("In, squeeze, burn, out. That takes two turns, so a belt runs the camshaft at half speed.", "belt and two wheels, one turning twice as fast", .75),
+ ("In.", "intake stroke", .3), ("Squeeze.", "compression stroke", .25), ("Burn.", "power stroke", .3), ("Out.", "exhaust stroke", .45),
+ ("That takes two turns, so a belt runs the camshaft at half speed.", "belt and two wheels, one turning twice as fast", .75),
  ("But only one stroke in four pushes. It lurches, like a first driving lesson.", "single cylinder shakes", .65),
  ("So use four tubes, taking turns. As one push fades, the next one fires.", "three more cylinders arrive, 1-3-4-2", .4),
  ("But that fire is hot enough to melt the metal around it.", "heat spreads into the walls, metal glows", .4),
@@ -24,10 +25,11 @@ L = [  # say, visual, pause after
 C = [dict(line=0, at='start', offset=0, sound=V+'four.wav', gain=-15, len=2.6),
      dict(line=2, at='end', offset=.05, sound=V+'shot.wav', gain=-9),
      dict(line=6, at='start', offset=.75, sound='thud', gain=-11),
+     dict(line=8, at='start', offset=1.35, sound='pop', gain=-14),
      dict(line=9, at='start', offset=1.0, sound='whoosh', gain=-13),
-     dict(line=12, at='start', offset=.6, sound=V+'one.wav', gain=-14, len=3.6),
-     dict(line=15, at='start', offset=.1, sound='swoosh', gain=-14),
-     dict(line=16, at='end', offset=-.1, sound=V+'payoff.wav', gain=-9, len=3.0)]
+     dict(line=16, at='start', offset=.6, sound=V+'one.wav', gain=-14, len=3.6),
+     dict(line=19, at='start', offset=.1, sound='swoosh', gain=-14),
+     dict(line=20, at='end', offset=-.1, sound=V+'payoff.wav', gain=-9, len=3.0)]
 json.dump(dict(video='car engine', headline='Why is an engine so complicated?', min_length=60,
    lines=[dict(say=a, visual=b, pause=p) for a, b, p in L], cues=C),
    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'story.json'), 'w'), indent=1)

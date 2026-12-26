@@ -108,15 +108,20 @@ def solid(name, col, metal, rough, heat=None, coat=0.0, grain=0.0, spec=0.5):
     sep = N.n("ShaderNodeSeparateColor")
     N.link(info.outputs["Color"], sep.inputs[0])
     arrive, dim, hot = sep.outputs[0], sep.outputs[1], sep.outputs[2]
-    base = N.mix(arrive, col, (1.0, .37, .075))
+    base = N.mix(N.m("MULTIPLY", arrive, .52), col, (1.0, .30, .04))
     b = N.n("ShaderNodeBsdfPrincipled")
-    emis = N.mix(arrive, (0, 0, 0), (.26, .085, .016))
+    lw = N.n("ShaderNodeLayerWeight")
+    lw.inputs[0].default_value = .5
+    rim = N.m("ADD", .035, N.m("MULTIPLY", N.m("POWER", lw.outputs["Facing"], 2.6), .85))
+    emis = N.v("SCALE", (1.0, .33, .05), scale=N.m("MULTIPLY", arrive, rim))
     if heat:
         co = N.n("ShaderNodeTexCoord").outputs["Object"]
         xyz = N.n("ShaderNodeSeparateXYZ")
         N.link(co, xyz.inputs[0])
         x, y, z = xyz.outputs
-        if heat == "wall":
+        if heat == "flat":
+            d = 0.0
+        elif heat == "wall":
             r = N.m("SQRT", N.m("ADD", N.m("MULTIPLY", x, x), N.m("MULTIPLY", y, y)))
             d = N.m("ADD", N.m("MULTIPLY", N.m("MAXIMUM", N.m("SUBTRACT", r, .43), 0), 1.6),
                     N.m("ADD", N.m("MULTIPLY", N.m("MAXIMUM", N.m("SUBTRACT", 2.15, z), 0), .42),
@@ -133,7 +138,7 @@ def solid(name, col, metal, rough, heat=None, coat=0.0, grain=0.0, spec=0.5):
     k = N.m("SUBTRACT", 1.0, N.m("MULTIPLY", dim, .74))
     base = N.v("SCALE", base, scale=k)
     N.put(b.inputs["Base Color"], base)
-    N.put(b.inputs["Metallic"], N.m("MULTIPLY", metal, N.m("SUBTRACT", 1.0, N.m("MULTIPLY", arrive, .75))))
+    N.put(b.inputs["Metallic"], metal)
     if grain:
         co = N.n("ShaderNodeTexCoord").outputs["Object"]
         N.put(b.inputs["Roughness"], N.m("ADD", rough, N.m("MULTIPLY", N.m("SUBTRACT", N.noise(co, 9.0, 0.0), .5), grain)))
@@ -160,32 +165,67 @@ def gas_material(i):
     tr = N.n("ShaderNodeVectorTransform", vector_type="VECTOR", convert_from="WORLD", convert_to="OBJECT")
     N.link(geo.outputs["Incoming"], tr.inputs[0])
     mid = N.v("SUBTRACT", co, N.v("SCALE", tr.outputs[0], scale=N.m("MULTIPLY", facing, .40)))
+    rot = N.n("ShaderNodeVectorRotate", rotation_type="Z_AXIS")            # slow swirl round the cylinder
+    N.link(mid, rot.inputs["Vector"])
+    N.put(rot.inputs["Angle"], N.m("MULTIPLY", P["time"], .55))
     comb = N.n("ShaderNodeCombineXYZ")
-    N.put(comb.inputs[0], N.m("MULTIPLY", P["time"], .35))
-    N.put(comb.inputs[2], N.m("MULTIPLY", P["time"], -1.0))
-    drift = N.v("ADD", mid, comb.outputs[0])
-    n1 = N.noise(drift, 3.6, 3.0, .55)
-    n2 = N.noise(N.v("ADD", N.v("SCALE", mid, scale=1.0), N.v("SCALE", comb.outputs[0], scale=2.2)), 8.0, 2.0, .6)
-    # flame front: distance from the plug
-    dist = N.v("DISTANCE", mid, (e.SPARK_PLUG_X * S, e.SPARK_PLUG_Y * S * .4, e.ROOF_Z * S))
-    edge = N.m("ADD", dist, N.m("MULTIPLY", N.m("SUBTRACT", n1, .5), .5))
-    lit = N.m("MULTIPLY", N.smooth(edge, P["front"], N.m("SUBTRACT", P["front"], .16)), N.m("MINIMUM", P["fire"], 1.0), clamp=True)
-    core = N.m("ADD", N.m("MULTIPLY", N.m("SUBTRACT", n2, .42), 2.0), N.m("SUBTRACT", N.m("MULTIPLY", facing, .85), .18), clamp=True)
+    N.put(comb.inputs[2], N.m("MULTIPLY", P["time"], -.45))
+    drift = N.v("ADD", rot.outputs[0], comb.outputs[0])
+    n1 = N.noise(drift, 2.7, 1.5, .45)
+    n2 = N.noise(N.v("ADD", rot.outputs[0], N.v("SCALE", comb.outputs[0], scale=2.6)), 3.4, 1.0, .5)
+    heart = N.m("POWER", facing, 1.3)                                      # 1 looking through the middle, 0 at the wall
+    dist = N.v("DISTANCE", mid, (parts.PLUG[0] * S, parts.PLUG[1] * S, e.ROOF_Z * S))
+    edge = N.m("ADD", dist, N.m("MULTIPLY", N.m("SUBTRACT", n2, .5), .30))
+    lit = N.m("MULTIPLY", N.smooth(edge, P["front"], N.m("SUBTRACT", P["front"], .12)), N.m("MINIMUM", P["fire"], 1.0), clamp=True)
+    q = N.m("DIVIDE", N.m("SUBTRACT", edge, N.m("SUBTRACT", P["front"], .09)), .07)
+    rim = N.m("MULTIPLY", N.m("EXPONENT", N.m("MULTIPLY", N.m("MULTIPLY", q, q), -1.0)), .30)      # bright flame front
+    core = N.m("ADD", N.m("ADD", N.m("MULTIPLY", N.m("SUBTRACT", n2, .5), 1.7), N.m("ADD", -.02, N.m("MULTIPLY", heart, .80))), rim, clamp=True)
     fire = N.ramp(N.m("MULTIPLY", core, P["glow"], clamp=True),
-                  [(0, (.45, .035, .0)), (.2, (.95, .16, .002)), (.45, (1.15, .46, .008)), (.75, (1.45, .92, .05)), (1, (2.0, 1.65, .42))])
-    blue = N.mix(N.smooth(n1, .30, .72), (.004, .075, .42), (.05, .42, 1.25))
-    grey = N.mix(N.smooth(n1, .34, .68), (.018, .013, .010), (.20, .155, .118))
+                  [(0, (.42, .030, .0)), (.2, (.92, .15, .002)), (.45, (1.12, .44, .008)), (.72, (1.5, .95, .06)), (1, (2.3, 2.0, .85))])
+    blue = N.mix(N.m("ADD", N.m("MULTIPLY", N.smooth(n1, .30, .68), .72), N.m("MULTIPLY", N.m("POWER", heart, 1.8), .38)), (.004, .060, .33), (.045, .36, 1.05))
+    grey = N.mix(N.m("ADD", N.m("MULTIPLY", N.smooth(n1, .30, .68), .85), N.m("MULTIPLY", N.m("POWER", heart, 1.8), .28)), (.024, .018, .014), (.215, .168, .128))
     wsum = N.m("MAXIMUM", N.m("ADD", P["fresh"], P["burnt"]), 1e-4)
     cold = N.mix(N.m("DIVIDE", P["burnt"], wsum), blue, grey)
     col = N.mix(lit, cold, fire)
-    dens = N.m("ADD", N.m("MULTIPLY", P["fresh"], N.m("ADD", .30, N.m("MULTIPLY", n1, 1.0))),
-               N.m("MULTIPLY", P["burnt"], N.m("ADD", .55, N.m("MULTIPLY", n1, 2.6))))
+    dens = N.m("ADD", N.m("MULTIPLY", P["fresh"], N.m("ADD", .45, N.m("MULTIPLY", n1, .75))),
+               N.m("MULTIPLY", P["burnt"], N.m("ADD", 1.0, N.m("MULTIPLY", n1, 1.7))))
     k = N.m("ADD", N.m("MULTIPLY", dens, N.m("SUBTRACT", 1.0, lit)), N.m("MULTIPLY", lit, 2.6))
-    alpha = N.m("SUBTRACT", 1.0, N.m("EXPONENT", N.m("MULTIPLY", N.m("MULTIPLY", k, N.m("ADD", facing, .06)), -1.0)))
+    alpha = N.m("SUBTRACT", 1.0, N.m("EXPONENT", N.m("MULTIPLY", N.m("MULTIPLY", k, N.m("ADD", heart, .03)), -1.0)))
     alpha = N.m("MULTIPLY", alpha, N.m("SUBTRACT", 1.0, geo.outputs["Backfacing"]))
     em, tp, mx = N.n("ShaderNodeEmission"), N.n("ShaderNodeBsdfTransparent"), N.n("ShaderNodeMixShader")
     N.link(col, em.inputs[0])
     N.link(alpha, mx.inputs[0])
+    N.link(tp.outputs[0], mx.inputs[1])
+    N.link(em.outputs[0], mx.inputs[2])
+    N.out(mx.outputs[0])
+    m.cycles.emission_sampling = "NONE"
+    return m
+
+
+def flame_material(name):
+    """Jet of flame: white-yellow where it starts, then orange, then smoke; streaks run along the flow."""
+    m, N = new_mat(name)
+    power, time, reach = N.value("power"), N.value("time"), N.value("reach", 1.0)
+    geo = N.n("ShaderNodeNewGeometry")
+    f = N.m("ABSOLUTE", N.v("DOT_PRODUCT", geo.outputs["Normal"], geo.outputs["Incoming"]))
+    at = N.n("ShaderNodeAttribute", attribute_name="flow")
+    sep = N.n("ShaderNodeSeparateXYZ")
+    N.link(at.outputs["Vector"], sep.inputs[0])
+    u = sep.outputs[0]
+    c = N.n("ShaderNodeCombineXYZ")
+    N.put(c.inputs[0], N.m("SUBTRACT", N.m("MULTIPLY", u, 3.6), N.m("MULTIPLY", time, 9.0)))
+    N.put(c.inputs[1], N.m("MULTIPLY", sep.outputs[1], 1.0))
+    N.put(c.inputs[2], N.m("ADD", N.m("MULTIPLY", sep.outputs[2], 1.0), N.m("MULTIPLY", time, 1.3)))
+    n = N.noise(c.outputs[0], 1.7, 2.0, .55)
+    way = N.m("DIVIDE", u, reach)
+    heat = N.m("ADD", N.m("SUBTRACT", 1.02, N.m("MULTIPLY", way, .92)), N.m("ADD", N.m("MULTIPLY", N.m("SUBTRACT", n, .5), 1.1), N.m("MULTIPLY", N.m("SUBTRACT", f, .6), .45)), clamp=True)
+    col = N.ramp(heat, [(0, (.075, .058, .045)), (.16, (.42, .06, .008)), (.36, (1.05, .24, .006)), (.64, (1.25, .56, .02)), (.86, (1.6, 1.15, .14)), (1, (2.3, 2.0, .8))])
+    tail = N.smooth(N.m("ADD", way, N.m("MULTIPLY", N.m("SUBTRACT", n, .5), .42)), 1.0, .50)
+    a = N.m("MULTIPLY", N.m("MULTIPLY", N.smooth(f, .10, .85), tail), N.m("ADD", .80, N.m("MULTIPLY", n, .5)))
+    a = N.m("MULTIPLY", N.m("MULTIPLY", a, power, clamp=True), N.m("SUBTRACT", 1.0, geo.outputs["Backfacing"]))
+    em, tp, mx = N.n("ShaderNodeEmission"), N.n("ShaderNodeBsdfTransparent"), N.n("ShaderNodeMixShader")
+    N.link(col, em.inputs[0])
+    N.link(a, mx.inputs[0])
     N.link(tp.outputs[0], mx.inputs[1])
     N.link(em.outputs[0], mx.inputs[2])
     N.out(mx.outputs[0])
@@ -263,7 +303,7 @@ def materials():
         steel=solid("steel", (.62, .63, .65), 1, .20),
         crank=solid("crank", (.58, .59, .61), 1, .23, grain=.08),
         cam=solid("cam", (.55, .57, .60), 1, .17),
-        valve=solid("valve", (.70, .70, .72), 1, .16),
+        valve=solid("valve", (.70, .70, .72), 1, .16, heat="flat"),
         spring=solid("spring", (.40, .46, .55), 1, .26),
         ring=solid("ring", (.16, .165, .18), 1, .30),
         alu=solid("alu", (.80, .81, .83), 1, .33, heat="piston", grain=.08),
@@ -280,6 +320,8 @@ def materials():
         fly=solid("fly", (.30, .32, .35), 1, .27, grain=.08),
         paint=solid("paint", (.90, .88, .82), 0, .45),
         black=solid("black", (.02, .02, .022), 0, .5),
+        band=solid("band", (.02, .10, .30), 0, .3),
+        jet=flame_material("jet"), blast=flame_material("blast"),
         water=water_material(), gas0=gas_material(0))
     for i in CYL[1:]:
         M[f"gas{i}"] = gas_material(i)
@@ -355,21 +397,72 @@ def cam_dir(az, el):
 
 
 def floor():
-    me = parts.raw("floor", [(*p, 0) for p in parts.circle(4.2)], [tuple(range(72))])
+    """Soft contact shadow painted on the background: no light is sampled, so no grain."""
+    me = parts.raw("floor", [(*p, 0) for p in parts.circle(4.6)], [tuple(range(72))])
     m, N = new_mat("floor")
     co = N.n("ShaderNodeNewGeometry").outputs["Position"]
-    d = N.v("LENGTH", N.v("MULTIPLY", co, (1, 1, 0)))
-    b, tp, mx = N.n("ShaderNodeBsdfDiffuse"), N.n("ShaderNodeBsdfTransparent"), N.n("ShaderNodeMixShader")
-    b.inputs["Color"].default_value = (.0085, .0145, .027, 1)
-    fade = N.value("fade", 1.0)
-    N.link(N.m("MULTIPLY", N.smooth(d, 4.2, 1.2), fade), mx.inputs[0])
+    cx, sx, sy, fade = N.value("cx"), N.value("sx", 2.4), N.value("sy", 1.0), N.value("fade", 1.0)
+    xyz = N.n("ShaderNodeSeparateXYZ")
+    N.link(co, xyz.inputs[0])
+    x, y = N.m("DIVIDE", N.m("SUBTRACT", xyz.outputs[0], cx), sx), N.m("DIVIDE", xyz.outputs[1], sy)
+    d = N.m("SQRT", N.m("ADD", N.m("MULTIPLY", x, x), N.m("MULTIPLY", y, y)))
+    k = N.m("ADD", N.m("MULTIPLY", N.smooth(d, 1.9, .3), .55), N.m("MULTIPLY", N.smooth(d, 1.15, .75), .25))
+    em, tp, mx = N.n("ShaderNodeEmission"), N.n("ShaderNodeBsdfTransparent"), N.n("ShaderNodeMixShader")
+    em.inputs[0].default_value = (.0012, .0022, .0045, 1)
+    N.link(N.m("MULTIPLY", k, fade), mx.inputs[0])
     N.link(tp.outputs[0], mx.inputs[1])
-    N.link(b.outputs[0], mx.inputs[2])
+    N.link(em.outputs[0], mx.inputs[2])
     N.out(mx.outputs[0])
+    m.cycles.emission_sampling = "NONE"
     me.materials.append(m)
     o = bpy.data.objects.new("floor", me)
     o.location.z = FLOOR_Z
     o.visible_glossy = o.visible_diffuse = o.visible_shadow = False
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+ARC_N, ARC_LINES = 13, 6
+
+
+def arc_points(size, seed):
+    """Jagged lines of an electric arc in the picture plane: (lines, points, 2) and widths."""
+    r = np.random.default_rng(9000 + seed)
+    out, wid = [], []
+
+    def jag(a, b, rough):
+        u = np.linspace(0, 1, ARC_N)
+        d = np.subtract(b, a)
+        side = np.array([-d[1], d[0]])
+        k = r.normal(size=ARC_N) * rough
+        k[0] = k[-1] = 0
+        return np.asarray(a) + u[:, None] * d + (np.convolve(k, [.25, .5, .25], "same") + .5 * k)[:, None] * side
+    main = jag((0, 0), size * np.array([r.uniform(-.75, .75), r.uniform(-.95, -.6)]), .12)
+    second = jag((0, 0), size * np.array([r.uniform(-1.1, 1.1), r.uniform(-.7, -.1)]), .12)
+    out += [main, second]
+    wid += [1.0, .75]
+    for k in range(ARC_LINES - 2):
+        base = (main, second)[k % 2][r.integers(3, ARC_N - 2)]
+        a = r.uniform(-np.pi, 0)
+        out.append(jag(base, base + size * r.uniform(.22, .5) * np.array([np.cos(a), np.sin(a) * .8]), .14))
+        wid.append(.42)
+    return np.array(out), np.array(wid)
+
+
+def arc_object():
+    n = ARC_LINES * ARC_N
+    f = [(l * ARC_N * 2 + 2 * i, l * ARC_N * 2 + 2 * i + 1, l * ARC_N * 2 + 2 * i + 3, l * ARC_N * 2 + 2 * i + 2)
+         for l in range(ARC_LINES) for i in range(ARC_N - 1)]
+    me = bpy.data.meshes.new("arc")
+    me.from_pydata([(0, 0, 0)] * (2 * n), [], f)
+    m, N = new_mat("arc")
+    em = N.n("ShaderNodeEmission")
+    em.inputs[0].default_value = (2.6, 3.2, 5.0, 1)
+    N.out(em.outputs[0])
+    m.cycles.emission_sampling = "NONE"
+    me.materials.append(m)
+    o = bpy.data.objects.new("arc", me)
+    o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
     bpy.context.scene.collection.objects.link(o)
     return o
 
@@ -398,12 +491,15 @@ class Scene:
             g = self.P[f"gas{i}"]
             g.visible_shadow = False
             g.visible_diffuse = False
-        for k in range(5):
-            self.P[f"water{k}"].visible_shadow = False
+        for n in ["jet", "blast"] + [f"water{k}" for k in range(5)]:
+            self.P[n].visible_shadow = False
+        for n in ("jet", "blast"):
+            self.P[n].visible_diffuse = False
         self.gas_co = [np.array([v.co[:] for v in self.P[f"gas{i}"].data.vertices]) for i in CYL]
         self._puffs()
         world()
         self.floor = floor()
+        self.arc = arc_object()
         self.key = area("key", 48, 48, 9, (5.0, 4.0), 900, (1.0, .955, .89))
         self.rim = area("rim", -128, 38, 9, (3.0, 5.0), 750, (.55, .76, 1.0))
         self.fill = area("fill", -28, 8, 10, (5.0, 5.0), 170, (.72, .85, 1.0))
@@ -502,8 +598,8 @@ class Scene:
             for n in ("block", "case", "head", "stub", "trumpet"):
                 dx = {"stub": e.EXHAUST_DX, "trumpet": e.INTAKE_DX}.get(n, 0)
                 place(f"{n}{i}", x + dx)
-            place(f"plug{i}", x + e.SPARK_PLUG_X, e.SPARK_PLUG_Y, e.ROOF_Z)
-        place("plug_s", e.CYL_X[0] + e.SPARK_PLUG_X, e.SPARK_PLUG_Y, e.ROOF_Z)
+            place(f"plug{i}", x + parts.PLUG[0], parts.PLUG[1], e.ROOF_Z)
+        place("plug_s", e.CYL_X[0] + parts.PLUG[0], parts.PLUG[1], e.ROOF_Z)
         for i in CYL:
             x = e.CYL_X[i]
             for w in ("intake", "exhaust"):
@@ -519,6 +615,13 @@ class Scene:
         x1 = e.CYL_X[0]
         for n in ("tube", "cap", "head_s", "stand", "shells"):
             place(n, x1)
+        place("jet", x1 + e.EXHAUST_DX)
+        place("blast", x1)
+        for n, k in (("jet", "jet"), ("blast", "blast")):
+            if n in on:
+                nd = P[n].data.materials[0].node_tree.nodes
+                for q_, v in zip(("power", "time", "reach"), st[k]):
+                    nd[q_].outputs[0].default_value = float(v)
         for n in ("sump", "feet", "cradle"):
             place(n)
         place("flywheel", st.get("fly_x", e.FLYWHEEL_X), 0, 0, th)
@@ -585,6 +688,25 @@ class Scene:
                 o.scale = (r, r, r)
                 o.rotation_euler = face
                 o.color = (*c, a)
+        # electric arc, drawn in the picture plane just in front of the gas
+        a = st.get("arc")
+        self.show(self.arc, bool(a))
+        if a:
+            R3 = self.cam.rotation_euler.to_matrix()
+            right, up, back = (np.array(R3.col[k]) for k in range(3))
+            p0 = np.array(rigm @ Vector(a["p"])) + back * a.get("out", .3)
+            L_, wd = arc_points(a["size"], a["seed"])
+            co = []
+            for ln, w_ in zip(L_, wd):
+                d_ = np.gradient(ln, axis=0)
+                d_ /= np.linalg.norm(d_, axis=1)[:, None] + 1e-9
+                nrm = np.stack([-d_[:, 1], d_[:, 0]], 1) * (a["width"] * w_ * np.linspace(1, .35, ARC_N))[:, None]
+                for q_, n_ in zip(ln, nrm):
+                    for sg in (-1, 1):
+                        c2 = q_ + sg * n_
+                        co.append(p0 + right * c2[0] + up * c2[1])
+            self.arc.data.vertices.foreach_set("co", np.array(co).ravel())
+            self.arc.data.update()
         fl = st.get("flash")
         self.show(self.flash, bool(fl))
         if fl:
@@ -599,7 +721,9 @@ class Scene:
         self.key.data.energy, self.rim.data.energy, self.fill.data.energy = 900 * lv, 750 * lv, 170 * lv
         fade = st.get("floor", 1.0)
         self.show(self.floor, fade > .01)
-        self.floor.data.materials[0].node_tree.nodes["fade"].outputs[0].default_value = fade
+        nd = self.floor.data.materials[0].node_tree.nodes
+        for k, v in zip(("fade", "cx", "sx", "sy"), (fade, *st.get("shadow", (0.0, 2.5, 1.05)))):
+            nd[k].outputs[0].default_value = v
 
     def render(self, path):
         self.sc.render.filepath = path

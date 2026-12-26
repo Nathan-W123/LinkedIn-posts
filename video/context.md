@@ -11,10 +11,11 @@ frame and puts the words and sound on top. `shots.state(frame)` holds the whole 
 - `check_parts.py`: do meshes cut through each other; `check_motion.py`: frozen frames, flashes, cuts, loop
 
 **Run** (from the repo root)
-- `python3 video/render.py --frames 0-1799 --scale 0.7 --spp 4 --out DIR` (about 5 s a frame on 2 cores)
+- `python3 video/render.py --scale 0.7 --spp 4 --out DIR` (about 6 s a frame on 2 cores)
 - `python3 video/assemble.py DIR mix.mp3 OUT`
 
 **Good to know.** 1 unit = 100 mm. The camera side is -Y: block cut at y = -28 mm, head at y = 0. The first tube is a
-separate part with a thicker wall than the finished block. Object colour carries effects: R arriving, G dimmed, B heat.
+separate part with a thicker wall than the finished block. The spark plug stands in front of the cut (parts.PLUG), not
+where src puts it, so that it can be seen. Object colour carries effects: R arriving, G dimmed, B heat.
 
 **Depends on it.** Nothing; it reads `src/` and `audio/beats.json`.

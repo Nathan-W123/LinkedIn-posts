@@ -1,4 +1,4 @@
-"""Render film frames.  python3 video/render.py --frames 0-1799 --step 1 --scale 0.8 --spp 6 --out DIR
+"""Render film frames.  python3 video/render.py [--frames 0-99] --step 1 --scale 0.7 --spp 4 --out DIR
 --frames takes ranges and single numbers (0-99,240,600-700). Files already in DIR are skipped."""
 import argparse
 import os
@@ -18,14 +18,15 @@ def frame_list(text, step=1):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--frames", default="0-1799")
+    ap.add_argument("--frames", help="default: the whole film")
     ap.add_argument("--step", type=int, default=1)
-    ap.add_argument("--scale", type=float, default=0.8)
-    ap.add_argument("--spp", type=int, default=6)
+    ap.add_argument("--scale", type=float, default=0.7)
+    ap.add_argument("--spp", type=int, default=4)
     ap.add_argument("--out", required=True)
     A = ap.parse_args()
     import scene
     import shots
+    A.frames = A.frames or f"0-{shots.FRAMES - 1}"
     os.makedirs(A.out, exist_ok=True)
     todo = [f for f in frame_list(A.frames, A.step) if not os.path.exists(f"{A.out}/{f:04d}.png")]
     if not todo:

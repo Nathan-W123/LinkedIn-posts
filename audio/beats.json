@@ -1,8 +1,8 @@
 {
  "video": "car engine",
  "headline": "Why is an engine so complicated?",
- "duration": 60.0,
- "frames": 1800,
+ "duration": 61.233,
+ "frames": 1837,
  "fps": 30,
  "beats": [
   {
@@ -15,136 +15,168 @@
   },
   {
    "n": 2,
-   "start": 2.351,
-   "end": 4.267,
+   "start": 2.299,
+   "end": 4.215,
    "line": "On its own, that works exactly once.",
    "visual": "everything lifts away until one tube is left",
    "equation": ""
   },
   {
    "n": 3,
-   "start": 4.719,
-   "end": 6.969,
+   "start": 4.615,
+   "end": 6.866,
    "line": "Take a tube, a plug, and some fuel. Light it.",
    "visual": "tube aimed up like a cannon, plug slides in, fuel, fire",
    "equation": ""
   },
   {
    "n": 4,
-   "start": 7.821,
-   "end": 9.66,
+   "start": 7.666,
+   "end": 9.505,
    "line": "Congratulations. That's a cannon.",
    "visual": "plug flies out",
    "equation": ""
   },
   {
    "n": 5,
-   "start": 10.112,
-   "end": 13.695,
+   "start": 9.905,
+   "end": 13.488,
    "line": "So the plug, a piston, turns a crankshaft. Like a leg on a bike pedal.",
    "visual": "tube swings upright, rod and crank join, one push",
    "equation": ""
   },
   {
    "n": 6,
-   "start": 14.146,
-   "end": 15.795,
+   "start": 13.888,
+   "end": 15.536,
    "line": "But at the bottom, the push runs out.",
    "visual": "crank swings past the bottom, falls back, stops",
    "equation": ""
   },
   {
    "n": 7,
-   "start": 16.496,
-   "end": 19.092,
+   "start": 16.186,
+   "end": 18.782,
    "line": "So add a flywheel. It's heavy, and it hates stopping.",
    "visual": "flywheel locks on, crank carries over the top",
    "equation": ""
   },
   {
    "n": 8,
-   "start": 19.544,
-   "end": 22.15,
+   "start": 19.182,
+   "end": 21.787,
    "line": "But spark again, and nothing. It's full of burnt gas.",
    "visual": "spark in grey gas, no fire",
    "equation": ""
   },
   {
    "n": 9,
-   "start": 22.801,
-   "end": 26.5,
+   "start": 22.387,
+   "end": 26.086,
    "line": "So cut two doors, called valves. Burnt gas out, fresh air and fuel in.",
    "visual": "valves drop in, grey leaves, blue enters",
    "equation": ""
   },
   {
    "n": 10,
-   "start": 26.952,
-   "end": 29.409,
+   "start": 26.486,
+   "end": 28.943,
    "line": "But open one too early, and the fire walks out.",
    "visual": "exhaust valve opens in the power stroke, flame leaves",
    "equation": ""
   },
   {
    "n": 11,
-   "start": 30.111,
-   "end": 32.902,
+   "start": 29.593,
+   "end": 32.384,
    "line": "So bumps on a camshaft push each door open on time.",
    "visual": "camshaft joins, lobes press the valves",
    "equation": ""
   },
   {
    "n": 12,
-   "start": 33.354,
-   "end": 37.814,
-   "line": "In, squeeze, burn, out. That takes two turns, so a belt runs the camshaft at half speed.",
-   "visual": "belt and two wheels, one turning twice as fast",
+   "start": 32.784,
+   "end": 33.243,
+   "line": "In.",
+   "visual": "intake stroke",
    "equation": ""
   },
   {
    "n": 13,
-   "start": 38.616,
-   "end": 42.604,
+   "start": 33.543,
+   "end": 34.167,
+   "line": "Squeeze.",
+   "visual": "compression stroke",
+   "equation": ""
+  },
+  {
+   "n": 14,
+   "start": 34.417,
+   "end": 34.942,
+   "line": "Burn.",
+   "visual": "power stroke",
+   "equation": ""
+  },
+  {
+   "n": 15,
+   "start": 35.242,
+   "end": 35.679,
+   "line": "Out.",
+   "visual": "exhaust stroke",
+   "equation": ""
+  },
+  {
+   "n": 16,
+   "start": 36.129,
+   "end": 39.4,
+   "line": "That takes two turns, so a belt runs the camshaft at half speed.",
+   "visual": "belt and two wheels, one turning twice as fast",
+   "equation": ""
+  },
+  {
+   "n": 17,
+   "start": 40.15,
+   "end": 44.138,
    "line": "But only one stroke in four pushes. It lurches, like a first driving lesson.",
    "visual": "single cylinder shakes",
    "equation": ""
   },
   {
-   "n": 14,
-   "start": 43.305,
-   "end": 47.31,
+   "n": 18,
+   "start": 44.788,
+   "end": 48.793,
    "line": "So use four tubes, taking turns. As one push fades, the next one fires.",
    "visual": "three more cylinders arrive, 1-3-4-2",
    "equation": ""
   },
   {
-   "n": 15,
-   "start": 47.762,
-   "end": 50.275,
+   "n": 19,
+   "start": 49.193,
+   "end": 51.706,
    "line": "But that fire is hot enough to melt the metal around it.",
    "visual": "heat spreads into the walls, metal glows",
    "equation": ""
   },
   {
-   "n": 16,
-   "start": 50.726,
-   "end": 52.838,
+   "n": 20,
+   "start": 52.106,
+   "end": 54.218,
    "line": "So water in the walls carries the heat away.",
    "visual": "water flows through the passages, glow fades",
    "equation": ""
   },
   {
-   "n": 17,
-   "start": 53.29,
-   "end": 55.44,
+   "n": 21,
+   "start": 54.618,
+   "end": 56.768,
    "line": "Every part is there to get you to the next fire.",
    "visual": "whole engine running",
    "equation": ""
   },
   {
-   "n": 18,
-   "start": 57.892,
-   "end": 59.348,
+   "n": 22,
+   "start": 59.168,
+   "end": 60.624,
    "line": "Which one would you have forgotten?",
    "visual": "back to the first picture",
    "equation": ""
@@ -158,397 +190,402 @@
   },
   {
    "start": 0.7,
-   "end": 1.36,
+   "end": 1.38,
    "text": "is a fire"
   },
   {
-   "start": 1.36,
+   "start": 1.38,
    "end": 2.1,
    "text": "in a tube."
   },
   {
-   "start": 2.35,
-   "end": 2.94,
+   "start": 2.3,
+   "end": 3.0,
    "text": "On its own,"
   },
   {
-   "start": 2.94,
-   "end": 3.3,
-   "text": "that works"
+   "start": 3.0,
+   "end": 4.31,
+   "text": "that works exactly once."
   },
   {
-   "start": 3.3,
-   "end": 4.37,
-   "text": "exactly once."
-  },
-  {
-   "start": 4.72,
-   "end": 5.26,
+   "start": 4.62,
+   "end": 5.16,
    "text": "Take a tube,"
   },
   {
-   "start": 5.26,
-   "end": 5.62,
+   "start": 5.16,
+   "end": 5.56,
    "text": "a plug,"
   },
   {
-   "start": 5.62,
-   "end": 6.52,
+   "start": 5.56,
+   "end": 6.42,
    "text": "and some fuel."
   },
   {
-   "start": 6.52,
-   "end": 7.07,
+   "start": 6.42,
+   "end": 6.97,
    "text": "Light it."
   },
   {
-   "start": 7.82,
-   "end": 8.78,
+   "start": 7.67,
+   "end": 8.66,
    "text": "Congratulations."
   },
   {
-   "start": 8.78,
-   "end": 9.76,
+   "start": 8.66,
+   "end": 9.61,
    "text": "That's a cannon."
   },
   {
-   "start": 10.11,
-   "end": 10.66,
+   "start": 9.9,
+   "end": 10.52,
    "text": "So the plug,"
   },
   {
-   "start": 10.66,
-   "end": 11.06,
+   "start": 10.52,
+   "end": 10.94,
    "text": "a piston,"
   },
   {
-   "start": 11.06,
-   "end": 11.54,
+   "start": 10.94,
+   "end": 11.32,
    "text": "turns a"
   },
   {
-   "start": 11.54,
-   "end": 12.3,
+   "start": 11.32,
+   "end": 12.14,
    "text": "crankshaft."
   },
   {
-   "start": 12.3,
-   "end": 12.84,
+   "start": 12.14,
+   "end": 12.64,
    "text": "Like a leg"
   },
   {
-   "start": 12.84,
-   "end": 13.28,
+   "start": 12.64,
+   "end": 13.08,
    "text": "on a bike"
   },
   {
-   "start": 13.28,
-   "end": 13.79,
+   "start": 13.08,
+   "end": 13.59,
    "text": "pedal."
   },
   {
-   "start": 14.15,
-   "end": 14.76,
+   "start": 13.89,
+   "end": 14.5,
    "text": "But at the bottom,"
   },
   {
-   "start": 14.76,
-   "end": 15.38,
+   "start": 14.5,
+   "end": 15.12,
    "text": "the push runs"
   },
   {
-   "start": 15.38,
-   "end": 15.89,
+   "start": 15.12,
+   "end": 15.64,
    "text": "out."
   },
   {
-   "start": 16.5,
-   "end": 16.9,
+   "start": 16.19,
+   "end": 16.6,
    "text": "So add a"
   },
   {
-   "start": 16.9,
-   "end": 17.52,
+   "start": 16.6,
+   "end": 17.26,
    "text": "flywheel."
   },
   {
-   "start": 17.52,
-   "end": 18.0,
+   "start": 17.26,
+   "end": 17.7,
    "text": "It's heavy,"
   },
   {
-   "start": 18.0,
-   "end": 18.48,
+   "start": 17.7,
+   "end": 18.18,
    "text": "and it hates"
   },
   {
-   "start": 18.48,
-   "end": 19.19,
+   "start": 18.18,
+   "end": 18.88,
    "text": "stopping."
   },
   {
-   "start": 19.54,
-   "end": 20.16,
+   "start": 19.18,
+   "end": 19.8,
    "text": "But spark again,"
   },
   {
-   "start": 20.16,
-   "end": 20.84,
+   "start": 19.8,
+   "end": 20.52,
    "text": "and nothing."
   },
   {
-   "start": 20.84,
-   "end": 21.48,
+   "start": 20.52,
+   "end": 21.1,
    "text": "It's full of"
   },
   {
-   "start": 21.48,
-   "end": 22.25,
+   "start": 21.1,
+   "end": 21.89,
    "text": "burnt gas."
   },
   {
-   "start": 22.8,
-   "end": 23.22,
+   "start": 22.39,
+   "end": 22.82,
    "text": "So cut two"
   },
   {
-   "start": 23.22,
-   "end": 24.56,
+   "start": 22.82,
+   "end": 24.2,
    "text": "doors, called valves."
   },
   {
-   "start": 24.56,
-   "end": 25.38,
+   "start": 24.2,
+   "end": 24.98,
    "text": "Burnt gas out,"
   },
   {
-   "start": 25.38,
-   "end": 25.96,
+   "start": 24.98,
+   "end": 25.54,
    "text": "fresh air and"
   },
   {
-   "start": 25.96,
-   "end": 26.6,
+   "start": 25.54,
+   "end": 26.19,
    "text": "fuel in."
   },
   {
-   "start": 26.95,
-   "end": 27.54,
+   "start": 26.49,
+   "end": 27.08,
    "text": "But open one"
   },
   {
-   "start": 27.54,
-   "end": 28.26,
+   "start": 27.08,
+   "end": 27.8,
    "text": "too early,"
   },
   {
-   "start": 28.26,
-   "end": 28.78,
+   "start": 27.8,
+   "end": 28.32,
    "text": "and the fire"
   },
   {
-   "start": 28.78,
-   "end": 29.51,
+   "start": 28.32,
+   "end": 29.04,
    "text": "walks out."
   },
   {
-   "start": 30.11,
-   "end": 30.68,
+   "start": 29.59,
+   "end": 30.16,
    "text": "So bumps on"
   },
   {
-   "start": 30.68,
-   "end": 31.52,
+   "start": 30.16,
+   "end": 31.0,
    "text": "a camshaft push"
   },
   {
-   "start": 31.52,
-   "end": 32.24,
+   "start": 31.0,
+   "end": 31.74,
    "text": "each door open"
   },
   {
-   "start": 32.24,
-   "end": 33.0,
+   "start": 31.74,
+   "end": 32.48,
    "text": "on time."
   },
   {
-   "start": 33.35,
-   "end": 34.12,
-   "text": "In, squeeze,"
+   "start": 32.78,
+   "end": 33.34,
+   "text": "In."
   },
   {
-   "start": 34.12,
-   "end": 34.74,
-   "text": "burn, out."
+   "start": 33.54,
+   "end": 34.27,
+   "text": "Squeeze."
   },
   {
-   "start": 34.74,
-   "end": 35.28,
+   "start": 34.42,
+   "end": 35.04,
+   "text": "Burn."
+  },
+  {
+   "start": 35.24,
+   "end": 35.78,
+   "text": "Out."
+  },
+  {
+   "start": 36.13,
+   "end": 36.66,
    "text": "That takes two"
   },
   {
-   "start": 35.28,
-   "end": 35.72,
+   "start": 36.66,
+   "end": 37.2,
    "text": "turns,"
   },
   {
-   "start": 35.72,
-   "end": 36.12,
+   "start": 37.2,
+   "end": 37.7,
    "text": "so a belt"
   },
   {
-   "start": 36.12,
-   "end": 36.56,
+   "start": 37.7,
+   "end": 38.12,
    "text": "runs the"
   },
   {
-   "start": 36.56,
-   "end": 37.3,
+   "start": 38.12,
+   "end": 38.88,
    "text": "camshaft at half"
   },
   {
-   "start": 37.3,
-   "end": 37.91,
+   "start": 38.88,
+   "end": 39.5,
    "text": "speed."
   },
   {
-   "start": 38.62,
-   "end": 39.12,
+   "start": 40.15,
+   "end": 40.66,
    "text": "But only one"
   },
   {
-   "start": 39.12,
-   "end": 39.78,
+   "start": 40.66,
+   "end": 41.3,
    "text": "stroke in four"
   },
   {
-   "start": 39.78,
-   "end": 40.6,
+   "start": 41.3,
+   "end": 42.08,
    "text": "pushes."
   },
   {
-   "start": 40.6,
-   "end": 41.02,
+   "start": 42.08,
+   "end": 42.54,
    "text": "It lurches,"
   },
   {
-   "start": 41.02,
-   "end": 41.68,
+   "start": 42.54,
+   "end": 43.22,
    "text": "like a first"
   },
   {
-   "start": 41.68,
-   "end": 42.7,
+   "start": 43.22,
+   "end": 44.24,
    "text": "driving lesson."
   },
   {
-   "start": 43.3,
-   "end": 43.84,
+   "start": 44.79,
+   "end": 45.32,
    "text": "So use four"
   },
   {
-   "start": 43.84,
-   "end": 44.2,
+   "start": 45.32,
+   "end": 45.7,
    "text": "tubes,"
   },
   {
-   "start": 44.2,
-   "end": 45.22,
+   "start": 45.7,
+   "end": 46.7,
    "text": "taking turns."
   },
   {
-   "start": 45.22,
-   "end": 45.82,
+   "start": 46.7,
+   "end": 47.3,
    "text": "As one push"
   },
   {
-   "start": 45.82,
-   "end": 46.26,
+   "start": 47.3,
+   "end": 47.74,
    "text": "fades,"
   },
   {
-   "start": 46.26,
-   "end": 46.74,
+   "start": 47.74,
+   "end": 48.22,
    "text": "the next one"
   },
   {
-   "start": 46.74,
-   "end": 47.41,
+   "start": 48.22,
+   "end": 48.89,
    "text": "fires."
   },
   {
-   "start": 47.76,
-   "end": 48.34,
+   "start": 49.19,
+   "end": 49.78,
    "text": "But that fire"
   },
   {
-   "start": 48.34,
-   "end": 48.94,
+   "start": 49.78,
+   "end": 50.38,
    "text": "is hot enough"
   },
   {
-   "start": 48.94,
-   "end": 49.5,
+   "start": 50.38,
+   "end": 50.92,
    "text": "to melt the"
   },
   {
-   "start": 49.5,
-   "end": 50.38,
+   "start": 50.92,
+   "end": 51.81,
    "text": "metal around it."
   },
   {
-   "start": 50.73,
-   "end": 51.28,
+   "start": 52.11,
+   "end": 52.66,
    "text": "So water in"
   },
   {
-   "start": 51.28,
-   "end": 51.66,
+   "start": 52.66,
+   "end": 53.04,
    "text": "the walls"
   },
   {
-   "start": 51.66,
-   "end": 52.4,
+   "start": 53.04,
+   "end": 53.8,
    "text": "carries the heat"
   },
   {
-   "start": 52.4,
-   "end": 52.94,
+   "start": 53.8,
+   "end": 54.32,
    "text": "away."
   },
   {
-   "start": 53.29,
-   "end": 54.02,
+   "start": 54.62,
+   "end": 55.34,
    "text": "Every part is"
   },
   {
-   "start": 54.02,
-   "end": 54.42,
+   "start": 55.34,
+   "end": 55.76,
    "text": "there to get"
   },
   {
-   "start": 54.42,
-   "end": 54.78,
+   "start": 55.76,
+   "end": 56.1,
    "text": "you to the"
   },
   {
-   "start": 54.78,
-   "end": 55.54,
+   "start": 56.1,
+   "end": 56.87,
    "text": "next fire."
   },
   {
-   "start": 57.89,
-   "end": 58.36,
+   "start": 59.17,
+   "end": 59.64,
    "text": "Which one would"
   },
   {
-   "start": 58.36,
-   "end": 58.64,
+   "start": 59.64,
+   "end": 59.92,
    "text": "you have"
   },
   {
-   "start": 58.64,
-   "end": 59.45,
+   "start": 59.92,
+   "end": 60.72,
    "text": "forgotten?"
   }
  ],
@@ -559,27 +596,31 @@
   },
   {
    "sound": "own/shot.wav",
-   "at": 7.019
+   "at": 6.916
   },
   {
    "sound": "thud",
-   "at": 17.246
+   "at": 16.936
+  },
+  {
+   "sound": "pop",
+   "at": 23.737
   },
   {
    "sound": "whoosh",
-   "at": 27.952
+   "at": 27.486
   },
   {
    "sound": "own/one.wav",
-   "at": 39.216
+   "at": 40.75
   },
   {
    "sound": "swoosh",
-   "at": 50.826
+   "at": 52.206
   },
   {
    "sound": "own/payoff.wav",
-   "at": 55.34
+   "at": 56.668
   }
  ],
  "voice": "Kokoro am_adam, pitched up 14%",

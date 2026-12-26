@@ -59,7 +59,27 @@
    "pause": 0.4
   },
   {
-   "say": "In, squeeze, burn, out. That takes two turns, so a belt runs the camshaft at half speed.",
+   "say": "In.",
+   "visual": "intake stroke",
+   "pause": 0.3
+  },
+  {
+   "say": "Squeeze.",
+   "visual": "compression stroke",
+   "pause": 0.25
+  },
+  {
+   "say": "Burn.",
+   "visual": "power stroke",
+   "pause": 0.3
+  },
+  {
+   "say": "Out.",
+   "visual": "exhaust stroke",
+   "pause": 0.45
+  },
+  {
+   "say": "That takes two turns, so a belt runs the camshaft at half speed.",
    "visual": "belt and two wheels, one turning twice as fast",
    "pause": 0.75
   },
@@ -118,6 +138,13 @@
    "gain": -11
   },
   {
+   "line": 8,
+   "at": "start",
+   "offset": 1.35,
+   "sound": "pop",
+   "gain": -14
+  },
+  {
    "line": 9,
    "at": "start",
    "offset": 1.0,
@@ -125,7 +152,7 @@
    "gain": -13
   },
   {
-   "line": 12,
+   "line": 16,
    "at": "start",
    "offset": 0.6,
    "sound": "own/one.wav",
@@ -133,14 +160,14 @@
    "len": 3.6
   },
   {
-   "line": 15,
+   "line": 19,
    "at": "start",
    "offset": 0.1,
    "sound": "swoosh",
    "gain": -14
   },
   {
-   "line": 16,
+   "line": 20,
    "at": "end",
    "offset": -0.1,
    "sound": "own/payoff.wav",

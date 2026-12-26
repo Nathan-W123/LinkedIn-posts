@@ -37,7 +37,7 @@ def test(S, states, label):
     for st in states:
         S.pose(st)
         S.sc.view_layers[0].update()
-        obs = [o for n, o in S.P.items() if n in st["parts"]]
+        obs = [o for n, o in S.P.items() if n in st["parts"] and n not in ("jet", "blast")]
         box, tr = {}, {}
         for o in obs:
             key = (o.name, tuple(np.round([v for r in o.matrix_world for v in r], 6))) if o.name != "belt" else None
@@ -73,6 +73,6 @@ if __name__ == "__main__":
     full = [dict(theta=t, parts=shots.on(shots.FULL), gas={}, cam=c) for t in np.arange(0, 720, 22.5)]
     one = [dict(theta=t, parts=shots.on(shots.ONE_D), gas={}, cam=c, fly_x=shots.FLY_X1) for t in np.arange(0, 720, 22.5)]
     lid = [dict(theta=t, parts=shots.on(shots.ONE_B + ["flywheel"]), gas={}, cam=c, fly_x=shots.FLY_X1) for t in np.arange(0, 360, 22.5)]
-    early = [s for s in (shots.state(f) for f in range(shots.frames_of("early")[0], shots.frames_of("weak")[1], 6))]
+    early = [shots.state(f) for f in range(shots.frames_of("early")[0], shots.frames_of("weak")[1], 5)]
     bad = [test(S, *x) for x in ((full, "finished engine"), (one, "one-cylinder machine"), (lid, "with the plain lid"), (early, "valve opened early"))]
     sys.exit(any(bad))

@@ -5,19 +5,19 @@ from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from shots import B, FPS, W  # noqa: E402
+from shots import B, FPS, HEAD_END, POP, W  # noqa: E402
 
 FONTS = ("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 ORANGE = (255, 186, 110)                  # FFBA6E
-CAPTION_Y, NAME_Y, HEAD_Y = 1385, 1290, 402
-HEAD_END = 3.0
+CAPTION_Y, NAME_Y, HEAD_Y = 1385, 1288, 390
 # part name, from, to
-NAMES = [("PISTON", W(5, "a piston"), W(5, "crankshaft") - .06),
-         ("CRANKSHAFT", W(5, "crankshaft"), W(5, "Like a leg") + .35),
-         ("FLYWHEEL", W(7, "flywheel"), W(7, "and it hates")),
-         ("VALVES", W(9, "doors") + .30, W(9, "Burnt gas out") - .07),
-         ("CAMSHAFT", W(11, "a camshaft"), W(11, "each door") - .06),
-         ("WATER JACKET", W(16, "So water") + .25, W(16, "carries") + .3)]
+NAMES = [("piston", W(5, "a piston"), W(5, "crankshaft") - .06),
+         ("crankshaft", W(5, "crankshaft"), W(5, "Like a leg") + .35),
+         ("flywheel", W(7, "flywheel"), W(7, "and it hates")),
+         ("valves", POP - .40, W(9, "Burnt gas out") - .07),
+         ("camshaft", W(11, "a camshaft"), W(11, "each door") - .06),
+         ("belt", W(16, "so a belt"), W(16, "camshaft at half")),
+         ("water", W(20, "So water") + .10, W(20, "carries") + .3)]
 
 
 @lru_cache(maxsize=8)
@@ -52,7 +52,7 @@ def layer(kind, text):
     elif kind == "caption":
         rows, blur, dark = [(text, CAPTION_Y, 76, (255, 255, 255), 7)], 9, 170
     else:
-        rows, blur, dark = [(text, NAME_Y, 60, ORANGE, 5)], 9, 170
+        rows, blur, dark = [(text, NAME_Y, 66, ORANGE, 5)], 9, 170
     for x, y, size, col, edge in rows:
         while font(size).getlength(x) > 980:
             size -= 2
@@ -66,7 +66,7 @@ def items(f):
     t = f / FPS + 1e-6
     out = []
     if t < HEAD_END:
-        out.append(("head", B["headline"], min(1, (HEAD_END - t) / .2)))
+        out.append(("head", B["headline"], min(1, (HEAD_END - t) / .15)))
     out += [("caption", c["text"], 1) for c in B["captions"] if c["start"] <= t < c["end"]][-1:]
     out += [("name", n, min(1, (t - a + .034) / .1, (b - t) / .1)) for n, a, b in NAMES if a <= t < b]
     return out
