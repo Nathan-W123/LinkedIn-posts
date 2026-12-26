@@ -3,8 +3,8 @@
   "equations": [
     {"from": 27.85, "to": 32.2, "rows": [{"tex": "\\omega = \\frac{2Ma}{r^{3} + a^{2}r + 2Ma^{2}}", "h": 132}]},
     {"from": 32.55, "to": 38.5, "rows": [
-      {"tex": "\\left(\\frac{dr}{d\\tau}\\right)^{2} = \\left(r^{2} + a^{2} - a\\ell\\right)^{2}", "h": 122},
-      {"tex": "-\\;\\Delta\\left[(\\ell - a)^{2} + q\\right]", "h": 66}]},
+      {"tex": "\\left(\\frac{dr}{d\\tau}\\right)^{2} = \\left(r^{2} + a^{2} - a\\ell\\right)^{2}", "h": 126},
+      {"tex": "-\\;\\Delta\\left[(\\ell - a)^{2} + q\\right]", "h": 70}]},
     {"from": 38.85, "to": 43.6, "rows": [{"tex": "\\Omega = \\frac{\\sqrt{M}}{r^{3/2} + a\\sqrt{M}}", "h": 138}]}
   ]
 }

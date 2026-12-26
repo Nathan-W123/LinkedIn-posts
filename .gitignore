@@ -1,7 +1,7 @@
+*.mp4
+!video/spinning-black-hole.mp4
 build/
 video/work/
 __pycache__/
 *.pyc
 .pytest_cache/
-*.mp4
-!video/spinning-black-hole.mp4

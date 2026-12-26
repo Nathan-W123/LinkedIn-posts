@@ -30,6 +30,7 @@ BEATS = json.load(open(os.path.join(HERE, "audio", "beats.json")))
 TOTAL = BEATS["duration"]
 NF = round(TOTAL * FPS)
 SFX = [q["at"] for q in BEATS["sfx"]]
+COOL = (0.42, 0.78, 1.30)          # ARTISTIC: bluer sky for the last two shadow shots
 THUD, WHOOSH = SFX[3], SFX[4]
 
 
@@ -68,7 +69,9 @@ def rising(t):
 
 
 def shift(t):
-    return dict(a=mix(0, 0.62, ease(t, 22.0, 27.6)), inc=85, hw=9.4, az=AZ_RATE * t, ring=1.0)
+    u = ease(t, 21.8, 27.9)              # push in on the gap that opens beside the dashed ring
+    return dict(a=mix(0, 0.62, ease(t, 22.0, 27.6)), inc=85, hw=mix(9.4, 5.4, u), shift=(mix(0, 3.5, u), 0.0),
+                az=AZ_RATE * t, ring=1.0)
 
 
 def drag(t):
@@ -92,12 +95,12 @@ def bright(t):
 def rays(t):
     steps = [120, 80, 60, 40, 30, 24, 20, 15, 12, 10, 8, 6, 5, 4, 3, 2, 1]
     k = int(np.clip((t - WHOOSH) / 3.0, 0, 0.9999) * len(steps))
-    return dict(a=A, inc=85, hw=9.4, az=AZ_RATE * t, block=steps[k], curve=np.clip((t - 50.6) / 1.6, 0, 1))
+    return dict(a=A, inc=85, hw=8.4, roll=-24, tint=COOL, az=AZ_RATE * t, block=steps[k], curve=np.clip((t - 50.6) / 1.6, 0, 1))
 
 
 def flat(t):
     u = ease(t, 53.0, 57.2)
-    return dict(a=A, inc=85, hw=mix(9.4, 4.6, u), shift=(mix(0, 1.9, u), 0.0), az=AZ_RATE * t,
+    return dict(a=A, inc=85, hw=mix(8.4, 4.6, u), roll=mix(-24, 0, u), tint=COOL, shift=(mix(0, 1.9, u), 0.0), az=AZ_RATE * t,
                 curve=1.0, curve_alpha=1 - ease(t, 53.0, 53.8))
 
 
@@ -140,6 +143,8 @@ class Reel:
         img = S.shade(self.cache[1], self.w, self.h, self.sky["glow" if mode == "bare" else "dark"], a,
                       mode="sheet" if mode == "sheet" else "gas", az=v["az"], clock=clock if mode == "gas" else None,
                       sky_gain=0.85 if mode == "bare" else 0.35, gain=v.get("gain", 1.0), sheet_t=v.get("sheet_t", 0.0))
+        if "tint" in v:
+            img = img * np.float32(v["tint"])
         img = S.finish(img, scale=k)
         b = v.get("block", 1)
         if b > 1:                                                # show only every b-th traced ray
@@ -148,16 +153,18 @@ class Reel:
             i = np.minimum(np.arange(self.w) // b * b + b // 2, self.w - 1)
             img = img[j][:, i]
         if v.get("ring"):                                        # shadow of the same hole without spin
-            img = self.line(img, edge(0.0, R_CAM, 1.0), cx, cy, px, 1.0, v["ring"] * 0.85, (255, 255, 255), dash=48)
+            img = self.line(img, edge(0.0, R_CAM, 1.0), cx, cy, px, roll, 1.0, v["ring"] * 0.85, (255, 255, 255), dash=48)
         if v.get("curve", 0) > 0:                                # exact Kerr edge, from src/critical.py
-            img = self.line(img, edge(a, R_CAM, np.radians(v["inc"])), cx, cy, px, v["curve"],
+            img = self.line(img, edge(a, R_CAM, np.radians(v["inc"])), cx, cy, px, roll, v["curve"],
                             v.get("curve_alpha", 1.0), add_text.ORANGE)
         return img
 
-    def line(self, img, xy, cx, cy, px, part, alpha, color, dash=0):
+    def line(self, img, xy, cx, cy, px, roll, part, alpha, color, dash=0):
         if alpha <= 0:
             return img
-        x, y = cx + xy[0] / px - 0.5, cy - xy[1] / px - 0.5
+        cr, sr = np.cos(roll), np.sin(roll)
+        x = cx + (xy[0] * cr - xy[1] * sr) / px - 0.5
+        y = cy - (xy[0] * sr + xy[1] * cr) / px - 0.5
         n = max(2, int(len(x) * part))
         pts = np.round(np.stack([x, y], 1)[:n] * 16).astype(np.int32)
         m = np.zeros(img.shape[:2], np.uint8)
@@ -233,7 +240,7 @@ def finish(R, audio, out):
     silent = os.path.join(R.dir, "silent.mp4")
     ff = subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-         "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
+         "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p",
          "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709",
          "-color_trc", "bt709", silent], stdin=subprocess.PIPE)
     for f in range(NF):
@@ -244,7 +251,7 @@ def finish(R, audio, out):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, *sound, "-c:v", "copy", out], check=True)
     crop = out.replace(".mp4", "-4x5.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, *sound, "-vf", "crop=1080:1350:0:284",
-                    "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", crop], check=True)
+                    "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p", crop], check=True)
     print(out, crop, NF, "frames")
 
 

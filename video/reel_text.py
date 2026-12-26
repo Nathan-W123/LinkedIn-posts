@@ -43,7 +43,7 @@ def words(lines, size, y_mid, weight="ExtraBold"):
 def equation(rows):
     """One or two rows of LaTeX in orange, sitting directly above the captions."""
     ims = [add_text.equation(r["tex"], MAX_W, r["h"]) for r in rows]
-    gap, y = 14, CAPTION_Y - 78 - sum(e.height for e in ims) - 14 * (len(ims) - 1)
+    gap, y = 14, CAPTION_Y - 70 - sum(e.height for e in ims) - 14 * (len(ims) - 1)
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     for e in ims:
         im.alpha_composite(e, ((W - e.width) // 2, y))
@@ -52,7 +52,7 @@ def equation(rows):
     # a faint dark patch behind the equation, for bright skies
     patch = np.zeros((H, W), np.float32)
     w = max(e.width for e in ims) // 2 + 30
-    patch[CAPTION_Y - 78 - sum(e.height for e in ims) - 20:CAPTION_Y + 50, W // 2 - w:W // 2 + w] = 0.42
+    patch[CAPTION_Y - 70 - sum(e.height for e in ims) - 20:CAPTION_Y + 50, W // 2 - w:W // 2 + w] = 0.42
     patch = cv2.GaussianBlur(patch, (0, 0), 34)
     a = lay[..., 3] + patch * (1 - lay[..., 3])
     lay[..., :3] *= (lay[..., 3] / np.maximum(a, 1e-6))[..., None]
