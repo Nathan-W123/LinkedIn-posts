@@ -1,0 +1,99 @@
+{
+ "video": "sewing-machine",
+ "headline": "WHAT HOLDS A STITCH?",
+ "min_length": 62,
+ "speak": {},
+ "lines": [
+  {
+   "say": "A sewing machine needle goes down, then straight back up. So why does the thread stay?",
+   "visual": "hook: finished machine, opened",
+   "pause": 0.3
+  },
+  {
+   "say": "By hand, the whole needle goes through, and pulls the thread with it.",
+   "visual": "hand needle passes through cloth",
+   "pause": 0.2
+  },
+  {
+   "say": "But a machine holds on to the back end, so the hole never gets through.",
+   "visual": "clamp stops above the cloth",
+   "pause": 0.25
+  },
+  {
+   "say": "So put the hole at the tip.",
+   "visual": "eye moves to the tip",
+   "pause": 0.35
+  },
+  {
+   "say": "But when the needle comes up, the thread comes right back out.",
+   "visual": "thread pulled out, empty hole",
+   "pause": 0.3
+  },
+  {
+   "say": "Look closer. As it starts to rise, the cloth holds the thread back, and it bulges into a loop.",
+   "visual": "loop close-up",
+   "pause": 0.5
+  },
+  {
+   "say": "So a spinning hook grabs that loop.",
+   "visual": "hook catches loop",
+   "pause": 0.3
+  },
+  {
+   "say": "But let go, and it just slips out.",
+   "visual": "loop slips out",
+   "pause": 0.35
+  },
+  {
+   "say": "So give it something to hold: a second thread, on a spool called the bobbin.",
+   "visual": "bobbin drops in",
+   "pause": 0.25
+  },
+  {
+   "say": "The hook pulls the loop right around it, and now the threads are locked.",
+   "visual": "hero: loop goes around the bobbin",
+   "pause": 1.0
+  },
+  {
+   "say": "But a loop that big leaves slack everywhere.",
+   "visual": "slack loops",
+   "pause": 0.3
+  },
+  {
+   "say": "So the take-up lever snaps up and pulls it tight.",
+   "visual": "take-up",
+   "pause": 0.3
+  },
+  {
+   "say": "But the next stitch lands in the same hole.",
+   "visual": "knot in one hole",
+   "pause": 0.25
+  },
+  {
+   "say": "So metal teeth, called feed dogs, push the cloth along.",
+   "visual": "feed dogs",
+   "pause": 0.3
+  },
+  {
+   "say": "But push while the needle is down, and it bends.",
+   "visual": "needle bends",
+   "pause": 0.35
+  },
+  {
+   "say": "So one shaft times it all. The cloth moves only when the needle is out.",
+   "visual": "one shaft drives all",
+   "pause": 0.25
+  },
+  {
+   "say": "A factory machine can do this five thousand times a minute.",
+   "visual": "payoff: full speed",
+   "pause": 2.2
+  },
+  {
+   "say": "Did you know there was a second thread down there?",
+   "visual": "back to the opening shot",
+   "pause": 0.35
+  }
+ ],
+ "cues": []
+}
